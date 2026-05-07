@@ -43,8 +43,15 @@ final class OnboardingViewModel {
         case failed(String)
     }
 
+    enum RegenerationPhase: Equatable {
+        case idle
+        case regenerating
+        case failed(String)
+    }
+
     let input = PersonaInput()
     var generationPhase: GenerationPhase = .idle
+    var regenerationPhase: RegenerationPhase = .idle
     var generatedPersona: Persona?
 
     private let personaService: PersonaService
@@ -71,5 +78,37 @@ final class OnboardingViewModel {
         generationPhase = .idle
         generatedPersona = nil
         await generate(uid: uid)
+    }
+
+    /// Regenerate just the user-visible images (headshot + full body) — the
+    /// underlying reference is preserved server-side, so identity stays
+    /// stable across regenerations.
+    func regenerateImages(uid: String) async {
+        guard regenerationPhase != .regenerating else { return }
+        do {
+            regenerationPhase = .regenerating
+            let persona = try await personaService.regeneratePersonaImages(
+                uid: uid,
+                snapshot: input.snapshot
+            )
+            // Keep reference URL/path from the previous persona — the
+            // server preserves them and the regenerate response doesn't
+            // echo them back.
+            if var current = generatedPersona {
+                current.headshotStoragePath = persona.headshotStoragePath
+                current.headshotURL = persona.headshotURL
+                current.fullBodyStoragePath = persona.fullBodyStoragePath
+                current.fullBodyURL = persona.fullBodyURL
+                current.updatedAt = persona.updatedAt
+                generatedPersona = current
+            } else {
+                generatedPersona = persona
+            }
+            regenerationPhase = .idle
+            Log.onboarding.info("Persona images regenerated")
+        } catch {
+            regenerationPhase = .failed(error.localizedDescription)
+            Log.onboarding.error("Regeneration failed: \(error.localizedDescription, privacy: .public)")
+        }
     }
 }

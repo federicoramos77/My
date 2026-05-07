@@ -14,7 +14,8 @@ struct SettingsSheet: View {
                         if let persona = personaRepo.persona {
                             HStack(spacing: 14) {
                                 PersonaImage(
-                                    url: persona.referenceURL,
+                                    url: persona.headshotURL,
+                                    storagePath: persona.headshotStoragePath,
                                     displayName: persona.displayName,
                                     size: 56
                                 )

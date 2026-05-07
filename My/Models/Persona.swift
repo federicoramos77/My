@@ -11,8 +11,16 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
     var textingStyle: TextingStyle
     var textingFrequency: TextingFrequency
     var appearancePrompt: String
-    var referenceStoragePath: String?       // Firebase Storage path of the persona reference image
-    var referenceURL: URL?                  // Long-lived signed URL the app downloads + caches
+    // Internal identity blueprint (turnaround + expression sheet). Never
+    // shown to the user as-is; fed back into derived image generations to
+    // lock the persona's visual identity.
+    var referenceStoragePath: String?
+    var referenceURL: URL?
+    // User-visible images derived from the reference.
+    var headshotStoragePath: String?
+    var headshotURL: URL?
+    var fullBodyStoragePath: String?
+    var fullBodyURL: URL?
     var createdAt: Date
     var updatedAt: Date
 
@@ -29,6 +37,10 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
         appearancePrompt: "warm smile, brown hair, soft lighting, candid",
         referenceStoragePath: nil,
         referenceURL: nil,
+        headshotStoragePath: nil,
+        headshotURL: nil,
+        fullBodyStoragePath: nil,
+        fullBodyURL: nil,
         createdAt: .now,
         updatedAt: .now
     )

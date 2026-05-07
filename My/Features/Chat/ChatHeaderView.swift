@@ -8,7 +8,8 @@ struct ChatHeaderView: View {
         Button(action: onTapInfo) {
             HStack(spacing: 10) {
                 PersonaImage(
-                    url: persona?.referenceURL,
+                    url: persona?.headshotURL,
+                    storagePath: persona?.headshotStoragePath,
                     displayName: persona?.displayName ?? "?",
                     size: Theme.Header.personaImageSize
                 )

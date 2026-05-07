@@ -78,7 +78,6 @@ struct ChatView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: vm.messages.last?.id) { _, _ in scrollToBottom(proxy) }
-            .onChange(of: vm.renderer.displayText) { _, _ in scrollToBottom(proxy) }
             .onChange(of: vm.streamingState.phase) { _, _ in scrollToBottom(proxy) }
             .onAppear {
                 Task { @MainActor in
@@ -98,23 +97,6 @@ struct ChatView: View {
             TypingIndicatorRow()
                 .padding(.top, 6)
                 .transition(.opacity)
-        case .typing:
-            HStack {
-                Text(vm.renderer.displayText.isEmpty ? " " : vm.renderer.displayText)
-                    .font(.system(size: 16))
-                    .foregroundStyle(Theme.Ink.textPrimary)
-                    .padding(.vertical, Theme.Bubble.verticalPadding)
-                    .padding(.horizontal, Theme.Bubble.horizontalPadding)
-                    .background(
-                        RoundedRectangle(cornerRadius: Theme.Bubble.cornerRadius, style: .continuous)
-                            .fill(Theme.Ink.card)
-                    )
-                    .frame(maxWidth: Theme.Bubble.maxWidth, alignment: .leading)
-                Spacer(minLength: 60)
-            }
-            .padding(.horizontal, 16)
-            .padding(.top, 6)
-            .transition(.opacity)
         case .error(let message):
             HStack {
                 Text(message)

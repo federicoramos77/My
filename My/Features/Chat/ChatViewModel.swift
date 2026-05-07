@@ -5,7 +5,6 @@ import OSLog
 @MainActor
 final class ChatViewModel {
     private(set) var streamingState = ChatStreamingState()
-    let renderer = StreamingTextRenderer()
     var composerText: String = ""
 
     private let chat: ChatRepository
@@ -63,62 +62,90 @@ final class ChatViewModel {
     func cancelStream() {
         currentTask?.cancel()
         currentTask = nil
-        renderer.reset()
         streamingState = .init()
     }
 
+    /// Collect every bubble the server emits, then play them back locally
+    /// with a typing indicator + per-bubble delay so the chat feels human.
+    /// We deliberately don't render bubbles as they arrive — the server can
+    /// produce a 4-bubble reply in under a second, and a real person doesn't.
     private func consumeAssistantStream(userMessageId: String) async {
-        renderer.reset()
         streamingState = .init()
+
+        struct PendingBubble {
+            let id: String
+            let text: String
+        }
+        var pending: [PendingBubble] = []
+        var responseId: String?
 
         let stream = chat.streamAssistantReply(
             userMessageId: userMessageId,
             persona: persona.persona
         )
+
         do {
             for try await event in stream {
                 if Task.isCancelled { return }
-                streamingState = ChatReducer.reduce(streamingState, event)
                 switch event {
-                case .delta(let text):
-                    renderer.enqueue(text)
-                case .done(let id, _):
-                    let final = renderer.displayText.isEmpty
-                        ? finalTextFromStore(id: id)
-                        : renderer.displayText
-                    renderer.finalize(final)
-                    HapticFeedback.tap()
-                    let appended = chat.messages.contains(where: { $0.id == id })
-                    if !appended {
-                        chat.append(
-                            ChatMessage(
-                                id: id,
-                                role: .assistant,
-                                text: final,
-                                createdAt: Date(),
-                                clientCreatedAt: Date(),
-                                status: .sent,
-                                meta: nil
-                            )
-                        )
-                    } else {
-                        chat.updateText(id: id, text: final)
-                    }
-                    streamingState = .init()
-                    renderer.reset()
+                case .status(.thinking):
+                    streamingState.phase = .thinking
+                case .bubble(let id, let text):
+                    pending.append(PendingBubble(id: id, text: text))
+                case .done(let rid):
+                    responseId = rid
                 case .error(_, let message):
+                    streamingState.phase = .error(message: message)
                     Log.chat.error("Stream error: \(message, privacy: .public)")
-                case .status:
-                    break
+                    return
                 }
             }
         } catch {
             streamingState.phase = .error(message: error.localizedDescription)
             Log.chat.error("Stream threw: \(error.localizedDescription, privacy: .public)")
+            return
         }
+
+        guard !pending.isEmpty else {
+            streamingState = .init()
+            return
+        }
+
+        streamingState.responseId = responseId
+        streamingState.phase = .thinking
+
+        for bubble in pending {
+            if Task.isCancelled { return }
+            let delay = typingDelay(forCharacters: bubble.text.count)
+            try? await Task.sleep(for: .seconds(delay))
+            if Task.isCancelled { return }
+
+            chat.append(
+                ChatMessage(
+                    id: bubble.id,
+                    role: .assistant,
+                    text: bubble.text,
+                    createdAt: Date(),
+                    clientCreatedAt: Date(),
+                    status: .sent,
+                    meta: responseId.map { ChatMessage.Meta(kind: nil, responseId: $0) }
+                )
+            )
+            HapticFeedback.tap()
+        }
+
+        streamingState = .init()
     }
 
-    private func finalTextFromStore(id: String) -> String {
-        chat.messages.first(where: { $0.id == id })?.text ?? ""
+    /// Approximates how long a real person would take to type `count`
+    /// characters: a brief "noticing the message" pause plus per-character
+    /// time, with jitter so successive bubbles don't feel mechanical. Capped
+    /// to keep long replies from feeling like the persona has stalled out.
+    private func typingDelay(forCharacters count: Int) -> Double {
+        let base = 0.45
+        let perChar = 0.035
+        let raw = base + Double(count) * perChar
+        let jittered = raw * Double.random(in: 0.85...1.2)
+        return min(max(jittered, 0.6), 3.5)
     }
 }

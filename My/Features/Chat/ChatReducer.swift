@@ -2,28 +2,32 @@ import Foundation
 
 /// Drives the streaming-draft cell shown beneath the persisted message list.
 /// Pure value type, deterministic — easy to unit test.
+///
+/// The persona's reply isn't streamed token-by-token any more: the server
+/// emits complete bubbles, and the view model paces playback locally. So the
+/// only phase the UI needs to render between messages is "typing indicator
+/// visible", which we call `.thinking` regardless of whether we're waiting
+/// on the server or pacing the next bubble.
 struct ChatStreamingState: Equatable, Sendable {
     enum Phase: Equatable, Sendable {
         case idle
         case thinking
-        case typing(text: String)
         case error(message: String)
     }
 
     var phase: Phase = .idle
-    var assistantMessageId: String?
     var responseId: String?
 
     var isActive: Bool {
         switch phase {
         case .idle: return false
-        case .thinking, .typing, .error: return true
+        case .thinking, .error: return true
         }
     }
 
     var isStreamInFlight: Bool {
         switch phase {
-        case .thinking, .typing: return true
+        case .thinking: return true
         case .idle, .error: return false
         }
     }
@@ -35,23 +39,12 @@ enum ChatReducer {
         switch event {
         case .status(.thinking):
             next.phase = .thinking
-        case .status(.typing):
-            if case .typing = next.phase {
-                // already typing, keep buffer
-            } else {
-                next.phase = .typing(text: "")
-            }
-        case .delta(let text):
-            switch next.phase {
-            case .typing(let existing):
-                next.phase = .typing(text: existing + text)
-            default:
-                next.phase = .typing(text: text)
-            }
-        case .done(let assistantMessageId, let responseId):
-            next.assistantMessageId = assistantMessageId
+        case .bubble:
+            // Bubbles are buffered by the view model and replayed locally —
+            // the reducer doesn't change phase on bubble arrival.
+            break
+        case .done(let responseId):
             next.responseId = responseId
-            next.phase = .idle
         case .error(_, let message):
             next.phase = .error(message: message)
         }

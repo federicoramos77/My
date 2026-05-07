@@ -32,7 +32,8 @@ struct GeneratingView: View {
                         .frame(width: 180, height: 180)
                         .rotationEffect(.degrees(ringRotation))
                     PersonaImage(
-                        url: vm.generatedPersona?.referenceURL,
+                        url: vm.generatedPersona?.headshotURL,
+                        storagePath: vm.generatedPersona?.headshotStoragePath,
                         displayName: vm.input.trimmedDisplayName,
                         size: 130
                     )

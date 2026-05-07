@@ -115,10 +115,9 @@ final class PersonaRepository {
             age = nil
         }
 
-        var referenceURL: URL?
-        if let urlString = data["referenceURL"] as? String {
-            referenceURL = URL(string: urlString)
-        }
+        let referenceURL = (data["referenceURL"] as? String).flatMap(URL.init(string:))
+        let headshotURL = (data["headshotURL"] as? String).flatMap(URL.init(string:))
+        let fullBodyURL = (data["fullBodyURL"] as? String).flatMap(URL.init(string:))
 
         let createdAt = (data["createdAt"] as? Timestamp)?.dateValue() ?? .now
         let updatedAt = (data["updatedAt"] as? Timestamp)?.dateValue() ?? createdAt
@@ -136,6 +135,10 @@ final class PersonaRepository {
             appearancePrompt: appearancePrompt,
             referenceStoragePath: data["referenceStoragePath"] as? String,
             referenceURL: referenceURL,
+            headshotStoragePath: data["headshotStoragePath"] as? String,
+            headshotURL: headshotURL,
+            fullBodyStoragePath: data["fullBodyStoragePath"] as? String,
+            fullBodyURL: fullBodyURL,
             createdAt: createdAt,
             updatedAt: updatedAt
         )

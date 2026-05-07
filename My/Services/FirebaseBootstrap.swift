@@ -21,21 +21,16 @@ enum FirebaseBootstrap {
         }
     }
 
+    // Only Functions is emulated. Auth, Firestore, and Storage all hit the
+    // real project — emulator-issued JWTs can't authenticate against
+    // production Firestore/Storage, so we keep auth real to avoid the
+    // token mismatch.
     private static func wireEmulators() {
         let host = "127.0.0.1"
-
-        Auth.auth().useEmulator(withHost: host, port: 9099)
-
-        let firestore = Firestore.firestore()
-        let firestoreSettings = firestore.settings
-        firestoreSettings.host = "\(host):8080"
-        firestoreSettings.isSSLEnabled = false
-        firestoreSettings.cacheSettings = MemoryCacheSettings()
-        firestore.settings = firestoreSettings
-
         Functions.functions().useEmulator(withHost: host, port: 5001)
-        Storage.storage().useEmulator(withHost: host, port: 9199)
 
-        Log.bootstrap.info("Firebase routed to local emulators at \(host, privacy: .public).")
+        let banner = "[Firebase] Emulating Functions:5001 at \(host); " + "Auth + Firestore + Storage go to production."
+        print(banner)
+        Log.bootstrap.notice("\(banner, privacy: .public)")
     }
 }

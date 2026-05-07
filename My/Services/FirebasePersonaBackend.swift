@@ -1,15 +1,15 @@
 import Foundation
 import PersonalFirebase
 
-/// Real `PersonaBackend` — calls the `onboardCreatePersona` Cloud Function.
+/// Real `PersonaBackend` — calls the persona cloud functions.
 ///
-/// We deliberately bypass `PersonalFirebase.OpenAI<R>` here: that wrapper uses
-/// the Firebase SDK's default callable timeout (~70s) which is shorter than
-/// gpt-image-2's reference-sheet generation. Instead we configure the
-/// callable directly with a 10-minute timeout matching the cloud function's
-/// `timeoutSeconds: 600`.
+/// We deliberately bypass `PersonalFirebase.OpenAI<R>` here: that wrapper
+/// uses the Firebase SDK's default callable timeout (~70s) which is shorter
+/// than gpt-image-2's reference-sheet generation. Instead we configure
+/// the callable directly with a 10-minute timeout matching the cloud
+/// function's `timeoutSeconds: 600`.
 struct FirebasePersonaBackend: PersonaBackend {
-    /// Matches `onboardCreatePersona`'s server-side `timeoutSeconds: 600`.
+    /// Matches the cloud functions' server-side `timeoutSeconds: 600`.
     private static let callTimeoutSeconds: TimeInterval = 600
 
     func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String) async throws -> Persona {
@@ -18,9 +18,19 @@ struct FirebasePersonaBackend: PersonaBackend {
             functionName: "onboardCreatePersona",
             context: context
         )
-        guard let url = URL(string: response.referenceURL) else {
-            throw PersonaBackendError.invalidResponse
-        }
+        return persona(from: response, snapshot: snapshot)
+    }
+
+    func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {
+        let response: RegeneratePersonaImagesResponse = try await Self.callOnMain(
+            functionName: "regeneratePersonaImages",
+            context: EmptyContext()
+        )
+        // The reference is unchanged, but we don't know its path/URL from
+        // this response — the Firestore listener will surface the canonical
+        // doc. For the immediate UI return, we forward the new derived
+        // images and leave reference fields nil (DoneView only renders
+        // headshot + full body anyway).
         let now = Date.now
         return Persona(
             id: response.personaId,
@@ -34,7 +44,38 @@ struct FirebasePersonaBackend: PersonaBackend {
             textingFrequency: snapshot.textingFrequency,
             appearancePrompt: snapshot.appearancePrompt,
             referenceStoragePath: nil,
-            referenceURL: url,
+            referenceURL: nil,
+            headshotStoragePath: response.headshotStoragePath,
+            headshotURL: URL(string: response.headshotURL),
+            fullBodyStoragePath: response.fullBodyStoragePath,
+            fullBodyURL: URL(string: response.fullBodyURL),
+            createdAt: now,
+            updatedAt: now
+        )
+    }
+
+    private func persona(
+        from response: OnboardCreatePersonaResponse,
+        snapshot: PersonaInput.Snapshot
+    ) -> Persona {
+        let now = Date.now
+        return Persona(
+            id: response.personaId,
+            displayName: snapshot.displayName,
+            relationship: snapshot.relationship,
+            age: snapshot.age,
+            gender: snapshot.gender,
+            personalityTraits: Array(snapshot.personalityTraits).sorted(),
+            interests: Array(snapshot.interests).sorted(),
+            textingStyle: snapshot.textingStyle,
+            textingFrequency: snapshot.textingFrequency,
+            appearancePrompt: snapshot.appearancePrompt,
+            referenceStoragePath: response.referenceStoragePath,
+            referenceURL: URL(string: response.referenceURL),
+            headshotStoragePath: response.headshotStoragePath,
+            headshotURL: URL(string: response.headshotURL),
+            fullBodyStoragePath: response.fullBodyStoragePath,
+            fullBodyURL: URL(string: response.fullBodyURL),
             createdAt: now,
             updatedAt: now
         )
@@ -45,8 +86,8 @@ struct FirebasePersonaBackend: PersonaBackend {
         functionName: String,
         context: RequestContext
     ) async throws -> R {
-        // No retries: the call triggers a paid Replicate generation. The user
-        // can re-tap "Try again" from GeneratingView on failure.
+        // No retries: the call triggers paid Replicate generations. The user
+        // can re-tap "Try again" / "Regenerate" on failure.
         if Auth.auth().currentUser == nil {
             _ = try await Auth.auth().signInAnonymously()
         }
@@ -94,7 +135,24 @@ struct OnboardCreatePersonaContext: RequestContext {
     }
 }
 
+struct EmptyContext: RequestContext {
+    var dictionary: [String: any Sendable] { [:] }
+}
+
 struct OnboardCreatePersonaResponse: DecodableResponse {
     let personaId: String
     let referenceURL: String
+    let referenceStoragePath: String
+    let headshotURL: String
+    let headshotStoragePath: String
+    let fullBodyURL: String
+    let fullBodyStoragePath: String
+}
+
+struct RegeneratePersonaImagesResponse: DecodableResponse {
+    let personaId: String
+    let headshotURL: String
+    let headshotStoragePath: String
+    let fullBodyURL: String
+    let fullBodyStoragePath: String
 }

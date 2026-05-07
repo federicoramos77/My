@@ -119,8 +119,8 @@ nonisolated private struct ChatHistoryDTO: Encodable, Sendable {
 nonisolated private struct ChatChunkDTO: Decodable, Sendable {
     let type: String
     let value: String?
+    let id: String?
     let text: String?
-    let assistantMessageId: String?
     let responseId: String?
     let code: String?
     let message: String?
@@ -132,12 +132,12 @@ private extension StreamEvent {
         case "status":
             guard let raw = dto.value, let status = Status(rawValue: raw) else { return nil }
             self = .status(status)
-        case "delta":
-            guard let text = dto.text else { return nil }
-            self = .delta(text)
+        case "bubble":
+            guard let id = dto.id, let text = dto.text else { return nil }
+            self = .bubble(id: id, text: text)
         case "done":
-            guard let id = dto.assistantMessageId, let rid = dto.responseId else { return nil }
-            self = .done(assistantMessageId: id, responseId: rid)
+            guard let rid = dto.responseId else { return nil }
+            self = .done(responseId: rid)
         case "error":
             self = .error(
                 code: dto.code ?? "unknown",

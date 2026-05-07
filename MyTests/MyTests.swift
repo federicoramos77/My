@@ -10,25 +10,19 @@ struct ChatReducerTests {
         #expect(state.isStreamInFlight)
     }
 
-    @Test func typingStatusOnIdleEntersEmptyTypingBuffer() {
-        let state = ChatReducer.reduce(.init(), .status(.typing))
-        #expect(state.phase == .typing(text: ""))
+    @Test func bubbleEventDoesNotChangePhase() {
+        var state = ChatReducer.reduce(.init(), .status(.thinking))
+        state = ChatReducer.reduce(state, .bubble(id: "b1", text: "hey"))
+        #expect(state.phase == .thinking)
     }
 
-    @Test func deltasAccumulate() {
-        var state = ChatReducer.reduce(.init(), .status(.typing))
-        state = ChatReducer.reduce(state, .delta("he"))
-        state = ChatReducer.reduce(state, .delta("llo"))
-        #expect(state.phase == .typing(text: "hello"))
-    }
-
-    @Test func doneCapturesIdsAndIdles() {
-        var state = ChatReducer.reduce(.init(), .delta("hi"))
-        state = ChatReducer.reduce(state, .done(assistantMessageId: "m1", responseId: "r1"))
-        #expect(state.phase == .idle)
-        #expect(state.assistantMessageId == "m1")
+    @Test func doneCapturesResponseIdWithoutLeavingThinking() {
+        // The view model handles transition to idle after playback; the
+        // reducer just records the responseId.
+        var state = ChatReducer.reduce(.init(), .status(.thinking))
+        state = ChatReducer.reduce(state, .done(responseId: "r1"))
         #expect(state.responseId == "r1")
-        #expect(!state.isStreamInFlight)
+        #expect(state.phase == .thinking)
     }
 
     @Test func errorEntersErrorPhase() {
@@ -45,18 +39,17 @@ struct StreamEventDecoderTests {
         #expect(event == .status(.thinking))
     }
 
-    @Test func parsesDeltaChunk() {
-        let event = StreamEvent(json: ["type": "delta", "text": "hello"])
-        #expect(event == .delta("hello"))
+    @Test func parsesBubbleChunk() {
+        let event = StreamEvent(json: ["type": "bubble", "id": "b1", "text": "hello"])
+        #expect(event == .bubble(id: "b1", text: "hello"))
     }
 
     @Test func parsesDoneChunk() {
         let event = StreamEvent(json: [
             "type": "done",
-            "assistantMessageId": "m42",
             "responseId": "r9"
         ])
-        #expect(event == .done(assistantMessageId: "m42", responseId: "r9"))
+        #expect(event == .done(responseId: "r9"))
     }
 
     @Test func parsesErrorWithDefaults() {
@@ -65,7 +58,8 @@ struct StreamEventDecoderTests {
     }
 
     @Test func returnsNilForBadShape() {
-        #expect(StreamEvent(json: ["type": "delta"]) == nil)
+        #expect(StreamEvent(json: ["type": "bubble"]) == nil)
+        #expect(StreamEvent(json: ["type": "bubble", "id": "b1"]) == nil)
         #expect(StreamEvent(json: ["nope": 1]) == nil)
     }
 }
@@ -104,22 +98,12 @@ struct PersonaInputValidationTests {
     }
 }
 
-struct MockReplyChunkingTests {
-    @Test func chunkerCoversFullText() {
-        let text = "hi there, how are you?"
-        let chunks = MockReplyComposer.chunked(text)
-        let joined = chunks.map(\.text).joined()
-        #expect(joined == text)
-    }
-
-    @Test func punctuationProducesLongerDelays() {
-        let text = "ok."
-        let chunks = MockReplyComposer.chunked(text)
-        let punctChunks = chunks.filter { $0.text.last == "." }
-        #expect(!punctChunks.isEmpty)
-        for c in punctChunks {
-            #expect(c.delayMs >= 220)
-        }
+struct MockReplyComposerTests {
+    @Test func returnsAtLeastOneBubble() {
+        let messages: [ChatMessage] = [.userDraft(text: "hi there")]
+        let bubbles = MockReplyComposer.compose(persona: nil, history: messages)
+        #expect(!bubbles.isEmpty)
+        #expect(bubbles.allSatisfy { !$0.isEmpty })
     }
 }
 
