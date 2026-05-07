@@ -1,0 +1,119 @@
+# My — project guide for Claude
+
+"My" is a SwiftUI iOS 26.2 app where the user creates one AI persona (friend, partner, mentor) that texts them like a real person. The chat is the only primary view.
+
+## Privacy posture (load-bearing)
+
+**Privacy-first.** Almost nothing about the user lives on our servers.
+
+| Data | Lives in | Notes |
+|---|---|---|
+| Chat messages (user + assistant) | SwiftData on-device | Never written to Firestore. |
+| Generated chat-time images | SwiftData on-device (compressed, own model) | Never written to Storage. |
+| Persona descriptor (name, traits, voiceId, etc.) | SwiftData **and** Firestore `users/{uid}/persona/main` | Firestore copy exists only because we need server-side control of derived assets like cloned voice IDs. |
+| Persona reference image + portrait | Firebase Storage `personas/{uid}/…` | The single piece of generated content we keep server-side. Used as a blueprint when generating future persona images. |
+| Persona memory (keyword-indexed) | SwiftData on-device | Design TBD — separate discussion. Will not leave the device in v1. |
+| CloudKit sync | not yet | Deferred. The schema must be CloudKit-ready (no Firestore-specific types in the SwiftData model). |
+
+The user authenticates with **Firebase Anonymous Auth**. Every server-side path is scoped under the UID (`personas/{uid}/…` in Storage, `users/{uid}/persona/main` in Firestore). When the user "deletes their data," the server tears down everything under that UID and the app wipes its SwiftData store.
+
+## Architecture
+
+```
+iOS app (Swift)
+├── SwiftData store          ← messages, cached images, memory keywords (primary)
+├── Firestore listener       ← only the persona doc at users/{uid}/persona/main
+├── Storage download         ← persona reference + portrait images
+└── Functions callable       ← onboardCreatePersona, generatePersonaImage, deleteUserData
+```
+
+The Swift app talks to Firebase only through:
+- `AuthService` — anonymous sign-in.
+- `PersonaRepository` — listens to `users/{uid}/persona/main`, mirrors changes into SwiftData.
+- `FunctionsClient` — invokes the callables below.
+- `StorageService` — fetches signed URLs for persona images.
+
+There is **no** `ChatRepository` Firestore listener. Chat persistence is local-only (SwiftData).
+
+## Persona generation flow
+
+Two-stage, all server-side via a Replicate-backed cloud function.
+
+1. **Reference sheet** (internal, never shown to the user): a single high-detail image with a body turnaround (front, 3/4, side, back, T-pose) plus an 8-expression grid. The prompt template is locked in — see `cloud-functions-my/functions/src/persona/referencePrompt.ts`. This image is the persona's visual blueprint.
+2. **Portrait + full-body** (shown to the user): cropped/derived from the reference sheet, or generated as separate calls feeding the reference back as image input.
+
+All three (reference, portrait, full-body) live at `personas/{uid}/<filename>` in Storage. The persona doc in Firestore stores their download URLs.
+
+For chat-time image messages (later), the persona generates a casual, in-context image using the reference sheet as the identity anchor. The output is downloaded to the device, persisted in SwiftData, and **not** uploaded back to Storage.
+
+## Cloud function contract (the iOS app depends on these names/shapes)
+
+- `onboardCreatePersona(personaInput) -> { personaId: "main", referenceURL, portraitURL, fullBodyURL }`
+- `generatePersonaImage({ contextPrompt }) -> { imageURL }` — returns a short-lived signed URL; the client downloads, stores locally, and forgets the URL.
+- `chat({ messageId }) -> stream` — streamed assistant reply (callable streaming).
+- `deleteUserData() -> { ok: true }` — wipes Storage `personas/{uid}` and Firestore `users/{uid}/**`.
+
+Replicate is invoked server-side; the iOS app never holds the Replicate or OpenAI key.
+
+## PersonalPackage — always check here first
+
+The project depends on `PersonalPackage` (https://github.com/federicoramos77/PersonalPackage.git, v2.7.0). **Before adding any new SPM dependency or hand-rolling auth/networking/UI plumbing, check what's already in this package.** Linked products:
+
+### `PersonalFirebase`
+Re-exports `FirebaseAuth/Firestore/Functions/Storage/RemoteConfig/Messaging/Core` via `@_exported`, so `import PersonalFirebase` gives you the whole Firebase surface in one go.
+
+- `AnonymousAuthManager` (`@Observable @MainActor`) — auto signs in anonymously on init, restores existing session, listens to `users/{uid}` for `AnonymousUserSettings { credits: Int }` and creates the doc with `credits: 1` if missing. Has `addCredits(_:)` and `consumeCredit()`. **Use this as the auth source.** The credits doc is a known side-effect; it's compatible with privacy-first because it stores only a counter, no user content.
+- `OpenAI<Response>` (`@Observable @MainActor`) — generic Firebase callable wrapper with up-to-3 retries + exponential backoff. Auto-signs-in if no current user. Decodes `result.data` into the typed `Response`. **Use this for every callable invocation** instead of building a `FunctionsClient`.
+- `useAppConfiguration()` view modifier — listens to `system/configuration` for `storeIsOpen` (kill-switch) and `versionBlackList` (force-update gate). Apply at app root.
+
+### `PersonalNetworking`
+- `NetworkImage(urlString:)` — Kingfisher-cached image view with placeholder. Use this for the persona portrait — replaces any custom `AsyncAvatarImage`.
+
+### `PersonalPackage` (UI/utility kit)
+Button styles (`PersonalCapsuleButtonStyle`, `PersonalPrimaryButtonStyle`, …), view modifiers (`Blinking`, `DraggableView`, `ObserveNetworkStatus`, `PinchToZoom`, `ScrollOnOverflow`, `ShowOnboarding`, `ShowSplashScreen`, `ShowWhatsNew`), `AlertManager`, `ImageCarousel`, `MoreAppsView`, `OnboardingView`, `WhatsNewView`, `RequestReview`, fonts (Anton, Inter, RobotoFlex), `CPImage`, StoreKit helpers. Reach for these before building equivalents.
+
+### `PersonalCamera`
+`CameraManager`, `CameraActor`, `ViewfinderView`. Available if we ever add camera input.
+
+## Repo layout
+
+```
+/Users/federico/Projects/SwiftProjects/My/
+├── My/                       Xcode project (Swift app)
+├── My.xcodeproj
+├── MyTests/                  Swift Testing
+├── MyUITests/
+├── GoogleService-Info.plist
+└── cloud-functions-my/       symlink → /Users/federico/Projects/Firebase/cloud-functions-my
+    └── functions/            TypeScript Cloud Functions, Firebase Emulator config
+```
+
+The `cloud-functions-my` directory is a symlink — full read/write access from this workspace.
+
+## Local development
+
+- Firebase emulators (Auth, Firestore, Functions, Storage) run from `cloud-functions-my/`.
+- Swift app's `DebugFlags.useFirebaseEmulators` (default `true` in DEBUG) wires the SDK to `127.0.0.1` on the standard emulator ports.
+- A `MockChatBackend` and `MockPersonaBackend` are kept for offline UI iteration.
+- Replicate calls are real even against the emulator — there's no Replicate emulator. The cloud function reads `REPLICATE_API_TOKEN` from Google Secret Manager via `defineSecret` (set with `firebase functions:secrets:set REPLICATE_API_TOKEN`). No `.env` files in this project.
+
+## Build / test
+
+```bash
+xcodebuild -project /Users/federico/Projects/SwiftProjects/My/My.xcodeproj \
+  -scheme My -destination 'generic/platform=iOS Simulator' build
+
+xcodebuild -project /Users/federico/Projects/SwiftProjects/My/My.xcodeproj \
+  -scheme My -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
+```
+
+SourceKit's in-Xcode index frequently shows stale "Cannot find X in scope" errors after edits — `xcodebuild` is the source of truth.
+
+## Conventions
+
+- All view models are `@Observable` and `@MainActor`.
+- All `Codable` payloads are `Sendable`.
+- No Combine; async via `async/await` + `AsyncSequence`.
+- Theme tokens are constants (`Theme.Ink.*`); user-selectable hue lives on the `Palette` `@Observable` injected via environment.
+- Force `.preferredColorScheme(.dark)` app-wide. There is no light mode.
+- Firestore writes from the client are forbidden except the persona doc (server-only writes everywhere else go through callables).

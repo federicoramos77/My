@@ -1,0 +1,79 @@
+import Foundation
+import OSLog
+import UIKit
+import UserNotifications
+import PersonalFirebase
+
+@Observable
+@MainActor
+final class PushService {
+    enum AuthStatus {
+        case undetermined, denied, granted, provisional
+    }
+
+    private(set) var authStatus: AuthStatus = .undetermined
+    private(set) var fcmToken: String?
+
+    func bootstrap() async {
+        await refreshAuthStatus()
+    }
+
+    func requestAuthorizationIfNeeded() async {
+        if authStatus != .undetermined { return }
+        await refreshAuthStatus()
+        guard authStatus == .undetermined else { return }
+        do {
+            let granted = try await UNUserNotificationCenter.current().requestAuthorization(
+                options: [.alert, .badge, .sound]
+            )
+            await refreshAuthStatus()
+            if granted {
+                UIApplication.shared.registerForRemoteNotifications()
+            }
+        } catch {
+            Log.push.error("requestAuthorization failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    func handleNewToken(_ token: String) async {
+        guard token != fcmToken else { return }
+        await uploadToken(token)
+    }
+
+    private func refreshAuthStatus() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        let new: AuthStatus = switch settings.authorizationStatus {
+        case .notDetermined: .undetermined
+        case .denied: .denied
+        case .authorized: .granted
+        case .provisional, .ephemeral: .provisional
+        @unknown default: .undetermined
+        }
+        if authStatus != new { authStatus = new }
+    }
+
+    private func uploadToken(_ token: String) async {
+        let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
+        let context = RegisterFcmTokenContext(token: token, appVersion: appVersion)
+        let api = OpenAI<RegisterFcmTokenResponse>(functionName: "registerFcmToken")
+        guard await api.request(context: context, maxRetries: 3) != nil else {
+            Log.push.error("registerFcmToken failed")
+            return
+        }
+        fcmToken = token
+        Log.push.info("FCM token registered with backend")
+    }
+}
+
+private struct RegisterFcmTokenContext: RequestContext {
+    let token: String
+    let appVersion: String
+
+    var dictionary: [String: any Sendable] {
+        ["token": token, "appVersion": appVersion]
+    }
+}
+
+private struct RegisterFcmTokenResponse: DecodableResponse {
+    let ok: Bool
+}

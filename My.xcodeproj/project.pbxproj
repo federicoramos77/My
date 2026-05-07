@@ -6,6 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7A7DFA362FAC83CF00EEA53E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7A7DFA352FAC83CF00EEA53E /* GoogleService-Info.plist */; };
+		7A7DFA392FAC8D8D00EEA53E /* PersonalCamera in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA382FAC8D8D00EEA53E /* PersonalCamera */; };
+		7A7DFA3B2FAC8D8D00EEA53E /* PersonalFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA3A2FAC8D8D00EEA53E /* PersonalFirebase */; };
+		7A7DFA3D2FAC8D8D00EEA53E /* PersonalNetworking in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA3C2FAC8D8D00EEA53E /* PersonalNetworking */; };
+		7A7DFA3F2FAC8D8D00EEA53E /* PersonalPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA3E2FAC8D8D00EEA53E /* PersonalPackage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		7A7DF9972FABDF3100EEA53E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,11 +35,32 @@
 		7A7DF9872FABDF2F00EEA53E /* My.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = My.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A7DF9962FABDF3100EEA53E /* MyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A7DF9A02FABDF3100EEA53E /* MyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7A7DFA352FAC83CF00EEA53E /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		7A7DFA2C2FABEB0000EEA53E /* Exceptions for "My" folder in "My" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"Resources/My(design)/.design-canvas.state.json",
+				"Resources/My(design)/design-canvas.jsx",
+				"Resources/My(design)/ios-frame.jsx",
+				"Resources/My(design)/my.html",
+				"Resources/My(design)/palettes.jsx",
+				"Resources/My(design)/photogen.jsx",
+				"Resources/My(design)/screens.jsx",
+				"Resources/My(design)/tweaks-panel.jsx",
+			);
+			target = 7A7DF9862FABDF2F00EEA53E /* My */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		7A7DF9892FABDF2F00EEA53E /* My */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				7A7DFA2C2FABEB0000EEA53E /* Exceptions for "My" folder in "My" target */,
+			);
 			path = My;
 			sourceTree = "<group>";
 		};
@@ -52,6 +81,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A7DFA392FAC8D8D00EEA53E /* PersonalCamera in Frameworks */,
+				7A7DFA3D2FAC8D8D00EEA53E /* PersonalNetworking in Frameworks */,
+				7A7DFA3B2FAC8D8D00EEA53E /* PersonalFirebase in Frameworks */,
+				7A7DFA3F2FAC8D8D00EEA53E /* PersonalPackage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -79,6 +112,7 @@
 				7A7DF9992FABDF3100EEA53E /* MyTests */,
 				7A7DF9A32FABDF3100EEA53E /* MyUITests */,
 				7A7DF9882FABDF2F00EEA53E /* Products */,
+				7A7DFA352FAC83CF00EEA53E /* GoogleService-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -112,6 +146,10 @@
 			);
 			name = My;
 			packageProductDependencies = (
+				7A7DFA382FAC8D8D00EEA53E /* PersonalCamera */,
+				7A7DFA3A2FAC8D8D00EEA53E /* PersonalFirebase */,
+				7A7DFA3C2FAC8D8D00EEA53E /* PersonalNetworking */,
+				7A7DFA3E2FAC8D8D00EEA53E /* PersonalPackage */,
 			);
 			productName = My;
 			productReference = 7A7DF9872FABDF2F00EEA53E /* My.app */;
@@ -195,6 +233,9 @@
 			);
 			mainGroup = 7A7DF97E2FABDF2F00EEA53E;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7A7DFA372FAC8D8D00EEA53E /* XCRemoteSwiftPackageReference "PersonalPackage" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7A7DF9882FABDF2F00EEA53E /* Products */;
 			projectDirPath = "";
@@ -212,6 +253,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A7DFA362FAC83CF00EEA53E /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -395,6 +437,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = My/My.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SL5T87PUN5;
@@ -405,6 +448,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -427,6 +471,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = My/My.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SL5T87PUN5;
@@ -437,6 +482,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -578,6 +624,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7A7DFA372FAC8D8D00EEA53E /* XCRemoteSwiftPackageReference "PersonalPackage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/federicoramos77/PersonalPackage.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7A7DFA382FAC8D8D00EEA53E /* PersonalCamera */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A7DFA372FAC8D8D00EEA53E /* XCRemoteSwiftPackageReference "PersonalPackage" */;
+			productName = PersonalCamera;
+		};
+		7A7DFA3A2FAC8D8D00EEA53E /* PersonalFirebase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A7DFA372FAC8D8D00EEA53E /* XCRemoteSwiftPackageReference "PersonalPackage" */;
+			productName = PersonalFirebase;
+		};
+		7A7DFA3C2FAC8D8D00EEA53E /* PersonalNetworking */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A7DFA372FAC8D8D00EEA53E /* XCRemoteSwiftPackageReference "PersonalPackage" */;
+			productName = PersonalNetworking;
+		};
+		7A7DFA3E2FAC8D8D00EEA53E /* PersonalPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A7DFA372FAC8D8D00EEA53E /* XCRemoteSwiftPackageReference "PersonalPackage" */;
+			productName = PersonalPackage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7A7DF97F2FABDF2F00EEA53E /* Project object */;
 }

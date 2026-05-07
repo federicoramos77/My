@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>my. — iOS companion app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #F5F2EE; font-family: -apple-system, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  @keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  @keyframes slideIn {
+    from { transform: translateY(-120%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  /* hide scrollbars inside artboards */
+  *::-webkit-scrollbar { width: 0; height: 0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="screens.jsx"></script>
+<script type="text/babel" src="palettes.jsx"></script>
+<script type="text/babel" src="photogen.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "avatarName": "Iris",
+  "relation": "partner",
+  "themeHue": 340,
+  "markVariant": "rings"
+}/*EDITMODE-END*/;
+
+const HUE_OPTIONS = [
+  { hue: 25,  swatch: 'oklch(0.68 0.13 25)',  label: 'Coral' },
+  { hue: 55,  swatch: 'oklch(0.68 0.13 55)',  label: 'Amber' },
+  { hue: 145, swatch: 'oklch(0.68 0.13 145)', label: 'Sage' },
+  { hue: 220, swatch: 'oklch(0.68 0.13 220)', label: 'Sky' },
+  { hue: 285, swatch: 'oklch(0.68 0.13 285)', label: 'Iris' },
+  { hue: 340, swatch: 'oklch(0.68 0.13 340)', label: 'Rose' },
+];
+
+function ArtboardWrap({ children }) {
+  // Each phone screen sized 390 x 844 (iPhone 14)
+  return (
+    <div style={{
+      width: 390, height: 844, borderRadius: 48, overflow: 'hidden',
+      position: 'relative', background: '#000',
+      boxShadow: '0 30px 60px -10px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.08)',
+    }}>
+      {/* dynamic island */}
+      <div style={{
+        position: 'absolute', top: 11, left: '50%', transform: 'translateX(-50%)',
+        width: 126, height: 37, borderRadius: 24, background: '#000', zIndex: 50,
+        pointerEvents: 'none',
+      }} />
+      <div style={{ width: '100%', height: '100%', position: 'relative' }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const name = t.avatarName;
+  const relation = t.relation;
+
+  // Re-apply theme whenever hue changes; bump a tick to force re-render of consumers
+  const [tick, setTick] = React.useState(0);
+  React.useEffect(() => {
+    applyTheme(t.themeHue);
+    setTick(x => x + 1);
+  }, [t.themeHue]);
+
+  // Avatar creation flow state
+  const [createName, setCreateName] = React.useState(name);
+  const [createRelation, setCreateRelation] = React.useState(relation);
+  const [createTraits, setCreateTraits] = React.useState(['warm', 'curious']);
+  const [createTopics, setCreateTopics] = React.useState(['feelings', 'mundane']);
+  const [createPace, setCreatePace] = React.useState('natural');
+
+  const creationProps = (step) => ({
+    step,
+    name: createName, setName: setCreateName,
+    relation: createRelation, setRelation: setCreateRelation,
+    traits: createTraits, setTraits: setCreateTraits,
+    topics: createTopics, setTopics: setCreateTopics,
+    pace: createPace, setPace: setCreatePace,
+    hue: t.themeHue, setHue: (v) => setTweak('themeHue', v),
+    variant: t.markVariant,
+  });
+
+  return (
+    <>
+      <DesignCanvas title="my." subtitle="A personalized companion — iOS app design">
+        <DCSection id="palette-dark" title="Palette — Dark / Ink (full app)">
+          <DCArtboard id="dark-welcome" label="01 · Welcome" width={390} height={844}>
+            <ArtboardWrap><DarkWelcome /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-create-1" label="02 · Name" width={390} height={844}>
+            <ArtboardWrap><DarkAvatarCreation step={1} name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-photogen-1" label="02a · Photo: attributes" width={390} height={844}>
+            <ArtboardWrap><DarkPhotoGenAttributes /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-photogen-2" label="02b · Photo: generating" width={390} height={844}>
+            <ArtboardWrap><DarkPhotoGenLoading /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-photogen-3" label="02c · Photo: result" width={390} height={844}>
+            <ArtboardWrap><DarkPhotoGenResult name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-create-2" label="03 · Relationship" width={390} height={844}>
+            <ArtboardWrap><DarkAvatarCreation step={2} name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-create-3" label="04 · Traits" width={390} height={844}>
+            <ArtboardWrap><DarkAvatarCreation step={3} name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-create-4" label="05 · Topics" width={390} height={844}>
+            <ArtboardWrap><DarkAvatarCreation step={4} name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-create-5" label="06 · Pace" width={390} height={844}>
+            <ArtboardWrap><DarkAvatarCreation step={5} name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-create-6" label="07 · Color" width={390} height={844}>
+            <ArtboardWrap><DarkAvatarCreation step={6} name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-empty" label="08 · First message" width={390} height={844}>
+            <ArtboardWrap><DarkChatEmpty name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-chat" label="09 · Chat" width={390} height={844}>
+            <ArtboardWrap><DarkChat name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-profile" label="10 · Profile" width={390} height={844}>
+            <ArtboardWrap><DarkProfile name={name} relation={relation} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-lock" label="11 · Lock notif" width={390} height={844}>
+            <ArtboardWrap><DarkLockNotif name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="dark-banner" label="12 · Banner notif" width={390} height={844}>
+            <ArtboardWrap><DarkBannerNotif name={name} /></ArtboardWrap>
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="palette-editorial" title="Palette — Editorial White">
+          <DCArtboard id="ed-welcome" label="Welcome" width={390} height={844}>
+            <ArtboardWrap><EditorialWelcome /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="ed-chat" label="Chat" width={390} height={844}>
+            <ArtboardWrap><EditorialChat name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="ed-profile" label="Profile" width={390} height={844}>
+            <ArtboardWrap><EditorialProfile name={name} relation={relation} /></ArtboardWrap>
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="palette-bold" title="Palette — Saturated Bold">
+          <DCArtboard id="bold-welcome" label="Welcome" width={390} height={844}>
+            <ArtboardWrap><BoldWelcome /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="bold-chat" label="Chat" width={390} height={844}>
+            <ArtboardWrap><BoldChat name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="bold-profile" label="Profile" width={390} height={844}>
+            <ArtboardWrap><BoldProfile name={name} relation={relation} /></ArtboardWrap>
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="marks" title="Avatar mark — variations">
+          {['orb', 'ring', 'rings', 'aperture', 'lens', 'arc'].map(v => (
+            <DCArtboard key={v} id={`mark-${v}`} label={`· ${v}`} width={390} height={844}>
+              <ArtboardWrap><ScreenOnboarding variant={v} /></ArtboardWrap>
+            </DCArtboard>
+          ))}
+        </DCSection>
+
+        <DCSection id="onboarding" title="Onboarding & setup">
+          <DCArtboard id="welcome" label="01 · Welcome" width={390} height={844}>
+            <ArtboardWrap><ScreenOnboarding variant={t.markVariant} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="create-1" label="02 · Name" width={390} height={844}>
+            <ArtboardWrap><ScreenAvatarCreation {...creationProps(1)} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="photogen-1" label="02a · Photo: attributes" width={390} height={844}>
+            <ArtboardWrap><WarmPhotoGenAttributes /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="photogen-2" label="02b · Photo: generating" width={390} height={844}>
+            <ArtboardWrap><WarmPhotoGenLoading /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="photogen-3" label="02c · Photo: result" width={390} height={844}>
+            <ArtboardWrap><WarmPhotoGenResult name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="create-2" label="03 · Relationship" width={390} height={844}>
+            <ArtboardWrap><ScreenAvatarCreation {...creationProps(2)} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="create-3" label="04 · Traits" width={390} height={844}>
+            <ArtboardWrap><ScreenAvatarCreation {...creationProps(3)} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="create-4" label="05 · Topics" width={390} height={844}>
+            <ArtboardWrap><ScreenAvatarCreation {...creationProps(4)} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="create-5" label="06 · Reply pace" width={390} height={844}>
+            <ArtboardWrap><ScreenAvatarCreation {...creationProps(5)} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="create-6" label="07 · Color" width={390} height={844}>
+            <ArtboardWrap><ScreenAvatarCreation {...creationProps(6)} /></ArtboardWrap>
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="chat" title="Chat — primary view">
+          <DCArtboard id="empty" label="04 · First message" width={390} height={844}>
+            <ArtboardWrap><ScreenChatEmpty name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="chat-active" label="05 · Active conversation" width={390} height={844}>
+            <ArtboardWrap><ScreenChat key={tick} name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="profile" label="06 · Profile / details" width={390} height={844}>
+            <ArtboardWrap><ScreenProfile name={name} relation={relation} /></ArtboardWrap>
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="notif" title="Notifications">
+          <DCArtboard id="lock" label="07 · Lock screen" width={390} height={844}>
+            <ArtboardWrap><ScreenLockNotification name={name} /></ArtboardWrap>
+          </DCArtboard>
+          <DCArtboard id="banner" label="08 · Banner over home" width={390} height={844}>
+            <ArtboardWrap><ScreenBannerNotification name={name} /></ArtboardWrap>
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="Avatar">
+          <TweakText label="Name" value={t.avatarName} onChange={(v) => setTweak('avatarName', v)} />
+          <TweakRadio
+            label="Relationship"
+            value={t.relation}
+            onChange={(v) => setTweak('relation', v)}
+            options={[
+              { value: 'friend', label: 'Friend' },
+              { value: 'partner', label: 'Partner' },
+              { value: 'mentor', label: 'Mentor' },
+              { value: 'family', label: 'Family' },
+            ]}
+          />
+        </TweakSection>
+        <TweakSection title="Avatar mark">
+          <TweakRadio
+            label="Style"
+            value={t.markVariant}
+            onChange={(v) => setTweak('markVariant', v)}
+            options={[
+              { value: 'orb', label: 'Orb' },
+              { value: 'ring', label: 'Ring' },
+              { value: 'rings', label: 'Rings' },
+              { value: 'aperture', label: 'Aperture' },
+              { value: 'lens', label: 'Lens' },
+              { value: 'arc', label: 'Arc' },
+            ]}
+          />
+        </TweakSection>
+        <TweakSection title="Theme color">
+          <div style={{ fontSize: 11, opacity: 0.6, marginBottom: 8, lineHeight: 1.4 }}>
+            Pick one color — the whole UI adapts.
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {HUE_OPTIONS.map(o => {
+              const active = t.themeHue === o.hue;
+              return (
+                <button key={o.hue} onClick={() => setTweak('themeHue', o.hue)} style={{
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
+                  background: 'transparent', border: 'none', cursor: 'pointer', padding: 4,
+                }}>
+                  <div style={{
+                    width: 32, height: 32, borderRadius: '50%', background: o.swatch,
+                    boxShadow: active ? `0 0 0 2px white, 0 0 0 4px ${o.swatch}` : '0 0 0 1px rgba(0,0,0,0.1)',
+                  }} />
+                  <div style={{ fontSize: 10, opacity: active ? 1 : 0.6 }}>{o.label}</div>
+                </button>
+              );
+            })}
+          </div>
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+import Foundation
+import SwiftData
+
+@Model
+final class ChatMessageEntity {
+    @Attribute(.unique) var id: String
+    var roleRaw: String
+    var text: String
+    var createdAt: Date
+    var clientCreatedAt: Date
+    var statusRaw: String
+    var metaKind: String?
+    var metaResponseId: String?
+
+    init(
+        id: String,
+        roleRaw: String,
+        text: String,
+        createdAt: Date,
+        clientCreatedAt: Date,
+        statusRaw: String,
+        metaKind: String? = nil,
+        metaResponseId: String? = nil
+    ) {
+        self.id = id
+        self.roleRaw = roleRaw
+        self.text = text
+        self.createdAt = createdAt
+        self.clientCreatedAt = clientCreatedAt
+        self.statusRaw = statusRaw
+        self.metaKind = metaKind
+        self.metaResponseId = metaResponseId
+    }
+}
+
+extension ChatMessageEntity {
+    convenience init(from message: ChatMessage) {
+        self.init(
+            id: message.id,
+            roleRaw: message.role.rawValue,
+            text: message.text,
+            createdAt: message.createdAt,
+            clientCreatedAt: message.clientCreatedAt,
+            statusRaw: message.status.rawValue,
+            metaKind: message.meta?.kind,
+            metaResponseId: message.meta?.responseId
+        )
+    }
+
+    func toMessage() -> ChatMessage {
+        let role = ChatMessage.Role(rawValue: roleRaw) ?? .assistant
+        let status = ChatMessage.Status(rawValue: statusRaw) ?? .sent
+        let meta: ChatMessage.Meta? = (metaKind != nil || metaResponseId != nil)
+            ? ChatMessage.Meta(kind: metaKind, responseId: metaResponseId)
+            : nil
+        return ChatMessage(
+            id: id,
+            role: role,
+            text: text,
+            createdAt: createdAt,
+            clientCreatedAt: clientCreatedAt,
+            status: status,
+            meta: meta
+        )
+    }
+}
