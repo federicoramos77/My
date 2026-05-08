@@ -33,16 +33,14 @@ struct DoneView: View {
                 VStack(spacing: 22) {
                     HStack(alignment: .center, spacing: 16) {
                         PersonaImage(
-                            url: vm.generatedPersona?.headshotURL,
-                            storagePath: vm.generatedPersona?.headshotStoragePath,
+                            kind: .headshot,
                             displayName: vm.input.trimmedDisplayName,
                             size: 132
                         )
                         .shadow(color: palette.accentDeep.opacity(0.30), radius: 18, x: 0, y: 8)
 
                         PersonaImage(
-                            url: vm.generatedPersona?.fullBodyURL,
-                            storagePath: vm.generatedPersona?.fullBodyStoragePath,
+                            kind: .fullbody,
                             displayName: vm.input.trimmedDisplayName,
                             size: 140,
                             aspectRatio: 1.5,
@@ -139,13 +137,21 @@ struct DoneView: View {
 
 #if DEBUG
 #Preview {
-    let vm = OnboardingViewModel(personaService: PersonaService(backend: MockPersonaBackend()))
+    let container = ChatStore.makeInMemoryContainer()
+    let store = PersonaStore(container: container)
+    let repo = PersonaRepository(store: store)
+    repo.setForPreview(.preview)
+    let vm = OnboardingViewModel(
+        personaService: PersonaService(backend: MockPersonaBackend()),
+        personaRepository: repo
+    )
     vm.generatedPersona = .preview
     vm.input.displayName = Persona.preview.displayName
     return NavigationStack {
         DoneView(onSayHi: {})
             .environment(vm)
             .environment(AuthService.preview())
+            .environment(repo)
             .environment(Palette())
     }
     .preferredColorScheme(.dark)

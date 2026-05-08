@@ -110,7 +110,7 @@ private struct GenderChip: View {
 #Preview {
     NavigationStack {
         PersonaNameView(onNext: {})
-            .environment(OnboardingViewModel(personaService: PersonaService(backend: MockPersonaBackend())))
+            .environment(OnboardingViewModel.preview())
             .environment(Palette())
     }
     .preferredColorScheme(.dark)

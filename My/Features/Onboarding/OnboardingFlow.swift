@@ -6,8 +6,11 @@ struct OnboardingFlow: View {
     @State private var vm: OnboardingViewModel
     @State private var path: [OnboardingStep] = []
 
-    init(personaService: PersonaService) {
-        _vm = State(initialValue: OnboardingViewModel(personaService: personaService))
+    init(personaService: PersonaService, personaRepository: PersonaRepository) {
+        _vm = State(initialValue: OnboardingViewModel(
+            personaService: personaService,
+            personaRepository: personaRepository
+        ))
     }
 
     var body: some View {
@@ -54,9 +57,10 @@ struct OnboardingFlow: View {
     }
 
     private func commitPersona() {
-        // The Firestore listener has already populated `persona` by now (the
-        // cloud function set the doc before returning). Just flip the
-        // user-confirmed flag so the router moves to chat.
+        // `OnboardingViewModel.generate` already saved the persona +
+        // hydrated images into SwiftData before transitioning to .complete,
+        // so by the time the user taps "Say hi" the repository is fully
+        // populated. Just flip the user-confirmed flag to move to chat.
         personaRepository.markOnboardingCompleted()
     }
 }

@@ -3,13 +3,14 @@ import SwiftUI
 struct ChatView: View {
     @State private var vm: ChatViewModel
     @State private var showSettings: Bool = false
+    @State private var showMemories: Bool = false
 
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
     @Environment(PushService.self) private var push
 
-    init(chat: ChatRepository, persona: PersonaRepository, auth: AuthService) {
-        _vm = State(initialValue: ChatViewModel(chat: chat, persona: persona, auth: auth))
+    init(chat: ChatRepository, persona: PersonaRepository, auth: AuthService, memories: MemoryRepository) {
+        _vm = State(initialValue: ChatViewModel(chat: chat, persona: persona, auth: auth, memories: memories))
     }
 
     var body: some View {
@@ -29,6 +30,18 @@ struct ChatView: View {
                 .toolbarColorScheme(.dark, for: .navigationBar)
                 .sheet(isPresented: $showSettings) {
                     SettingsSheet()
+                }
+                .sheet(isPresented: $showMemories) {
+                    NavigationStack {
+                        MemoriesListView()
+                            .toolbar {
+                                ToolbarItem(placement: .topBarTrailing) {
+                                    Button("Done") { showMemories = false }
+                                        .fontWeight(.semibold)
+                                        .foregroundStyle(palette.accent)
+                                }
+                            }
+                    }
                 }
         }
         .task {
@@ -65,7 +78,7 @@ struct ChatView: View {
                                 .padding(.vertical, 8)
                                 .id(row.id)
                         case .message(let message, let isLastInRun):
-                            MessageBubbleView(message: message, isLastInRun: isLastInRun)
+                            messageRow(message: message, isLastInRun: isLastInRun)
                                 .padding(.top, message.role == previousRole(beforeId: message.id) ? 2 : 8)
                                 .id(row.id)
                         }
@@ -85,6 +98,26 @@ struct ChatView: View {
                     scrollToBottom(proxy, animated: false)
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func messageRow(message: ChatMessage, isLastInRun: Bool) -> some View {
+        let pills = vm.lastTurnPills?.messageId == message.id ? vm.lastTurnPills?.texts ?? [] : []
+        if pills.isEmpty {
+            MessageBubbleView(message: message, isLastInRun: isLastInRun)
+        } else {
+            VStack(spacing: 6) {
+                MessageBubbleView(message: message, isLastInRun: isLastInRun)
+                ForEach(pills, id: \.self) { text in
+                    MemorySavedPill(text: text) {
+                        HapticFeedback.tap()
+                        showMemories = true
+                    }
+                    .transition(.opacity)
+                }
+            }
+            .animation(.easeOut(duration: 0.25), value: pills)
         }
     }
 
@@ -167,6 +200,38 @@ struct ChatView: View {
         } else {
             proxy.scrollTo(target, anchor: .bottom)
         }
+    }
+}
+
+private struct MemorySavedPill: View {
+    let text: String
+    let onTap: () -> Void
+
+    @Environment(Palette.self) private var palette
+
+    var body: some View {
+        Button(action: onTap) {
+            HStack(spacing: 6) {
+                Image(systemName: "sparkle")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(palette.accent)
+                Text("Memory saved · \(text)")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.Ink.textSecondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(.vertical, 6)
+            .padding(.horizontal, 10)
+            .background(
+                Capsule(style: .continuous)
+                    .fill(Theme.Ink.card.opacity(0.5))
+            )
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 24)
+        .accessibilityLabel("Memory saved: \(text). Tap to manage memories.")
     }
 }
 

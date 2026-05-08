@@ -95,7 +95,7 @@ private struct RelationshipCard: View {
 #Preview {
     NavigationStack {
         PersonaRelationshipView(onNext: {})
-            .environment(OnboardingViewModel(personaService: PersonaService(backend: MockPersonaBackend())))
+            .environment(OnboardingViewModel.preview())
             .environment(Palette())
     }
     .preferredColorScheme(.dark)

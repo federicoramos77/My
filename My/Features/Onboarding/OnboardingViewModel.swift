@@ -35,6 +35,7 @@ extension OnboardingStep {
 }
 
 @Observable
+@MainActor
 final class OnboardingViewModel {
     enum GenerationPhase: Equatable {
         case idle
@@ -55,10 +56,27 @@ final class OnboardingViewModel {
     var generatedPersona: Persona?
 
     private let personaService: PersonaService
+    private let personaRepository: PersonaRepository
 
-    init(personaService: PersonaService) {
+    init(personaService: PersonaService, personaRepository: PersonaRepository) {
         self.personaService = personaService
+        self.personaRepository = personaRepository
     }
+
+    #if DEBUG
+    /// Preview factory: spins up an in-memory `PersonaStore` so SwiftUI
+    /// previews can construct an `OnboardingViewModel` without wiring the
+    /// app's real container. Keeps the production initializer strict.
+    static func preview(backend: PersonaBackend = MockPersonaBackend()) -> OnboardingViewModel {
+        let container = ChatStore.makeInMemoryContainer()
+        let store = PersonaStore(container: container)
+        let repo = PersonaRepository(store: store)
+        return OnboardingViewModel(
+            personaService: PersonaService(backend: backend),
+            personaRepository: repo
+        )
+    }
+    #endif
 
     func generate(uid: String) async {
         guard generationPhase != .complete else { return }
@@ -66,6 +84,12 @@ final class OnboardingViewModel {
             generationPhase = .generating
             let persona = try await personaService.onboardCreatePersona(input.snapshot, uid: uid)
             generatedPersona = persona
+            // Persist + hydrate before flipping to .complete so a kill-and-
+            // relaunch between here and "Say hi" resumes straight to chat
+            // (via the bootstrap "returning user" path) with images already
+            // local — DoneView never needs a network fallback.
+            personaRepository.save(persona)
+            await PersonaImageHydrator(repository: personaRepository).hydrate(persona: persona)
             generationPhase = .complete
             Log.onboarding.info("Persona generated: \(persona.displayName, privacy: .public)")
         } catch {
@@ -94,16 +118,20 @@ final class OnboardingViewModel {
             // Keep reference URL/path from the previous persona — the
             // server preserves them and the regenerate response doesn't
             // echo them back.
+            let merged: Persona
             if var current = generatedPersona {
                 current.headshotStoragePath = persona.headshotStoragePath
                 current.headshotURL = persona.headshotURL
                 current.fullBodyStoragePath = persona.fullBodyStoragePath
                 current.fullBodyURL = persona.fullBodyURL
                 current.updatedAt = persona.updatedAt
-                generatedPersona = current
+                merged = current
             } else {
-                generatedPersona = persona
+                merged = persona
             }
+            generatedPersona = merged
+            personaRepository.save(merged)
+            await PersonaImageHydrator(repository: personaRepository).hydrate(persona: merged, force: true)
             regenerationPhase = .idle
             Log.onboarding.info("Persona images regenerated")
         } catch {

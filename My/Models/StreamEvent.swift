@@ -4,9 +4,16 @@ import Foundation
 /// dropped in favour of complete bubbles: the server collects the full reply,
 /// splits on blank lines, and emits one `.bubble` per message. The client
 /// paces them with a typing indicator + per-bubble delay to simulate a human.
+///
+/// `.memoryCandidate` events are emitted after the bubbles when the server's
+/// extractor finds something worth remembering about the user. The client
+/// runs `MemoryRepository.addAutoCandidate` on each one (which applies dedup
+/// + cap-3 importance eviction) and shows a subtle pill below the last
+/// bubble for the ones that actually got persisted.
 enum StreamEvent: Sendable, Equatable {
     case status(Status)
     case bubble(id: String, text: String)
+    case memoryCandidate(text: String, importance: Double)
     case done(responseId: String)
     case error(code: String, message: String)
 
@@ -27,6 +34,17 @@ extension StreamEvent {
             guard let id = json["id"] as? String,
                   let text = json["text"] as? String else { return nil }
             self = .bubble(id: id, text: text)
+        case "memory_candidate":
+            guard let text = json["text"] as? String else { return nil }
+            let importance: Double
+            if let n = json["importance"] as? Double {
+                importance = n
+            } else if let n = json["importance"] as? Int {
+                importance = Double(n)
+            } else {
+                importance = 0.5
+            }
+            self = .memoryCandidate(text: text, importance: importance)
         case "done":
             guard let rid = json["responseId"] as? String else { return nil }
             self = .done(responseId: rid)

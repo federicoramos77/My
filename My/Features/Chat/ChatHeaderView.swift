@@ -8,8 +8,7 @@ struct ChatHeaderView: View {
         Button(action: onTapInfo) {
             HStack(spacing: 10) {
                 PersonaImage(
-                    url: persona?.headshotURL,
-                    storagePath: persona?.headshotStoragePath,
+                    kind: .headshot,
                     displayName: persona?.displayName ?? "?",
                     size: Theme.Header.personaImageSize
                 )
@@ -40,9 +39,14 @@ struct ChatHeaderView: View {
 
 #if DEBUG
 #Preview {
-    ChatHeaderView(persona: .preview, onTapInfo: {})
+    let container = ChatStore.makeInMemoryContainer()
+    let store = PersonaStore(container: container)
+    let repo = PersonaRepository(store: store)
+    repo.setForPreview(.preview)
+    return ChatHeaderView(persona: .preview, onTapInfo: {})
         .padding()
         .background(Theme.Ink.surface)
+        .environment(repo)
         .environment(Palette())
         .preferredColorScheme(.dark)
 }

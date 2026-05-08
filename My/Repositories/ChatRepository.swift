@@ -8,7 +8,8 @@ protocol ChatStreamer: Sendable {
     func streamAssistantReply(
         userMessageId: String,
         personaSnapshot: Persona?,
-        history: [ChatMessage]
+        history: [ChatMessage],
+        memories: [String]
     ) -> AsyncThrowingStream<StreamEvent, Error>
 }
 
@@ -20,10 +21,12 @@ final class ChatRepository {
 
     private let store: ChatStore
     private let streamer: ChatStreamer
+    private let memories: MemoryRepository
 
-    init(store: ChatStore, streamer: ChatStreamer) {
+    init(store: ChatStore, streamer: ChatStreamer, memories: MemoryRepository) {
         self.store = store
         self.streamer = streamer
+        self.memories = memories
     }
 
     func bootstrap(uid: String) async {
@@ -81,10 +84,13 @@ final class ChatRepository {
         userMessageId: String,
         persona: Persona?
     ) -> AsyncThrowingStream<StreamEvent, Error> {
-        streamer.streamAssistantReply(
+        let personaId = persona?.id ?? "main"
+        let enabled = memories.enabledTexts(for: personaId)
+        return streamer.streamAssistantReply(
             userMessageId: userMessageId,
             personaSnapshot: persona,
-            history: messages
+            history: messages,
+            memories: enabled
         )
     }
 
@@ -96,6 +102,41 @@ final class ChatRepository {
             Log.chat.error("deleteAll failed: \(error.localizedDescription, privacy: .public)")
         }
         messages = []
+    }
+
+    /// Persist a server-generated proactive reply (assistant bubbles arriving
+    /// without a preceding user message). Each bubble lands as its own
+    /// `ChatMessage` row with `meta.kind == "proactive"` so the UI and any
+    /// future analytics can tell the two flows apart.
+    ///
+    /// Phase 1 ignores `imageHint` — Phase 3 wires the URLSession image
+    /// follow-up. Argument is kept here so the orchestrator's call site is
+    /// stable across phases.
+    @discardableResult
+    func receiveProactiveReply(
+        pingId: String,
+        bubbles: [ProactiveBubble],
+        imageHint: ProactiveImageHint?
+    ) -> [ChatMessage] {
+        guard !bubbles.isEmpty else { return [] }
+        var inserted: [ChatMessage] = []
+        let now = Date()
+        for bubble in bubbles {
+            let id = UUID(uuidString: bubble.id)?.uuidString ?? bubble.id
+            let message = ChatMessage(
+                id: id,
+                role: .assistant,
+                text: bubble.text,
+                createdAt: now,
+                clientCreatedAt: now,
+                status: .sent,
+                meta: .init(kind: "proactive", responseId: pingId)
+            )
+            upsert(message)
+            inserted.append(message)
+        }
+        Log.chat.info("Persisted \(inserted.count, privacy: .public) proactive bubbles for ping=\(pingId, privacy: .public).")
+        return inserted
     }
 
     private func persist(_ message: ChatMessage) {

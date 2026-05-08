@@ -42,7 +42,7 @@ struct AgeGateView: View {
 #Preview {
     NavigationStack {
         AgeGateView(onNext: {})
-            .environment(OnboardingViewModel(personaService: PersonaService(backend: MockPersonaBackend())))
+            .environment(OnboardingViewModel.preview())
             .environment(Palette())
     }
     .preferredColorScheme(.dark)

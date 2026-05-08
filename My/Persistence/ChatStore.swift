@@ -15,7 +15,12 @@ final class ChatStore {
     }
 
     static nonisolated func makeContainer() -> ModelContainer {
-        let schema = Schema([ChatMessageEntity.self])
+        let schema = Schema([
+            ChatMessageEntity.self,
+            MemoryEntity.self,
+            PersonaEntity.self,
+            PersonaImageEntity.self,
+        ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         do {
             return try ModelContainer(for: schema, configurations: [config])
@@ -25,7 +30,12 @@ final class ChatStore {
     }
 
     static nonisolated func makeInMemoryContainer() -> ModelContainer {
-        let schema = Schema([ChatMessageEntity.self])
+        let schema = Schema([
+            ChatMessageEntity.self,
+            MemoryEntity.self,
+            PersonaEntity.self,
+            PersonaImageEntity.self,
+        ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         do {
             return try ModelContainer(for: schema, configurations: [config])

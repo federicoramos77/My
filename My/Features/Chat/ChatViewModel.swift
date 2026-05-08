@@ -7,16 +7,29 @@ final class ChatViewModel {
     private(set) var streamingState = ChatStreamingState()
     var composerText: String = ""
 
+    /// Pills for the most recent turn that produced saved memories. Attached
+    /// to the last assistant bubble's id so `ChatView` can render "✦ Memory
+    /// saved" below it. Transient — not persisted, cleared on the next turn
+    /// or on app relaunch by design.
+    private(set) var lastTurnPills: TurnPills?
+
+    struct TurnPills: Equatable {
+        let messageId: String
+        let texts: [String]
+    }
+
     private let chat: ChatRepository
     private let persona: PersonaRepository
     private let auth: AuthService
+    private let memories: MemoryRepository
 
     private var currentTask: Task<Void, Never>?
 
-    init(chat: ChatRepository, persona: PersonaRepository, auth: AuthService) {
+    init(chat: ChatRepository, persona: PersonaRepository, auth: AuthService, memories: MemoryRepository) {
         self.chat = chat
         self.persona = persona
         self.auth = auth
+        self.memories = memories
     }
 
     var messages: [ChatMessage] { chat.messages }
@@ -77,6 +90,7 @@ final class ChatViewModel {
             let text: String
         }
         var pending: [PendingBubble] = []
+        var savedMemoryTexts: [String] = []
         var responseId: String?
 
         let stream = chat.streamAssistantReply(
@@ -92,6 +106,15 @@ final class ChatViewModel {
                     streamingState.phase = .thinking
                 case .bubble(let id, let text):
                     pending.append(PendingBubble(id: id, text: text))
+                case .memoryCandidate(let text, let importance):
+                    let result = memories.addAutoCandidate(
+                        text: text,
+                        importance: importance,
+                        personaId: persona.persona?.id ?? Persona.defaultId
+                    )
+                    if case .inserted(let memory) = result {
+                        savedMemoryTexts.append(memory.text)
+                    }
                 case .done(let rid):
                     responseId = rid
                 case .error(_, let message):
@@ -114,6 +137,7 @@ final class ChatViewModel {
         streamingState.responseId = responseId
         streamingState.phase = .thinking
 
+        var lastBubbleId: String?
         for bubble in pending {
             if Task.isCancelled { return }
             let delay = typingDelay(forCharacters: bubble.text.count)
@@ -131,7 +155,12 @@ final class ChatViewModel {
                     meta: responseId.map { ChatMessage.Meta(kind: nil, responseId: $0) }
                 )
             )
+            lastBubbleId = bubble.id
             HapticFeedback.tap()
+        }
+
+        if !savedMemoryTexts.isEmpty, let id = lastBubbleId {
+            lastTurnPills = TurnPills(messageId: id, texts: savedMemoryTexts)
         }
 
         streamingState = .init()

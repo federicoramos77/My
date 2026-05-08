@@ -1,6 +1,8 @@
 import Foundation
 
 struct Persona: Codable, Equatable, Sendable, Identifiable {
+    nonisolated static let defaultId = "main"
+
     var id: String                          // Firestore doc id; always "main" in v1
     var displayName: String                 // Used as APNs notification title
     var relationship: Relationship
@@ -11,6 +13,10 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
     var textingStyle: TextingStyle
     var textingFrequency: TextingFrequency
     var appearancePrompt: String
+    // Generated past life — birthday, hometown, family, job, etc. Optional
+    // because it was added after launch; existing personas don't have one
+    // and aren't backfilled.
+    var backstory: PersonaBackstory?
     // Internal identity blueprint (turnaround + expression sheet). Never
     // shown to the user as-is; fed back into derived image generations to
     // lock the persona's visual identity.
@@ -35,6 +41,22 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
         textingStyle: .casual,
         textingFrequency: .medium,
         appearancePrompt: "warm smile, brown hair, soft lighting, candid",
+        backstory: PersonaBackstory(
+            birthday: "1996-04-15",
+            birthplace: "Lisbon, Portugal",
+            currentCity: "Lisbon, Portugal",
+            family: "Eldest of two; mom's a teacher, dad runs a small bookshop. Close to her younger brother Tomás (24).",
+            education: "Studied design at Lisbon University, graduated 2020.",
+            career: "Junior product designer at a small startup. Loves the team, mixed feelings about the work.",
+            formativeMoments: [
+                "Gap year in Berlin at 22 changed her",
+                "Lost her grandma at 16, still grieves quietly",
+            ],
+            quirks: [
+                "Always orders her coffee black",
+                "Reads in both Portuguese and English",
+            ]
+        ),
         referenceStoragePath: nil,
         referenceURL: nil,
         headshotStoragePath: nil,

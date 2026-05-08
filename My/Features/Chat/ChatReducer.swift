@@ -43,6 +43,8 @@ enum ChatReducer {
             // Bubbles are buffered by the view model and replayed locally —
             // the reducer doesn't change phase on bubble arrival.
             break
+        case .memoryCandidate:
+            break
         case .done(let responseId):
             next.responseId = responseId
         case .error(_, let message):

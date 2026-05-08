@@ -32,8 +32,7 @@ struct GeneratingView: View {
                         .frame(width: 180, height: 180)
                         .rotationEffect(.degrees(ringRotation))
                     PersonaImage(
-                        url: vm.generatedPersona?.headshotURL,
-                        storagePath: vm.generatedPersona?.headshotStoragePath,
+                        kind: .headshot,
                         displayName: vm.input.trimmedDisplayName,
                         size: 130
                     )
@@ -117,12 +116,20 @@ struct GeneratingView: View {
 
 #if DEBUG
 #Preview {
-    let vm = OnboardingViewModel(personaService: PersonaService(backend: MockPersonaBackend()))
+    let container = ChatStore.makeInMemoryContainer()
+    let store = PersonaStore(container: container)
+    let repo = PersonaRepository(store: store)
+    repo.setForPreview(.preview)
+    let vm = OnboardingViewModel(
+        personaService: PersonaService(backend: MockPersonaBackend()),
+        personaRepository: repo
+    )
     vm.input.displayName = "Mira"
     return NavigationStack {
         GeneratingView(onComplete: {}, onRetry: {})
             .environment(vm)
             .environment(AuthService.preview())
+            .environment(repo)
             .environment(Palette())
     }
     .preferredColorScheme(.dark)

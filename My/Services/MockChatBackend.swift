@@ -5,7 +5,8 @@ struct MockChatStreamer: ChatStreamer {
     func streamAssistantReply(
         userMessageId: String,
         personaSnapshot: Persona?,
-        history: [ChatMessage]
+        history: [ChatMessage],
+        memories: [String]
     ) -> AsyncThrowingStream<StreamEvent, Error> {
         let bubbles = MockReplyComposer.compose(persona: personaSnapshot, history: history)
         return AsyncThrowingStream { continuation in

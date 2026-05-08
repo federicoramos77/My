@@ -37,7 +37,7 @@ struct PersonaPersonalityView: View {
 #Preview {
     NavigationStack {
         PersonaPersonalityView(onNext: {})
-            .environment(OnboardingViewModel(personaService: PersonaService(backend: MockPersonaBackend())))
+            .environment(OnboardingViewModel.preview())
             .environment(Palette())
     }
     .preferredColorScheme(.dark)

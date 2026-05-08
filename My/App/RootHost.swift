@@ -7,6 +7,7 @@ struct RootHost: View {
     @Environment(AuthService.self) private var auth
     @Environment(PersonaRepository.self) private var persona
     @Environment(ChatRepository.self) private var chat
+    @Environment(MemoryRepository.self) private var memories
 
     var body: some View {
         let route = AppRouter.resolve(
@@ -19,9 +20,9 @@ struct RootHost: View {
             case .loading:
                 LoadingView()
             case .onboarding:
-                OnboardingFlow(personaService: personaService)
+                OnboardingFlow(personaService: personaService, personaRepository: persona)
             case .chat:
-                ChatView(chat: chat, persona: persona, auth: auth)
+                ChatView(chat: chat, persona: persona, auth: auth, memories: memories)
             }
         }
         .animation(.smooth(duration: 0.35), value: route)

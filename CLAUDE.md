@@ -33,7 +33,7 @@ The Swift app talks to Firebase only through:
 - `FunctionsClient` — invokes the callables below.
 - `StorageService` — fetches signed URLs for persona images.
 
-There is **no** `ChatRepository` Firestore listener. Chat persistence is local-only (SwiftData).
+`ChatRepository` exists (`Repositories/ChatRepository.swift`, `@Observable @MainActor`) but has **no Firestore listener** — it wraps a local `ChatStore` (SwiftData) and a `ChatStreamer` protocol. Chat persistence is local-only.
 
 ## Persona generation flow
 
@@ -46,14 +46,26 @@ All three (reference, portrait, full-body) live at `personas/{uid}/<filename>` i
 
 For chat-time image messages (later), the persona generates a casual, in-context image using the reference sheet as the identity anchor. The output is downloaded to the device, persisted in SwiftData, and **not** uploaded back to Storage.
 
+## Chat playback (bubble-paced, not token-streamed)
+
+The `chat` callable returns the assistant reply as a sequence of **complete bubbles**; the client paces them locally with realistic delays. `Features/Chat/ChatReducer.swift` defines a single `.thinking` phase used both while waiting on the server and while pacing the next bubble — there is no token-level streaming UI. Don't reintroduce per-token streaming without rethinking the reducer; the typing indicator and reveal timing depend on whole-bubble units.
+
 ## Cloud function contract (the iOS app depends on these names/shapes)
 
-- `onboardCreatePersona(personaInput) -> { personaId: "main", referenceURL, portraitURL, fullBodyURL }`
-- `generatePersonaImage({ contextPrompt }) -> { imageURL }` — returns a short-lived signed URL; the client downloads, stores locally, and forgets the URL.
-- `chat({ messageId }) -> stream` — streamed assistant reply (callable streaming).
-- `deleteUserData() -> { ok: true }` — wipes Storage `personas/{uid}` and Firestore `users/{uid}/**`.
+Exported from `cloud-functions-my/functions/src/index.ts`:
+
+- `onboardCreatePersona(personaInput) -> { personaId: "main", referenceURL, headshotURL, fullBodyURL, … }`
+- `regeneratePersonaImages() -> { personaId, headshotStoragePath, headshotURL, fullBodyStoragePath, fullBodyURL }` — re-derives portrait + full-body from the existing reference sheet.
+- `chat({ messageId }) -> bubbles` — assistant reply emitted as complete bubbles (not token-streamed).
+- `registerFcmToken({ token }) -> { ok }` — pairs an APNs/FCM token with the UID for push.
+
+Not yet implemented (referenced in older designs): `generatePersonaImage` (chat-time image), `deleteUserData` (UID teardown). Add these as new callables when the features land.
 
 Replicate is invoked server-side; the iOS app never holds the Replicate or OpenAI key.
+
+### Calling callables from Swift
+
+Default to `PersonalFirebase.OpenAI<Response>` for callables. **Documented exception:** `Services/FirebasePersonaBackend.swift` bypasses `OpenAI<R>` and configures `Functions.httpsCallable` directly with a 600s timeout — gpt-image-2 reference-sheet generation exceeds the SDK's ~70s default and matches the function's server-side `timeoutSeconds: 600`. Don't "fix" this back to `OpenAI<R>` without raising the timeout there too.
 
 ## PersonalPackage — always check here first
 
@@ -92,12 +104,14 @@ The `cloud-functions-my` directory is a symlink — full read/write access from 
 
 ## Local development
 
-- Firebase emulators (Auth, Firestore, Functions, Storage) run from `cloud-functions-my/`.
-- Swift app's `DebugFlags.useFirebaseEmulators` (default `true` in DEBUG) wires the SDK to `127.0.0.1` on the standard emulator ports.
+- Only the **Functions** emulator (port 5001) and the Emulator UI (port 4000) are configured in `cloud-functions-my/firebase.json`. Auth/Firestore/Storage are **not** emulated by default — those clients hit production unless you start the corresponding emulators manually (`firebase emulators:start --only auth,firestore,storage` from `cloud-functions-my/`).
+- Swift app's `DebugFlags.useFirebaseEmulators` (default `true` in DEBUG) wires the SDK to `127.0.0.1` on the standard emulator ports — be aware the Auth/Firestore/Storage redirects will hang against an unemulated environment.
 - A `MockChatBackend` and `MockPersonaBackend` are kept for offline UI iteration.
 - Replicate calls are real even against the emulator — there's no Replicate emulator. The cloud function reads `REPLICATE_API_TOKEN` from Google Secret Manager via `defineSecret` (set with `firebase functions:secrets:set REPLICATE_API_TOKEN`). No `.env` files in this project.
 
 ## Build / test
+
+iOS app:
 
 ```bash
 xcodebuild -project /Users/federico/Projects/SwiftProjects/My/My.xcodeproj \
@@ -105,6 +119,17 @@ xcodebuild -project /Users/federico/Projects/SwiftProjects/My/My.xcodeproj \
 
 xcodebuild -project /Users/federico/Projects/SwiftProjects/My/My.xcodeproj \
   -scheme My -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
+```
+
+To run a single Swift Testing test, pass `-only-testing:MyTests/<SuiteName>/<testName>` to `xcodebuild test`.
+
+Cloud functions (run from `cloud-functions-my/functions/`):
+
+```bash
+npm run lint     # eslint (also runs as predeploy)
+npm run build    # tsc — required after edits before emulator/deploy picks them up
+npm run serve    # build + start functions emulator on port 5001
+npm run deploy   # firebase deploy --only functions
 ```
 
 SourceKit's in-Xcode index frequently shows stale "Cannot find X in scope" errors after edits — `xcodebuild` is the source of truth.

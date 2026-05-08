@@ -14,8 +14,7 @@ struct SettingsSheet: View {
                         if let persona = personaRepo.persona {
                             HStack(spacing: 14) {
                                 PersonaImage(
-                                    url: persona.headshotURL,
-                                    storagePath: persona.headshotStoragePath,
+                                    kind: .headshot,
                                     displayName: persona.displayName,
                                     size: 56
                                 )
@@ -39,6 +38,25 @@ struct SettingsSheet: View {
                             EditPersonaView()
                         } label: {
                             settingsRow(icon: "person.crop.circle", label: "Edit persona")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+
+                        if let persona = personaRepo.persona, persona.backstory != nil {
+                            NavigationLink {
+                                BackstoryView()
+                            } label: {
+                                settingsRow(
+                                    icon: "person.text.rectangle",
+                                    label: "About \(persona.displayName)"
+                                )
+                            }
+                            .listRowBackground(Theme.Ink.card)
+                        }
+
+                        NavigationLink {
+                            MemoriesListView()
+                        } label: {
+                            settingsRow(icon: "brain.head.profile", label: "Memories")
                         }
                         .listRowBackground(Theme.Ink.card)
 

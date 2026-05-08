@@ -61,7 +61,7 @@ struct PersonaReviewView: View {
 
 #if DEBUG
 #Preview {
-    let vm = OnboardingViewModel(personaService: PersonaService(backend: MockPersonaBackend()))
+    let vm = OnboardingViewModel.preview()
     vm.input.ageConfirmed = true
     vm.input.displayName = "Mira"
     vm.input.personalityTraits = ["warm", "playful", "curious"]

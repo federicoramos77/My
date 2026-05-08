@@ -3,6 +3,7 @@ import SwiftUI
 struct DeleteDataView: View {
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(ChatRepository.self) private var chatRepo
+    @Environment(MemoryRepository.self) private var memoryRepo
     @Environment(\.dismiss) private var dismiss
 
     @State private var showFirstConfirm = false
@@ -74,6 +75,7 @@ struct DeleteDataView: View {
             try? await Task.sleep(for: .milliseconds(450))
             personaRepo.resetForDelete()
             chatRepo.deleteAllLocalMessages()
+            memoryRepo.resetForDelete()
             isDeleting = false
             dismiss()
         }

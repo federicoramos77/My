@@ -18,7 +18,8 @@ struct FirebaseChatStreamer: ChatStreamer {
     func streamAssistantReply(
         userMessageId: String,
         personaSnapshot: Persona?,
-        history: [ChatMessage]
+        history: [ChatMessage],
+        memories: [String]
     ) -> AsyncThrowingStream<StreamEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
@@ -30,7 +31,8 @@ struct FirebaseChatStreamer: ChatStreamer {
                     let request = ChatRequestDTO(
                         userMessageId: userMessageId,
                         persona: PersonaContextDTO(persona),
-                        history: history.suffix(Self.maxHistory).map(ChatHistoryDTO.init)
+                        history: history.suffix(Self.maxHistory).map(ChatHistoryDTO.init),
+                        memories: memories
                     )
 
                     var callable: Callable<ChatRequestDTO, ChatChunkDTO> =
@@ -75,32 +77,11 @@ nonisolated private struct ChatRequestDTO: Encodable, Sendable {
     let userMessageId: String
     let persona: PersonaContextDTO
     let history: [ChatHistoryDTO]
-}
-
-// Slim, chat-relevant projection of `Persona`. `appearancePrompt` and the
-// reference image fields are deliberately excluded — `buildSystemPrompt` on
-// the server doesn't use them, and leaking visuals into chat tends to make
-// the model self-describe physically.
-nonisolated private struct PersonaContextDTO: Encodable, Sendable {
-    let displayName: String
-    let relationship: String
-    let age: Int?
-    let gender: String
-    let personalityTraits: [String]
-    let interests: [String]
-    let textingStyle: String
-    let textingFrequency: String
-
-    init(_ persona: Persona) {
-        self.displayName = persona.displayName
-        self.relationship = persona.relationship.rawValue
-        self.age = persona.age
-        self.gender = persona.gender.rawValue
-        self.personalityTraits = persona.personalityTraits
-        self.interests = persona.interests
-        self.textingStyle = persona.textingStyle.rawValue
-        self.textingFrequency = persona.textingFrequency.rawValue
-    }
+    /// Enabled long-term memory texts, importance-ordered. The server uses
+    /// these to flesh out the system prompt; they are not persisted server-
+    /// side. Privacy-first matches the chat history pattern: transmitted in
+    /// the function call, never written to Firestore.
+    let memories: [String]
 }
 
 nonisolated private struct ChatHistoryDTO: Encodable, Sendable {
@@ -121,6 +102,7 @@ nonisolated private struct ChatChunkDTO: Decodable, Sendable {
     let value: String?
     let id: String?
     let text: String?
+    let importance: Double?
     let responseId: String?
     let code: String?
     let message: String?
@@ -135,6 +117,9 @@ private extension StreamEvent {
         case "bubble":
             guard let id = dto.id, let text = dto.text else { return nil }
             self = .bubble(id: id, text: text)
+        case "memory_candidate":
+            guard let text = dto.text else { return nil }
+            self = .memoryCandidate(text: text, importance: dto.importance ?? 0.5)
         case "done":
             guard let rid = dto.responseId else { return nil }
             self = .done(responseId: rid)
