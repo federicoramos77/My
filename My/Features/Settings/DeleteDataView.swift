@@ -81,3 +81,24 @@ struct DeleteDataView: View {
         }
     }
 }
+
+#if DEBUG
+#Preview("Idle") {
+    let container = PreviewSupport.makeContainer()
+    let personaRepo = PreviewSupport.personaRepo(container: container)
+    let memoryRepo = PreviewSupport.memoryRepo(container: container, seed: Memory.previewSet)
+    let chatRepo = PreviewSupport.chatRepo(
+        container: container,
+        memories: memoryRepo,
+        seed: ChatMessage.previewConversation
+    )
+    return NavigationStack {
+        DeleteDataView()
+    }
+    .environment(personaRepo)
+    .environment(chatRepo)
+    .environment(memoryRepo)
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif

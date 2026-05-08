@@ -94,6 +94,15 @@ final class ChatRepository {
         )
     }
 
+    #if DEBUG
+    /// Preview/test hook — replaces the in-memory cache with `seed` and skips
+    /// the store. Mirrors `PersonaRepository.setForPreview`.
+    func setForPreview(_ seed: [ChatMessage]) {
+        messages = seed
+        hasLoaded = true
+    }
+    #endif
+
     /// Wipes local chat history. Called by Settings → Delete data.
     func deleteAllLocalMessages() {
         do {

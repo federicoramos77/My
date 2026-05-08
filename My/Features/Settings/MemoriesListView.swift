@@ -277,3 +277,35 @@ private struct ImportanceDots: View {
         }
     }
 }
+
+#if DEBUG
+#Preview("Populated") {
+    NavigationStack {
+        MemoriesListView()
+    }
+    .environment(PreviewSupport.personaRepo())
+    .environment(PreviewSupport.memoryRepo(seed: Memory.previewSet))
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Empty") {
+    NavigationStack {
+        MemoriesListView()
+    }
+    .environment(PreviewSupport.personaRepo())
+    .environment(PreviewSupport.memoryRepo())
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Full at cap") {
+    NavigationStack {
+        MemoriesListView()
+    }
+    .environment(PreviewSupport.personaRepo())
+    .environment(PreviewSupport.memoryRepo(seed: Memory.previewCapFiller(count: MemoryRepository.cap)))
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif

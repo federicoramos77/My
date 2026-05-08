@@ -35,3 +35,13 @@ struct AboutView: View {
         .toolbarBackground(.visible, for: .navigationBar)
     }
 }
+
+#if DEBUG
+#Preview {
+    NavigationStack {
+        AboutView()
+    }
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif

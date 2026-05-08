@@ -145,3 +145,31 @@ struct SettingsSheet: View {
         )
     }
 }
+
+#if DEBUG
+#Preview("With backstory") {
+    SettingsSheet()
+        .environment(PreviewSupport.personaRepo())
+        .environment(PreviewSupport.memoryRepo(seed: Memory.previewSet))
+        .environment(Palette())
+        .preferredColorScheme(.dark)
+}
+
+#Preview("No backstory") {
+    var p = Persona.preview
+    p.backstory = nil
+    return SettingsSheet()
+        .environment(PreviewSupport.personaRepo(persona: p))
+        .environment(PreviewSupport.memoryRepo())
+        .environment(Palette())
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Loading persona") {
+    SettingsSheet()
+        .environment(PreviewSupport.personaRepo(persona: nil))
+        .environment(PreviewSupport.memoryRepo())
+        .environment(Palette())
+        .preferredColorScheme(.dark)
+}
+#endif

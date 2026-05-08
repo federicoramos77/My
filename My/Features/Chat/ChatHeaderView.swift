@@ -31,15 +31,31 @@ struct ChatHeaderView: View {
 }
 
 #if DEBUG
-#Preview {
-    let container = ChatStore.makeInMemoryContainer()
-    let store = PersonaStore(container: container)
-    let repo = PersonaRepository(store: store)
-    repo.setForPreview(.preview)
-    return ChatHeaderView(persona: .preview, onTapInfo: {})
+#Preview("Loaded") {
+    ChatHeaderView(persona: .preview, onTapInfo: {})
         .padding()
         .background(Theme.Ink.surface)
-        .environment(repo)
+        .environment(PreviewSupport.personaRepo())
+        .environment(Palette())
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Loading (no persona)") {
+    ChatHeaderView(persona: nil, onTapInfo: {})
+        .padding()
+        .background(Theme.Ink.surface)
+        .environment(PreviewSupport.personaRepo(persona: nil))
+        .environment(Palette())
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Long name") {
+    var p = Persona.preview
+    p.displayName = "Alessandra Esperanza"
+    return ChatHeaderView(persona: p, onTapInfo: {})
+        .padding()
+        .background(Theme.Ink.surface)
+        .environment(PreviewSupport.personaRepo(persona: p))
         .environment(Palette())
         .preferredColorScheme(.dark)
 }

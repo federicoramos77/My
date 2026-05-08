@@ -119,3 +119,45 @@ struct EditMemoryView: View {
         }
     }
 }
+
+#if DEBUG
+#Preview("Create") {
+    NavigationStack {
+        EditMemoryView(mode: .create)
+    }
+    .environment(PreviewSupport.personaRepo())
+    .environment(PreviewSupport.memoryRepo())
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Edit pinned") {
+    NavigationStack {
+        EditMemoryView(mode: .edit(.previewUserPinned))
+    }
+    .environment(PreviewSupport.personaRepo())
+    .environment(PreviewSupport.memoryRepo(seed: Memory.previewSet))
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Edit auto") {
+    NavigationStack {
+        EditMemoryView(mode: .edit(.previewAutoHigh))
+    }
+    .environment(PreviewSupport.personaRepo())
+    .environment(PreviewSupport.memoryRepo(seed: Memory.previewSet))
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Create at cap") {
+    NavigationStack {
+        EditMemoryView(mode: .create)
+    }
+    .environment(PreviewSupport.personaRepo())
+    .environment(PreviewSupport.memoryRepo(seed: Memory.previewCapFiller(count: MemoryRepository.cap)))
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif

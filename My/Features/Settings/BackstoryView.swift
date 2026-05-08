@@ -150,3 +150,25 @@ struct BackstoryView: View {
         return Self.displayFormatter.string(from: date)
     }
 }
+
+#if DEBUG
+#Preview("With backstory") {
+    NavigationStack {
+        BackstoryView()
+    }
+    .environment(PreviewSupport.personaRepo())
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Missing backstory") {
+    var p = Persona.preview
+    p.backstory = nil
+    return NavigationStack {
+        BackstoryView()
+    }
+    .environment(PreviewSupport.personaRepo(persona: p))
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif

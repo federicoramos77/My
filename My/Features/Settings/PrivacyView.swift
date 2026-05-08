@@ -47,3 +47,13 @@ struct PrivacyView: View {
         .listRowBackground(Theme.Ink.card)
     }
 }
+
+#if DEBUG
+#Preview {
+    NavigationStack {
+        PrivacyView()
+    }
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif

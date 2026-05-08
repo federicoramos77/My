@@ -111,4 +111,73 @@ struct MessageBubbleView: View {
     .environment(Palette())
     .preferredColorScheme(.dark)
 }
+
+#Preview("Sending & failed") {
+    VStack(spacing: 6) {
+        ForEach(ChatMessage.previewSendingFailedPair) { msg in
+            MessageBubbleView(message: msg, isLastInRun: true)
+        }
+    }
+    .padding(.vertical, 24)
+    .background(Theme.Ink.surface)
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Long text") {
+    VStack(spacing: 6) {
+        MessageBubbleView(
+            message: ChatMessage(
+                id: "l1", role: .assistant,
+                text: "okay so picture this — you wake up early, the light is doing that golden thing through the blinds, and the only thing on your plate is a slow walk and a good book. nothing else. that's the kind of saturday i'd want for you.",
+                createdAt: Date(), clientCreatedAt: Date(),
+                status: .sent, meta: nil
+            ),
+            isLastInRun: true
+        )
+        MessageBubbleView(
+            message: ChatMessage(
+                id: "l2", role: .user,
+                text: "okay i actually want this so badly now, planning it for the weekend",
+                createdAt: Date(), clientCreatedAt: Date(),
+                status: .sent, meta: nil
+            ),
+            isLastInRun: true
+        )
+    }
+    .padding(.vertical, 24)
+    .background(Theme.Ink.surface)
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+private let photoBubblePreviewJPEG: Data = PreviewSupport.gradientJPEG(
+    size: CGSize(width: 480, height: 640),
+    colors: [
+        UIColor(red: 0.45, green: 0.30, blue: 0.55, alpha: 1),
+        UIColor(red: 0.20, green: 0.18, blue: 0.30, alpha: 1),
+    ]
+)
+
+#Preview("Photo bubble") {
+    VStack(spacing: 6) {
+        MessageBubbleView(
+            message: ChatMessage(
+                id: "p1", role: .assistant,
+                text: "",
+                createdAt: Date(), clientCreatedAt: Date(),
+                status: .sent, meta: nil,
+                imageData: photoBubblePreviewJPEG,
+                imageMimeType: ChatMessage.defaultImageMimeType,
+                imageScene: "stylized gradient"
+            ),
+            isLastInRun: true
+        )
+        MessageBubbleView(message: .previewOutgoing, isLastInRun: true)
+    }
+    .padding(.vertical, 24)
+    .background(Theme.Ink.surface)
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
 #endif

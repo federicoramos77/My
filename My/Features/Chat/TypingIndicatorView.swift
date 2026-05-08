@@ -85,10 +85,27 @@ struct SendingPhotoIndicatorRow: View {
 }
 
 #if DEBUG
-#Preview {
+#Preview("Typing") {
     TypingIndicatorRow()
         .padding(.vertical, 40)
         .background(Theme.Ink.surface)
         .preferredColorScheme(.dark)
+}
+
+#Preview("Sending photo") {
+    SendingPhotoIndicatorRow()
+        .padding(.vertical, 40)
+        .background(Theme.Ink.surface)
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Both") {
+    VStack(spacing: 20) {
+        TypingIndicatorRow()
+        SendingPhotoIndicatorRow()
+    }
+    .padding(.vertical, 40)
+    .background(Theme.Ink.surface)
+    .preferredColorScheme(.dark)
 }
 #endif

@@ -166,6 +166,16 @@ final class MemoryRepository {
         deleteAll()
     }
 
+    #if DEBUG
+    /// Preview/test hook — replaces the in-memory cache with `seed` and skips
+    /// the store. Lets previews assert behavior at specific importance/source
+    /// combinations without staging through `bootstrap()`.
+    func setForPreview(_ seed: [Memory]) {
+        memories = sortedForDisplay(seed)
+        hasLoaded = true
+    }
+    #endif
+
     // MARK: - Helpers
 
     private func persist(_ memory: Memory) {

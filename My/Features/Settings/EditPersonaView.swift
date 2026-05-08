@@ -58,3 +58,23 @@ struct EditPersonaView: View {
         dismiss()
     }
 }
+
+#if DEBUG
+#Preview("Loaded persona") {
+    NavigationStack {
+        EditPersonaView()
+    }
+    .environment(PreviewSupport.personaRepo())
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("No persona") {
+    NavigationStack {
+        EditPersonaView()
+    }
+    .environment(PreviewSupport.personaRepo(persona: nil))
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif

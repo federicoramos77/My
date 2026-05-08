@@ -69,20 +69,50 @@ struct ComposerView: View {
 }
 
 #if DEBUG
-private struct ComposerHarness: View {
-    @State private var text = ""
-    var body: some View {
-        VStack {
-            Spacer()
-            ComposerView(text: $text, isStreaming: false, onSend: {}, onCameraTap: {})
-        }
-        .background(Theme.Ink.surface)
+#Preview("Empty") {
+    @Previewable @State var text = ""
+    VStack {
+        Spacer()
+        ComposerView(text: $text, isStreaming: false, onSend: {}, onCameraTap: {})
     }
+    .background(Theme.Ink.surface)
+    .environment(Palette())
+    .preferredColorScheme(.dark)
 }
 
-#Preview {
-    ComposerHarness()
-        .environment(Palette())
-        .preferredColorScheme(.dark)
+#Preview("Typed") {
+    @Previewable @State var text = "okay but really, are penguins ok?"
+    VStack {
+        Spacer()
+        ComposerView(text: $text, isStreaming: false, onSend: {}, onCameraTap: {})
+    }
+    .background(Theme.Ink.surface)
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Multiline") {
+    @Previewable @State var text = """
+    just thinking about how the past few days have felt slower than the rest of the year
+    not in a bad way — kind of nice actually
+    """
+    VStack {
+        Spacer()
+        ComposerView(text: $text, isStreaming: false, onSend: {}, onCameraTap: {})
+    }
+    .background(Theme.Ink.surface)
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Streaming (disabled)") {
+    @Previewable @State var text = "this should be locked while streaming"
+    VStack {
+        Spacer()
+        ComposerView(text: $text, isStreaming: true, onSend: {}, onCameraTap: {})
+    }
+    .background(Theme.Ink.surface)
+    .environment(Palette())
+    .preferredColorScheme(.dark)
 }
 #endif

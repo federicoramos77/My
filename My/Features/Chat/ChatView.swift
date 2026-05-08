@@ -5,6 +5,7 @@ struct ChatView: View {
     @State private var showSettings: Bool = false
     @State private var showMemories: Bool = false
     @State private var presentingCamera: Bool = false
+    @State private var scrollTask: Task<Void, Never>?
 
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
@@ -100,15 +101,10 @@ struct ChatView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 12)
             }
+            .defaultScrollAnchor(.bottom)
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: vm.messages.last?.id) { _, _ in scrollToBottom(proxy) }
             .onChange(of: vm.streamingState.phase) { _, _ in scrollToBottom(proxy) }
-            .onAppear {
-                Task { @MainActor in
-                    try? await Task.sleep(for: .milliseconds(80))
-                    scrollToBottom(proxy, animated: false)
-                }
-            }
         }
     }
 
@@ -199,7 +195,7 @@ struct ChatView: View {
         return messages[idx - 1].role
     }
 
-    private func scrollToBottom(_ proxy: ScrollViewProxy, animated: Bool = true) {
+    private func scrollToBottom(_ proxy: ScrollViewProxy) {
         let target: String
         if vm.streamingState.isActive {
             target = "streaming"
@@ -208,12 +204,17 @@ struct ChatView: View {
         } else {
             return
         }
-        if animated {
+        // Bubble pacing fires .onChange in rapid succession; cancel any
+        // in-flight scroll Task so animations don't compound.
+        scrollTask?.cancel()
+        scrollTask = Task { @MainActor in
+            // LazyVStack hasn't realized a freshly-appended row at the instant
+            // .onChange fires; one frame of slack lets layout catch up.
+            try? await Task.sleep(for: .milliseconds(16))
+            guard !Task.isCancelled else { return }
             withAnimation(.smooth(duration: 0.22)) {
                 proxy.scrollTo(target, anchor: .bottom)
             }
-        } else {
-            proxy.scrollTo(target, anchor: .bottom)
         }
     }
 }
@@ -271,3 +272,96 @@ private struct TimestampLabel: View {
         return f.string(from: date)
     }
 }
+
+#if DEBUG
+private struct ChatPreviewHost: View {
+    let messages: [ChatMessage]
+    let persona: Persona?
+    let memories: [Memory]
+
+    private let container = PreviewSupport.makeContainer()
+    private let auth = AuthService.preview()
+    private let push = PushService()
+    private let palette = Palette()
+
+    var body: some View {
+        let memoryRepo = PreviewSupport.memoryRepo(container: container, seed: memories)
+        let personaRepo = PreviewSupport.personaRepo(container: container, persona: persona)
+        let chatRepo = PreviewSupport.chatRepo(
+            container: container,
+            memories: memoryRepo,
+            seed: messages
+        )
+        ChatView(chat: chatRepo, persona: personaRepo, auth: auth, memories: memoryRepo)
+            .environment(personaRepo)
+            .environment(chatRepo)
+            .environment(memoryRepo)
+            .environment(auth)
+            .environment(push)
+            .environment(palette)
+            .preferredColorScheme(.dark)
+    }
+}
+
+#Preview("With messages") {
+    ChatPreviewHost(
+        messages: ChatMessage.previewConversation,
+        persona: .preview,
+        memories: Memory.previewSet
+    )
+}
+
+#Preview("Empty chat") {
+    ChatPreviewHost(
+        messages: [],
+        persona: .preview,
+        memories: []
+    )
+}
+
+#Preview("Long thread") {
+    let base = Date().addingTimeInterval(-86_400 * 2)
+    let assistantTexts = [
+        "okay good morning :)",
+        "missed you yesterday",
+        "what's the plan today?",
+        "love that",
+        "you sleeping ok lately?",
+        "send me one good thing from this week",
+    ]
+    let userTexts = [
+        "hey hey",
+        "had a long one. recovering",
+        "deep work then a walk",
+        "thanks <3",
+        "kind of, kind of not",
+        "the new bookshop on the corner is cute",
+    ]
+    var msgs: [ChatMessage] = []
+    for i in 0..<assistantTexts.count {
+        let t1 = base.addingTimeInterval(Double(i * 600))
+        msgs.append(
+            ChatMessage(
+                id: "a-\(i)", role: .assistant, text: assistantTexts[i],
+                createdAt: t1, clientCreatedAt: t1, status: .sent, meta: nil
+            )
+        )
+        let t2 = t1.addingTimeInterval(60)
+        msgs.append(
+            ChatMessage(
+                id: "u-\(i)", role: .user, text: userTexts[i],
+                createdAt: t2, clientCreatedAt: t2, status: .sent, meta: nil
+            )
+        )
+    }
+    return ChatPreviewHost(messages: msgs, persona: .preview, memories: [])
+}
+
+#Preview("Sending & failed") {
+    ChatPreviewHost(
+        messages: ChatMessage.previewConversation + ChatMessage.previewSendingFailedPair,
+        persona: .preview,
+        memories: []
+    )
+}
+#endif
