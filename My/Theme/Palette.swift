@@ -7,7 +7,10 @@ import SwiftUI
 @MainActor
 final class Palette {
     var hue: Double {
-        didSet { UserDefaults.standard.set(hue, forKey: Self.storageKey) }
+        didSet {
+            UserDefaults.standard.set(hue, forKey: Self.storageKey)
+            AppIconController.apply(for: hue)
+        }
     }
 
     private static let storageKey = "palette.hue"
@@ -20,6 +23,7 @@ final class Palette {
         } else {
             self.hue = HueOption.rose.value
         }
+        AppIconController.apply(for: hue)
     }
 
     /// Soft accent — used for outgoing bubbles, primary CTAs, accent strokes.
