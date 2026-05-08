@@ -15,9 +15,8 @@ import OSLog
 @MainActor
 final class MemoryRepository {
     /// Maximum number of *enabled* memories that can influence the persona at
-    /// once. Picked tight intentionally: it forces the system prompt to stay
-    /// small and the persona's "long-term memory" to be sharply curated.
-    static let cap = 3
+    /// once.
+    static let cap = 50
 
     private(set) var memories: [Memory] = []
     private(set) var hasLoaded: Bool = false

@@ -4,6 +4,7 @@ struct ChatView: View {
     @State private var vm: ChatViewModel
     @State private var showSettings: Bool = false
     @State private var showMemories: Bool = false
+    @State private var presentingCamera: Bool = false
 
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
@@ -61,10 +62,20 @@ struct ChatView: View {
                     set: { vm.composerText = $0 }
                 ),
                 isStreaming: vm.streamingState.isStreamInFlight,
-                onSend: vm.send
+                onSend: vm.send,
+                onCameraTap: { presentingCamera = true }
             )
         }
         .background(Theme.Ink.surface)
+        .fullScreenCover(isPresented: $presentingCamera) {
+            ChatCameraView(
+                onSend: { jpegData, mimeType in
+                    presentingCamera = false
+                    vm.sendPhoto(jpegData: jpegData, mimeType: mimeType)
+                },
+                onCancel: { presentingCamera = false }
+            )
+        }
     }
 
     private var messageList: some View {

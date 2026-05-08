@@ -155,31 +155,54 @@ struct FirebaseChatStreamer: ChatStreamer {
         history: ArraySlice<ChatMessage>,
         memories: [String]
     ) -> [String: any Sendable] {
-        [
+        let entries = Array(history)
+        let lastIndex = entries.indices.last
+        let mapped: [[String: any Sendable]] = entries.enumerated().map { idx, msg in
+            historyEntry(msg, isLast: idx == lastIndex)
+        }
+        return [
             "userMessageId": userMessageId,
             "persona": personaContextDictionary(persona),
-            "history": history.map(historyEntry),
+            "history": mapped,
             "memories": memories,
         ]
     }
 
-    /// Photo bubbles are stored locally with empty text — the bytes are the
-    /// content. When we replay history to the model we need to give it a
-    /// stand-in so the persona has memory of where she was in past photos
-    /// (otherwise: "I'm at a coffee shop" → user asks "where are you?" →
-    /// "I'm in my kitchen", because the photo's location was never in the
-    /// transcript). We collapse the image to a tag of the original
-    /// `[photo: ...]` scene the model emitted.
-    private func historyEntry(_ message: ChatMessage) -> [String: any Sendable] {
+    /// Past photos collapse to a text tag so the persona retains memory of
+    /// where it was (without it: "I'm at a coffee shop" → "where are you?" →
+    /// "I'm in my kitchen", because the photo's setting was never in the
+    /// transcript). Only the latest user photo forwards bytes inline so the
+    /// payload stays bounded across turns.
+    private func historyEntry(
+        _ message: ChatMessage,
+        isLast: Bool
+    ) -> [String: any Sendable] {
         if message.role == .assistant, message.imageData != nil {
-            let scene = message.imageScene?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            let placeholder = scene.isEmpty ?
-                "[I sent a photo]" :
-                "[I sent a photo: \(scene)]"
-            let combined = message.text.isEmpty ? placeholder : "\(message.text)\n\(placeholder)"
+            let combined = combineWithPlaceholder(message.text, placeholder: photoPlaceholder(scene: message.imageScene))
+            return ["role": message.role.rawValue, "text": combined]
+        }
+        if message.role == .user, let data = message.imageData {
+            if isLast {
+                return [
+                    "role": message.role.rawValue,
+                    "text": message.text,
+                    "imageBase64": data.base64EncodedString(),
+                    "imageMimeType": message.imageMimeType ?? ChatMessage.defaultImageMimeType,
+                ]
+            }
+            let combined = combineWithPlaceholder(message.text, placeholder: photoPlaceholder(scene: nil))
             return ["role": message.role.rawValue, "text": combined]
         }
         return ["role": message.role.rawValue, "text": message.text]
+    }
+
+    private func photoPlaceholder(scene: String?) -> String {
+        let trimmed = scene?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return trimmed.isEmpty ? "[I sent a photo]" : "[I sent a photo: \(trimmed)]"
+    }
+
+    private func combineWithPlaceholder(_ text: String, placeholder: String) -> String {
+        text.isEmpty ? placeholder : "\(text)\n\(placeholder)"
     }
 
     private func personaContextDictionary(_ persona: Persona) -> [String: any Sendable] {

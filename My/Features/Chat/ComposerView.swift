@@ -4,6 +4,7 @@ struct ComposerView: View {
     @Binding var text: String
     let isStreaming: Bool
     let onSend: () -> Void
+    let onCameraTap: () -> Void
 
     @FocusState private var focused: Bool
     @Environment(Palette.self) private var palette
@@ -17,6 +18,16 @@ struct ComposerView: View {
     var body: some View {
         HStack(alignment: .bottom, spacing: 8) {
             HStack(alignment: .bottom, spacing: 0) {
+                Button(action: onCameraTap) {
+                    Image(systemName: "camera.fill")
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(Theme.Ink.textSecondary)
+                        .frame(width: Theme.Composer.buttonSize, height: Theme.Composer.buttonSize)
+                }
+                .padding(.leading, 4)
+                .padding(.vertical, 4)
+                .disabled(isStreaming)
+
                 TextField(
                     "",
                     text: $text,
@@ -28,7 +39,7 @@ struct ComposerView: View {
                     .font(.system(size: 16))
                     .foregroundStyle(Theme.Ink.textPrimary)
                     .padding(.vertical, 8)
-                    .padding(.leading, 14)
+                    .padding(.leading, 6)
                     .padding(.trailing, 8)
                     .submitLabel(.send)
                 if canSend {
@@ -63,7 +74,7 @@ private struct ComposerHarness: View {
     var body: some View {
         VStack {
             Spacer()
-            ComposerView(text: $text, isStreaming: false, onSend: {})
+            ComposerView(text: $text, isStreaming: false, onSend: {}, onCameraTap: {})
         }
         .background(Theme.Ink.surface)
     }

@@ -8,7 +8,7 @@ import Foundation
 /// `.memoryCandidate` events are emitted after the bubbles when the server's
 /// extractor finds something worth remembering about the user. The client
 /// runs `MemoryRepository.addAutoCandidate` on each one (which applies dedup
-/// + cap-3 importance eviction) and shows a subtle pill below the last
+/// + cap-50 importance eviction) and shows a subtle pill below the last
 /// bubble for the ones that actually got persisted.
 enum StreamEvent: Sendable, Equatable {
     case status(Status)

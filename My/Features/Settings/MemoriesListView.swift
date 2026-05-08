@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// Settings → Memories. Shows the (up-to-3) memories the persona currently
+/// Settings → Memories. Shows the (up-to-50) memories the persona currently
 /// remembers about the user, lets the user toggle, edit, delete, or add
 /// pinned memories. Mirrors the Settings sheet's row styling.
 ///
-/// Cap behavior: manual adds are blocked once 3 enabled memories exist —
+/// Cap behavior: manual adds are blocked once 50 enabled memories exist —
 /// the user has to free a slot first. Auto-extracted candidates from chat
 /// can still evict the lowest-importance memory; that path is silent.
 struct MemoriesListView: View {

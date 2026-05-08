@@ -1,6 +1,8 @@
 import Foundation
 
 struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
+    static let defaultImageMimeType = "image/jpeg"
+
     enum Role: String, Codable, Sendable {
         case user
         case assistant
@@ -26,15 +28,15 @@ struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
     var clientCreatedAt: Date
     var status: Status
     var meta: Meta?
-    /// Persona-sent photo bytes. When non-nil, the bubble renders as an image
-    /// instead of text. Stored on-device only — never uploaded.
+    /// Stored on-device only — never persisted to Firestore or Storage. User
+    /// photos ride the chat callable in-flight so the model can react, but the
+    /// bytes never leave the device for storage.
     var imageData: Data?
     var imageMimeType: String?
-    /// The scene description the persona "described" when sending this photo
-    /// (e.g. "at my kitchen counter, soft morning light, mirror selfie"). Used
-    /// to give the model memory of where the persona was in past photos so it
-    /// stays consistent across turns. Photo bubbles render text-free; this is
-    /// purely contextual data the next turn's history needs.
+    /// Scene description the persona "described" when sending this photo,
+    /// replayed on future turns so location/setting stays consistent (photo
+    /// bubbles render text-free, so without this the model has no memory of
+    /// where it was).
     var imageScene: String?
 
     var hasImage: Bool { imageData != nil }
@@ -50,6 +52,24 @@ extension ChatMessage {
             clientCreatedAt: now,
             status: .sending,
             meta: nil
+        )
+    }
+
+    static func userPhotoDraft(
+        jpegData: Data,
+        mimeType: String = ChatMessage.defaultImageMimeType,
+        now: Date = .init()
+    ) -> ChatMessage {
+        ChatMessage(
+            id: UUID().uuidString,
+            role: .user,
+            text: "",
+            createdAt: now,
+            clientCreatedAt: now,
+            status: .sending,
+            meta: nil,
+            imageData: jpegData,
+            imageMimeType: mimeType
         )
     }
 

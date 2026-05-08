@@ -1,6 +1,25 @@
 import Foundation
 import OSLog
 
+/// Tunable timing for chat playback. Tweak constants to change how the
+/// persona "feels".
+enum ChatPlayback {
+    /// During this pause, `streamingState` stays idle so a follow-up send can
+    /// cancel the pending reply and restart the timer — the user can chain
+    /// messages without the persona jumping in mid-thought.
+    static let preReplyDelay: ClosedRange<Double> = 1.6...2.6
+
+    static let typingBaseSeconds: Double = 1.6
+    static let typingPerCharacterSeconds: Double = 0.13
+    static let typingJitterRange: ClosedRange<Double> = 0.9...1.25
+    static let typingMinSeconds: Double = 2.0
+    static let typingMaxSeconds: Double = 9.0
+
+    /// Lets the "sending photo" indicator register even when the image
+    /// returns instantly from cache.
+    static let photoSettleSeconds: Double = 0.6
+}
+
 @Observable
 @MainActor
 final class ChatViewModel {
@@ -54,20 +73,36 @@ final class ChatViewModel {
 
         composerText = ""
         HapticFeedback.tap()
-        let userMessage = ChatMessage.userDraft(text: trimmed)
-        chat.append(userMessage)
+        dispatch(userMessage: .userDraft(text: trimmed), uid: uid, errorLabel: "Send")
+    }
 
+    func sendPhoto(jpegData: Data, mimeType: String) {
+        guard !streamingState.isStreamInFlight else { return }
+        guard let uid = auth.currentUid else { return }
+
+        HapticFeedback.tap()
+        let draft = ChatMessage.userPhotoDraft(jpegData: jpegData, mimeType: mimeType)
+        dispatch(userMessage: draft, uid: uid, errorLabel: "Send photo")
+    }
+
+    private func dispatch(userMessage: ChatMessage, uid: String, errorLabel: String) {
+        chat.append(userMessage)
         currentTask?.cancel()
         currentTask = Task { @MainActor [weak self] in
             guard let self else { return }
             do {
                 try await self.chat.sendUserMessage(userMessage, uid: uid)
                 self.chat.updateStatus(id: userMessage.id, status: .sent)
+
+                let pause = Double.random(in: ChatPlayback.preReplyDelay)
+                try? await Task.sleep(for: .seconds(pause))
+                if Task.isCancelled { return }
+
                 await self.consumeAssistantStream(userMessageId: userMessage.id)
             } catch {
                 self.chat.updateStatus(id: userMessage.id, status: .failed)
                 self.streamingState.phase = .error(message: error.localizedDescription)
-                Log.chat.error("Send failed: \(error.localizedDescription, privacy: .public)")
+                Log.chat.error("\(errorLabel, privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
             }
         }
     }
@@ -78,15 +113,12 @@ final class ChatViewModel {
         streamingState = .init()
     }
 
-    /// Stream-paced playback. Text bubbles arrive from the server back to back,
-    /// but we render them with a per-bubble typing delay so the chat feels
-    /// human. When the persona sends a photo, the server emits `photo_intent`
-    /// while Replicate is still generating; we flip to `.sendingPhoto` so the
-    /// user sees a "📷 sending…" indicator instead of dead air, then render
-    /// the image bubble once the bytes arrive.
+    /// Bubbles arrive from the server back-to-back; we pace them locally with
+    /// a per-bubble typing delay so the chat feels human. Photo intents flip
+    /// to `.sendingPhoto` so the user doesn't stare at dead air while
+    /// Replicate generates.
     private func consumeAssistantStream(userMessageId: String) async {
-        streamingState = .init()
-        streamingState.phase = .thinking
+        streamingState = ChatStreamingState(phase: .thinking)
 
         var savedMemoryTexts: [String] = []
         var lastBubbleId: String?
@@ -130,9 +162,7 @@ final class ChatViewModel {
                         streamingState.phase = .thinking
                         break
                     }
-                    // Tiny breath so the "sending photo" indicator registers
-                    // even when the image arrives quickly from cache.
-                    try? await Task.sleep(for: .seconds(0.6))
+                    try? await Task.sleep(for: .seconds(ChatPlayback.photoSettleSeconds))
                     if Task.isCancelled { return }
                     chat.append(
                         ChatMessage(
@@ -189,15 +219,10 @@ final class ChatViewModel {
         streamingState = .init()
     }
 
-    /// Approximates how long a real person would take to type `count`
-    /// characters: a brief "noticing the message" pause plus per-character
-    /// time, with jitter so successive bubbles don't feel mechanical. Capped
-    /// to keep long replies from feeling like the persona has stalled out.
     private func typingDelay(forCharacters count: Int) -> Double {
-        let base = 1.2
-        let perChar = 0.1
-        let raw = base + Double(count) * perChar
-        let jittered = raw * Double.random(in: 0.85...1.2)
-        return min(max(jittered, 1.5), 8.0)
+        let raw = ChatPlayback.typingBaseSeconds
+            + Double(count) * ChatPlayback.typingPerCharacterSeconds
+        let jittered = raw * Double.random(in: ChatPlayback.typingJitterRange)
+        return min(max(jittered, ChatPlayback.typingMinSeconds), ChatPlayback.typingMaxSeconds)
     }
 }
