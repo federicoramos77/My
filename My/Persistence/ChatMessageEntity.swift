@@ -11,6 +11,9 @@ final class ChatMessageEntity {
     var statusRaw: String
     var metaKind: String?
     var metaResponseId: String?
+    @Attribute(.externalStorage) var imageData: Data?
+    var imageMimeType: String?
+    var imageScene: String?
 
     init(
         id: String,
@@ -20,7 +23,10 @@ final class ChatMessageEntity {
         clientCreatedAt: Date,
         statusRaw: String,
         metaKind: String? = nil,
-        metaResponseId: String? = nil
+        metaResponseId: String? = nil,
+        imageData: Data? = nil,
+        imageMimeType: String? = nil,
+        imageScene: String? = nil
     ) {
         self.id = id
         self.roleRaw = roleRaw
@@ -30,6 +36,9 @@ final class ChatMessageEntity {
         self.statusRaw = statusRaw
         self.metaKind = metaKind
         self.metaResponseId = metaResponseId
+        self.imageData = imageData
+        self.imageMimeType = imageMimeType
+        self.imageScene = imageScene
     }
 }
 
@@ -43,7 +52,10 @@ extension ChatMessageEntity {
             clientCreatedAt: message.clientCreatedAt,
             statusRaw: message.status.rawValue,
             metaKind: message.meta?.kind,
-            metaResponseId: message.meta?.responseId
+            metaResponseId: message.meta?.responseId,
+            imageData: message.imageData,
+            imageMimeType: message.imageMimeType,
+            imageScene: message.imageScene
         )
     }
 
@@ -60,7 +72,10 @@ extension ChatMessageEntity {
             createdAt: createdAt,
             clientCreatedAt: clientCreatedAt,
             status: status,
-            meta: meta
+            meta: meta,
+            imageData: imageData,
+            imageMimeType: imageMimeType,
+            imageScene: imageScene
         )
     }
 }

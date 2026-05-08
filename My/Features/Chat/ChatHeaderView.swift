@@ -12,16 +12,9 @@ struct ChatHeaderView: View {
                     displayName: persona?.displayName ?? "?",
                     size: Theme.Header.personaImageSize
                 )
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(persona?.displayName ?? "Loading…")
-                        .font(Theme.Typography.serifItalic(size: 18))
-                        .foregroundStyle(Theme.Ink.textPrimary)
-                    if let p = persona {
-                        Text(p.relationship.label.lowercased())
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(Theme.Ink.textTertiary)
-                    }
-                }
+                Text(persona?.displayName ?? "Loading…")
+                    .font(Theme.Typography.serifItalic(size: 18))
+                    .foregroundStyle(Theme.Ink.textPrimary)
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right")
                     .font(.system(size: 11, weight: .semibold))

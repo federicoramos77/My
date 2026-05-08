@@ -13,6 +13,9 @@ import Foundation
 enum StreamEvent: Sendable, Equatable {
     case status(Status)
     case bubble(id: String, text: String)
+    case photoIntent(id: String)
+    case photo(id: String, base64: String, mimeType: String, scene: String?)
+    case photoFailed(id: String)
     case memoryCandidate(text: String, importance: Double)
     case done(responseId: String)
     case error(code: String, message: String)
@@ -33,7 +36,18 @@ extension StreamEvent {
         case "bubble":
             guard let id = json["id"] as? String,
                   let text = json["text"] as? String else { return nil }
-            self = .bubble(id: id, text: text)
+            self = .bubble(id: id, text: text.chatSafe)
+        case "photo_intent":
+            guard let id = json["id"] as? String else { return nil }
+            self = .photoIntent(id: id)
+        case "photo":
+            guard let id = json["id"] as? String,
+                  let b64 = json["base64Image"] as? String,
+                  let mime = json["mimeType"] as? String else { return nil }
+            self = .photo(id: id, base64: b64, mimeType: mime, scene: json["scene"] as? String)
+        case "photo_failed":
+            guard let id = json["id"] as? String else { return nil }
+            self = .photoFailed(id: id)
         case "memory_candidate":
             guard let text = json["text"] as? String else { return nil }
             let importance: Double

@@ -49,6 +49,41 @@ struct TypingIndicatorRow: View {
     }
 }
 
+/// Shown while the persona's reply contains a photo and Replicate is still
+/// generating it. Mirrors the typing indicator's silhouette so layout stays
+/// stable, but signals "image incoming" rather than "more text incoming".
+struct SendingPhotoIndicatorRow: View {
+    @State private var isPulsing: Bool = false
+
+    var body: some View {
+        HStack {
+            HStack(spacing: 8) {
+                Image(systemName: "camera.fill")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Theme.Ink.textSecondary)
+                Text("sending a photo…")
+                    .font(.system(size: 14))
+                    .foregroundStyle(Theme.Ink.textSecondary)
+            }
+            .padding(.vertical, 10)
+            .padding(.horizontal, 14)
+            .background(
+                RoundedRectangle(cornerRadius: Theme.Bubble.cornerRadius, style: .continuous)
+                    .fill(Theme.Ink.card)
+            )
+            .opacity(isPulsing ? 0.6 : 1.0)
+            .onAppear {
+                withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) {
+                    isPulsing = true
+                }
+            }
+            Spacer(minLength: 60)
+        }
+        .padding(.horizontal, 16)
+        .accessibilityLabel("Sending a photo")
+    }
+}
+
 #if DEBUG
 #Preview {
     TypingIndicatorRow()

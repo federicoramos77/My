@@ -130,6 +130,10 @@ struct ChatView: View {
             TypingIndicatorRow()
                 .padding(.top, 6)
                 .transition(.opacity)
+        case .sendingPhoto:
+            SendingPhotoIndicatorRow()
+                .padding(.top, 6)
+                .transition(.opacity)
         case .error(let message):
             HStack {
                 Text(message)

@@ -2,18 +2,31 @@ import Foundation
 import OSLog
 import PersonalFirebase
 
-/// Real `ChatStreamer` — invokes the `chat` Cloud Function via Firebase's
-/// native streaming callable API and forwards each chunk as a `StreamEvent`.
+/// Real `ChatStreamer` — invokes the `chat` and (when needed)
+/// `generateChatPhoto` callables and synthesizes the same `StreamEvent`
+/// sequence the consumer used to receive over a streaming callable. The
+/// move away from streaming kills a class of "Unexpected format for
+/// streamed response" SDK errors and makes each call independently
+/// retryable. ChatViewModel's reducer is unchanged.
 ///
-/// The function is stateless: this streamer ships the persona descriptor and
-/// recent history with every call. Chat persistence stays on-device in
-/// SwiftData (privacy-first).
+/// Flow per turn:
+/// 1. Yield `.status(.thinking)` immediately (consumer flips on the
+///    typing indicator while the round trip is in flight).
+/// 2. Call `chat` → returns bubbles, optional photo intent + scene,
+///    memory candidates, and a responseId.
+/// 3. Yield each bubble back-to-back (consumer paces them locally).
+/// 4. If a photo is wanted, yield `.photoIntent` (consumer flips to
+///    "sending photo…"), then call `generateChatPhoto` and yield the
+///    bytes — or `.photoFailed` if it errored.
+/// 5. Yield memory candidates and `.done`.
 struct FirebaseChatStreamer: ChatStreamer {
-    // Server caps history at 40; trim client-side too so we don't waste bandwidth.
     private static let maxHistory = 40
-    // Match the server's 300s function timeout. Default is 70s and isn't enough
-    // for a model call that includes cold start + generation.
-    private static let callableTimeout: TimeInterval = 300
+    /// Matches the chat function's server-side `timeoutSeconds: 120`.
+    /// Default callable timeout (~70s) isn't enough for cold start +
+    /// model generation.
+    private static let chatTimeout: TimeInterval = 150
+    /// Matches the photo function's server-side `timeoutSeconds: 300`.
+    private static let photoTimeout: TimeInterval = 300
 
     func streamAssistantReply(
         userMessageId: String,
@@ -28,29 +41,62 @@ struct FirebaseChatStreamer: ChatStreamer {
                         throw ChatStreamerError.missingPersona
                     }
 
-                    let request = ChatRequestDTO(
+                    continuation.yield(.status(.thinking))
+
+                    let request = chatRequestDictionary(
                         userMessageId: userMessageId,
-                        persona: PersonaContextDTO(persona),
-                        history: history.suffix(Self.maxHistory).map(ChatHistoryDTO.init),
+                        persona: persona,
+                        history: history.suffix(Self.maxHistory),
                         memories: memories
                     )
-
-                    var callable: Callable<ChatRequestDTO, ChatChunkDTO> =
-                        Functions.functions().httpsCallable(
-                            "chat",
-                            requestAs: ChatRequestDTO.self,
-                            responseAs: ChatChunkDTO.self
-                        )
-                    callable.timeoutInterval = Self.callableTimeout
-
-                    let stream = try callable.stream(request)
-                    for try await dto in stream {
-                        guard let event = StreamEvent(dto: dto) else { continue }
-                        continuation.yield(event)
+                    let chatResponse = try await callChat(request: request)
+                    if !chatResponse.ok {
+                        continuation.yield(.error(
+                            code: chatResponse.errorCode ?? "unknown",
+                            message: chatResponse.errorMessage ?? "Unknown error"
+                        ))
+                        continuation.finish()
+                        return
                     }
+
+                    for bubble in chatResponse.bubbles {
+                        continuation.yield(.bubble(id: bubble.id, text: bubble.text.chatSafe))
+                    }
+
+                    if let intent = chatResponse.photoIntent {
+                        continuation.yield(.photoIntent(id: intent.id))
+                        do {
+                            let photo = try await callGenerateChatPhoto(
+                                scene: intent.scene,
+                                persona: persona
+                            )
+                            if photo.ok, let b64 = photo.base64Image, let mime = photo.mimeType {
+                                continuation.yield(.photo(
+                                    id: intent.id,
+                                    base64: b64,
+                                    mimeType: mime,
+                                    scene: intent.scene
+                                ))
+                            } else {
+                                continuation.yield(.photoFailed(id: intent.id))
+                            }
+                        } catch {
+                            Log.chat.error("generateChatPhoto threw: \(error.localizedDescription, privacy: .public)")
+                            continuation.yield(.photoFailed(id: intent.id))
+                        }
+                    }
+
+                    for candidate in chatResponse.memoryCandidates {
+                        continuation.yield(.memoryCandidate(
+                            text: candidate.text,
+                            importance: candidate.importance
+                        ))
+                    }
+
+                    continuation.yield(.done(responseId: chatResponse.responseId))
                     continuation.finish()
                 } catch {
-                    Log.chat.error("chat stream failed: \(error.localizedDescription, privacy: .public)")
+                    Log.chat.error("chat call failed: \(error.localizedDescription, privacy: .public)")
                     continuation.finish(throwing: error)
                 }
             }
@@ -59,77 +105,158 @@ struct FirebaseChatStreamer: ChatStreamer {
             }
         }
     }
+
+    // MARK: - Callable plumbing
+
+    @MainActor
+    private func callChat(request: [String: any Sendable]) async throws -> ChatResponseDTO {
+        try await Self.ensureSignedIn()
+        let callable = Functions.functions().httpsCallable("chat")
+        callable.timeoutInterval = Self.chatTimeout
+        let result = try await callable.call(request)
+        return try Self.decode(result.data, as: ChatResponseDTO.self)
+    }
+
+    @MainActor
+    private func callGenerateChatPhoto(
+        scene: String,
+        persona: Persona
+    ) async throws -> GenerateChatPhotoResponseDTO {
+        try await Self.ensureSignedIn()
+        let callable = Functions.functions().httpsCallable("generateChatPhoto")
+        callable.timeoutInterval = Self.photoTimeout
+        let body: [String: any Sendable] = [
+            "scene": scene,
+            "persona": personaContextDictionary(persona),
+        ]
+        let result = try await callable.call(body)
+        return try Self.decode(result.data, as: GenerateChatPhotoResponseDTO.self)
+    }
+
+    private static func ensureSignedIn() async throws {
+        if Auth.auth().currentUser == nil {
+            _ = try await Auth.auth().signInAnonymously()
+        }
+    }
+
+    private static func decode<T: Decodable>(_ raw: Any?, as: T.Type) throws -> T {
+        guard let dict = raw as? [String: any Sendable] else {
+            throw ChatStreamerError.invalidResponse
+        }
+        let data = try JSONSerialization.data(withJSONObject: dict)
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+
+    // MARK: - Request payload builders
+
+    private func chatRequestDictionary(
+        userMessageId: String,
+        persona: Persona,
+        history: ArraySlice<ChatMessage>,
+        memories: [String]
+    ) -> [String: any Sendable] {
+        [
+            "userMessageId": userMessageId,
+            "persona": personaContextDictionary(persona),
+            "history": history.map(historyEntry),
+            "memories": memories,
+        ]
+    }
+
+    /// Photo bubbles are stored locally with empty text — the bytes are the
+    /// content. When we replay history to the model we need to give it a
+    /// stand-in so the persona has memory of where she was in past photos
+    /// (otherwise: "I'm at a coffee shop" → user asks "where are you?" →
+    /// "I'm in my kitchen", because the photo's location was never in the
+    /// transcript). We collapse the image to a tag of the original
+    /// `[photo: ...]` scene the model emitted.
+    private func historyEntry(_ message: ChatMessage) -> [String: any Sendable] {
+        if message.role == .assistant, message.imageData != nil {
+            let scene = message.imageScene?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let placeholder = scene.isEmpty ?
+                "[I sent a photo]" :
+                "[I sent a photo: \(scene)]"
+            let combined = message.text.isEmpty ? placeholder : "\(message.text)\n\(placeholder)"
+            return ["role": message.role.rawValue, "text": combined]
+        }
+        return ["role": message.role.rawValue, "text": message.text]
+    }
+
+    private func personaContextDictionary(_ persona: Persona) -> [String: any Sendable] {
+        var dict: [String: any Sendable] = [
+            "displayName": persona.displayName,
+            "relationship": persona.relationship.rawValue,
+            "gender": persona.gender.rawValue,
+            "personalityTraits": persona.personalityTraits,
+            "interests": persona.interests,
+            "textingStyle": persona.textingStyle.rawValue,
+            "textingFrequency": persona.textingFrequency.rawValue,
+        ]
+        if let age = persona.age {
+            dict["age"] = age
+        }
+        if let backstory = persona.backstory {
+            dict["backstory"] = backstoryDictionary(backstory)
+        }
+        return dict
+    }
+
+    private func backstoryDictionary(_ b: PersonaBackstory) -> [String: any Sendable] {
+        [
+            "birthday": b.birthday,
+            "birthplace": b.birthplace,
+            "currentCity": b.currentCity,
+            "family": b.family,
+            "education": b.education,
+            "career": b.career,
+            "formativeMoments": b.formativeMoments,
+            "quirks": b.quirks,
+        ]
+    }
 }
 
 private enum ChatStreamerError: LocalizedError {
     case missingPersona
+    case invalidResponse
 
     var errorDescription: String? {
         switch self {
         case .missingPersona: "Persona isn't loaded yet — try again in a moment."
+        case .invalidResponse: "The server replied with an unexpected payload."
         }
     }
 }
 
 // MARK: - Wire DTOs
 
-nonisolated private struct ChatRequestDTO: Encodable, Sendable {
-    let userMessageId: String
-    let persona: PersonaContextDTO
-    let history: [ChatHistoryDTO]
-    /// Enabled long-term memory texts, importance-ordered. The server uses
-    /// these to flesh out the system prompt; they are not persisted server-
-    /// side. Privacy-first matches the chat history pattern: transmitted in
-    /// the function call, never written to Firestore.
-    let memories: [String]
+nonisolated private struct ChatResponseDTO: Decodable, Sendable {
+    let ok: Bool
+    let bubbles: [BubbleDTO]
+    let photoIntent: PhotoIntentDTO?
+    let memoryCandidates: [MemoryCandidateDTO]
+    let responseId: String
+    let errorCode: String?
+    let errorMessage: String?
 }
 
-nonisolated private struct ChatHistoryDTO: Encodable, Sendable {
-    let role: String
+nonisolated private struct BubbleDTO: Decodable, Sendable {
+    let id: String
     let text: String
-
-    init(_ message: ChatMessage) {
-        self.role = message.role.rawValue
-        self.text = message.text
-    }
 }
 
-// Flat DTO mirroring the server's discriminated union — a single struct with
-// optionals keeps the decoder trivial; `StreamEvent.init?(dto:)` does the
-// case-by-case validation.
-nonisolated private struct ChatChunkDTO: Decodable, Sendable {
-    let type: String
-    let value: String?
-    let id: String?
-    let text: String?
-    let importance: Double?
-    let responseId: String?
-    let code: String?
-    let message: String?
+nonisolated private struct PhotoIntentDTO: Decodable, Sendable {
+    let id: String
+    let scene: String
 }
 
-private extension StreamEvent {
-    init?(dto: ChatChunkDTO) {
-        switch dto.type {
-        case "status":
-            guard let raw = dto.value, let status = Status(rawValue: raw) else { return nil }
-            self = .status(status)
-        case "bubble":
-            guard let id = dto.id, let text = dto.text else { return nil }
-            self = .bubble(id: id, text: text)
-        case "memory_candidate":
-            guard let text = dto.text else { return nil }
-            self = .memoryCandidate(text: text, importance: dto.importance ?? 0.5)
-        case "done":
-            guard let rid = dto.responseId else { return nil }
-            self = .done(responseId: rid)
-        case "error":
-            self = .error(
-                code: dto.code ?? "unknown",
-                message: dto.message ?? "Unknown error"
-            )
-        default:
-            return nil
-        }
-    }
+nonisolated private struct MemoryCandidateDTO: Decodable, Sendable {
+    let text: String
+    let importance: Double
+}
+
+nonisolated private struct GenerateChatPhotoResponseDTO: Decodable, Sendable {
+    let ok: Bool
+    let base64Image: String?
+    let mimeType: String?
+    let errorCode: String?
 }

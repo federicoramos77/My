@@ -26,6 +26,18 @@ struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
     var clientCreatedAt: Date
     var status: Status
     var meta: Meta?
+    /// Persona-sent photo bytes. When non-nil, the bubble renders as an image
+    /// instead of text. Stored on-device only — never uploaded.
+    var imageData: Data?
+    var imageMimeType: String?
+    /// The scene description the persona "described" when sending this photo
+    /// (e.g. "at my kitchen counter, soft morning light, mirror selfie"). Used
+    /// to give the model memory of where the persona was in past photos so it
+    /// stays consistent across turns. Photo bubbles render text-free; this is
+    /// purely contextual data the next turn's history needs.
+    var imageScene: String?
+
+    var hasImage: Bool { imageData != nil }
 }
 
 extension ChatMessage {

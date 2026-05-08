@@ -78,19 +78,18 @@ final class ChatViewModel {
         streamingState = .init()
     }
 
-    /// Collect every bubble the server emits, then play them back locally
-    /// with a typing indicator + per-bubble delay so the chat feels human.
-    /// We deliberately don't render bubbles as they arrive — the server can
-    /// produce a 4-bubble reply in under a second, and a real person doesn't.
+    /// Stream-paced playback. Text bubbles arrive from the server back to back,
+    /// but we render them with a per-bubble typing delay so the chat feels
+    /// human. When the persona sends a photo, the server emits `photo_intent`
+    /// while Replicate is still generating; we flip to `.sendingPhoto` so the
+    /// user sees a "📷 sending…" indicator instead of dead air, then render
+    /// the image bubble once the bytes arrive.
     private func consumeAssistantStream(userMessageId: String) async {
         streamingState = .init()
+        streamingState.phase = .thinking
 
-        struct PendingBubble {
-            let id: String
-            let text: String
-        }
-        var pending: [PendingBubble] = []
         var savedMemoryTexts: [String] = []
+        var lastBubbleId: String?
         var responseId: String?
 
         let stream = chat.streamAssistantReply(
@@ -104,8 +103,58 @@ final class ChatViewModel {
                 switch event {
                 case .status(.thinking):
                     streamingState.phase = .thinking
+
                 case .bubble(let id, let text):
-                    pending.append(PendingBubble(id: id, text: text))
+                    let delay = typingDelay(forCharacters: text.count)
+                    try? await Task.sleep(for: .seconds(delay))
+                    if Task.isCancelled { return }
+                    chat.append(
+                        ChatMessage(
+                            id: id,
+                            role: .assistant,
+                            text: text,
+                            createdAt: Date(),
+                            clientCreatedAt: Date(),
+                            status: .sent,
+                            meta: nil
+                        )
+                    )
+                    lastBubbleId = id
+                    HapticFeedback.tap()
+
+                case .photoIntent:
+                    streamingState.phase = .sendingPhoto
+
+                case .photo(let id, let base64, let mimeType, let scene):
+                    guard let data = Data(base64Encoded: base64) else {
+                        streamingState.phase = .thinking
+                        break
+                    }
+                    // Tiny breath so the "sending photo" indicator registers
+                    // even when the image arrives quickly from cache.
+                    try? await Task.sleep(for: .seconds(0.6))
+                    if Task.isCancelled { return }
+                    chat.append(
+                        ChatMessage(
+                            id: id,
+                            role: .assistant,
+                            text: "",
+                            createdAt: Date(),
+                            clientCreatedAt: Date(),
+                            status: .sent,
+                            meta: nil,
+                            imageData: data,
+                            imageMimeType: mimeType,
+                            imageScene: scene
+                        )
+                    )
+                    lastBubbleId = id
+                    streamingState.phase = .thinking
+                    HapticFeedback.tap()
+
+                case .photoFailed:
+                    streamingState.phase = .thinking
+
                 case .memoryCandidate(let text, let importance):
                     let result = memories.addAutoCandidate(
                         text: text,
@@ -115,8 +164,10 @@ final class ChatViewModel {
                     if case .inserted(let memory) = result {
                         savedMemoryTexts.append(memory.text)
                     }
+
                 case .done(let rid):
                     responseId = rid
+
                 case .error(_, let message):
                     streamingState.phase = .error(message: message)
                     Log.chat.error("Stream error: \(message, privacy: .public)")
@@ -129,35 +180,7 @@ final class ChatViewModel {
             return
         }
 
-        guard !pending.isEmpty else {
-            streamingState = .init()
-            return
-        }
-
         streamingState.responseId = responseId
-        streamingState.phase = .thinking
-
-        var lastBubbleId: String?
-        for bubble in pending {
-            if Task.isCancelled { return }
-            let delay = typingDelay(forCharacters: bubble.text.count)
-            try? await Task.sleep(for: .seconds(delay))
-            if Task.isCancelled { return }
-
-            chat.append(
-                ChatMessage(
-                    id: bubble.id,
-                    role: .assistant,
-                    text: bubble.text,
-                    createdAt: Date(),
-                    clientCreatedAt: Date(),
-                    status: .sent,
-                    meta: responseId.map { ChatMessage.Meta(kind: nil, responseId: $0) }
-                )
-            )
-            lastBubbleId = bubble.id
-            HapticFeedback.tap()
-        }
 
         if !savedMemoryTexts.isEmpty, let id = lastBubbleId {
             lastTurnPills = TurnPills(messageId: id, texts: savedMemoryTexts)
@@ -171,10 +194,10 @@ final class ChatViewModel {
     /// time, with jitter so successive bubbles don't feel mechanical. Capped
     /// to keep long replies from feeling like the persona has stalled out.
     private func typingDelay(forCharacters count: Int) -> Double {
-        let base = 0.45
-        let perChar = 0.035
+        let base = 1.2
+        let perChar = 0.1
         let raw = base + Double(count) * perChar
         let jittered = raw * Double.random(in: 0.85...1.2)
-        return min(max(jittered, 0.6), 3.5)
+        return min(max(jittered, 1.5), 8.0)
     }
 }

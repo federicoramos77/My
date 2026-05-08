@@ -12,6 +12,7 @@ struct ChatStreamingState: Equatable, Sendable {
     enum Phase: Equatable, Sendable {
         case idle
         case thinking
+        case sendingPhoto
         case error(message: String)
     }
 
@@ -21,13 +22,13 @@ struct ChatStreamingState: Equatable, Sendable {
     var isActive: Bool {
         switch phase {
         case .idle: return false
-        case .thinking, .error: return true
+        case .thinking, .sendingPhoto, .error: return true
         }
     }
 
     var isStreamInFlight: Bool {
         switch phase {
-        case .thinking: return true
+        case .thinking, .sendingPhoto: return true
         case .idle, .error: return false
         }
     }
@@ -39,9 +40,9 @@ enum ChatReducer {
         switch event {
         case .status(.thinking):
             next.phase = .thinking
-        case .bubble:
-            // Bubbles are buffered by the view model and replayed locally —
-            // the reducer doesn't change phase on bubble arrival.
+        case .bubble, .photoIntent, .photo, .photoFailed:
+            // Bubble and photo phase transitions are paced by the view model
+            // around typing delays; the reducer stays out of it.
             break
         case .memoryCandidate:
             break

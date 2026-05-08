@@ -41,6 +41,13 @@ struct SettingsSheet: View {
                         }
                         .listRowBackground(Theme.Ink.card)
 
+                        NavigationLink {
+                            PersonaPhotosView()
+                        } label: {
+                            settingsRow(icon: "photo.on.rectangle", label: "Photos")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+
                         if let persona = personaRepo.persona, persona.backstory != nil {
                             NavigationLink {
                                 BackstoryView()

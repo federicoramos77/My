@@ -126,7 +126,7 @@ final class ChatRepository {
             let message = ChatMessage(
                 id: id,
                 role: .assistant,
-                text: bubble.text,
+                text: bubble.text.chatSafe,
                 createdAt: now,
                 clientCreatedAt: now,
                 status: .sent,

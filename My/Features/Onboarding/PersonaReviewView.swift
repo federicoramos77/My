@@ -13,6 +13,7 @@ struct PersonaReviewView: View {
             VStack(alignment: .leading, spacing: 16) {
                 summaryRow(label: "Name", value: displayName)
                 summaryRow(label: "Age", value: "\(vm.input.age)")
+                summaryRow(label: "Gender", value: vm.input.gender.label)
                 summaryRow(label: "Relationship", value: vm.input.relationship.label)
                 summaryRow(
                     label: "Personality",
