@@ -11,5 +11,6 @@ enum Log {
     nonisolated static let onboarding = os.Logger(subsystem: subsystem, category: "Onboarding")
     nonisolated static let persona = os.Logger(subsystem: subsystem, category: "Persona")
     nonisolated static let memory = os.Logger(subsystem: subsystem, category: "Memory")
+    nonisolated static let personaSelfFact = os.Logger(subsystem: subsystem, category: "PersonaSelfFact")
     nonisolated static let proactive = os.Logger(subsystem: subsystem, category: "Proactive")
 }

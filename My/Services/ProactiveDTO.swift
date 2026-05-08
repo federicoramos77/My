@@ -10,6 +10,10 @@ import Foundation
 nonisolated struct ProactiveContextBundle: Codable, Sendable {
     let history: [ChatHistoryItem]
     let memories: [String]
+    /// Persona's own invented self-facts (anecdotes, preferences, etc.).
+    /// Wire-only and never persisted server-side. Sent as an empty array
+    /// when there are none; server tolerates both `[]` and missing.
+    let personaSelfFacts: [String]
     let persona: PersonaContextDTO
     let localNow: LocalNow
 

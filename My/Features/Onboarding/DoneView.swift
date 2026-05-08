@@ -88,6 +88,7 @@ struct DoneView: View {
                     }
 
                     Button {
+                        HapticFeedback.tap()
                         Task {
                             await vm.regenerateImages(
                                 uid: auth.currentUid ?? "anonymous"

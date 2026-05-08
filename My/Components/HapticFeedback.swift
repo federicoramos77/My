@@ -28,4 +28,11 @@ enum HapticFeedback {
         generator.prepare()
         generator.notificationOccurred(.error)
     }
+
+    @MainActor
+    static func selection() {
+        let generator = UISelectionFeedbackGenerator()
+        generator.prepare()
+        generator.selectionChanged()
+    }
 }

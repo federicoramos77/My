@@ -1,22 +1,30 @@
 import Foundation
 
-/// Wire events for the streaming `chat` callable. Token-level streaming was
-/// dropped in favour of complete bubbles: the server collects the full reply,
-/// splits on blank lines, and emits one `.bubble` per message. The client
-/// paces them with a typing indicator + per-bubble delay to simulate a human.
+/// Wire events for the bubble-paced `chat` callable. Token-level streaming
+/// was dropped in favour of complete bubbles: the server collects the full
+/// reply, splits on blank lines, and emits one `.bubble` per message. The
+/// client paces them with a typing indicator + per-bubble delay to simulate
+/// a human.
 ///
-/// `.memoryCandidate` events are emitted after the bubbles when the server's
-/// extractor finds something worth remembering about the user. The client
-/// runs `MemoryRepository.addAutoCandidate` on each one (which applies dedup
-/// + cap-50 importance eviction) and shows a subtle pill below the last
-/// bubble for the ones that actually got persisted.
+/// `.userFactCandidate` events are emitted when the chat LLM identifies
+/// something worth remembering about the **user** (their dog's name, where
+/// they live). The client runs `MemoryRepository.addAutoCandidate` on each
+/// one (dedup + cap eviction) and shows a subtle pill below the last bubble
+/// for the ones that landed.
+///
+/// `.selfFactCandidate` events are emitted when the chat LLM commits to a
+/// fact about the **persona itself** that wasn't in its backstory — an
+/// invented anecdote, a stated preference, an in-progress life detail.
+/// The client persists these into `PersonaSelfFactRepository` so future
+/// chats stay consistent. There is **no pill** for these (hidden by design).
 enum StreamEvent: Sendable, Equatable {
     case status(Status)
     case bubble(id: String, text: String)
     case photoIntent(id: String)
     case photo(id: String, base64: String, mimeType: String, scene: String?)
     case photoFailed(id: String)
-    case memoryCandidate(text: String, importance: Double)
+    case userFactCandidate(text: String, importance: Double)
+    case selfFactCandidate(text: String, kind: SelfFactKind, importance: Double)
     case done(responseId: String)
     case error(code: String, message: String)
 
@@ -48,17 +56,18 @@ extension StreamEvent {
         case "photo_failed":
             guard let id = json["id"] as? String else { return nil }
             self = .photoFailed(id: id)
-        case "memory_candidate":
+        case "user_fact_candidate":
             guard let text = json["text"] as? String else { return nil }
-            let importance: Double
-            if let n = json["importance"] as? Double {
-                importance = n
-            } else if let n = json["importance"] as? Int {
-                importance = Double(n)
-            } else {
-                importance = 0.5
-            }
-            self = .memoryCandidate(text: text, importance: importance)
+            self = .userFactCandidate(text: text, importance: Self.coerceImportance(json["importance"]))
+        case "self_fact_candidate":
+            guard let text = json["text"] as? String,
+                  let kindRaw = json["kind"] as? String,
+                  let kind = SelfFactKind(rawValue: kindRaw) else { return nil }
+            self = .selfFactCandidate(
+                text: text,
+                kind: kind,
+                importance: Self.coerceImportance(json["importance"])
+            )
         case "done":
             guard let rid = json["responseId"] as? String else { return nil }
             self = .done(responseId: rid)
@@ -69,5 +78,11 @@ extension StreamEvent {
         default:
             return nil
         }
+    }
+
+    private static func coerceImportance(_ raw: Any?) -> Double {
+        if let n = raw as? Double { return n }
+        if let n = raw as? Int { return Double(n) }
+        return 0.5
     }
 }

@@ -67,6 +67,15 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
+        // The personaReady push exists to pull users back when they've left
+        // during generation. In foreground the await is already resolving
+        // and the UI is about to transition — a banner over DoneView would
+        // double-announce the same event.
+        let info = notification.request.content.userInfo
+        if let kind = info["kind"] as? String, kind == "personaReady" {
+            completionHandler([])
+            return
+        }
         completionHandler([.banner, .sound])
     }
 

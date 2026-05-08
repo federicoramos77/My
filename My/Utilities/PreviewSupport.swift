@@ -68,15 +68,28 @@ enum PreviewSupport {
     static func chatRepo(
         container: ModelContainer = makeContainer(),
         memories: MemoryRepository? = nil,
+        personaSelfFacts: PersonaSelfFactRepository? = nil,
         seed: [ChatMessage] = []
     ) -> ChatRepository {
         let memRepo = memories ?? memoryRepo(container: container)
+        let selfRepo = personaSelfFacts ?? personaSelfFactRepo(container: container)
         let chatStore = ChatStore(container: container)
         let repo = ChatRepository(
             store: chatStore,
             streamer: MockChatStreamer(),
-            memories: memRepo
+            memories: memRepo,
+            personaSelfFacts: selfRepo
         )
+        repo.setForPreview(seed)
+        return repo
+    }
+
+    static func personaSelfFactRepo(
+        container: ModelContainer = makeContainer(),
+        seed: [PersonaSelfFact] = []
+    ) -> PersonaSelfFactRepository {
+        let store = PersonaSelfFactStore(container: container)
+        let repo = PersonaSelfFactRepository(store: store)
         repo.setForPreview(seed)
         return repo
     }
@@ -150,6 +163,56 @@ extension Memory {
             )
         }
     }
+}
+
+extension PersonaSelfFact {
+    static let previewIdentity = PersonaSelfFact(
+        id: "self-1",
+        text: "My mom's name is Inês — she's a primary school teacher.",
+        importance: 0.95,
+        createdAt: Date().addingTimeInterval(-86_400 * 12),
+        updatedAt: Date().addingTimeInterval(-86_400 * 12),
+        kind: .identity,
+        personaId: Persona.defaultId,
+        firstMentionedInTurn: "abc123"
+    )
+
+    static let previewAnecdote = PersonaSelfFact(
+        id: "self-2",
+        text: "Got completely lost in Berlin once trying to find a bookshop and ended up at a jazz bar instead. Stayed till 2am.",
+        importance: 0.7,
+        createdAt: Date().addingTimeInterval(-86_400 * 5),
+        updatedAt: Date().addingTimeInterval(-86_400 * 5),
+        kind: .anecdote,
+        personaId: Persona.defaultId,
+        firstMentionedInTurn: "def456"
+    )
+
+    static let previewPreference = PersonaSelfFact(
+        id: "self-3",
+        text: "Can't stand cilantro — tastes like soap.",
+        importance: 0.55,
+        createdAt: Date().addingTimeInterval(-86_400 * 3),
+        updatedAt: Date().addingTimeInterval(-86_400 * 3),
+        kind: .preference,
+        personaId: Persona.defaultId,
+        firstMentionedInTurn: "ghi789"
+    )
+
+    static let previewOngoing = PersonaSelfFact(
+        id: "self-4",
+        text: "Trying to learn piano lately — slow going but enjoying it.",
+        importance: 0.5,
+        createdAt: Date().addingTimeInterval(-86_400),
+        updatedAt: Date().addingTimeInterval(-86_400),
+        kind: .ongoing,
+        personaId: Persona.defaultId,
+        firstMentionedInTurn: "jkl012"
+    )
+
+    static let previewSet: [PersonaSelfFact] = [
+        .previewIdentity, .previewAnecdote, .previewPreference, .previewOngoing,
+    ]
 }
 
 extension ChatMessage {

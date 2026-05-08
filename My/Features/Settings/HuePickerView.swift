@@ -74,7 +74,9 @@ struct HueGrid: View {
         LazyVGrid(columns: columns, spacing: 16) {
             ForEach(HueOption.all) { option in
                 HueSwatchButton(option: option, isSelected: palette.hue == option.value) {
-                    HapticFeedback.tap()
+                    if palette.hue != option.value {
+                        HapticFeedback.selection()
+                    }
                     withAnimation(.smooth(duration: 0.25)) {
                         palette.hue = option.value
                     }

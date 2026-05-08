@@ -17,17 +17,17 @@ struct ComposerView: View {
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 8) {
-            HStack(alignment: .bottom, spacing: 0) {
-                Button(action: onCameraTap) {
-                    Image(systemName: "camera.fill")
-                        .font(.system(size: 15, weight: .medium))
-                        .foregroundStyle(Theme.Ink.textSecondary)
-                        .frame(width: Theme.Composer.buttonSize, height: Theme.Composer.buttonSize)
-                }
-                .padding(.leading, 4)
-                .padding(.vertical, 4)
-                .disabled(isStreaming)
+            Button(action: onCameraTap) {
+                Image(systemName: "camera.fill")
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(Theme.Ink.textSecondary)
+                    .frame(width: Theme.Composer.buttonSize, height: Theme.Composer.buttonSize)
+            }
+            .padding(.leading, 4)
+            .padding(.vertical, 4)
+            .disabled(isStreaming)
 
+            HStack(alignment: .bottom, spacing: 0) {
                 TextField(
                     "",
                     text: $text,

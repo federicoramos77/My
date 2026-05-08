@@ -4,12 +4,19 @@ import OSLog
 /// Streams the assistant's reply for a given user message. The streamer does
 /// not persist anything — chat persistence is handled by `ChatStore`
 /// (SwiftData) on-device.
+///
+/// `personaSelfFacts` are the persona's *own* invented self-facts (anecdotes,
+/// stated preferences, in-progress life details). Twin of `memories` but
+/// inverted: `memories` is what the persona knows about the *user*,
+/// `personaSelfFacts` is what the persona has committed to about *itself*.
+/// Both ride on the call as wire-only payload — never persisted server-side.
 protocol ChatStreamer: Sendable {
     func streamAssistantReply(
         userMessageId: String,
         personaSnapshot: Persona?,
         history: [ChatMessage],
-        memories: [String]
+        memories: [String],
+        personaSelfFacts: [String]
     ) -> AsyncThrowingStream<StreamEvent, Error>
 }
 
@@ -22,11 +29,18 @@ final class ChatRepository {
     private let store: ChatStore
     private let streamer: ChatStreamer
     private let memories: MemoryRepository
+    private let personaSelfFacts: PersonaSelfFactRepository
 
-    init(store: ChatStore, streamer: ChatStreamer, memories: MemoryRepository) {
+    init(
+        store: ChatStore,
+        streamer: ChatStreamer,
+        memories: MemoryRepository,
+        personaSelfFacts: PersonaSelfFactRepository
+    ) {
         self.store = store
         self.streamer = streamer
         self.memories = memories
+        self.personaSelfFacts = personaSelfFacts
     }
 
     func bootstrap(uid: String) async {
@@ -86,11 +100,13 @@ final class ChatRepository {
     ) -> AsyncThrowingStream<StreamEvent, Error> {
         let personaId = persona?.id ?? "main"
         let enabled = memories.enabledTexts(for: personaId)
+        let selfFacts = personaSelfFacts.enabledTexts(for: personaId)
         return streamer.streamAssistantReply(
             userMessageId: userMessageId,
             personaSnapshot: persona,
             history: messages,
-            memories: enabled
+            memories: enabled,
+            personaSelfFacts: selfFacts
         )
     }
 

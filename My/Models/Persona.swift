@@ -45,9 +45,31 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
             birthday: "1996-04-15",
             birthplace: "Lisbon, Portugal",
             currentCity: "Lisbon, Portugal",
-            family: "Eldest of two; mom's a teacher, dad runs a small bookshop. Close to her younger brother Tomás (24).",
+            family: PersonaFamily(
+                mother: PersonaParent(
+                    name: "Inês",
+                    alive: true,
+                    occupation: "primary school teacher",
+                    relationship: "warm and a little overbearing"
+                ),
+                father: PersonaParent(
+                    name: "Rui",
+                    alive: true,
+                    occupation: "owns a small bookshop in Alfama",
+                    relationship: "quiet, the one she calls when she's stressed"
+                ),
+                siblings: [
+                    PersonaSibling(name: "Tomás", age: 24, relationship: "younger brother, very close")
+                ],
+                extended: "Maternal grandparents in Sintra; sees them most Sundays."
+            ),
             education: "Studied design at Lisbon University, graduated 2020.",
             career: "Junior product designer at a small startup. Loves the team, mixed feelings about the work.",
+            closeFriends: [
+                PersonaCloseFriend(name: "Sofia", howMet: "design school roommate"),
+                PersonaCloseFriend(name: "Diogo", howMet: "met at a Berlin hostel during her gap year")
+            ],
+            currentRelationshipStatus: "single, casually dating",
             formativeMoments: [
                 "Gap year in Berlin at 22 changed her",
                 "Lost her grandma at 16, still grieves quietly",

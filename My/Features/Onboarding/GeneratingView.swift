@@ -4,11 +4,12 @@ struct GeneratingView: View {
     @Environment(OnboardingViewModel.self) private var vm
     @Environment(AuthService.self) private var auth
     @Environment(Palette.self) private var palette
+    @Environment(PushService.self) private var push
     let onComplete: () -> Void
     let onRetry: () -> Void
 
-    @State private var pulseScale: CGFloat = 0.9
-    @State private var ringRotation: Double = 0
+    @State private var pulseScale: CGFloat = 0.95
+    @State private var ripple = false
 
     var body: some View {
         ZStack {
@@ -23,14 +24,19 @@ struct GeneratingView: View {
             VStack(spacing: 32) {
                 Spacer()
                 ZStack {
-                    Circle()
-                        .stroke(palette.accent.opacity(0.18), lineWidth: 3)
-                        .frame(width: 180, height: 180)
-                    Circle()
-                        .trim(from: 0, to: 0.3)
-                        .stroke(palette.accent, style: StrokeStyle(lineWidth: 3, lineCap: .round))
-                        .frame(width: 180, height: 180)
-                        .rotationEffect(.degrees(ringRotation))
+                    ForEach(0..<3, id: \.self) { index in
+                        Circle()
+                            .stroke(palette.accent, lineWidth: 2)
+                            .frame(width: 160, height: 160)
+                            .scaleEffect(ripple ? 1.4 : 0.85)
+                            .opacity(ripple ? 0 : 0.55)
+                            .animation(
+                                .easeOut(duration: 2.4)
+                                    .repeatForever(autoreverses: false)
+                                    .delay(Double(index) * 0.8),
+                                value: ripple
+                            )
+                    }
                     PersonaImage(
                         kind: .headshot,
                         displayName: vm.input.trimmedDisplayName,
@@ -39,10 +45,8 @@ struct GeneratingView: View {
                     .scaleEffect(pulseScale)
                 }
                 .onAppear {
-                    withAnimation(.linear(duration: 1.6).repeatForever(autoreverses: false)) {
-                        ringRotation = 360
-                    }
-                    withAnimation(.smooth(duration: 1.4).repeatForever(autoreverses: true)) {
+                    ripple = true
+                    withAnimation(.smooth(duration: 1.6).repeatForever(autoreverses: true)) {
                         pulseScale = 1.05
                     }
                 }
@@ -69,6 +73,7 @@ struct GeneratingView: View {
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
                         PrimaryButton(title: "Try again") {
+                            HapticFeedback.tap()
                             Task { await vm.retry(uid: auth.currentUid ?? "anonymous") }
                         }
                         .padding(.horizontal, 24)
@@ -81,13 +86,23 @@ struct GeneratingView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task {
+            // Request permission before kicking off generation so the FCM token
+            // is registered with the backend by the time `onboardCreatePersona`
+            // tries to send the personaReady push (cloud function takes minutes).
+            await push.requestAuthorizationIfNeeded()
             if vm.generationPhase == .idle {
                 await vm.generate(uid: auth.currentUid ?? "anonymous")
             }
         }
         .onChange(of: vm.generationPhase) { _, new in
-            if new == .complete {
+            switch new {
+            case .complete:
+                HapticFeedback.success()
                 onComplete()
+            case .failed:
+                HapticFeedback.error()
+            case .idle, .generating:
+                break
             }
         }
     }
@@ -102,7 +117,8 @@ struct GeneratingView: View {
 
     private var subhead: String {
         switch vm.generationPhase {
-        case .idle, .generating: return "Painting their portrait — this takes a moment."
+        case .idle, .generating:
+            return "This can take a few minutes — feel free to leave the app. We'll let you know when \(name) is ready."
         case .complete: return ""
         case .failed: return ""
         }
@@ -131,6 +147,7 @@ struct GeneratingView: View {
             .environment(AuthService.preview())
             .environment(repo)
             .environment(Palette())
+            .environment(PushService())
     }
     .preferredColorScheme(.dark)
 }

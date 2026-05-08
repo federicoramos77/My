@@ -32,6 +32,7 @@ struct BackstoryView: View {
             List {
                 placeSection(backstory)
                 familySection(backstory)
+                socialSection(backstory)
                 workSection(backstory)
                 momentsSection(backstory)
                 quirksSection(backstory)
@@ -58,7 +59,31 @@ struct BackstoryView: View {
 
     private func familySection(_ b: PersonaBackstory) -> some View {
         Section {
-            field(label: "Family", value: b.family)
+            field(label: "Mother", value: parentDisplay(b.family.mother))
+            field(label: "Father", value: parentDisplay(b.family.father))
+            if !b.family.siblings.isEmpty {
+                bulletField(
+                    label: "Siblings",
+                    values: b.family.siblings.map(siblingDisplay)
+                )
+            }
+            if !b.family.extended.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                field(label: "Extended", value: b.family.extended)
+            }
+        }
+    }
+
+    private func socialSection(_ b: PersonaBackstory) -> some View {
+        Section {
+            if !b.closeFriends.isEmpty {
+                bulletField(
+                    label: "Close friends",
+                    values: b.closeFriends.map(closeFriendDisplay)
+                )
+            }
+            if !b.currentRelationshipStatus.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                field(label: "Relationship", value: b.currentRelationshipStatus)
+            }
         }
     }
 
@@ -148,6 +173,34 @@ struct BackstoryView: View {
     private func formattedBirthday(_ iso: String) -> String {
         guard let date = Self.isoFormatter.date(from: iso) else { return iso }
         return Self.displayFormatter.string(from: date)
+    }
+
+    private func parentDisplay(_ p: PersonaParent) -> String {
+        var parts: [String] = []
+        let trimmedName = p.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        parts.append(trimmedName.isEmpty ? "—" : trimmedName)
+        let occupation = p.occupation.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !occupation.isEmpty { parts.append(occupation) }
+        let relationship = p.relationship.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !relationship.isEmpty { parts.append(relationship) }
+        let summary = parts.joined(separator: " · ")
+        return p.alive ? summary : "\(summary) (passed away)"
+    }
+
+    private func siblingDisplay(_ s: PersonaSibling) -> String {
+        let trimmedName = s.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = trimmedName.isEmpty ? "—" : trimmedName
+        var pieces: [String] = ["\(name) (\(s.age))"]
+        let relationship = s.relationship.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !relationship.isEmpty { pieces.append(relationship) }
+        return pieces.joined(separator: " · ")
+    }
+
+    private func closeFriendDisplay(_ f: PersonaCloseFriend) -> String {
+        let trimmedName = f.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = trimmedName.isEmpty ? "—" : trimmedName
+        let howMet = f.howMet.trimmingCharacters(in: .whitespacesAndNewlines)
+        return howMet.isEmpty ? name : "\(name) — \(howMet)"
     }
 }
 

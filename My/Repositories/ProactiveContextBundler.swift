@@ -23,6 +23,7 @@ nonisolated struct ProactiveContextBundler: Sendable {
         persona: Persona,
         history: [ChatMessage],
         memoryTexts: [String],
+        personaSelfFactTexts: [String],
         now: Date = .init(),
         timeZone: TimeZone = .current
     ) -> ProactiveContextBundle {
@@ -42,6 +43,7 @@ nonisolated struct ProactiveContextBundler: Sendable {
         return ProactiveContextBundle(
             history: trimmed,
             memories: memoryTexts,
+            personaSelfFacts: personaSelfFactTexts,
             persona: PersonaContextDTO(persona),
             localNow: .init(iso: Self.isoFormatter.string(from: now), hour: hour)
         )

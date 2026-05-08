@@ -16,6 +16,7 @@ struct MyApp: App {
     @State private var personaService = PersonaService(backend: FirebasePersonaBackend())
     @State private var chat: ChatRepository
     @State private var memories: MemoryRepository
+    @State private var personaSelfFacts: PersonaSelfFactRepository
     @State private var palette = Palette()
     @State private var push: PushService
     @State private var proactive: ProactiveOrchestrator
@@ -33,14 +34,18 @@ struct MyApp: App {
         let chatStore = ChatStore(container: container)
         let memoryStore = MemoryStore(container: container)
         let personaStore = PersonaStore(container: container)
+        let personaSelfFactStore = PersonaSelfFactStore(container: container)
         let personaRepo = PersonaRepository(store: personaStore)
         _persona = State(initialValue: personaRepo)
         let memoryRepo = MemoryRepository(store: memoryStore)
         _memories = State(initialValue: memoryRepo)
+        let selfFactRepo = PersonaSelfFactRepository(store: personaSelfFactStore)
+        _personaSelfFacts = State(initialValue: selfFactRepo)
         let repo = ChatRepository(
             store: chatStore,
             streamer: FirebaseChatStreamer(),
-            memories: memoryRepo
+            memories: memoryRepo,
+            personaSelfFacts: selfFactRepo
         )
         _chat = State(initialValue: repo)
 
@@ -55,6 +60,7 @@ struct MyApp: App {
         let orchestrator = ProactiveOrchestrator(
             chat: repo,
             memories: memoryRepo,
+            personaSelfFacts: selfFactRepo,
             personaSource: { personaRepo.persona }
         )
         _proactive = State(initialValue: orchestrator)
@@ -73,6 +79,7 @@ struct MyApp: App {
                 .environment(router)
                 .environment(chat)
                 .environment(memories)
+                .environment(personaSelfFacts)
                 .environment(palette)
                 .environment(push)
                 .environment(proactive)
@@ -87,7 +94,8 @@ struct MyApp: App {
                     async let p: () = persona.bootstrap(uid: uid)
                     async let c: () = chat.bootstrap(uid: uid)
                     async let m: () = memories.bootstrap()
-                    _ = await (p, c, m)
+                    async let s: () = personaSelfFacts.bootstrap()
+                    _ = await (p, c, m, s)
                 }
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     guard phase == .active else { return }

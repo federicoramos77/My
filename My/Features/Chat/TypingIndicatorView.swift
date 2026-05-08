@@ -29,9 +29,9 @@ struct TypingIndicatorView: View {
         Task { @MainActor in
             var i = 0
             while !Task.isCancelled {
-                try? await Task.sleep(for: .milliseconds(280))
+                try? await Task.sleep(for: .milliseconds(420))
                 i = (i + 1) % 3
-                withAnimation(.easeInOut(duration: 0.28)) {
+                withAnimation(.easeInOut(duration: 0.36)) {
                     phase = i
                 }
             }

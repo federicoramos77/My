@@ -28,17 +28,20 @@ final class ProactiveOrchestrator {
 
     private let chat: ChatRepository
     private let memories: MemoryRepository
+    private let personaSelfFacts: PersonaSelfFactRepository
     private let bundler: ProactiveContextBundler
     private let personaSource: () -> Persona?
 
     init(
         chat: ChatRepository,
         memories: MemoryRepository,
+        personaSelfFacts: PersonaSelfFactRepository,
         bundler: ProactiveContextBundler = .init(),
         personaSource: @escaping () -> Persona?
     ) {
         self.chat = chat
         self.memories = memories
+        self.personaSelfFacts = personaSelfFacts
         self.bundler = bundler
         self.personaSource = personaSource
     }
@@ -56,7 +59,8 @@ final class ProactiveOrchestrator {
         let bundle = bundler.buildBundle(
             persona: persona,
             history: chat.messages,
-            memoryTexts: memories.enabledTexts(for: persona.id)
+            memoryTexts: memories.enabledTexts(for: persona.id),
+            personaSelfFactTexts: personaSelfFacts.enabledTexts(for: persona.id)
         )
 
         var callable: Callable<ProactiveMessageRequest, ProactiveMessageResponse> =

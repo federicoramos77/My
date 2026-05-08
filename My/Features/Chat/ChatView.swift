@@ -11,9 +11,27 @@ struct ChatView: View {
     @Environment(Palette.self) private var palette
     @Environment(PushService.self) private var push
 
-    init(chat: ChatRepository, persona: PersonaRepository, auth: AuthService, memories: MemoryRepository) {
-        _vm = State(initialValue: ChatViewModel(chat: chat, persona: persona, auth: auth, memories: memories))
+    init(
+        chat: ChatRepository,
+        persona: PersonaRepository,
+        auth: AuthService,
+        memories: MemoryRepository,
+        personaSelfFacts: PersonaSelfFactRepository
+    ) {
+        _vm = State(initialValue: ChatViewModel(
+            chat: chat,
+            persona: persona,
+            auth: auth,
+            memories: memories,
+            personaSelfFacts: personaSelfFacts
+        ))
     }
+
+    #if DEBUG
+    init(previewViewModel: ChatViewModel) {
+        _vm = State(initialValue: previewViewModel)
+    }
+    #endif
 
     var body: some View {
         NavigationStack {
@@ -64,7 +82,10 @@ struct ChatView: View {
                 ),
                 isStreaming: vm.streamingState.isStreamInFlight,
                 onSend: vm.send,
-                onCameraTap: { presentingCamera = true }
+                onCameraTap: {
+                    HapticFeedback.tap(.medium)
+                    presentingCamera = true
+                }
             )
         }
         .background(Theme.Ink.surface)
@@ -278,6 +299,7 @@ private struct ChatPreviewHost: View {
     let messages: [ChatMessage]
     let persona: Persona?
     let memories: [Memory]
+    var streamingPhase: ChatStreamingState.Phase = .idle
 
     private let container = PreviewSupport.makeContainer()
     private let auth = AuthService.preview()
@@ -286,16 +308,27 @@ private struct ChatPreviewHost: View {
 
     var body: some View {
         let memoryRepo = PreviewSupport.memoryRepo(container: container, seed: memories)
+        let selfFactRepo = PreviewSupport.personaSelfFactRepo(container: container)
         let personaRepo = PreviewSupport.personaRepo(container: container, persona: persona)
         let chatRepo = PreviewSupport.chatRepo(
             container: container,
             memories: memoryRepo,
+            personaSelfFacts: selfFactRepo,
             seed: messages
         )
-        ChatView(chat: chatRepo, persona: personaRepo, auth: auth, memories: memoryRepo)
+        let vm = ChatViewModel(
+            chat: chatRepo,
+            persona: personaRepo,
+            auth: auth,
+            memories: memoryRepo,
+            personaSelfFacts: selfFactRepo
+        )
+        vm.setForPreview(streamingPhase: streamingPhase)
+        return ChatView(previewViewModel: vm)
             .environment(personaRepo)
             .environment(chatRepo)
             .environment(memoryRepo)
+            .environment(selfFactRepo)
             .environment(auth)
             .environment(push)
             .environment(palette)
@@ -362,6 +395,15 @@ private struct ChatPreviewHost: View {
         messages: ChatMessage.previewConversation + ChatMessage.previewSendingFailedPair,
         persona: .preview,
         memories: []
+    )
+}
+
+#Preview("Persona is writing") {
+    ChatPreviewHost(
+        messages: ChatMessage.previewConversation,
+        persona: .preview,
+        memories: [],
+        streamingPhase: .thinking
     )
 }
 #endif

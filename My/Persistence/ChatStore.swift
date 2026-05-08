@@ -20,6 +20,7 @@ final class ChatStore {
             MemoryEntity.self,
             PersonaEntity.self,
             PersonaImageEntity.self,
+            PersonaSelfFactEntity.self,
         ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         do {
@@ -35,6 +36,7 @@ final class ChatStore {
             MemoryEntity.self,
             PersonaEntity.self,
             PersonaImageEntity.self,
+            PersonaSelfFactEntity.self,
         ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         do {

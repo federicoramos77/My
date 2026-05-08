@@ -44,7 +44,9 @@ enum ChatReducer {
             // Bubble and photo phase transitions are paced by the view model
             // around typing delays; the reducer stays out of it.
             break
-        case .memoryCandidate:
+        case .userFactCandidate, .selfFactCandidate:
+            // Fact persistence happens in the view model so the reducer can
+            // stay a pure value transform with no repository handles.
             break
         case .done(let responseId):
             next.responseId = responseId

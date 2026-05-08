@@ -7,13 +7,21 @@ enum ChatPlayback {
     /// During this pause, `streamingState` stays idle so a follow-up send can
     /// cancel the pending reply and restart the timer — the user can chain
     /// messages without the persona jumping in mid-thought.
-    static let preReplyDelay: ClosedRange<Double> = 1.6...2.6
+    static let preReplyDelay: ClosedRange<Double> = 3.5...5.0
 
-    static let typingBaseSeconds: Double = 1.6
-    static let typingPerCharacterSeconds: Double = 0.13
+    /// After the base pre-reply delay, if the composer still has unsent text
+    /// the user is mid-thought — poll every `composerIdleDelay` seconds and
+    /// hold the chat call until the composer is empty (i.e. the follow-up
+    /// got sent or abandoned). Caps at `maxComposerWait` so the persona
+    /// can't be blocked forever by someone leaving text in the box.
+    static let composerIdleDelay: Double = 1.0
+    static let maxComposerWait: Double = 12.0
+
+    static let typingBaseSeconds: Double = 1.2
+    static let typingPerCharacterSeconds: Double = 0.10
     static let typingJitterRange: ClosedRange<Double> = 0.9...1.25
-    static let typingMinSeconds: Double = 2.0
-    static let typingMaxSeconds: Double = 9.0
+    static let typingMinSeconds: Double = 1.6
+    static let typingMaxSeconds: Double = 8.0
 
     /// Lets the "sending photo" indicator register even when the image
     /// returns instantly from cache.
@@ -41,14 +49,22 @@ final class ChatViewModel {
     private let persona: PersonaRepository
     private let auth: AuthService
     private let memories: MemoryRepository
+    private let personaSelfFacts: PersonaSelfFactRepository
 
     private var currentTask: Task<Void, Never>?
 
-    init(chat: ChatRepository, persona: PersonaRepository, auth: AuthService, memories: MemoryRepository) {
+    init(
+        chat: ChatRepository,
+        persona: PersonaRepository,
+        auth: AuthService,
+        memories: MemoryRepository,
+        personaSelfFacts: PersonaSelfFactRepository
+    ) {
         self.chat = chat
         self.persona = persona
         self.auth = auth
         self.memories = memories
+        self.personaSelfFacts = personaSelfFacts
     }
 
     var messages: [ChatMessage] { chat.messages }
@@ -57,6 +73,10 @@ final class ChatViewModel {
     var canSend: Bool {
         !composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             && !streamingState.isStreamInFlight
+    }
+
+    private var hasPendingComposerDraft: Bool {
+        !composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     func bootstrap() async {
@@ -98,8 +118,18 @@ final class ChatViewModel {
                 try? await Task.sleep(for: .seconds(pause))
                 if Task.isCancelled { return }
 
+                // Hold the reply while the user is mid-thought — keeps the
+                // persona from cutting in if they're still typing a follow-up.
+                var extraWait: Double = 0
+                while self.hasPendingComposerDraft, extraWait < ChatPlayback.maxComposerWait {
+                    try? await Task.sleep(for: .seconds(ChatPlayback.composerIdleDelay))
+                    if Task.isCancelled { return }
+                    extraWait += ChatPlayback.composerIdleDelay
+                }
+
                 await self.consumeAssistantStream(userMessageId: userMessage.id)
             } catch {
+                HapticFeedback.error()
                 self.chat.updateStatus(id: userMessage.id, status: .failed)
                 self.streamingState.phase = .error(message: error.localizedDescription)
                 Log.chat.error("\(errorLabel, privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
@@ -183,9 +213,10 @@ final class ChatViewModel {
                     HapticFeedback.tap()
 
                 case .photoFailed:
+                    HapticFeedback.warning()
                     streamingState.phase = .thinking
 
-                case .memoryCandidate(let text, let importance):
+                case .userFactCandidate(let text, let importance):
                     let result = memories.addAutoCandidate(
                         text: text,
                         importance: importance,
@@ -195,16 +226,28 @@ final class ChatViewModel {
                         savedMemoryTexts.append(memory.text)
                     }
 
+                case .selfFactCandidate(let text, let kind, let importance):
+                    // Deliberately silent — see PersonaSelfFactRepository docs.
+                    personaSelfFacts.add(
+                        text: text,
+                        kind: kind,
+                        importance: importance,
+                        personaId: persona.persona?.id ?? Persona.defaultId,
+                        turnId: userMessageId
+                    )
+
                 case .done(let rid):
                     responseId = rid
 
                 case .error(_, let message):
+                    HapticFeedback.error()
                     streamingState.phase = .error(message: message)
                     Log.chat.error("Stream error: \(message, privacy: .public)")
                     return
                 }
             }
         } catch {
+            HapticFeedback.error()
             streamingState.phase = .error(message: error.localizedDescription)
             Log.chat.error("Stream threw: \(error.localizedDescription, privacy: .public)")
             return
@@ -225,4 +268,13 @@ final class ChatViewModel {
         let jittered = raw * Double.random(in: ChatPlayback.typingJitterRange)
         return min(max(jittered, ChatPlayback.typingMinSeconds), ChatPlayback.typingMaxSeconds)
     }
+
+    #if DEBUG
+    /// Preview hook — seeds the otherwise `private(set)` streaming state so
+    /// previews can render the typing indicator / sending-photo / error rows
+    /// without going through `dispatch(...)` and a real backend.
+    func setForPreview(streamingPhase: ChatStreamingState.Phase) {
+        streamingState = ChatStreamingState(phase: streamingPhase)
+    }
+    #endif
 }

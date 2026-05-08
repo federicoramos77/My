@@ -13,12 +13,12 @@ import PersonalFirebase
 /// 1. Yield `.status(.thinking)` immediately (consumer flips on the
 ///    typing indicator while the round trip is in flight).
 /// 2. Call `chat` → returns bubbles, optional photo intent + scene,
-///    memory candidates, and a responseId.
+///    user-fact + persona self-fact candidates, and a responseId.
 /// 3. Yield each bubble back-to-back (consumer paces them locally).
 /// 4. If a photo is wanted, yield `.photoIntent` (consumer flips to
 ///    "sending photo…"), then call `generateChatPhoto` and yield the
 ///    bytes — or `.photoFailed` if it errored.
-/// 5. Yield memory candidates and `.done`.
+/// 5. Yield user-fact and self-fact candidates then `.done`.
 struct FirebaseChatStreamer: ChatStreamer {
     private static let maxHistory = 40
     /// Matches the chat function's server-side `timeoutSeconds: 120`.
@@ -32,7 +32,8 @@ struct FirebaseChatStreamer: ChatStreamer {
         userMessageId: String,
         personaSnapshot: Persona?,
         history: [ChatMessage],
-        memories: [String]
+        memories: [String],
+        personaSelfFacts: [String]
     ) -> AsyncThrowingStream<StreamEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
@@ -47,7 +48,8 @@ struct FirebaseChatStreamer: ChatStreamer {
                         userMessageId: userMessageId,
                         persona: persona,
                         history: history.suffix(Self.maxHistory),
-                        memories: memories
+                        memories: memories,
+                        personaSelfFacts: personaSelfFacts
                     )
                     let chatResponse = try await callChat(request: request)
                     if !chatResponse.ok {
@@ -86,9 +88,21 @@ struct FirebaseChatStreamer: ChatStreamer {
                         }
                     }
 
-                    for candidate in chatResponse.memoryCandidates {
-                        continuation.yield(.memoryCandidate(
+                    for candidate in chatResponse.userFactCandidates {
+                        continuation.yield(.userFactCandidate(
                             text: candidate.text,
+                            importance: candidate.importance
+                        ))
+                    }
+
+                    for candidate in chatResponse.selfFactCandidates {
+                        guard let kind = SelfFactKind(rawValue: candidate.kind) else {
+                            Log.chat.warning("Skipping self-fact with unknown kind=\(candidate.kind, privacy: .public).")
+                            continue
+                        }
+                        continuation.yield(.selfFactCandidate(
+                            text: candidate.text,
+                            kind: kind,
                             importance: candidate.importance
                         ))
                     }
@@ -153,7 +167,8 @@ struct FirebaseChatStreamer: ChatStreamer {
         userMessageId: String,
         persona: Persona,
         history: ArraySlice<ChatMessage>,
-        memories: [String]
+        memories: [String],
+        personaSelfFacts: [String]
     ) -> [String: any Sendable] {
         let entries = Array(history)
         let lastIndex = entries.indices.last
@@ -165,6 +180,7 @@ struct FirebaseChatStreamer: ChatStreamer {
             "persona": personaContextDictionary(persona),
             "history": mapped,
             "memories": memories,
+            "personaSelfFacts": personaSelfFacts,
         ]
     }
 
@@ -229,11 +245,46 @@ struct FirebaseChatStreamer: ChatStreamer {
             "birthday": b.birthday,
             "birthplace": b.birthplace,
             "currentCity": b.currentCity,
-            "family": b.family,
+            "family": familyDictionary(b.family),
             "education": b.education,
             "career": b.career,
+            "closeFriends": b.closeFriends.map(closeFriendDictionary),
+            "currentRelationshipStatus": b.currentRelationshipStatus,
             "formativeMoments": b.formativeMoments,
             "quirks": b.quirks,
+        ]
+    }
+
+    private func familyDictionary(_ f: PersonaFamily) -> [String: any Sendable] {
+        [
+            "mother": parentDictionary(f.mother),
+            "father": parentDictionary(f.father),
+            "siblings": f.siblings.map(siblingDictionary),
+            "extended": f.extended,
+        ]
+    }
+
+    private func parentDictionary(_ p: PersonaParent) -> [String: any Sendable] {
+        [
+            "name": p.name,
+            "alive": p.alive,
+            "occupation": p.occupation,
+            "relationship": p.relationship,
+        ]
+    }
+
+    private func siblingDictionary(_ s: PersonaSibling) -> [String: any Sendable] {
+        [
+            "name": s.name,
+            "age": s.age,
+            "relationship": s.relationship,
+        ]
+    }
+
+    private func closeFriendDictionary(_ f: PersonaCloseFriend) -> [String: any Sendable] {
+        [
+            "name": f.name,
+            "howMet": f.howMet,
         ]
     }
 }
@@ -256,7 +307,8 @@ nonisolated private struct ChatResponseDTO: Decodable, Sendable {
     let ok: Bool
     let bubbles: [BubbleDTO]
     let photoIntent: PhotoIntentDTO?
-    let memoryCandidates: [MemoryCandidateDTO]
+    let userFactCandidates: [UserFactCandidateDTO]
+    let selfFactCandidates: [SelfFactCandidateDTO]
     let responseId: String
     let errorCode: String?
     let errorMessage: String?
@@ -272,8 +324,16 @@ nonisolated private struct PhotoIntentDTO: Decodable, Sendable {
     let scene: String
 }
 
-nonisolated private struct MemoryCandidateDTO: Decodable, Sendable {
+nonisolated private struct UserFactCandidateDTO: Decodable, Sendable {
     let text: String
+    let importance: Double
+}
+
+nonisolated private struct SelfFactCandidateDTO: Decodable, Sendable {
+    let text: String
+    /// Raw `SelfFactKind`; decoded into the typed enum at yield time so a
+    /// future server-side kind doesn't crash the client.
+    let kind: String
     let importance: Double
 }
 
