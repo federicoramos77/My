@@ -41,6 +41,9 @@ final class PersonaEntity {
     var fullBodyURL: URL?
     var createdAt: Date
     var updatedAt: Date
+    /// Mirrored from the Firestore persona doc; default `0` covers existing
+    /// SwiftData rows written before this field was introduced.
+    var regenerateCount: Int = 0
 
     @Relationship(deleteRule: .cascade, inverse: \PersonaImageEntity.persona)
     var images: [PersonaImageEntity] = []
@@ -63,7 +66,8 @@ final class PersonaEntity {
         fullBodyStoragePath: String?,
         fullBodyURL: URL?,
         createdAt: Date,
-        updatedAt: Date
+        updatedAt: Date,
+        regenerateCount: Int
     ) {
         self.id = id
         self.displayName = displayName
@@ -83,6 +87,7 @@ final class PersonaEntity {
         self.fullBodyURL = fullBodyURL
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.regenerateCount = regenerateCount
     }
 }
 
@@ -106,7 +111,8 @@ extension PersonaEntity {
             fullBodyStoragePath: nil,
             fullBodyURL: nil,
             createdAt: persona.createdAt,
-            updatedAt: persona.updatedAt
+            updatedAt: persona.updatedAt,
+            regenerateCount: 0
         )
         update(from: persona)
     }
@@ -129,6 +135,7 @@ extension PersonaEntity {
         fullBodyStoragePath = persona.fullBodyStoragePath
         fullBodyURL = persona.fullBodyURL
         updatedAt = persona.updatedAt
+        regenerateCount = persona.regenerateCount
     }
 
     func toPersona() -> Persona? {
@@ -160,7 +167,8 @@ extension PersonaEntity {
             fullBodyStoragePath: fullBodyStoragePath,
             fullBodyURL: fullBodyURL,
             createdAt: createdAt,
-            updatedAt: updatedAt
+            updatedAt: updatedAt,
+            regenerateCount: regenerateCount
         )
     }
 

@@ -50,7 +50,8 @@ struct FirebasePersonaBackend: PersonaBackend {
             fullBodyStoragePath: response.fullBodyStoragePath,
             fullBodyURL: URL(string: response.fullBodyURL),
             createdAt: now,
-            updatedAt: now
+            updatedAt: now,
+            regenerateCount: response.regenerateCount
         )
     }
 
@@ -77,7 +78,8 @@ struct FirebasePersonaBackend: PersonaBackend {
             fullBodyStoragePath: response.fullBodyStoragePath,
             fullBodyURL: URL(string: response.fullBodyURL),
             createdAt: now,
-            updatedAt: now
+            updatedAt: now,
+            regenerateCount: response.regenerateCount
         )
     }
 
@@ -147,6 +149,7 @@ struct OnboardCreatePersonaResponse: DecodableResponse {
     let headshotStoragePath: String
     let fullBodyURL: String
     let fullBodyStoragePath: String
+    let regenerateCount: Int
 }
 
 struct RegeneratePersonaImagesResponse: DecodableResponse {
@@ -155,4 +158,5 @@ struct RegeneratePersonaImagesResponse: DecodableResponse {
     let headshotStoragePath: String
     let fullBodyURL: String
     let fullBodyStoragePath: String
+    let regenerateCount: Int
 }

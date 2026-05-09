@@ -30,6 +30,11 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
     var createdAt: Date
     var updatedAt: Date
 
+    /// Number of regenerate attempts the user has consumed for this persona
+    /// (0..3). Mirrored from the server-authoritative count on the Firestore
+    /// persona doc; UI uses it for the "last regenerate" confirmation only.
+    var regenerateCount: Int = 0
+
     /// Two-line flavor blurb for the "ready to chat" reveal. Synthesized on
     /// device from the backstory's career sentence and first quirk so it reads
     /// like a self-introduction instead of a settings row. Returns `nil` if
@@ -113,6 +118,7 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
         fullBodyStoragePath: nil,
         fullBodyURL: nil,
         createdAt: .now,
-        updatedAt: .now
+        updatedAt: .now,
+        regenerateCount: 0
     )
 }
