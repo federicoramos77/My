@@ -33,7 +33,8 @@ struct FirebaseChatStreamer: ChatStreamer {
         personaSnapshot: Persona?,
         history: [ChatMessage],
         memories: [String],
-        personaSelfFacts: [String]
+        personaSelfFacts: [String],
+        lastMessageISO: String?
     ) -> AsyncThrowingStream<StreamEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
@@ -49,7 +50,8 @@ struct FirebaseChatStreamer: ChatStreamer {
                         persona: persona,
                         history: history.suffix(Self.maxHistory),
                         memories: memories,
-                        personaSelfFacts: personaSelfFacts
+                        personaSelfFacts: personaSelfFacts,
+                        lastMessageISO: lastMessageISO
                     )
                     let chatResponse = try await callChat(request: request)
                     if !chatResponse.ok {
@@ -171,20 +173,27 @@ struct FirebaseChatStreamer: ChatStreamer {
         persona: Persona,
         history: ArraySlice<ChatMessage>,
         memories: [String],
-        personaSelfFacts: [String]
+        personaSelfFacts: [String],
+        lastMessageISO: String?
     ) -> [String: any Sendable] {
         let entries = Array(history)
         let lastIndex = entries.indices.last
         let mapped: [[String: any Sendable]] = entries.enumerated().map { idx, msg in
             historyEntry(msg, isLast: idx == lastIndex)
         }
-        return [
+        var dict: [String: any Sendable] = [
             "userMessageId": userMessageId,
             "persona": personaContextDictionary(persona),
             "history": mapped,
             "memories": memories,
             "personaSelfFacts": personaSelfFacts,
+            "userTimezone": TimeZone.current.identifier,
+            "userNowISO": ISO8601DateFormatter.chatRequestFormatter.string(from: Date()),
         ]
+        if let last = lastMessageISO {
+            dict["lastMessageISO"] = last
+        }
+        return dict
     }
 
     /// Past photos collapse to a text tag so the persona retains memory of
@@ -290,6 +299,17 @@ struct FirebaseChatStreamer: ChatStreamer {
             "howMet": f.howMet,
         ]
     }
+}
+
+extension ISO8601DateFormatter {
+    /// Formatter shared by chat request payloads. Includes seconds and the
+    /// device's UTC offset (e.g. "2026-05-09T23:14:00-03:00") so the server
+    /// can compute time-since-last-message exactly.
+    static let chatRequestFormatter: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime]
+        return f
+    }()
 }
 
 private enum ChatStreamerError: LocalizedError {

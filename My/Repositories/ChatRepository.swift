@@ -16,7 +16,8 @@ protocol ChatStreamer: Sendable {
         personaSnapshot: Persona?,
         history: [ChatMessage],
         memories: [String],
-        personaSelfFacts: [String]
+        personaSelfFacts: [String],
+        lastMessageISO: String?
     ) -> AsyncThrowingStream<StreamEvent, Error>
 }
 
@@ -101,12 +102,19 @@ final class ChatRepository {
         let personaId = persona?.id ?? "main"
         let enabled = memories.enabledTexts(for: personaId)
         let selfFacts = personaSelfFacts.enabledTexts(for: personaId)
+        let lastMessageISO: String? = messages
+            .lazy
+            .filter { $0.id != userMessageId }
+            .map(\.createdAt)
+            .max()
+            .map { ISO8601DateFormatter.chatRequestFormatter.string(from: $0) }
         return streamer.streamAssistantReply(
             userMessageId: userMessageId,
             personaSnapshot: persona,
             history: messages,
             memories: enabled,
-            personaSelfFacts: selfFacts
+            personaSelfFacts: selfFacts,
+            lastMessageISO: lastMessageISO
         )
     }
 
@@ -118,6 +126,15 @@ final class ChatRepository {
         hasLoaded = true
     }
     #endif
+
+    func delete(id: String) {
+        messages.removeAll { $0.id == id }
+        do {
+            try store.delete(id: id)
+        } catch {
+            Log.chat.error("delete failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
 
     /// Wipes local chat history. Called by Settings → Delete data.
     func deleteAllLocalMessages() {

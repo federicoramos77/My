@@ -17,6 +17,7 @@ private struct ScriptedChatStreamer: ChatStreamer {
         var memories: [String] = []
         var personaSelfFacts: [String] = []
         var historyCount: Int = 0
+        var lastMessageISO: String?
     }
 
     init(events: [StreamEvent]) {
@@ -29,11 +30,13 @@ private struct ScriptedChatStreamer: ChatStreamer {
         personaSnapshot: Persona?,
         history: [ChatMessage],
         memories: [String],
-        personaSelfFacts: [String]
+        personaSelfFacts: [String],
+        lastMessageISO: String?
     ) -> AsyncThrowingStream<StreamEvent, Error> {
         observed.memories = memories
         observed.personaSelfFacts = personaSelfFacts
         observed.historyCount = history.count
+        observed.lastMessageISO = lastMessageISO
         let captured = events
         return AsyncThrowingStream { continuation in
             for event in captured {
