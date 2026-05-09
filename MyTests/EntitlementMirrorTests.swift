@@ -39,6 +39,16 @@ struct EntitlementMirrorTests {
         #expect(recorder.calls.count == 2)
         #expect(recorder.calls[1].productId == "premium.yearly")
     }
+
+    @Test func retriesAfterFailure() async {
+        let recorder = StubRecorder()
+        recorder.shouldThrow = true
+        let mirror = EntitlementMirror(recorder: recorder)
+        await mirror.handleChange(active: true, productId: "premium.weekly", expiresAt: nil)
+        recorder.shouldThrow = false
+        await mirror.handleChange(active: true, productId: "premium.weekly", expiresAt: nil)
+        #expect(recorder.calls.count == 2)
+    }
 }
 
 @MainActor
@@ -48,8 +58,13 @@ private final class StubRecorder: EntitlementRecording {
         let productId: String?
         let expiresAt: Date?
     }
+    enum StubError: Error { case forced }
+
     var calls: [Call] = []
+    var shouldThrow = false
+
     func record(active: Bool, productId: String?, expiresAt: Date?) async throws {
         calls.append(.init(active: active, productId: productId, expiresAt: expiresAt))
+        if shouldThrow { throw StubError.forced }
     }
 }
