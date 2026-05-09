@@ -20,6 +20,7 @@ struct MyApp: App {
     @State private var palette = Palette()
     @State private var push: PushService
     @State private var proactive: ProactiveOrchestrator
+    @State private var pendingJobStore: PendingPersonaJobStore
 
     init() {
         // Firebase MUST be configured before AnonymousAuthManager is created —
@@ -34,6 +35,8 @@ struct MyApp: App {
         let chatStore = ChatStore(container: container)
         let memoryStore = MemoryStore(container: container)
         let personaStore = PersonaStore(container: container)
+        let pendingStore = PendingPersonaJobStore(container: container)
+        _pendingJobStore = State(initialValue: pendingStore)
         let personaSelfFactStore = PersonaSelfFactStore(container: container)
         let personaRepo = PersonaRepository(store: personaStore)
         _persona = State(initialValue: personaRepo)
@@ -72,7 +75,10 @@ struct MyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootHost(personaService: personaService)
+            RootHost(
+                personaService: personaService,
+                pendingJobStore: pendingJobStore
+            )
                 .environment(auth)
                 .environment(authManager)
                 .environment(persona)
@@ -96,11 +102,48 @@ struct MyApp: App {
                     async let m: () = memories.bootstrap()
                     async let s: () = personaSelfFacts.bootstrap()
                     _ = await (p, c, m, s)
+                    await self.runBackgroundRegenerateRecoveryIfNeeded(uid: uid)
                 }
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     guard phase == .active else { return }
                     Task { await proactive.syncTimeZoneIfNeeded() }
                 }
+        }
+    }
+
+    @MainActor
+    private func runBackgroundRegenerateRecoveryIfNeeded(uid: String) async {
+        guard
+            let pending = try? pendingJobStore.current(),
+            pending.kind == .regenerateImages
+        else { return }
+        let observer = PersonaJobObserver()
+        let stream = observer.observe(uid: uid, expectedKind: .regenerateImages)
+        for await outcome in stream {
+            switch outcome {
+            case .running:
+                continue
+            case .readyAfterRegenerate(let payload):
+                guard var current = persona.persona else {
+                    try? pendingJobStore.clear()
+                    return
+                }
+                current.headshotURL = payload.headshotURL
+                current.headshotStoragePath = payload.headshotStoragePath
+                current.fullBodyURL = payload.fullBodyURL
+                current.fullBodyStoragePath = payload.fullBodyStoragePath
+                current.regenerateCount = payload.regenerateCount
+                current.updatedAt = .now
+                persona.save(current)
+                await PersonaImageHydrator(repository: persona).hydrate(persona: current, force: true)
+                try? pendingJobStore.clear()
+                return
+            case .failed:
+                try? pendingJobStore.clear()
+                return
+            case .readyAfterCreate:
+                continue
+            }
         }
     }
 }
