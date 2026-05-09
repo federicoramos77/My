@@ -9,6 +9,7 @@ struct DoneView: View {
     @State private var cardAppeared = false
     @State private var headshotAppeared = false
     @State private var textAppeared = false
+    @State private var showLastRegenerateConfirm = false
 
     private var isRegenerating: Bool {
         vm.regenerationPhase == .regenerating
@@ -67,6 +68,19 @@ struct DoneView: View {
             }
             withAnimation(.smooth(duration: 0.45).delay(0.4)) { textAppeared = true }
         }
+        .confirmationDialog(
+            "This is your last regenerate",
+            isPresented: $showLastRegenerateConfirm,
+            titleVisibility: .visible
+        ) {
+            Button("Continue") {
+                HapticFeedback.tap()
+                Task { await vm.regenerateImages(uid: auth.currentUid ?? "anonymous") }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("After this, the photos are locked.")
+        }
     }
 
     private var heroComposition: some View {
@@ -124,12 +138,25 @@ struct DoneView: View {
                 onSayHi()
             }
 
+            regenerateControl
+        }
+    }
+
+    @ViewBuilder
+    private var regenerateControl: some View {
+        let count = vm.generatedPersona?.regenerateCount ?? 0
+        if count >= 3 {
+            Text("Regenerate limit reached.")
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(Theme.Ink.textSecondary)
+                .padding(.vertical, 8)
+        } else {
             Button {
                 HapticFeedback.tap()
-                Task {
-                    await vm.regenerateImages(
-                        uid: auth.currentUid ?? "anonymous"
-                    )
+                if count == 2 {
+                    showLastRegenerateConfirm = true
+                } else {
+                    Task { await vm.regenerateImages(uid: auth.currentUid ?? "anonymous") }
                 }
             } label: {
                 HStack(spacing: 6) {
@@ -182,7 +209,8 @@ struct DoneView: View {
     repo.setImagesForPreview(previewImages)
     let vm = OnboardingViewModel(
         personaService: PersonaService(backend: MockPersonaBackend()),
-        personaRepository: repo
+        personaRepository: repo,
+        pendingJobStore: PendingPersonaJobStore(container: container)
     )
     vm.generatedPersona = .preview
     vm.input.displayName = Persona.preview.displayName
