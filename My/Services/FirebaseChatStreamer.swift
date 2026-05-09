@@ -70,6 +70,7 @@ struct FirebaseChatStreamer: ChatStreamer {
                         do {
                             let photo = try await callGenerateChatPhoto(
                                 scene: intent.scene,
+                                intentId: intent.id,
                                 persona: persona
                             )
                             if photo.ok, let b64 = photo.base64Image, let mime = photo.mimeType {
@@ -134,6 +135,7 @@ struct FirebaseChatStreamer: ChatStreamer {
     @MainActor
     private func callGenerateChatPhoto(
         scene: String,
+        intentId: String,
         persona: Persona
     ) async throws -> GenerateChatPhotoResponseDTO {
         try await Self.ensureSignedIn()
@@ -141,6 +143,7 @@ struct FirebaseChatStreamer: ChatStreamer {
         callable.timeoutInterval = Self.photoTimeout
         let body: [String: any Sendable] = [
             "scene": scene,
+            "intentId": intentId,
             "persona": personaContextDictionary(persona),
         ]
         let result = try await callable.call(body)
