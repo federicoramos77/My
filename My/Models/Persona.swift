@@ -30,6 +30,33 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
     var createdAt: Date
     var updatedAt: Date
 
+    /// Two-line flavor blurb for the "ready to chat" reveal. Synthesized on
+    /// device from the backstory's career sentence and first quirk so it reads
+    /// like a self-introduction instead of a settings row. Returns `nil` if
+    /// the persona predates the backstory addition.
+    nonisolated var displayTagline: String? {
+        guard let backstory else { return nil }
+        let career = Persona.firstSentence(in: backstory.career)
+        let quirk = backstory.quirks.first.flatMap(Persona.terminate)
+        let lines: [String] = [career, quirk].compactMap { $0 }
+        return lines.isEmpty ? nil : lines.joined(separator: "\n")
+    }
+
+    nonisolated private static func firstSentence(in text: String) -> String? {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        if let dot = trimmed.firstIndex(of: ".") {
+            return String(trimmed[..<dot]) + "."
+        }
+        return terminate(trimmed)
+    }
+
+    nonisolated private static func terminate(_ text: String) -> String? {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        return trimmed.last == "." ? trimmed : trimmed + "."
+    }
+
     static let preview = Persona(
         id: "main",
         displayName: "Mira",

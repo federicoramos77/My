@@ -103,6 +103,12 @@ final class PersonaRepository {
         hasLoaded = true
     }
 
+    #if DEBUG
+    func setImagesForPreview(_ images: [PersonaImageKind: UIImage]) {
+        imagesByKind = images
+    }
+    #endif
+
     private func loadAllImagesIntoCache() {
         guard let personaId = persona?.id else {
             imagesByKind = [:]

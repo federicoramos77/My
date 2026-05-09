@@ -6,7 +6,9 @@ struct DoneView: View {
     @Environment(Palette.self) private var palette
     let onSayHi: () -> Void
 
-    @State private var appeared = false
+    @State private var cardAppeared = false
+    @State private var headshotAppeared = false
+    @State private var textAppeared = false
 
     private var isRegenerating: Bool {
         vm.regenerationPhase == .regenerating
@@ -27,102 +29,125 @@ struct DoneView: View {
             )
             .ignoresSafeArea()
 
-            VStack(spacing: 28) {
-                Spacer()
+            VStack(spacing: 0) {
+                Spacer(minLength: 24)
 
-                VStack(spacing: 22) {
-                    HStack(alignment: .center, spacing: 16) {
-                        PersonaImage(
-                            kind: .headshot,
-                            displayName: vm.input.trimmedDisplayName,
-                            size: 132
-                        )
-                        .shadow(color: palette.accentDeep.opacity(0.30), radius: 18, x: 0, y: 8)
+                heroComposition
+                    .padding(.horizontal, 32)
 
-                        PersonaImage(
-                            kind: .fullbody,
-                            displayName: vm.input.trimmedDisplayName,
-                            size: 140,
-                            aspectRatio: 1.5,
-                            cornerRadius: 24
-                        )
-                        .shadow(color: palette.accentDeep.opacity(0.30), radius: 18, x: 0, y: 8)
-                    }
-                    .opacity(isRegenerating ? 0.45 : 1)
-                    .overlay {
-                        if isRegenerating {
-                            ProgressView()
-                                .tint(palette.accent)
-                                .scaleEffect(1.3)
-                        }
-                    }
-                    .scaleEffect(appeared ? 1 : 0.8)
-                    .opacity(appeared ? 1 : 0)
-
-                    VStack(spacing: 6) {
-                        Text(name)
-                            .font(Theme.Typography.serif(size: 34, weight: .medium))
-                            .foregroundStyle(Theme.Ink.textPrimary)
-                        Text(subtitle)
-                            .font(.callout)
-                            .foregroundStyle(Theme.Ink.textSecondary)
-                    }
-                    .opacity(appeared ? 1 : 0)
-                    .offset(y: appeared ? 0 : 10)
-                }
-
-                Spacer()
-
-                VStack(spacing: 14) {
-                    if let regenerationError {
-                        Text(regenerationError)
-                            .font(.footnote)
-                            .foregroundStyle(.red)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 8)
-                    }
-
-                    PrimaryButton(title: "Say hi to \(name)") {
-                        HapticFeedback.success()
-                        onSayHi()
-                    }
-
-                    Button {
-                        HapticFeedback.tap()
-                        Task {
-                            await vm.regenerateImages(
-                                uid: auth.currentUid ?? "anonymous"
-                            )
-                        }
-                    } label: {
-                        HStack(spacing: 6) {
-                            if isRegenerating {
-                                ProgressView()
-                                    .controlSize(.small)
-                                    .tint(Theme.Ink.textSecondary)
-                            } else {
-                                Image(systemName: "arrow.triangle.2.circlepath")
-                                    .font(.system(size: 13, weight: .semibold))
-                            }
-                            Text(isRegenerating ? "Regenerating…" : "Don't love the photos? Regenerate")
-                                .font(.system(size: 14, weight: .medium))
-                        }
+                VStack(spacing: 10) {
+                    Text("Meet \(name)")
+                        .font(Theme.Typography.serif(size: 36, weight: .medium))
+                        .foregroundStyle(Theme.Ink.textPrimary)
+                    Text(taglineText)
+                        .font(Theme.Typography.serifItalic(size: 16))
                         .foregroundStyle(Theme.Ink.textSecondary)
-                        .padding(.vertical, 8)
-                    }
-                    .disabled(isRegenerating)
+                        .multilineTextAlignment(.center)
+                        .lineSpacing(2)
+                        .padding(.horizontal, 32)
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 32)
+                .padding(.top, 36)
+                .opacity(textAppeared ? 1 : 0)
+                .offset(y: textAppeared ? 0 : 12)
+
+                Spacer(minLength: 24)
+
+                actionStack
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 32)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
-            withAnimation(.smooth(duration: 0.6)) {
-                appeared = true
+            withAnimation(.smooth(duration: 0.55)) { cardAppeared = true }
+            withAnimation(.spring(response: 0.55, dampingFraction: 0.7).delay(0.25)) {
+                headshotAppeared = true
             }
+            withAnimation(.smooth(duration: 0.45).delay(0.4)) { textAppeared = true }
+        }
+    }
+
+    private var heroComposition: some View {
+        PersonaImage(
+            kind: .fullbody,
+            displayName: vm.input.trimmedDisplayName,
+            size: 260,
+            aspectRatio: 1.42,
+            cornerRadius: 28
+        )
+        .shadow(color: palette.accentDeep.opacity(0.40), radius: 32, x: 0, y: 16)
+        .shadow(color: .black.opacity(0.55), radius: 18, x: 0, y: 10)
+        .opacity(isRegenerating ? 0.45 : 1)
+        .overlay(alignment: .bottomLeading) {
+            headshotInset
+                .offset(x: -28, y: 28)
+        }
+        .overlay {
+            if isRegenerating {
+                ProgressView()
+                    .tint(palette.accent)
+                    .scaleEffect(1.3)
+            }
+        }
+        .scaleEffect(cardAppeared ? 1 : 0.88)
+        .opacity(cardAppeared ? 1 : 0)
+    }
+
+    private var headshotInset: some View {
+        PersonaImage(
+            kind: .headshot,
+            displayName: vm.input.trimmedDisplayName,
+            size: 96
+        )
+        .padding(5)
+        .background(Circle().fill(Theme.Ink.surface))
+        .shadow(color: palette.accent.opacity(0.45), radius: 18, x: 0, y: 0)
+        .shadow(color: .black.opacity(0.55), radius: 10, x: 0, y: 6)
+        .scaleEffect(headshotAppeared ? 1 : 0.55)
+        .opacity(headshotAppeared ? 1 : 0)
+    }
+
+    private var actionStack: some View {
+        VStack(spacing: 14) {
+            if let regenerationError {
+                Text(regenerationError)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 8)
+            }
+
+            PrimaryButton(title: "Say hi to \(name)") {
+                HapticFeedback.success()
+                onSayHi()
+            }
+
+            Button {
+                HapticFeedback.tap()
+                Task {
+                    await vm.regenerateImages(
+                        uid: auth.currentUid ?? "anonymous"
+                    )
+                }
+            } label: {
+                HStack(spacing: 6) {
+                    if isRegenerating {
+                        ProgressView()
+                            .controlSize(.small)
+                            .tint(Theme.Ink.textSecondary)
+                    } else {
+                        Image(systemName: "arrow.triangle.2.circlepath")
+                            .font(.system(size: 13, weight: .semibold))
+                    }
+                    Text(isRegenerating ? "Regenerating…" : "Don't love the photos? Regenerate")
+                        .font(.system(size: 14, weight: .medium))
+                }
+                .foregroundStyle(Theme.Ink.textSecondary)
+                .padding(.vertical, 8)
+            }
+            .disabled(isRegenerating)
         }
     }
 
@@ -130,9 +155,14 @@ struct DoneView: View {
         vm.generatedPersona?.displayName ?? vm.input.trimmedDisplayName
     }
 
-    private var subtitle: String {
-        guard let p = vm.generatedPersona else { return "Ready when you are." }
-        return "\(p.relationship.label) · \(p.textingStyle.label)"
+    private var taglineText: String {
+        if let p = vm.generatedPersona, let tagline = p.displayTagline {
+            return tagline
+        }
+        if let p = vm.generatedPersona {
+            return "\(p.relationship.label) · \(p.textingStyle.label)"
+        }
+        return "Ready when you are."
     }
 }
 
@@ -142,6 +172,14 @@ struct DoneView: View {
     let store = PersonaStore(container: container)
     let repo = PersonaRepository(store: store)
     repo.setForPreview(.preview)
+    var previewImages: [PersonaImageKind: UIImage] = [:]
+    if let head = UIImage(named: "example-1-headshot") {
+        previewImages[.headshot] = head
+    }
+    if let body = UIImage(named: "example-1-fullbody") {
+        previewImages[.fullbody] = body
+    }
+    repo.setImagesForPreview(previewImages)
     let vm = OnboardingViewModel(
         personaService: PersonaService(backend: MockPersonaBackend()),
         personaRepository: repo
