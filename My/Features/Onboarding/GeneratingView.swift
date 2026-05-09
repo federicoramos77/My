@@ -5,11 +5,18 @@ struct GeneratingView: View {
     @Environment(AuthService.self) private var auth
     @Environment(Palette.self) private var palette
     @Environment(PushService.self) private var push
+    let attachExistingJob: Bool
     let onComplete: () -> Void
     let onRetry: () -> Void
 
     @State private var pulseScale: CGFloat = 0.95
     @State private var ripple = false
+
+    init(attachExistingJob: Bool = false, onComplete: @escaping () -> Void, onRetry: @escaping () -> Void) {
+        self.attachExistingJob = attachExistingJob
+        self.onComplete = onComplete
+        self.onRetry = onRetry
+    }
 
     var body: some View {
         ZStack {
@@ -86,11 +93,11 @@ struct GeneratingView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task {
-            // Request permission before kicking off generation so the FCM token
-            // is registered with the backend by the time `onboardCreatePersona`
-            // tries to send the personaReady push (cloud function takes minutes).
             await push.requestAuthorizationIfNeeded()
-            if vm.generationPhase == .idle {
+            guard vm.generationPhase == .idle else { return }
+            if attachExistingJob {
+                await vm.attachExistingCreateJob(uid: auth.currentUid ?? "anonymous")
+            } else {
                 await vm.generate(uid: auth.currentUid ?? "anonymous")
             }
         }
@@ -136,9 +143,11 @@ struct GeneratingView: View {
     let store = PersonaStore(container: container)
     let repo = PersonaRepository(store: store)
     repo.setForPreview(.preview)
+    let pendingStore = PendingPersonaJobStore(container: container)
     let vm = OnboardingViewModel(
         personaService: PersonaService(backend: MockPersonaBackend()),
-        personaRepository: repo
+        personaRepository: repo,
+        pendingJobStore: pendingStore
     )
     vm.input.displayName = "Mira"
     return NavigationStack {
