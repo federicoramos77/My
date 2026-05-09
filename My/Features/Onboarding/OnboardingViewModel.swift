@@ -29,7 +29,7 @@ extension OnboardingStep {
         case .palette: return 7
         case .appearance: return 8
         case .review: return 9
-        case .generating, .done: return 0  // hide progress
+        case .generating, .done: return 0
         }
     }
 }
@@ -57,45 +57,83 @@ final class OnboardingViewModel {
 
     private let personaService: PersonaService
     private let personaRepository: PersonaRepository
+    private let pendingJobStore: PendingPersonaJobStore
+    private let observerFactory: () -> PersonaJobObserving
+    private var activeObserver: PersonaJobObserving?
 
-    init(personaService: PersonaService, personaRepository: PersonaRepository) {
+    init(
+        personaService: PersonaService,
+        personaRepository: PersonaRepository,
+        pendingJobStore: PendingPersonaJobStore,
+        observerFactory: @escaping () -> PersonaJobObserving = { PersonaJobObserver() }
+    ) {
         self.personaService = personaService
         self.personaRepository = personaRepository
+        self.pendingJobStore = pendingJobStore
+        self.observerFactory = observerFactory
     }
 
     #if DEBUG
-    /// Preview factory: spins up an in-memory `PersonaStore` so SwiftUI
-    /// previews can construct an `OnboardingViewModel` without wiring the
-    /// app's real container. Keeps the production initializer strict.
     static func preview(backend: PersonaBackend = MockPersonaBackend()) -> OnboardingViewModel {
         let container = ChatStore.makeInMemoryContainer()
         let store = PersonaStore(container: container)
         let repo = PersonaRepository(store: store)
+        let pendingStore = PendingPersonaJobStore(container: container)
         return OnboardingViewModel(
             personaService: PersonaService(backend: backend),
-            personaRepository: repo
+            personaRepository: repo,
+            pendingJobStore: pendingStore
         )
     }
     #endif
 
+    /// Seed the input from a previously persisted snapshot. Used during
+    /// cold-launch recovery so `GeneratingView` knows the persona's name.
+    func seed(input snapshot: PersonaInput.Snapshot) {
+        input.displayName = snapshot.displayName
+        input.relationship = snapshot.relationship
+        input.age = snapshot.age
+        input.gender = snapshot.gender
+        input.personalityTraits = snapshot.personalityTraits
+        input.interests = snapshot.interests
+        input.textingStyle = snapshot.textingStyle
+        input.textingFrequency = snapshot.textingFrequency
+        input.appearancePrompt = snapshot.appearancePrompt
+    }
+
     func generate(uid: String) async {
         guard generationPhase != .complete else { return }
+        generationPhase = .generating
+
+        let snapshot = input.snapshot
         do {
-            generationPhase = .generating
-            let persona = try await personaService.onboardCreatePersona(input.snapshot, uid: uid)
-            generatedPersona = persona
-            // Persist + hydrate before flipping to .complete so a kill-and-
-            // relaunch between here and "Say hi" resumes straight to chat
-            // (via the bootstrap "returning user" path) with images already
-            // local — DoneView never needs a network fallback.
-            personaRepository.save(persona)
-            await PersonaImageHydrator(repository: personaRepository).hydrate(persona: persona)
-            generationPhase = .complete
-            Log.onboarding.info("Persona generated: \(persona.displayName, privacy: .public)")
+            try pendingJobStore.markPending(.create, inputSnapshot: snapshot)
         } catch {
-            generationPhase = .failed(error.localizedDescription)
-            Log.onboarding.error("Generation failed: \(error.localizedDescription, privacy: .public)")
+            Log.onboarding.error("Pending job persist failed: \(error.localizedDescription, privacy: .public)")
         }
+
+        let observer = observerFactory()
+        activeObserver = observer
+        let stream = observer.observe(uid: uid, expectedKind: .create)
+
+        let callableTask = Task<Void, Error> { [personaService] in
+            _ = try await personaService.onboardCreatePersona(snapshot, uid: uid)
+        }
+
+        await consume(stream: stream, callableTask: callableTask, expectedKind: .create)
+    }
+
+    /// Re-attach to an in-flight job after a cold launch. Does not invoke
+    /// the callable — the cloud function is already running server-side.
+    func attachExistingCreateJob(uid: String) async {
+        guard generationPhase != .complete else { return }
+        generationPhase = .generating
+
+        let observer = observerFactory()
+        activeObserver = observer
+        let stream = observer.observe(uid: uid, expectedKind: .create)
+        let noopTask = Task<Void, Error> { }
+        await consume(stream: stream, callableTask: noopTask, expectedKind: .create)
     }
 
     func retry(uid: String) async {
@@ -104,39 +142,112 @@ final class OnboardingViewModel {
         await generate(uid: uid)
     }
 
-    /// Regenerate just the user-visible images (headshot + full body) — the
-    /// underlying reference is preserved server-side, so identity stays
-    /// stable across regenerations.
     func regenerateImages(uid: String) async {
         guard regenerationPhase != .regenerating else { return }
+        regenerationPhase = .regenerating
+
         do {
-            regenerationPhase = .regenerating
-            let persona = try await personaService.regeneratePersonaImages(
-                uid: uid,
-                snapshot: input.snapshot
-            )
-            // Keep reference URL/path from the previous persona — the
-            // server preserves them and the regenerate response doesn't
-            // echo them back.
-            let merged: Persona
-            if var current = generatedPersona {
-                current.headshotStoragePath = persona.headshotStoragePath
-                current.headshotURL = persona.headshotURL
-                current.fullBodyStoragePath = persona.fullBodyStoragePath
-                current.fullBodyURL = persona.fullBodyURL
-                current.updatedAt = persona.updatedAt
-                merged = current
-            } else {
-                merged = persona
-            }
-            generatedPersona = merged
-            personaRepository.save(merged)
-            await PersonaImageHydrator(repository: personaRepository).hydrate(persona: merged, force: true)
-            regenerationPhase = .idle
-            Log.onboarding.info("Persona images regenerated")
+            try pendingJobStore.markPending(.regenerateImages, inputSnapshot: nil)
         } catch {
+            Log.onboarding.error("Pending regenerate persist failed: \(error.localizedDescription, privacy: .public)")
+        }
+
+        let observer = observerFactory()
+        activeObserver = observer
+        let stream = observer.observe(uid: uid, expectedKind: .regenerateImages)
+
+        let snapshot = input.snapshot
+        let callableTask = Task<Void, Error> { [personaService] in
+            _ = try await personaService.regeneratePersonaImages(uid: uid, snapshot: snapshot)
+        }
+
+        var resolved = false
+        for await outcome in stream {
+            switch outcome {
+            case .running:
+                continue
+            case .readyAfterRegenerate(let payload):
+                applyRegenerated(payload: payload)
+                regenerationPhase = .idle
+                callableTask.cancel()
+                resolved = true
+            case .failed(let reason):
+                regenerationPhase = .failed(reason)
+                clearPendingSafely()
+                callableTask.cancel()
+                resolved = true
+            case .readyAfterCreate:
+                continue
+            }
+            if resolved { break }
+        }
+
+        if !resolved, case .failure(let error) = await callableTask.result {
             regenerationPhase = .failed(error.localizedDescription)
-            Log.onboarding.error("Regeneration failed: \(error.localizedDescription, privacy: .public)")
+            clearPendingSafely()
+        }
+
+        activeObserver = nil
+    }
+
+    private func consume(
+        stream: AsyncStream<PersonaJobOutcome>,
+        callableTask: Task<Void, Error>,
+        expectedKind: PersonaJobKind
+    ) async {
+        var resolved = false
+        for await outcome in stream {
+            switch outcome {
+            case .running:
+                continue
+            case .readyAfterCreate(let persona):
+                personaRepository.save(persona)
+                await PersonaImageHydrator(repository: personaRepository).hydrate(persona: persona)
+                generatedPersona = persona
+                generationPhase = .complete
+                clearPendingSafely()
+                callableTask.cancel()
+                resolved = true
+            case .failed(let reason):
+                generationPhase = .failed(reason)
+                clearPendingSafely()
+                callableTask.cancel()
+                resolved = true
+            case .readyAfterRegenerate:
+                continue
+            }
+            if resolved { break }
+        }
+
+        if !resolved, case .failure(let error) = await callableTask.result {
+            generationPhase = .failed(error.localizedDescription)
+            clearPendingSafely()
+        }
+
+        activeObserver = nil
+    }
+
+    private func applyRegenerated(payload: PersonaJobOutcome.RegeneratePayload) {
+        guard var current = personaRepository.persona else { return }
+        current.headshotURL = payload.headshotURL
+        current.headshotStoragePath = payload.headshotStoragePath
+        current.fullBodyURL = payload.fullBodyURL
+        current.fullBodyStoragePath = payload.fullBodyStoragePath
+        current.regenerateCount = payload.regenerateCount
+        current.updatedAt = .now
+        personaRepository.save(current)
+        Task { @MainActor in
+            await PersonaImageHydrator(repository: personaRepository).hydrate(persona: current, force: true)
+        }
+        generatedPersona = current
+        clearPendingSafely()
+    }
+
+    private func clearPendingSafely() {
+        do {
+            try pendingJobStore.clear()
+        } catch {
+            Log.onboarding.error("Pending job clear failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 }
