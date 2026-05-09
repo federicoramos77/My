@@ -35,8 +35,15 @@ final class PersonaStore {
     }
 
     func deleteAll() throws {
-        try context.delete(model: PersonaImageEntity.self)
-        try context.delete(model: PersonaEntity.self)
+        // SwiftData's `context.delete(model:)` batch API doesn't reliably
+        // remove `PersonaEntity` rows when `PersonaImageEntity` children
+        // exist on a `.cascade` inverse — the parent row survives, so a cold
+        // launch rehydrates the supposedly-deleted persona. Fetch + delete
+        // each row instead; the cascade rule then takes care of the images.
+        let personas = try context.fetch(FetchDescriptor<PersonaEntity>())
+        for entity in personas {
+            context.delete(entity)
+        }
         try context.save()
     }
 

@@ -4,6 +4,8 @@ struct DeleteDataView: View {
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(ChatRepository.self) private var chatRepo
     @Environment(MemoryRepository.self) private var memoryRepo
+    @Environment(PersonaSelfFactRepository.self) private var personaSelfFactRepo
+    @Environment(PendingPersonaJobStore.self) private var pendingJobStore
     @Environment(\.dismiss) private var dismiss
 
     @State private var showFirstConfirm = false
@@ -76,6 +78,8 @@ struct DeleteDataView: View {
             personaRepo.resetForDelete()
             chatRepo.deleteAllLocalMessages()
             memoryRepo.resetForDelete()
+            personaSelfFactRepo.resetForDelete()
+            pendingJobStore.resetForDelete()
             isDeleting = false
             dismiss()
         }
@@ -87,17 +91,22 @@ struct DeleteDataView: View {
     let container = PreviewSupport.makeContainer()
     let personaRepo = PreviewSupport.personaRepo(container: container)
     let memoryRepo = PreviewSupport.memoryRepo(container: container, seed: Memory.previewSet)
+    let personaSelfFactRepo = PreviewSupport.personaSelfFactRepo(container: container)
     let chatRepo = PreviewSupport.chatRepo(
         container: container,
         memories: memoryRepo,
+        personaSelfFacts: personaSelfFactRepo,
         seed: ChatMessage.previewConversation
     )
+    let pendingJobStore = PendingPersonaJobStore(container: container)
     return NavigationStack {
         DeleteDataView()
     }
     .environment(personaRepo)
     .environment(chatRepo)
     .environment(memoryRepo)
+    .environment(personaSelfFactRepo)
+    .environment(pendingJobStore)
     .environment(Palette())
     .preferredColorScheme(.dark)
 }

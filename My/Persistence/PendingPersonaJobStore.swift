@@ -6,6 +6,11 @@ import SwiftData
 /// signal "an in-flight persona job exists" across app suspension and kill
 /// so cold-launch recovery can re-attach the Firestore listener instead of
 /// routing the user to a fresh onboarding flow.
+///
+/// `@Observable` is purely so this can flow through SwiftUI's
+/// `@Environment(...self)` injection alongside the other repos — there is
+/// no observed state on this class.
+@Observable
 @MainActor
 final class PendingPersonaJobStore {
     struct Pending: Equatable {
@@ -58,6 +63,17 @@ final class PendingPersonaJobStore {
         guard let entity = try fetchEntity() else { return }
         context.delete(entity)
         try context.save()
+    }
+
+    /// Mirrors the `resetForDelete()` shape used by `PersonaRepository`,
+    /// `MemoryRepository`, etc. — swallow + log so callers in the
+    /// "Delete data" flow don't have to deal with throws-on-cleanup.
+    func resetForDelete() {
+        do {
+            try clear()
+        } catch {
+            Log.persona.error("PendingPersonaJobStore clear failed: \(error.localizedDescription, privacy: .public)")
+        }
     }
 
     private func fetchEntity() throws -> PendingPersonaJobEntity? {

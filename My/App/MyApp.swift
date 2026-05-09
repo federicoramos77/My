@@ -86,6 +86,7 @@ struct MyApp: App {
                 .environment(chat)
                 .environment(memories)
                 .environment(personaSelfFacts)
+                .environment(pendingJobStore)
                 .environment(palette)
                 .environment(push)
                 .environment(proactive)
