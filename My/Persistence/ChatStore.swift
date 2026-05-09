@@ -83,8 +83,7 @@ final class ChatStore {
     }
 
     func delete(id: String) throws {
-        guard let row = try fetch(id: id) else { return }
-        context.delete(row)
+        try context.delete(model: ChatMessageEntity.self, where: #Predicate { $0.id == id })
         try context.save()
     }
 

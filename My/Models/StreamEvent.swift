@@ -17,11 +17,6 @@ import Foundation
 /// invented anecdote, a stated preference, an in-progress life detail.
 /// The client persists these into `PersonaSelfFactRepository` so future
 /// chats stay consistent. There is **no pill** for these (hidden by design).
-enum PhotoFraming: String, Sendable, Codable, Equatable {
-    case selfie
-    case pov
-}
-
 enum StreamEvent: Sendable, Equatable {
     case status(Status)
     case bubble(id: String, text: String)
@@ -36,6 +31,14 @@ enum StreamEvent: Sendable, Equatable {
     enum Status: String, Sendable {
         case thinking
     }
+}
+
+/// How the persona framed a chat photo. `selfie` means the persona is in
+/// frame and the reference image is attached for identity locking; `pov`
+/// is a first-person view of what the persona is looking at, no reference.
+enum PhotoFraming: String, Sendable, Codable, Equatable {
+    case selfie
+    case pov
 }
 
 extension StreamEvent {

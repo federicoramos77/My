@@ -102,12 +102,7 @@ final class ChatRepository {
         let personaId = persona?.id ?? "main"
         let enabled = memories.enabledTexts(for: personaId)
         let selfFacts = personaSelfFacts.enabledTexts(for: personaId)
-        let lastMessageISO: String? = messages
-            .lazy
-            .filter { $0.id != userMessageId }
-            .map(\.createdAt)
-            .max()
-            .map { ISO8601DateFormatter.chatRequestFormatter.string(from: $0) }
+        let lastMessageISO = Self.lastMessageISO(in: messages, excludingId: userMessageId)
         return streamer.streamAssistantReply(
             userMessageId: userMessageId,
             personaSnapshot: persona,
@@ -187,5 +182,17 @@ final class ChatRepository {
         } catch {
             Log.chat.error("persist failed: \(error.localizedDescription, privacy: .public)")
         }
+    }
+
+    /// Newest non-draft message timestamp formatted for the chat callable's
+    /// `lastMessageISO` field. Excludes the user's just-sent draft so the
+    /// server can compute "time since the last reply" rather than zero.
+    nonisolated static func lastMessageISO(in messages: [ChatMessage], excludingId: String) -> String? {
+        messages
+            .lazy
+            .filter { $0.id != excludingId }
+            .map(\.createdAt)
+            .max()
+            .map { ISO8601DateFormatter.chatRequestFormatter.string(from: $0) }
     }
 }

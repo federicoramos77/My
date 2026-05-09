@@ -25,31 +25,19 @@ struct ChatRepositoryContextTests {
         )
         let draft = ChatMessage.userDraft(text: "draft", now: now)
 
-        let messages = [older, newer, draft]
+        let iso = ChatRepository.lastMessageISO(in: [older, newer, draft], excludingId: draft.id)
 
-        let isoFromMax = messages
-            .lazy
-            .filter { $0.id != draft.id }
-            .map(\.createdAt)
-            .max()
-            .map { ISO8601DateFormatter.chatRequestFormatter.string(from: $0) }
-
-        #expect(isoFromMax != nil)
-        let parsed = isoFromMax.flatMap(ISO8601DateFormatter.chatRequestFormatter.date(from:))
+        #expect(iso != nil)
+        let parsed = iso.flatMap(ISO8601DateFormatter.chatRequestFormatter.date(from:))
         #expect(parsed?.timeIntervalSince(newer.createdAt) ?? .infinity < 1.0)
     }
 
     @Test func lastMessageISOIsNilWhenOnlyDraftPresent() {
         let now = Date()
         let draft = ChatMessage.userDraft(text: "draft", now: now)
-        let messages = [draft]
 
-        let result = messages
-            .lazy
-            .filter { $0.id != draft.id }
-            .map(\.createdAt)
-            .max()
+        let iso = ChatRepository.lastMessageISO(in: [draft], excludingId: draft.id)
 
-        #expect(result == nil)
+        #expect(iso == nil)
     }
 }
