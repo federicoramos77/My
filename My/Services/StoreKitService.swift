@@ -22,14 +22,8 @@ final class StoreKitService {
         store.purchasedSubscriptions.first?.id
     }
 
-    var activeExpiresAt: Date? {
-        // StoreKit 2's `Product.SubscriptionInfo.RenewalState` doesn't expose
-        // an expiry directly on `Product`; the actual expiry is on the
-        // verified Transaction. We surface the most recent `currentEntitlements`
-        // expiration through a one-shot async helper that callers (e.g.
-        // EntitlementMirror) refresh on transition.
-        nil
-    }
+    // TODO: read from `Transaction.currentEntitlements` — `Product` itself doesn't carry expiry, only the verified transaction does. Until then this is a known stub; EntitlementMirror will record `expiresAtMs: nil` for active subscriptions.
+    var activeExpiresAt: Date? { nil }
 
     init(store: Store? = nil) {
         self.store = store ?? Store(configuration: StoreKitService.makeConfiguration())
