@@ -38,6 +38,11 @@ struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
     /// bubbles render text-free, so without this the model has no memory of
     /// where it was).
     var imageScene: String?
+    /// Which framing the persona requested for this photo. Persisted so a
+    /// regenerate replays the same path (selfie → reference attached;
+    /// pov → no reference). Defaults to .selfie for back-compat with
+    /// messages stored before this field landed.
+    var imageFraming: PhotoFraming?
 
     var hasImage: Bool { imageData != nil }
 }

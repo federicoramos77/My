@@ -17,11 +17,16 @@ import Foundation
 /// invented anecdote, a stated preference, an in-progress life detail.
 /// The client persists these into `PersonaSelfFactRepository` so future
 /// chats stay consistent. There is **no pill** for these (hidden by design).
+enum PhotoFraming: String, Sendable, Codable, Equatable {
+    case selfie
+    case pov
+}
+
 enum StreamEvent: Sendable, Equatable {
     case status(Status)
     case bubble(id: String, text: String)
-    case photoIntent(id: String)
-    case photo(id: String, base64: String, mimeType: String, scene: String?)
+    case photoIntent(id: String, framing: PhotoFraming)
+    case photo(id: String, base64: String, mimeType: String, scene: String?, framing: PhotoFraming)
     case photoFailed(id: String)
     case userFactCandidate(text: String, importance: Double)
     case selfFactCandidate(text: String, kind: SelfFactKind, importance: Double)
@@ -47,12 +52,14 @@ extension StreamEvent {
             self = .bubble(id: id, text: text.chatSafe)
         case "photo_intent":
             guard let id = json["id"] as? String else { return nil }
-            self = .photoIntent(id: id)
+            let framing = (json["framing"] as? String).flatMap(PhotoFraming.init(rawValue:)) ?? .selfie
+            self = .photoIntent(id: id, framing: framing)
         case "photo":
             guard let id = json["id"] as? String,
                   let b64 = json["base64Image"] as? String,
                   let mime = json["mimeType"] as? String else { return nil }
-            self = .photo(id: id, base64: b64, mimeType: mime, scene: json["scene"] as? String)
+            let framing = (json["framing"] as? String).flatMap(PhotoFraming.init(rawValue:)) ?? .selfie
+            self = .photo(id: id, base64: b64, mimeType: mime, scene: json["scene"] as? String, framing: framing)
         case "photo_failed":
             guard let id = json["id"] as? String else { return nil }
             self = .photoFailed(id: id)

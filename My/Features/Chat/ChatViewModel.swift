@@ -199,7 +199,7 @@ final class ChatViewModel {
                 case .photoIntent:
                     streamingState.phase = .sendingPhoto
 
-                case .photo(let id, let base64, let mimeType, let scene):
+                case .photo(let id, let base64, let mimeType, let scene, let framing):
                     guard let data = Data(base64Encoded: base64) else {
                         streamingState.phase = .thinking
                         break
@@ -217,7 +217,8 @@ final class ChatViewModel {
                             meta: nil,
                             imageData: data,
                             imageMimeType: mimeType,
-                            imageScene: scene
+                            imageScene: scene,
+                            imageFraming: framing
                         )
                     )
                     lastBubbleId = id

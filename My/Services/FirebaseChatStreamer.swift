@@ -68,19 +68,22 @@ struct FirebaseChatStreamer: ChatStreamer {
                     }
 
                     if let intent = chatResponse.photoIntent {
-                        continuation.yield(.photoIntent(id: intent.id))
+                        let framing = PhotoFraming(rawValue: intent.framing) ?? .selfie
+                        continuation.yield(.photoIntent(id: intent.id, framing: framing))
                         do {
                             let photo = try await callGenerateChatPhoto(
                                 scene: intent.scene,
                                 intentId: intent.id,
-                                persona: persona
+                                persona: persona,
+                                framing: framing
                             )
                             if photo.ok, let b64 = photo.base64Image, let mime = photo.mimeType {
                                 continuation.yield(.photo(
                                     id: intent.id,
                                     base64: b64,
                                     mimeType: mime,
-                                    scene: intent.scene
+                                    scene: intent.scene,
+                                    framing: framing
                                 ))
                             } else {
                                 continuation.yield(.photoFailed(id: intent.id))
@@ -138,7 +141,8 @@ struct FirebaseChatStreamer: ChatStreamer {
     private func callGenerateChatPhoto(
         scene: String,
         intentId: String,
-        persona: Persona
+        persona: Persona,
+        framing: PhotoFraming
     ) async throws -> GenerateChatPhotoResponseDTO {
         try await Self.ensureSignedIn()
         let callable = Functions.functions().httpsCallable("generateChatPhoto")
@@ -147,6 +151,7 @@ struct FirebaseChatStreamer: ChatStreamer {
             "scene": scene,
             "intentId": intentId,
             "persona": personaContextDictionary(persona),
+            "framing": framing.rawValue,
         ]
         let result = try await callable.call(body)
         return try Self.decode(result.data, as: GenerateChatPhotoResponseDTO.self)
@@ -345,6 +350,7 @@ nonisolated private struct BubbleDTO: Decodable, Sendable {
 nonisolated private struct PhotoIntentDTO: Decodable, Sendable {
     let id: String
     let scene: String
+    let framing: String
 }
 
 nonisolated private struct UserFactCandidateDTO: Decodable, Sendable {

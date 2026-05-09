@@ -14,6 +14,9 @@ final class ChatMessageEntity {
     @Attribute(.externalStorage) var imageData: Data?
     var imageMimeType: String?
     var imageScene: String?
+    /// Raw `PhotoFraming` value ("selfie" / "pov") since SwiftData doesn't
+    /// store custom enums directly. Decoded back at the boundary.
+    var imageFramingRaw: String?
 
     init(
         id: String,
@@ -26,7 +29,8 @@ final class ChatMessageEntity {
         metaResponseId: String? = nil,
         imageData: Data? = nil,
         imageMimeType: String? = nil,
-        imageScene: String? = nil
+        imageScene: String? = nil,
+        imageFramingRaw: String? = nil
     ) {
         self.id = id
         self.roleRaw = roleRaw
@@ -39,6 +43,7 @@ final class ChatMessageEntity {
         self.imageData = imageData
         self.imageMimeType = imageMimeType
         self.imageScene = imageScene
+        self.imageFramingRaw = imageFramingRaw
     }
 }
 
@@ -55,7 +60,8 @@ extension ChatMessageEntity {
             metaResponseId: message.meta?.responseId,
             imageData: message.imageData,
             imageMimeType: message.imageMimeType,
-            imageScene: message.imageScene
+            imageScene: message.imageScene,
+            imageFramingRaw: message.imageFraming?.rawValue
         )
     }
 
@@ -75,7 +81,8 @@ extension ChatMessageEntity {
             meta: meta,
             imageData: imageData,
             imageMimeType: imageMimeType,
-            imageScene: imageScene
+            imageScene: imageScene,
+            imageFraming: imageFramingRaw.flatMap(PhotoFraming.init(rawValue:))
         )
     }
 }
