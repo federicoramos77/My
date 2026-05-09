@@ -44,6 +44,9 @@ final class PersonaEntity {
     /// Mirrored from the Firestore persona doc; default `0` covers existing
     /// SwiftData rows written before this field was introduced.
     var regenerateCount: Int = 0
+    /// IANA timezone resolved server-side; `nil` for personas created before
+    /// this field landed (lazy-backfilled by the chat callable on first use).
+    var timezone: String?
 
     @Relationship(deleteRule: .cascade, inverse: \PersonaImageEntity.persona)
     var images: [PersonaImageEntity] = []
@@ -67,7 +70,8 @@ final class PersonaEntity {
         fullBodyURL: URL?,
         createdAt: Date,
         updatedAt: Date,
-        regenerateCount: Int
+        regenerateCount: Int,
+        timezone: String?
     ) {
         self.id = id
         self.displayName = displayName
@@ -88,6 +92,7 @@ final class PersonaEntity {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.regenerateCount = regenerateCount
+        self.timezone = timezone
     }
 }
 
@@ -112,7 +117,8 @@ extension PersonaEntity {
             fullBodyURL: nil,
             createdAt: persona.createdAt,
             updatedAt: persona.updatedAt,
-            regenerateCount: 0
+            regenerateCount: 0,
+            timezone: nil
         )
         update(from: persona)
     }
@@ -128,6 +134,7 @@ extension PersonaEntity {
         textingStyleRaw = persona.textingStyle.rawValue
         textingFrequencyRaw = persona.textingFrequency.rawValue
         appearancePrompt = persona.appearancePrompt
+        timezone = persona.timezone
         backstoryData = PersonaEntity.encode(persona.backstory)
         referenceStoragePath = persona.referenceStoragePath
         headshotStoragePath = persona.headshotStoragePath
@@ -168,7 +175,8 @@ extension PersonaEntity {
             fullBodyURL: fullBodyURL,
             createdAt: createdAt,
             updatedAt: updatedAt,
-            regenerateCount: regenerateCount
+            regenerateCount: regenerateCount,
+            timezone: timezone
         )
     }
 

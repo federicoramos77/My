@@ -51,7 +51,8 @@ struct FirebasePersonaBackend: PersonaBackend {
             fullBodyURL: URL(string: response.fullBodyURL),
             createdAt: now,
             updatedAt: now,
-            regenerateCount: response.regenerateCount
+            regenerateCount: response.regenerateCount,
+            timezone: nil
         )
     }
 
@@ -79,7 +80,8 @@ struct FirebasePersonaBackend: PersonaBackend {
             fullBodyURL: URL(string: response.fullBodyURL),
             createdAt: now,
             updatedAt: now,
-            regenerateCount: response.regenerateCount
+            regenerateCount: response.regenerateCount,
+            timezone: response.timezone
         )
     }
 
@@ -150,6 +152,7 @@ struct OnboardCreatePersonaResponse: DecodableResponse {
     let fullBodyURL: String
     let fullBodyStoragePath: String
     let regenerateCount: Int
+    let timezone: String
 }
 
 struct RegeneratePersonaImagesResponse: DecodableResponse {

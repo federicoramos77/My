@@ -35,6 +35,12 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
     /// persona doc; UI uses it for the "last regenerate" confirmation only.
     var regenerateCount: Int = 0
 
+    /// IANA timezone resolved server-side from `backstory.currentCity` at
+    /// onboarding (or lazily on first chat for personas created before this
+    /// field landed). Used by the chat callable to render the persona's
+    /// local time in the system prompt. `nil` until the server fills it in.
+    var timezone: String? = nil
+
     /// Two-line flavor blurb for the "ready to chat" reveal. Synthesized on
     /// device from the backstory's career sentence and first quirk so it reads
     /// like a self-introduction instead of a settings row. Returns `nil` if
@@ -119,6 +125,7 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
         fullBodyURL: nil,
         createdAt: .now,
         updatedAt: .now,
-        regenerateCount: 0
+        regenerateCount: 0,
+        timezone: "Europe/Lisbon"
     )
 }
