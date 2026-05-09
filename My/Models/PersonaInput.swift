@@ -44,7 +44,7 @@ final class PersonaInput {
         )
     }
 
-    struct Snapshot: Sendable, Equatable {
+    struct Snapshot: Sendable, Equatable, Codable {
         let displayName: String
         let relationship: Relationship
         let age: Int
