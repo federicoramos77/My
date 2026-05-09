@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Naval Battle P2P</title>
+    <style>
+        :root {
+            --text: #1f2328;
+            --muted: #57606a;
+            --rule: #d0d7de;
+            --bg: #f6f8fa;
+            --card: #ffffff;
+            --accent: #0969da;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 3em 1.25em;
+            background-color: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            background-color: var(--card);
+            padding: 3em 3em 2.5em;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 1.9em;
+            margin: 0 0 0.2em;
+            letter-spacing: -0.01em;
+        }
+
+        h2 {
+            font-size: 1.2em;
+            margin-top: 2em;
+            margin-bottom: 0.5em;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        h3 {
+            font-size: 1.02em;
+            margin-top: 1.4em;
+            margin-bottom: 0.3em;
+        }
+
+        p, ul, ol { margin: 0 0 1em; }
+        ul, ol { padding-left: 1.35em; }
+        li { margin-bottom: 0.35em; }
+
+        .meta {
+            color: var(--muted);
+            font-size: 0.92em;
+            margin-bottom: 2em;
+        }
+
+        .controller {
+            background: var(--bg);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 1em 1.25em;
+            margin: 1em 0 1.5em;
+            font-size: 0.95em;
+        }
+
+        .controller p { margin: 0.15em 0; }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+            font-size: 0.9em;
+            background: var(--bg);
+            padding: 0.1em 0.35em;
+            border-radius: 4px;
+        }
+
+        footer {
+            margin-top: 2.5em;
+            padding-top: 1.25em;
+            border-top: 1px solid var(--rule);
+            color: var(--muted);
+            font-size: 0.88em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <p class="meta"><strong>App:</strong> Naval Battle P2P &nbsp;·&nbsp; <strong>Last updated:</strong> 27 April 2026 &nbsp;·&nbsp; <strong>Effective:</strong> 27 April 2026</p>
+
+        <p>This Privacy Policy explains how Federico G. Ramos (“we”, “us”, “our”) processes personal data in connection with the iOS application <strong>Naval Battle P2P</strong> (the “App”). We are committed to protecting your privacy and to complying with the Argentine Personal Data Protection Law (<em>Ley 25.326</em>) and, where applicable to users located in the European Economic Area, the EU General Data Protection Regulation (Regulation (EU) 2016/679, “GDPR”).</p>
+
+        <h2>1. Data Controller</h2>
+        <p>The data controller responsible for the processing of your personal data is:</p>
+        <div class="controller">
+            <p><strong>Federico G. Ramos</strong></p>
+            <p>Argentina</p>
+            <p>Email: <a href="mailto:contact@federicoramos.com.ar">contact@federicoramos.com.ar</a></p>
+            <p>Website: <a href="https://federicoramos.com.ar">https://federicoramos.com.ar</a></p>
+            <p>Postal address available on written request to the email above.</p>
+        </div>
+
+        <h2>2. Scope and Principles</h2>
+        <p>Naval Battle P2P is designed with privacy by default. The App is a two-player iOS game that pairs two nearby devices over your local network (Wi-Fi or Bluetooth) using Apple's MultipeerConnectivity framework, with no accounts, no servers operated by us, and no internet connection required to play. Whenever possible, your data never leaves your device or, during a match, your local network. We process only the minimum personal data necessary to operate the App, and we do not sell, rent, or trade personal data to any third party.</p>
+
+        <h2>3. What Data We Process</h2>
+
+        <h3>3.1 Data stored on your device</h3>
+        <p>The App stores the following information locally on your iPhone or iPad using Apple's SwiftData and UserDefaults frameworks:</p>
+        <ul>
+            <li>Your chosen player display name.</li>
+            <li>Per-match results and lifetime statistics (wins, losses, accuracy, ships sunk).</li>
+            <li>App preferences such as audio, haptics, and Solo Captain difficulty.</li>
+        </ul>
+        <p>This information is stored solely on your device. Federico G. Ramos has no access to it.</p>
+
+        <h3>3.2 Data exchanged with peers on your local network</h3>
+        <p>When you pair with a nearby player to play a match, the App exchanges the following data directly with that peer device over your local Wi-Fi or Bluetooth connection, using Apple's MultipeerConnectivity framework:</p>
+        <ul>
+            <li>The player display name you have set.</li>
+            <li>A randomly generated peer identifier (UUID) used only to coordinate the current match.</li>
+            <li>Game state: your ship placements (sent only to your opponent and only as required by gameplay), shot coordinates, hit / miss / sunk markers, turn ordering, and ready states.</li>
+        </ul>
+        <p>This data is exchanged only with the peer device you have explicitly paired with, only for the duration of the match, and never leaves your local network. We do not host, route, intercept, log, or otherwise have access to any of this peer-to-peer traffic. Apple's MultipeerConnectivity framework provides platform-level encrypted transport for these sessions.</p>
+
+        <h3>3.3 Data we do <em>not</em> collect</h3>
+        <ul>
+            <li>We do not operate user accounts, and no registration is required.</li>
+            <li>We do not operate any backend service. The App makes no network requests to any server controlled by us.</li>
+            <li>We do not use analytics, telemetry, crash reporting, or advertising SDKs.</li>
+            <li>We do not use cookies, tracking pixels, or similar technologies.</li>
+            <li>We do not collect the IDFA or any cross-app or cross-site tracking identifier.</li>
+            <li>We do not access your contacts, calendar, location, microphone, camera, photos, or files outside the App's sandbox.</li>
+            <li>We do not synchronise your data through iCloud or any other cloud service operated by us. (If you have enabled iCloud Backup on your device, iOS itself may include the App's local data in your personal device backup; that backup is governed by Apple's privacy practices, not ours.)</li>
+        </ul>
+
+        <h2>4. Legal Basis for Processing</h2>
+        <p>Under Article 5 of the Argentine Personal Data Protection Law (<em>Ley 25.326</em>) and, where applicable to users in the EU/EEA, Article 6(1) GDPR, we rely on the following legal bases:</p>
+        <ul>
+            <li><strong>Performance of a contract (Art. 6(1)(b) GDPR / consent to use the App under <em>Ley 25.326</em>)</strong>: processing necessary to provide the core matchmaking and gameplay functionality of the App that you have chosen to install and use.</li>
+            <li><strong>Legitimate interests (Art. 6(1)(f) GDPR)</strong>: maintaining the local statistics that the App keeps on your behalf at your request.</li>
+            <li><strong>Legal obligations (Art. 6(1)(c) GDPR / Art. 5 <em>Ley 25.326</em>)</strong>: where applicable, to comply with our obligations under Argentine and, where relevant, EU law.</li>
+        </ul>
+
+        <h2>5. How We Use Information</h2>
+        <p>Any data processed in connection with the App is used exclusively to:</p>
+        <ul>
+            <li>Provide and maintain the App's features (peer pairing, turn-based gameplay, scoring, statistics, Solo Captain mode).</li>
+            <li>Preserve your preferences and statistics between sessions.</li>
+            <li>Diagnose and resolve technical issues strictly based on information you choose to share with us by email.</li>
+        </ul>
+
+        <h2>6. Data Sharing and Third Parties</h2>
+        <p>We do not sell or share personal data for advertising or profiling. The App relies only on the following third-party services, acting as independent controllers as indicated:</p>
+        <ul>
+            <li><strong>Apple Inc. / Apple Distribution International Ltd.</strong> — operator of the App Store and the iOS platform on which the App runs. Apple acts as an independent controller for the services it provides to you (App Store distribution, in-app purchase processing, optional iCloud Backup). Apple's handling of this data is governed by the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>.</li>
+        </ul>
+        <p>We do not engage any other processor, analytics provider, advertising network, or backend service.</p>
+
+        <h2>7. International Transfers</h2>
+        <p>Because the App does not transmit personal data to any server operated by us, we do not perform any international transfer of your personal data. Any data exchanged with a peer during a match remains on your local network. Argentina has been recognised by the European Commission as providing an adequate level of data protection (Decision 2003/490/EC). Apple's own handling of App Store and any optional iCloud data is governed by Apple's own safeguards and privacy policy.</p>
+
+        <h2>8. Data Retention</h2>
+        <ul>
+            <li>Data stored locally on your device (statistics, preferences) is retained for as long as you keep the App installed or choose to keep that data. You can delete your statistics from within the App at any time, or remove all of it by uninstalling the App.</li>
+            <li>Data exchanged with a peer during a match is held only for the duration of that match; only the resulting score is persisted locally.</li>
+            <li>Correspondence you send to us (for example, support emails) is retained only for as long as necessary to handle your request, and typically no longer than 24 months.</li>
+        </ul>
+
+        <h2>9. Security</h2>
+        <p>We apply appropriate technical and organisational measures to protect personal data, including iOS app sandboxing, Apple's MultipeerConnectivity framework with platform-level encrypted transport for peer sessions, and the use of Apple's platform security for local storage. No method of electronic storage or transmission is entirely secure; however, we continuously work to apply industry-standard safeguards.</p>
+
+        <h2>10. Your Rights</h2>
+        <p>Subject to the conditions set out in the Argentine Personal Data Protection Law (<em>Ley 25.326</em>) and, where applicable, the GDPR, you have the right to:</p>
+        <ul>
+            <li>Access the personal data we hold about you (Art. 14 <em>Ley 25.326</em> / Art. 15 GDPR).</li>
+            <li>Request rectification of inaccurate or incomplete data (Art. 16 <em>Ley 25.326</em> / Art. 16 GDPR).</li>
+            <li>Request erasure of your personal data (Art. 16 <em>Ley 25.326</em> / Art. 17 GDPR).</li>
+            <li>Object to or request restriction of processing (Art. 27 <em>Ley 25.326</em> / Arts. 18, 21 GDPR).</li>
+            <li>Data portability, where applicable (Art. 20 GDPR).</li>
+            <li>Withdraw consent at any time, where processing is based on consent, without affecting the lawfulness of prior processing.</li>
+        </ul>
+        <p>Because nearly all data processed by Naval Battle P2P is stored exclusively on your device, exercising these rights in practice often means using the App's own controls (e.g. clearing your statistics from Settings) or simply uninstalling the App. For any request concerning data we may hold directly (for example, your support correspondence), please contact us using the details in Section 13.</p>
+
+        <h2>11. Supervisory Authority</h2>
+        <p>If you believe that our processing of your personal data infringes applicable data protection law, you have the right to lodge a complaint with a supervisory authority. The competent authority in Argentina is:</p>
+        <div class="controller">
+            <p><strong>Agencia de Acceso a la Información Pública (AAIP)</strong></p>
+            <p>Av. Pte. Gral. Julio A. Roca 710, Piso 2</p>
+            <p>C1067ABP, Ciudad Autónoma de Buenos Aires, Argentina</p>
+            <p>Website: <a href="https://www.argentina.gob.ar/aaip" target="_blank" rel="noopener">www.argentina.gob.ar/aaip</a></p>
+        </div>
+        <p>Users in the EU/EEA may also lodge a complaint with the national supervisory authority of their place of residence, place of work, or place of the alleged infringement.</p>
+
+        <h2>12. Children's Privacy</h2>
+        <p>Naval Battle P2P is rated 4+ in the App Store and is suitable for all ages. The App does not require accounts, does not collect personal data on any server we operate, and does not transmit data outside your local network during gameplay. We do not knowingly collect personal data from children through any out-of-band channel. If you believe a child has provided personal data to us (for example, by email), please contact us so we can take appropriate action.</p>
+
+        <h2>13. Contact Us</h2>
+        <p>For any questions, requests, or complaints regarding this Privacy Policy or the processing of your personal data, please contact:</p>
+        <div class="controller">
+            <p><strong>Federico G. Ramos</strong></p>
+            <p>Argentina</p>
+            <p>Email: <a href="mailto:contact@federicoramos.com.ar">contact@federicoramos.com.ar</a></p>
+            <p>Website: <a href="https://federicoramos.com.ar">https://federicoramos.com.ar</a></p>
+        </div>
+
+        <h2>14. Changes to this Policy</h2>
+        <p>We may update this Privacy Policy from time to time to reflect changes in the App, our practices, or applicable law. When we make material changes, we will update the “Last updated” date above and, where appropriate, provide additional notice within the App. We encourage you to review this page periodically.</p>
+
+        <footer>
+            © 2026 Federico G. Ramos. All rights reserved.
+        </footer>
+    </div>
+</body>
+
+</html>

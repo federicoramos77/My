@@ -74,6 +74,9 @@
             ReferencedContainer = "container:My.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <StoreKitConfigurationFileReference
+         identifier = "../My/Resources/Products.storekit">
+      </StoreKitConfigurationFileReference>
       <EnvironmentVariables>
          <EnvironmentVariable
             key = "USE_EMULATORS"

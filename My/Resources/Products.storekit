@@ -1,0 +1,71 @@
+{
+  "identifier": "5C8D7B1E-1F4F-4A4F-8B6E-1D3D7B5E8B11",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_disableDialogs": false,
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "premium",
+      "localizations": [
+        {
+          "description": "Premium tier",
+          "displayName": "Premium",
+          "locale": "en_US"
+        }
+      ],
+      "name": "premium",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "premium.weekly.local",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Unlimited chats and photos for 1 week.",
+              "displayName": "Premium Weekly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "premium.weekly",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "Premium Weekly",
+          "subscriptionGroupID": "premium"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "39.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "premium.yearly.local",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Unlimited chats and photos for 1 year.",
+              "displayName": "Premium Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "premium.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Premium Yearly",
+          "subscriptionGroupID": "premium"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}
