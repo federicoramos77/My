@@ -143,9 +143,13 @@ final class PersonaJobObserver {
 
 Internals:
 - Owns one `ListenerRegistration`.
-- Parses each snapshot. Emits `.running` while `job.status == "running"` and `job.kind == expectedKind`. Emits `.readyAfter*` when `job` is absent and the relevant doc fields are populated. Emits `.failed` when `job.status == "failed"` and `job.kind == expectedKind`.
-- Snapshots whose `job.kind` doesn't match `expectedKind` (e.g., a stale `regenerateImages` failure observed during a fresh `create` listen) are ignored — the observer only resolves on the kind it was started for.
-- Detaches the registration after a terminal outcome (`.readyAfter*` or `.failed`).
+- Parses each snapshot. Resolution rules, evaluated in order on each snapshot:
+  - If `job.status == "failed"` and `job.kind == expectedKind` → emit `.failed(job.error ?? "Generation failed.")` and detach.
+  - If `job.status == "running"` and `job.kind == expectedKind` → emit `.running` and keep listening.
+  - If `job` is absent:
+    - For `expectedKind == .create`: if persona descriptor + image URLs are populated, emit `.readyAfterCreate(persona)` and detach. If they aren't (the listener attached to a stale, never-completed doc), keep waiting.
+    - For `expectedKind == .regenerateImages`: emit `.readyAfterRegenerate(...)` with the doc's current URLs and `regenerateCount`, and detach. The downstream consumer compares those URLs to local SwiftData and re-hydrates only on diff.
+  - Any snapshot whose `job.kind` doesn't match `expectedKind` (e.g., a stale `regenerateImages` failure observed during a fresh `create` listen) is ignored — the observer only resolves on the kind it was started for.
 - Includes a wall-clock guard: if 660 seconds elapse without resolution (matches function `timeoutSeconds: 600` plus a 60s slack window), emit `.failed(reason: "Generation timed out.")` and detach.
 
 ### `OnboardingViewModel.generate` rewrite
@@ -207,7 +211,7 @@ Same shape for `regenerateImages`, with `expectedKind: .regenerateImages` and `.
 In `MyApp.body`'s `task(id: auth.currentUid)`, after `persona.bootstrap(uid:)` returns, check `pendingJobStore.current()`:
 
 - **`.create` pending:** route the user into `OnboardingFlow` with `OnboardingViewModel` pre-seeded from the saved input snapshot, push `path` straight to `.generating`. The view's `.task` calls a new `vm.attachExistingJob(uid:)` (instead of `vm.generate(uid:)`), which opens the listener without re-invoking the callable. If the listener immediately fires `.readyAfterCreate`, the `onChange(.complete)` transition lands the user on `DoneView`.
-- **`.regenerateImages` pending:** route to chat as normal (persona exists in SwiftData). Spin up a background `PersonaJobObserver` that, on `.readyAfterRegenerate`, swaps the URLs on the persona, runs `PersonaImageHydrator(force: true)` for the two affected kinds, and clears the pending entity. No UI surface for this — the user notices new images on their next visit to settings/done.
+- **`.regenerateImages` pending:** route to chat as normal (persona exists in SwiftData). Spin up a background `PersonaJobObserver` that, on `.readyAfterRegenerate`, swaps the URLs on the persona, runs `PersonaImageHydrator(force: true)` for the two affected kinds, and clears the pending entity. On `.failed`, log and clear the pending entity — no UI surface (the user is in chat, past `DoneView`; they'll see the up-to-date avatar regardless of whether regenerate succeeded).
 
 ### `Persona` and `PersonaEntity` schema additions
 
