@@ -40,6 +40,15 @@ final class ChatViewModel {
     /// or on app relaunch by design.
     private(set) var lastTurnPills: TurnPills?
 
+    #if DEBUG
+    /// DEBUG-only twin of `lastTurnPills` for inserted persona self-facts.
+    /// Self-facts are deliberately silent in production (see
+    /// `PersonaSelfFactRepository` docs); this surface exists only so an
+    /// engineer can see what the persona just committed about itself in
+    /// real time. Never rendered in release builds.
+    private(set) var lastTurnSelfFactPills: TurnPills?
+    #endif
+
     struct TurnPills: Equatable {
         let messageId: String
         let texts: [String]
@@ -151,6 +160,9 @@ final class ChatViewModel {
         streamingState = ChatStreamingState(phase: .thinking)
 
         var savedMemoryTexts: [String] = []
+        #if DEBUG
+        var savedSelfFactTexts: [String] = []
+        #endif
         var lastBubbleId: String?
         var responseId: String?
 
@@ -228,13 +240,20 @@ final class ChatViewModel {
 
                 case .selfFactCandidate(let text, let kind, let importance):
                     // Deliberately silent — see PersonaSelfFactRepository docs.
-                    personaSelfFacts.add(
+                    let selfFactResult = personaSelfFacts.add(
                         text: text,
                         kind: kind,
                         importance: importance,
                         personaId: persona.persona?.id ?? Persona.defaultId,
                         turnId: userMessageId
                     )
+                    #if DEBUG
+                    if case .inserted(let fact) = selfFactResult {
+                        savedSelfFactTexts.append("\(fact.kind.rawValue): \(fact.text)")
+                    }
+                    #else
+                    _ = selfFactResult
+                    #endif
 
                 case .done(let rid):
                     responseId = rid
@@ -258,6 +277,12 @@ final class ChatViewModel {
         if !savedMemoryTexts.isEmpty, let id = lastBubbleId {
             lastTurnPills = TurnPills(messageId: id, texts: savedMemoryTexts)
         }
+
+        #if DEBUG
+        if !savedSelfFactTexts.isEmpty, let id = lastBubbleId {
+            lastTurnSelfFactPills = TurnPills(messageId: id, texts: savedSelfFactTexts)
+        }
+        #endif
 
         streamingState = .init()
     }

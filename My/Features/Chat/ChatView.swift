@@ -132,7 +132,14 @@ struct ChatView: View {
     @ViewBuilder
     private func messageRow(message: ChatMessage, isLastInRun: Bool) -> some View {
         let pills = vm.lastTurnPills?.messageId == message.id ? vm.lastTurnPills?.texts ?? [] : []
-        if pills.isEmpty {
+        #if DEBUG
+        let selfFactPills = vm.lastTurnSelfFactPills?.messageId == message.id
+            ? vm.lastTurnSelfFactPills?.texts ?? []
+            : []
+        #else
+        let selfFactPills: [String] = []
+        #endif
+        if pills.isEmpty && selfFactPills.isEmpty {
             MessageBubbleView(message: message, isLastInRun: isLastInRun)
         } else {
             VStack(spacing: 6) {
@@ -144,8 +151,14 @@ struct ChatView: View {
                     }
                     .transition(.opacity)
                 }
+                #if DEBUG
+                ForEach(selfFactPills, id: \.self) { text in
+                    SelfFactSavedPill(text: text)
+                        .transition(.opacity)
+                }
+                #endif
             }
-            .animation(.easeOut(duration: 0.25), value: pills)
+            .animation(.easeOut(duration: 0.25), value: pills + selfFactPills)
         }
     }
 
@@ -271,6 +284,39 @@ private struct MemorySavedPill: View {
         .accessibilityLabel("Memory saved: \(text). Tap to manage memories.")
     }
 }
+
+#if DEBUG
+/// DEBUG-only twin of `MemorySavedPill` — wrench glyph + dashed capsule
+/// make it visually distinct from production memory pills.
+private struct SelfFactSavedPill: View {
+    let text: String
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "wrench.and.screwdriver")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(Theme.Ink.textTertiary)
+            Text("Self-fact saved · \(text)")
+                .font(.footnote)
+                .foregroundStyle(Theme.Ink.textTertiary)
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
+        }
+        .padding(.vertical, 6)
+        .padding(.horizontal, 10)
+        .background(
+            Capsule(style: .continuous)
+                .strokeBorder(
+                    Theme.Ink.separatorStrong,
+                    style: StrokeStyle(lineWidth: 0.5, dash: [3, 2])
+                )
+        )
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 24)
+        .accessibilityLabel("Persona self-fact saved (DEBUG): \(text)")
+    }
+}
+#endif
 
 private struct TimestampLabel: View {
     let date: Date

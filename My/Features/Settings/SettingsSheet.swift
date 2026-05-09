@@ -87,6 +87,18 @@ struct SettingsSheet: View {
                             settingsRow(icon: "lock.shield", label: "Privacy")
                         }
                         .listRowBackground(Theme.Ink.card)
+
+                        #if DEBUG
+                        NavigationLink {
+                            PersonaSelfFactsDebugView()
+                        } label: {
+                            settingsRow(
+                                icon: "wrench.and.screwdriver",
+                                label: "Persona self-facts (DEBUG)"
+                            )
+                        }
+                        .listRowBackground(Theme.Ink.card)
+                        #endif
                     }
 
                     Section {
@@ -151,6 +163,7 @@ struct SettingsSheet: View {
     SettingsSheet()
         .environment(PreviewSupport.personaRepo())
         .environment(PreviewSupport.memoryRepo(seed: Memory.previewSet))
+        .environment(PreviewSupport.personaSelfFactRepo(seed: PersonaSelfFact.previewSet))
         .environment(Palette())
         .preferredColorScheme(.dark)
 }
@@ -161,6 +174,7 @@ struct SettingsSheet: View {
     return SettingsSheet()
         .environment(PreviewSupport.personaRepo(persona: p))
         .environment(PreviewSupport.memoryRepo())
+        .environment(PreviewSupport.personaSelfFactRepo())
         .environment(Palette())
         .preferredColorScheme(.dark)
 }
@@ -169,6 +183,7 @@ struct SettingsSheet: View {
     SettingsSheet()
         .environment(PreviewSupport.personaRepo(persona: nil))
         .environment(PreviewSupport.memoryRepo())
+        .environment(PreviewSupport.personaSelfFactRepo())
         .environment(Palette())
         .preferredColorScheme(.dark)
 }
