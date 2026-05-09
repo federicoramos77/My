@@ -4,13 +4,31 @@ struct OnboardingFlow: View {
     @Environment(AuthService.self) private var auth
     @Environment(PersonaRepository.self) private var personaRepository
     @State private var vm: OnboardingViewModel
-    @State private var path: [OnboardingStep] = []
+    @State private var path: [OnboardingStep]
 
-    init(personaService: PersonaService, personaRepository: PersonaRepository) {
-        _vm = State(initialValue: OnboardingViewModel(
+    /// Returning to onboarding after an app kill mid-create. The vm is
+    /// pre-seeded with the captured input snapshot and the path is pushed
+    /// to `.generating`, where `GeneratingView` calls
+    /// `attachExistingCreateJob` instead of kicking off a fresh callable.
+    let recoveringPendingCreate: Bool
+
+    init(
+        personaService: PersonaService,
+        personaRepository: PersonaRepository,
+        pendingJobStore: PendingPersonaJobStore,
+        seedInput: PersonaInput.Snapshot? = nil
+    ) {
+        let viewModel = OnboardingViewModel(
             personaService: personaService,
-            personaRepository: personaRepository
-        ))
+            personaRepository: personaRepository,
+            pendingJobStore: pendingJobStore
+        )
+        if let seedInput {
+            viewModel.seed(input: seedInput)
+        }
+        _vm = State(initialValue: viewModel)
+        _path = State(initialValue: seedInput == nil ? [] : [.generating])
+        self.recoveringPendingCreate = (seedInput != nil)
     }
 
     var body: some View {
@@ -43,11 +61,10 @@ struct OnboardingFlow: View {
         case .appearance:
             PersonaAppearanceView { path.append(.review) }
         case .review:
-            PersonaReviewView {
-                path.append(.generating)
-            }
+            PersonaReviewView { path.append(.generating) }
         case .generating:
             GeneratingView(
+                attachExistingJob: recoveringPendingCreate,
                 onComplete: { path.append(.done) },
                 onRetry: {}
             )
@@ -57,10 +74,6 @@ struct OnboardingFlow: View {
     }
 
     private func commitPersona() {
-        // `OnboardingViewModel.generate` already saved the persona +
-        // hydrated images into SwiftData before transitioning to .complete,
-        // so by the time the user taps "Say hi" the repository is fully
-        // populated. Just flip the user-confirmed flag to move to chat.
         personaRepository.markOnboardingCompleted()
     }
 }
