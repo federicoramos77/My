@@ -62,6 +62,9 @@ final class PushService {
         }
         fcmToken = token
         Log.push.info("FCM token registered with backend")
+        #if DEBUG
+        print("FCM token: \(token)")
+        #endif
     }
 }
 

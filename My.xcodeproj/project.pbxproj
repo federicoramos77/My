@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7A7DFA362FAC83CF00EEA53E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7A7DFA352FAC83CF00EEA53E /* GoogleService-Info.plist */; };
 		7A7DFA392FAC8D8D00EEA53E /* PersonalCamera in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA382FAC8D8D00EEA53E /* PersonalCamera */; };
 		7A7DFA3B2FAC8D8D00EEA53E /* PersonalFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA3A2FAC8D8D00EEA53E /* PersonalFirebase */; };
 		7A7DFA3D2FAC8D8D00EEA53E /* PersonalNetworking in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA3C2FAC8D8D00EEA53E /* PersonalNetworking */; };
@@ -35,7 +34,6 @@
 		7A7DF9872FABDF2F00EEA53E /* My.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = My.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A7DF9962FABDF3100EEA53E /* MyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A7DF9A02FABDF3100EEA53E /* MyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		7A7DFA352FAC83CF00EEA53E /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -112,7 +110,6 @@
 				7A7DF9992FABDF3100EEA53E /* MyTests */,
 				7A7DF9A32FABDF3100EEA53E /* MyUITests */,
 				7A7DF9882FABDF2F00EEA53E /* Products */,
-				7A7DFA352FAC83CF00EEA53E /* GoogleService-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -253,7 +250,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7A7DFA362FAC83CF00EEA53E /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
