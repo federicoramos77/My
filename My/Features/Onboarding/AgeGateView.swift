@@ -12,14 +12,18 @@ struct AgeGateView: View {
             title: "What is your age group?"
         ) {
             VStack(spacing: 12) {
+                
+                ForEach(AgeGroup.allCases) { group in
+                    ageButton(for: group)
+                }
+                
+                Spacer()
+                
                 if underageTapped {
                     Text("This app is allowed for users aged 18 and above.")
                         .font(.footnote)
                         .foregroundStyle(.red)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                ForEach(AgeGroup.allCases) { group in
-                    ageButton(for: group)
+                        .frame(maxWidth: .infinity, alignment: .center)
                 }
             }
         } footer: {
