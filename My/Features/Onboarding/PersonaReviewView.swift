@@ -63,7 +63,7 @@ struct PersonaReviewView: View {
 #if DEBUG
 #Preview {
     let vm = OnboardingViewModel.preview()
-    vm.input.ageConfirmed = true
+    vm.input.ageGroup = .range30to44
     vm.input.displayName = "Mira"
     vm.input.personalityTraits = ["warm", "playful", "curious"]
     vm.input.interests = ["coffee", "indie music"]

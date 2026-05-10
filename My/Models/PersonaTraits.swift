@@ -42,6 +42,35 @@ enum TextingStyle: String, Codable, CaseIterable, Sendable, Identifiable {
     }
 }
 
+enum AgeGroup: String, Codable, CaseIterable, Sendable, Identifiable {
+    case under18, range18to29, range30to44, range45to64, range65plus
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .under18: "Under 18"
+        case .range18to29: "18 - 29 years"
+        case .range30to44: "30 - 44 years"
+        case .range45to64: "45 - 64 years"
+        case .range65plus: "65 and above"
+        }
+    }
+
+    var isAdult: Bool { self != .under18 }
+
+    /// Mid-range default seeded into the persona's age field. Nil for under-18
+    /// because that group never lands in onboarding.
+    var representativeAge: Int? {
+        switch self {
+        case .under18: nil
+        case .range18to29: 24
+        case .range30to44: 37
+        case .range45to64: 55
+        case .range65plus: 70
+        }
+    }
+}
+
 enum TextingFrequency: String, Codable, CaseIterable, Sendable, Identifiable {
     case low, medium, high
     var id: String { rawValue }

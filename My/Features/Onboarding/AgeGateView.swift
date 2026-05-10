@@ -3,37 +3,69 @@ import SwiftUI
 struct AgeGateView: View {
     @Environment(OnboardingViewModel.self) private var vm
     @Environment(Palette.self) private var palette
+    @State private var underageTapped = false
     let onNext: () -> Void
 
     var body: some View {
-        @Bindable var input = vm.input
         OnboardingScreen(
             step: OnboardingStep.ageGate.progressIndex,
-            title: "First, a quick check.",
-            subtitle: "This is an AI companion app. To use it, you must be 18 or older."
+            title: "What is your age group?"
         ) {
-            VStack(alignment: .leading, spacing: 16) {
-                Toggle(isOn: $input.ageConfirmed) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("I'm 18 or older")
-                            .font(.system(size: 17, weight: .semibold))
-                            .foregroundStyle(Theme.Ink.textPrimary)
-                        Text("Required to continue.")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.Ink.textSecondary)
-                    }
+            VStack(spacing: 12) {
+                if underageTapped {
+                    Text("This app is allowed for users aged 18 and above.")
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .tint(palette.accent)
-                .padding(18)
-                .background(Theme.Ink.card)
-                .clipShape(.rect(cornerRadius: 16))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(Theme.Ink.separator, lineWidth: 0.6)
-                )
+                ForEach(AgeGroup.allCases) { group in
+                    ageButton(for: group)
+                }
             }
         } footer: {
-            PrimaryButton(title: "Continue", isEnabled: vm.input.ageConfirmed, action: onNext)
+            PrimaryButton(
+                title: "Continue",
+                isEnabled: vm.input.ageGroup?.isAdult == true,
+                action: onNext
+            )
+        }
+    }
+
+    private func ageButton(for group: AgeGroup) -> some View {
+        let isSelected = vm.input.ageGroup == group
+            || (group == .under18 && underageTapped)
+        return Button {
+            select(group)
+        } label: {
+            Text(group.label)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(Theme.Ink.textPrimary)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 22)
+                .background(Theme.Ink.card)
+                .clipShape(.capsule)
+                .overlay(
+                    Capsule()
+                        .stroke(
+                            isSelected ? palette.accent : Theme.Ink.separator,
+                            lineWidth: isSelected ? 2 : 0.6
+                        )
+                )
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func select(_ group: AgeGroup) {
+        HapticFeedback.tap()
+        if group.isAdult {
+            underageTapped = false
+            vm.input.ageGroup = group
+            if let age = group.representativeAge {
+                vm.input.age = age
+            }
+        } else {
+            underageTapped = true
+            vm.input.ageGroup = nil
         }
     }
 }

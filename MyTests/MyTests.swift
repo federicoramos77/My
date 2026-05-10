@@ -88,13 +88,41 @@ struct PersonaInputValidationTests {
 
     @Test func fullyFilledInputIsValid() {
         let input = PersonaInput()
-        input.ageConfirmed = true
+        input.ageGroup = .range18to29
         input.displayName = "Alex"
         input.age = 27
         input.personalityTraits = ["warm", "witty"]
         input.interests = ["coffee", "music"]
         input.appearancePrompt = "Brown hair, kind eyes."
         #expect(input.isValid)
+    }
+
+    @Test func underageGroupIsInvalid() {
+        let input = PersonaInput()
+        input.ageGroup = .under18
+        input.displayName = "Alex"
+        input.age = 27
+        input.personalityTraits = ["warm", "witty"]
+        input.interests = ["coffee", "music"]
+        input.appearancePrompt = "Brown hair, kind eyes."
+        #expect(!input.isValid)
+    }
+}
+
+struct AgeGroupTests {
+    @Test func representativeAgeMappings() {
+        #expect(AgeGroup.under18.representativeAge == nil)
+        #expect(AgeGroup.range18to29.representativeAge == 24)
+        #expect(AgeGroup.range30to44.representativeAge == 37)
+        #expect(AgeGroup.range45to64.representativeAge == 55)
+        #expect(AgeGroup.range65plus.representativeAge == 70)
+    }
+
+    @Test func isAdultExcludesUnder18() {
+        #expect(!AgeGroup.under18.isAdult)
+        for group in AgeGroup.allCases where group != .under18 {
+            #expect(group.isAdult)
+        }
     }
 }
 

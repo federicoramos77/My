@@ -2,7 +2,7 @@ import Foundation
 
 @Observable
 final class PersonaInput {
-    var ageConfirmed: Bool = false
+    var ageGroup: AgeGroup?
     var displayName: String = ""
     var relationship: Relationship = .friend
     var age: Int = 28
@@ -22,7 +22,7 @@ final class PersonaInput {
     }
 
     var isValid: Bool {
-        ageConfirmed
+        (ageGroup?.isAdult ?? false)
             && !trimmedDisplayName.isEmpty
             && age >= 18
             && (2...6).contains(personalityTraits.count)
