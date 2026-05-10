@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy — Naval Battle P2P</title>
+    <title>Privacy Policy — My</title>
     <style>
         :root {
             --text: #1f2328;
@@ -101,89 +101,113 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="meta"><strong>App:</strong> Naval Battle P2P &nbsp;·&nbsp; <strong>Last updated:</strong> 27 April 2026 &nbsp;·&nbsp; <strong>Effective:</strong> 27 April 2026</p>
+        <p class="meta"><strong>App:</strong> My &nbsp;·&nbsp; <strong>Last updated:</strong> 10 May 2026 &nbsp;·&nbsp; <strong>Effective:</strong> 10 May 2026</p>
 
-        <p>This Privacy Policy explains how Federico G. Ramos (“we”, “us”, “our”) processes personal data in connection with the iOS application <strong>Naval Battle P2P</strong> (the “App”). We are committed to protecting your privacy and to complying with the Argentine Personal Data Protection Law (<em>Ley 25.326</em>) and, where applicable to users located in the European Economic Area, the EU General Data Protection Regulation (Regulation (EU) 2016/679, “GDPR”).</p>
+        <p>This Privacy Policy explains how Federico G. Ramos (“we”, “us”, “our”) processes personal data in connection with the iOS application <strong>My</strong> (the “App”). We are committed to protecting your privacy and to complying with the Argentine Personal Data Protection Law (<em>Ley 25.326</em>) and, where applicable to users located in the European Economic Area, the EU General Data Protection Regulation (Regulation (EU) 2016/679, “GDPR”).</p>
 
         <h2>1. Data Controller</h2>
         <p>The data controller responsible for the processing of your personal data is:</p>
         <div class="controller">
             <p><strong>Federico G. Ramos</strong></p>
             <p>Argentina</p>
-            <p>Email: <a href="mailto:contact@federicoramos.com.ar">contact@federicoramos.com.ar</a></p>
+            <p>Email: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#111;&#110;&#116;&#97;&#99;&#116;&#64;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#114;&#97;&#109;&#111;&#115;&#46;&#99;&#111;&#109;&#46;&#97;&#114;">&#99;&#111;&#110;&#116;&#97;&#99;&#116;&#64;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#114;&#97;&#109;&#111;&#115;&#46;&#99;&#111;&#109;&#46;&#97;&#114;</a></p>
             <p>Website: <a href="https://federicoramos.com.ar">https://federicoramos.com.ar</a></p>
             <p>Postal address available on written request to the email above.</p>
         </div>
 
         <h2>2. Scope and Principles</h2>
-        <p>Naval Battle P2P is designed with privacy by default. The App is a two-player iOS game that pairs two nearby devices over your local network (Wi-Fi or Bluetooth) using Apple's MultipeerConnectivity framework, with no accounts, no servers operated by us, and no internet connection required to play. Whenever possible, your data never leaves your device or, during a match, your local network. We process only the minimum personal data necessary to operate the App, and we do not sell, rent, or trade personal data to any third party.</p>
+        <p>My is an AI companion app that lets you create a single AI persona (such as a friend, partner, or mentor) that exchanges text messages with you. The App is designed with privacy by default: it does not require an email, name, phone number, or any other identifying account credential, and your conversations are stored only on your device. We process the minimum personal data necessary to operate the App, and we do not sell, rent, or trade personal data to any third party.</p>
 
         <h2>3. What Data We Process</h2>
 
         <h3>3.1 Data stored on your device</h3>
-        <p>The App stores the following information locally on your iPhone or iPad using Apple's SwiftData and UserDefaults frameworks:</p>
+        <p>The following information is stored locally on your iPhone or iPad using Apple's SwiftData and UserDefaults frameworks, and is not uploaded to any server we operate:</p>
         <ul>
-            <li>Your chosen player display name.</li>
-            <li>Per-match results and lifetime statistics (wins, losses, accuracy, ships sunk).</li>
-            <li>App preferences such as audio, haptics, and Solo Captain difficulty.</li>
+            <li>Your chat messages with the persona (both your messages and the assistant's replies).</li>
+            <li>Images generated during chat conversations.</li>
+            <li>The persona's keyword-indexed memory used to personalise replies.</li>
+            <li>A local copy of the persona descriptor (name, traits, voice selection, etc.).</li>
+            <li>App preferences such as theme accent and notification settings.</li>
         </ul>
-        <p>This information is stored solely on your device. Federico G. Ramos has no access to it.</p>
+        <p>This data never leaves your device unless you explicitly choose to share it (for example, by sending a screenshot or by emailing us a transcript with a support request).</p>
 
-        <h3>3.2 Data exchanged with peers on your local network</h3>
-        <p>When you pair with a nearby player to play a match, the App exchanges the following data directly with that peer device over your local Wi-Fi or Bluetooth connection, using Apple's MultipeerConnectivity framework:</p>
+        <h3>3.2 Data stored on our backend</h3>
+        <p>To operate the persona-creation, persona-image, push-notification, and subscription features, the App stores a limited amount of data on a backend hosted on Google Firebase, scoped to an anonymous identifier described in §3.3:</p>
         <ul>
-            <li>The player display name you have set.</li>
-            <li>A randomly generated peer identifier (UUID) used only to coordinate the current match.</li>
-            <li>Game state: your ship placements (sent only to your opponent and only as required by gameplay), shot coordinates, hit / miss / sunk markers, turn ordering, and ready states.</li>
+            <li><strong>Persona descriptor</strong> at <code>users/{uid}/persona/main</code> in Cloud Firestore — the persona's name, traits, age group, voice ID, and similar configuration values you enter during onboarding. We need a server copy because some derived assets (for example a cloned voice) are produced and managed server-side.</li>
+            <li><strong>Persona reference, portrait, and full-body images</strong> in Cloud Storage at <code>personas/{uid}/…</code> — used as a visual blueprint to keep the persona consistent across future image generations. These are images of a fictional persona that you co-design; they do not depict you.</li>
+            <li><strong>A credit balance</strong> at <code>users/{uid}</code> in Cloud Firestore — a single integer used to meter premium features.</li>
+            <li><strong>An Apple Push Notification (APNs) / Firebase Cloud Messaging token</strong>, paired with your anonymous identifier, used solely to send proactive in-app notifications when enabled.</li>
+            <li><strong>A subscription entitlement record</strong> indicating whether your StoreKit subscription is currently active and, where available, when it expires.</li>
         </ul>
-        <p>This data is exchanged only with the peer device you have explicitly paired with, only for the duration of the match, and never leaves your local network. We do not host, route, intercept, log, or otherwise have access to any of this peer-to-peer traffic. Apple's MultipeerConnectivity framework provides platform-level encrypted transport for these sessions.</p>
+        <p>Your chat messages, your local persona memory, and any chat-time images are <em>not</em> uploaded to this backend.</p>
 
-        <h3>3.3 Data we do <em>not</em> collect</h3>
+        <h3>3.3 Anonymous authentication</h3>
+        <p>The App signs you in to the backend using <strong>Firebase Anonymous Authentication</strong>. This produces a random user identifier (a “UID”) that is generated on the device and bound to your install. We do not collect your email, name, phone number, Apple ID, or any social identity in connection with this UID. If you uninstall the App or invoke “Delete my data” from in-app Settings, the UID and all server-side data associated with it are removed.</p>
+
+        <h3>3.4 Data sent to AI service providers via our cloud functions</h3>
+        <p>To produce the persona's replies, generate persona and chat images, and run safety checks on text you send, our cloud functions forward certain data, on your behalf, to third-party AI providers as our processors:</p>
         <ul>
-            <li>We do not operate user accounts, and no registration is required.</li>
-            <li>We do not operate any backend service. The App makes no network requests to any server controlled by us.</li>
-            <li>We do not use analytics, telemetry, crash reporting, or advertising SDKs.</li>
+            <li>Your chat input and a short, on-device-built context window (recent messages, persona traits) are sent to <strong>OpenAI</strong> to generate the assistant's reply, and to OpenAI's moderation endpoint to screen text for prohibited content.</li>
+            <li>Image-generation prompts (and, for persona images, the persona reference sheet stored on our backend) are sent to <strong>Replicate</strong> and/or <strong>OpenAI</strong> to produce the resulting image.</li>
+        </ul>
+        <p>These providers process data only to perform the requested operation. Generated outputs are returned to our cloud functions, then to your device. Where supported, we configure these providers to <strong>not</strong> use your data to train their models.</p>
+
+        <h3>3.5 Device permissions</h3>
+        <ul>
+            <li><strong>Camera</strong> (optional): if you choose to send a photo to your persona from within a chat, iOS will prompt for camera permission. Photos taken this way are used to compose the chat message; they are stored locally with the rest of your conversation and are not uploaded to our servers.</li>
+            <li><strong>Notifications</strong> (optional): if you allow notifications, the App registers a push token with our backend so the persona can send proactive messages. You can revoke this permission at any time in iOS Settings.</li>
+        </ul>
+
+        <h3>3.6 Data we do <em>not</em> collect</h3>
+        <ul>
+            <li>We do not require an email, name, phone number, social login, or any personally identifying account.</li>
+            <li>We do not use third-party analytics, telemetry, advertising, or attribution SDKs.</li>
             <li>We do not use cookies, tracking pixels, or similar technologies.</li>
-            <li>We do not collect the IDFA or any cross-app or cross-site tracking identifier.</li>
-            <li>We do not access your contacts, calendar, location, microphone, camera, photos, or files outside the App's sandbox.</li>
-            <li>We do not synchronise your data through iCloud or any other cloud service operated by us. (If you have enabled iCloud Backup on your device, iOS itself may include the App's local data in your personal device backup; that backup is governed by Apple's privacy practices, not ours.)</li>
+            <li>We do not collect the IDFA, do not show the App Tracking Transparency prompt, and do not perform cross-app or cross-site tracking.</li>
+            <li>We do not access your contacts, calendar, location, microphone, photo library, or files outside the App's sandbox.</li>
+            <li>We do not synchronise your conversations through iCloud or any other cloud service operated by us. (If you have enabled iCloud Backup on your device, iOS itself may include the App's local data in your personal device backup; that backup is governed by Apple's privacy practices, not ours.)</li>
         </ul>
 
         <h2>4. Legal Basis for Processing</h2>
         <p>Under Article 5 of the Argentine Personal Data Protection Law (<em>Ley 25.326</em>) and, where applicable to users in the EU/EEA, Article 6(1) GDPR, we rely on the following legal bases:</p>
         <ul>
-            <li><strong>Performance of a contract (Art. 6(1)(b) GDPR / consent to use the App under <em>Ley 25.326</em>)</strong>: processing necessary to provide the core matchmaking and gameplay functionality of the App that you have chosen to install and use.</li>
-            <li><strong>Legitimate interests (Art. 6(1)(f) GDPR)</strong>: maintaining the local statistics that the App keeps on your behalf at your request.</li>
+            <li><strong>Performance of a contract (Art. 6(1)(b) GDPR / consent to use the App under <em>Ley 25.326</em>)</strong>: processing necessary to provide the core persona-creation, conversational, image-generation, push-notification, and subscription features that you have chosen to install and use.</li>
+            <li><strong>Legitimate interests (Art. 6(1)(f) GDPR)</strong>: maintaining minimal server-side state (anonymous UID, credit counter, subscription entitlement) needed to meter usage, prevent abuse, and run safety / content moderation checks on text submitted to the App.</li>
             <li><strong>Legal obligations (Art. 6(1)(c) GDPR / Art. 5 <em>Ley 25.326</em>)</strong>: where applicable, to comply with our obligations under Argentine and, where relevant, EU law.</li>
         </ul>
 
         <h2>5. How We Use Information</h2>
         <p>Any data processed in connection with the App is used exclusively to:</p>
         <ul>
-            <li>Provide and maintain the App's features (peer pairing, turn-based gameplay, scoring, statistics, Solo Captain mode).</li>
-            <li>Preserve your preferences and statistics between sessions.</li>
+            <li>Provide and maintain the App's features (persona creation, persona image generation, conversational replies, in-context image generation, content moderation, push notifications, subscription metering).</li>
+            <li>Preserve your conversations, persona, and preferences between sessions on your device.</li>
             <li>Diagnose and resolve technical issues strictly based on information you choose to share with us by email.</li>
         </ul>
 
         <h2>6. Data Sharing and Third Parties</h2>
-        <p>We do not sell or share personal data for advertising or profiling. The App relies only on the following third-party services, acting as independent controllers as indicated:</p>
+        <p>We do not sell or share personal data for advertising or profiling. The App relies on the following third-party services, acting either as our processors or as independent controllers as indicated:</p>
         <ul>
-            <li><strong>Apple Inc. / Apple Distribution International Ltd.</strong> — operator of the App Store and the iOS platform on which the App runs. Apple acts as an independent controller for the services it provides to you (App Store distribution, in-app purchase processing, optional iCloud Backup). Apple's handling of this data is governed by the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>.</li>
+            <li><strong>Apple Inc. / Apple Distribution International Ltd.</strong> — operator of the App Store, the iOS platform on which the App runs, the Apple Push Notification service, and StoreKit in-app purchase processing. Apple acts as an independent controller for the services it provides to you. Its handling of this data is governed by the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>.</li>
+            <li><strong>Google LLC / Google Cloud EMEA Ltd. (Firebase)</strong> — provides Anonymous Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, and Firebase Cloud Messaging used to host the limited backend described in §3.2 and §3.3. Acts as our processor. Governed by the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy and Security</a> documentation.</li>
+            <li><strong>OpenAI, L.L.C.</strong> — invoked from our cloud functions to generate the persona's text replies and to perform content-moderation safety checks; also used for image generation in some flows. Acts as our processor. Governed by the <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI Privacy Policy</a>.</li>
+            <li><strong>Replicate, Inc.</strong> — invoked from our cloud functions to generate persona and in-chat images. Acts as our processor. Governed by the <a href="https://replicate.com/privacy" target="_blank" rel="noopener">Replicate Privacy Policy</a>.</li>
         </ul>
-        <p>We do not engage any other processor, analytics provider, advertising network, or backend service.</p>
+        <p>We do not engage any other processor, analytics provider, advertising network, or attribution service.</p>
 
         <h2>7. International Transfers</h2>
-        <p>Because the App does not transmit personal data to any server operated by us, we do not perform any international transfer of your personal data. Any data exchanged with a peer during a match remains on your local network. Argentina has been recognised by the European Commission as providing an adequate level of data protection (Decision 2003/490/EC). Apple's own handling of App Store and any optional iCloud data is governed by Apple's own safeguards and privacy policy.</p>
+        <p>Our backend providers (Google, OpenAI, Replicate, Apple) are based in the United States and may process data in the United States and other jurisdictions outside Argentina and the European Economic Area. Where required, transfers of personal data from the EEA are protected by the <strong>Standard Contractual Clauses</strong> adopted by the European Commission (Decision (EU) 2021/914), and by additional safeguards offered by each provider. Argentina has been recognised by the European Commission as providing an adequate level of data protection (Decision 2003/490/EC). Apple's, Google's, OpenAI's, and Replicate's own handling of the data is further governed by their respective privacy policies and safeguards.</p>
 
         <h2>8. Data Retention</h2>
         <ul>
-            <li>Data stored locally on your device (statistics, preferences) is retained for as long as you keep the App installed or choose to keep that data. You can delete your statistics from within the App at any time, or remove all of it by uninstalling the App.</li>
-            <li>Data exchanged with a peer during a match is held only for the duration of that match; only the resulting score is persisted locally.</li>
+            <li>Data stored locally on your device (chat messages, generated chat images, persona memory, persona descriptor, preferences) is retained for as long as you keep the App installed or choose to keep that data. You can delete it from within the App at any time, or remove all of it by uninstalling the App.</li>
+            <li>Server-side data (anonymous UID, persona descriptor, persona images, credit counter, push token, subscription entitlement) is retained for as long as your install is active. When you invoke “Delete my data” from in-app Settings, all server-side data scoped to your UID is removed and the App's local store is wiped.</li>
+            <li>Data sent to OpenAI and Replicate to fulfil a single request is processed transiently to produce the response. Where these providers retain short-term operational logs (for example for abuse prevention), retention is governed by their own policies.</li>
             <li>Correspondence you send to us (for example, support emails) is retained only for as long as necessary to handle your request, and typically no longer than 24 months.</li>
         </ul>
 
         <h2>9. Security</h2>
-        <p>We apply appropriate technical and organisational measures to protect personal data, including iOS app sandboxing, Apple's MultipeerConnectivity framework with platform-level encrypted transport for peer sessions, and the use of Apple's platform security for local storage. No method of electronic storage or transmission is entirely secure; however, we continuously work to apply industry-standard safeguards.</p>
+        <p>We apply appropriate technical and organisational measures to protect personal data, including iOS app sandboxing, TLS / HTTPS encryption in transit between the App and our backend and between our backend and our AI processors, encryption at rest in Firebase, scoping of all server-side reads and writes to your anonymous UID via Firebase Security Rules and per-call authentication of cloud-function invocations, and storage of third-party API credentials only in Google Secret Manager (never in the iOS App). No method of electronic storage or transmission is entirely secure; however, we continuously work to apply industry-standard safeguards.</p>
 
         <h2>10. Your Rights</h2>
         <p>Subject to the conditions set out in the Argentine Personal Data Protection Law (<em>Ley 25.326</em>) and, where applicable, the GDPR, you have the right to:</p>
@@ -195,7 +219,7 @@
             <li>Data portability, where applicable (Art. 20 GDPR).</li>
             <li>Withdraw consent at any time, where processing is based on consent, without affecting the lawfulness of prior processing.</li>
         </ul>
-        <p>Because nearly all data processed by Naval Battle P2P is stored exclusively on your device, exercising these rights in practice often means using the App's own controls (e.g. clearing your statistics from Settings) or simply uninstalling the App. For any request concerning data we may hold directly (for example, your support correspondence), please contact us using the details in Section 13.</p>
+        <p>Because most of the data processed by My is stored on your device, exercising these rights in practice often means using the App's own controls (clear individual messages, clear all conversations, regenerate persona images, or invoke “Delete my data” from Settings) or simply uninstalling the App. For any request concerning data we may hold directly (for example, your support correspondence or any residual server-side records), please contact us using the details in Section 13.</p>
 
         <h2>11. Supervisory Authority</h2>
         <p>If you believe that our processing of your personal data infringes applicable data protection law, you have the right to lodge a complaint with a supervisory authority. The competent authority in Argentina is:</p>
@@ -208,14 +232,14 @@
         <p>Users in the EU/EEA may also lodge a complaint with the national supervisory authority of their place of residence, place of work, or place of the alleged infringement.</p>
 
         <h2>12. Children's Privacy</h2>
-        <p>Naval Battle P2P is rated 4+ in the App Store and is suitable for all ages. The App does not require accounts, does not collect personal data on any server we operate, and does not transmit data outside your local network during gameplay. We do not knowingly collect personal data from children through any out-of-band channel. If you believe a child has provided personal data to us (for example, by email), please contact us so we can take appropriate action.</p>
+        <p>My is intended for users aged 18 and over. The App enforces an age gate during onboarding and is not directed at children under 18. We do not knowingly process personal data from anyone under 18. If you believe a person under 18 has provided personal data to us (for example, by email), please contact us so we can take appropriate action, including deletion of that data.</p>
 
         <h2>13. Contact Us</h2>
         <p>For any questions, requests, or complaints regarding this Privacy Policy or the processing of your personal data, please contact:</p>
         <div class="controller">
             <p><strong>Federico G. Ramos</strong></p>
             <p>Argentina</p>
-            <p>Email: <a href="mailto:contact@federicoramos.com.ar">contact@federicoramos.com.ar</a></p>
+            <p>Email: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#111;&#110;&#116;&#97;&#99;&#116;&#64;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#114;&#97;&#109;&#111;&#115;&#46;&#99;&#111;&#109;&#46;&#97;&#114;">&#99;&#111;&#110;&#116;&#97;&#99;&#116;&#64;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#114;&#97;&#109;&#111;&#115;&#46;&#99;&#111;&#109;&#46;&#97;&#114;</a></p>
             <p>Website: <a href="https://federicoramos.com.ar">https://federicoramos.com.ar</a></p>
         </div>
 
