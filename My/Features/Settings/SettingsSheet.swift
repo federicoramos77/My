@@ -34,12 +34,6 @@ struct SettingsSheet: View {
                     }
 
                     Section {
-                        NavigationLink {
-                            EditPersonaView()
-                        } label: {
-                            settingsRow(icon: "person.crop.circle", label: "Edit persona")
-                        }
-                        .listRowBackground(Theme.Ink.card)
 
                         NavigationLink {
                             PersonaPhotosView()
