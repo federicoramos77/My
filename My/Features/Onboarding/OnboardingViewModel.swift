@@ -13,6 +13,7 @@ enum OnboardingStep: Hashable {
     case review
     case generating
     case done
+    case notify
 }
 
 extension OnboardingStep {
@@ -29,7 +30,7 @@ extension OnboardingStep {
         case .palette: return 7
         case .appearance: return 8
         case .review: return 9
-        case .generating, .done: return 0
+        case .generating, .done, .notify: return 0
         }
     }
 }

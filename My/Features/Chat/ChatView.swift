@@ -9,7 +9,6 @@ struct ChatView: View {
 
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
-    @Environment(PushService.self) private var push
     @Environment(StoreKitService.self) private var storeKit
 
     init(
@@ -84,9 +83,6 @@ struct ChatView: View {
         }
         .task {
             await vm.bootstrap()
-        }
-        .task {
-            await push.requestAuthorizationIfNeeded()
         }
         .fullScreenCover(isPresented: Bindable(vm).showPaywall) {
             PaywallContainer()
@@ -413,7 +409,6 @@ private struct ChatPreviewHost: View {
 
     private let container = PreviewSupport.makeContainer()
     private let auth = AuthService.preview()
-    private let push = PushService()
     private let palette = Palette()
 
     var body: some View {
@@ -441,7 +436,6 @@ private struct ChatPreviewHost: View {
             .environment(memoryRepo)
             .environment(selfFactRepo)
             .environment(auth)
-            .environment(push)
             .environment(palette)
             .preferredColorScheme(.dark)
     }

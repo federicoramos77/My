@@ -69,7 +69,9 @@ struct OnboardingFlow: View {
                 onRetry: {}
             )
         case .done:
-            DoneView { commitPersona() }
+            DoneView { path.append(.notify) }
+        case .notify:
+            NotifyView { commitPersona() }
         }
     }
 

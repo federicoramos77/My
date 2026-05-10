@@ -4,7 +4,6 @@ struct GeneratingView: View {
     @Environment(OnboardingViewModel.self) private var vm
     @Environment(AuthService.self) private var auth
     @Environment(Palette.self) private var palette
-    @Environment(PushService.self) private var push
     let attachExistingJob: Bool
     let onComplete: () -> Void
     let onRetry: () -> Void
@@ -93,7 +92,6 @@ struct GeneratingView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task {
-            await push.requestAuthorizationIfNeeded()
             guard vm.generationPhase == .idle else { return }
             if attachExistingJob {
                 await vm.attachExistingCreateJob(uid: auth.currentUid ?? "anonymous")
@@ -156,7 +154,6 @@ struct GeneratingView: View {
             .environment(AuthService.preview())
             .environment(repo)
             .environment(Palette())
-            .environment(PushService())
     }
     .preferredColorScheme(.dark)
 }

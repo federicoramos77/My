@@ -18,10 +18,16 @@ final class PushService {
         await refreshAuthStatus()
     }
 
-    func requestAuthorizationIfNeeded() async {
-        if authStatus != .undetermined { return }
+    func refresh() async {
         await refreshAuthStatus()
-        guard authStatus == .undetermined else { return }
+    }
+
+    /// Triggers the OS prompt only when status is `.undetermined`.
+    /// For `.denied`, callers should route the user to iOS Settings instead.
+    @discardableResult
+    func requestAuthorizationIfNeeded() async -> Bool {
+        await refreshAuthStatus()
+        guard authStatus == .undetermined else { return authStatus == .granted || authStatus == .provisional }
         do {
             let granted = try await UNUserNotificationCenter.current().requestAuthorization(
                 options: [.alert, .badge, .sound]
@@ -30,8 +36,10 @@ final class PushService {
             if granted {
                 UIApplication.shared.registerForRemoteNotifications()
             }
+            return granted
         } catch {
             Log.push.error("requestAuthorization failed: \(error.localizedDescription, privacy: .public)")
+            return false
         }
     }
 

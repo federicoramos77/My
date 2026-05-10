@@ -4,7 +4,7 @@ struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
-
+    
     var body: some View {
         NavigationStack {
             ZStack {
@@ -32,16 +32,52 @@ struct SettingsSheet: View {
                             .listRowBackground(Theme.Ink.card)
                         }
                     }
-
+                    
                     Section {
-
+                        
                         NavigationLink {
                             PersonaPhotosView()
                         } label: {
                             settingsRow(icon: "photo.on.rectangle", label: "Photos")
                         }
                         .listRowBackground(Theme.Ink.card)
-
+                        
+                        NavigationLink {
+                            NotificationsView()
+                        } label: {
+                            settingsRow(icon: "bell", label: "Notifications")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+                        
+                        NavigationLink {
+                            MemoriesListView()
+                        } label: {
+                            settingsRow(icon: "brain.head.profile", label: "Memories")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+                        
+                        NavigationLink {
+                            HuePickerView()
+                        } label: {
+                            settingsRow(icon: "paintpalette", label: "Palette", trailing: huePreview)
+                        }
+                        .listRowBackground(Theme.Ink.card)
+                        
+                        NavigationLink {
+                            AboutView()
+                        } label: {
+                            settingsRow(icon: "info.circle", label: "About")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+                        
+                        NavigationLink {
+                            PrivacyView()
+                        } label: {
+                            settingsRow(icon: "lock.shield", label: "Privacy")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+                        
+#if DEBUG
                         if let persona = personaRepo.persona, persona.backstory != nil {
                             NavigationLink {
                                 BackstoryView()
@@ -53,36 +89,7 @@ struct SettingsSheet: View {
                             }
                             .listRowBackground(Theme.Ink.card)
                         }
-
-                        NavigationLink {
-                            MemoriesListView()
-                        } label: {
-                            settingsRow(icon: "brain.head.profile", label: "Memories")
-                        }
-                        .listRowBackground(Theme.Ink.card)
-
-                        NavigationLink {
-                            HuePickerView()
-                        } label: {
-                            settingsRow(icon: "paintpalette", label: "Palette", trailing: huePreview)
-                        }
-                        .listRowBackground(Theme.Ink.card)
-
-                        NavigationLink {
-                            AboutView()
-                        } label: {
-                            settingsRow(icon: "info.circle", label: "About")
-                        }
-                        .listRowBackground(Theme.Ink.card)
-
-                        NavigationLink {
-                            PrivacyView()
-                        } label: {
-                            settingsRow(icon: "lock.shield", label: "Privacy")
-                        }
-                        .listRowBackground(Theme.Ink.card)
-
-                        #if DEBUG
+                        
                         NavigationLink {
                             PersonaSelfFactsDebugView()
                         } label: {
@@ -92,9 +99,9 @@ struct SettingsSheet: View {
                             )
                         }
                         .listRowBackground(Theme.Ink.card)
-                        #endif
+#endif
                     }
-
+                    
                     Section {
                         NavigationLink {
                             DeleteDataView()
@@ -127,7 +134,7 @@ struct SettingsSheet: View {
             }
         }
     }
-
+    
     @ViewBuilder
     private func settingsRow(icon: String, label: String, trailing: AnyView? = nil) -> some View {
         HStack(spacing: 12) {
@@ -141,7 +148,7 @@ struct SettingsSheet: View {
             if let trailing { trailing }
         }
     }
-
+    
     private var huePreview: AnyView {
         AnyView(
             Circle()
