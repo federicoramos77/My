@@ -2,13 +2,15 @@ import Foundation
 import OSLog
 import PersonalFirebase
 
-/// Real `ChatStreamer` — kicks off the `chat` callable and then listens to
-/// the response doc at `users/{uid}/chatResponses/{responseId}` for
-/// server-paced bubbles. The callable returns immediately with just the
-/// `responseId`; bubbles, fact candidates, and the optional photo intent
-/// arrive over the Firestore snapshot listener as the server writes them.
+/// Real `ChatStreamer` — attaches a Firestore snapshot listener at
+/// `users/{uid}/chatResponses/{userMessageId}` *before* invoking the `chat`
+/// callable so per-bubble updates arrive in real time as the server paces
+/// them. The doc key is the client-supplied userMessageId — both sides
+/// agree on it without a kickoff round-trip. Bubbles, fact candidates, and
+/// the optional photo intent arrive over the listener as the server writes
+/// them.
 ///
-/// Why a doc-driven transport: the server now owns bubble pacing
+/// Why a doc-driven transport: the server owns bubble pacing
 /// (`typingDelayMs` in `chat.ts`), so a backgrounded app keeps receiving
 /// updates that the listener picks up on resume. Per-bubble FCM pushes are
 /// fired by the server when our `presence/main` doc says the user isn't
@@ -17,16 +19,22 @@ import PersonalFirebase
 /// Flow per turn:
 /// 1. Yield `.status(.thinking)` immediately so the typing indicator turns
 ///    on while the kickoff is in flight.
-/// 2. Call `chat`. Returns `{ ok, responseId }` (or a fast-path
-///    `{ ok: false, errorCode, errorMessage }` for daily caps etc.).
-/// 3. Attach a snapshot listener on `users/{uid}/chatResponses/{responseId}`.
-///    On every snapshot, diff `bubbles[]` (sorted by `sequence`) against
-///    what we've already yielded and emit `.bubble` for each new entry.
+/// 2. Attach a snapshot listener on
+///    `users/{uid}/chatResponses/{userMessageId}` BEFORE invoking the
+///    callable. The doc doesn't exist yet — Firestore replays nothing,
+///    then fires on the server's first write.
+/// 3. Call `chat` concurrently. The server creates the doc, writes bubble
+///    updates one at a time with realistic typing delays, then flips
+///    status to `"done"`. Each write fires the listener; we diff
+///    `bubbles[]` (sorted by `sequence`) against what we've already
+///    yielded and emit `.bubble` for each new entry.
 /// 4. When `status == "done"`, yield user-fact + self-fact candidates and
 ///    (if present) `.photoIntent` → call `generateChatPhoto` → yield the
 ///    photo bytes (or `.photoFailed`). Then yield `.done` and finish.
 /// 5. Delete the response doc fire-and-forget. TTL on `expiresAt` is the
-///    backstop for force-kill / network-drop cases.
+///    backstop for force-kill / network-drop cases. Daily-cap fast-path
+///    failures (`{ ok: false, errorCode }`) are surfaced from the kickoff
+///    return value — no doc is created in that case.
 struct FirebaseChatStreamer: ChatStreamer {
     private static let maxHistory = 40
     /// Matches the chat function's server-side `timeoutSeconds: 600`.
@@ -53,6 +61,7 @@ struct FirebaseChatStreamer: ChatStreamer {
 
                     continuation.yield(.status(.thinking))
 
+                    let uid = try await Self.currentUid()
                     let request = chatRequestDictionary(
                         userMessageId: userMessageId,
                         persona: persona,
@@ -61,8 +70,26 @@ struct FirebaseChatStreamer: ChatStreamer {
                         personaSelfFacts: personaSelfFacts,
                         lastMessageISO: lastMessageISO
                     )
-                    let kickoff = try await callChat(request: request)
+
+                    // Attach the listener concurrently with the callable so
+                    // per-bubble Firestore updates fire while the server is
+                    // still pacing — the alternative (await callable, then
+                    // attach) only ever sees the final `status: "done"`
+                    // snapshot in one shot.
+                    async let observeResult: Void = observeResponseDoc(
+                        uid: uid,
+                        responseId: userMessageId,
+                        persona: persona,
+                        continuation: continuation
+                    )
+                    async let kickoffResult: ChatKickoffDTO = callChat(request: request)
+
+                    let kickoff = try await kickoffResult
                     if !kickoff.ok {
+                        // Server-side fast-path failure (daily cap, etc.) —
+                        // doc was never written, so observeResult is just
+                        // waiting on a path that won't appear. Surfacing
+                        // the error and returning cancels it at scope exit.
                         continuation.yield(.error(
                             code: kickoff.errorCode ?? "unknown",
                             message: kickoff.errorMessage ?? "Unknown error"
@@ -70,17 +97,8 @@ struct FirebaseChatStreamer: ChatStreamer {
                         continuation.finish()
                         return
                     }
-                    guard let responseId = kickoff.responseId else {
-                        throw ChatStreamerError.invalidResponse
-                    }
 
-                    let uid = try await Self.currentUid()
-                    try await observeResponseDoc(
-                        uid: uid,
-                        responseId: responseId,
-                        persona: persona,
-                        continuation: continuation
-                    )
+                    try await observeResult
                 } catch {
                     Log.chat.error("chat call failed: \(error.localizedDescription, privacy: .public)")
                     continuation.finish(throwing: error)
