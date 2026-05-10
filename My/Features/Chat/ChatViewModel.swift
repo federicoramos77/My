@@ -33,6 +33,20 @@ enum ChatPlayback {
 final class ChatViewModel {
     private(set) var streamingState = ChatStreamingState()
     var composerText: String = ""
+    var moderationAlert: ModerationAlert?
+
+    struct ModerationAlert: Identifiable, Equatable {
+        let id = UUID()
+        let messageId: String
+        let originalText: String
+        let categories: [String]
+
+        var displayMessage: String {
+            "This message can't be sent because it appears to violate our content policy."
+                + (categories.isEmpty ? "" : " (\(categories.joined(separator: ", ")))")
+                + " Please edit it and try again."
+        }
+    }
 
     /// Pills for the most recent turn that produced saved memories. Attached
     /// to the last assistant bubble's id so `ChatView` can render "✦ Memory
@@ -59,6 +73,7 @@ final class ChatViewModel {
     private let auth: AuthService
     private let memories: MemoryRepository
     private let personaSelfFacts: PersonaSelfFactRepository
+    private let moderation: ModerationService
 
     private var currentTask: Task<Void, Never>?
 
@@ -67,13 +82,15 @@ final class ChatViewModel {
         persona: PersonaRepository,
         auth: AuthService,
         memories: MemoryRepository,
-        personaSelfFacts: PersonaSelfFactRepository
+        personaSelfFacts: PersonaSelfFactRepository,
+        moderation: ModerationService
     ) {
         self.chat = chat
         self.persona = persona
         self.auth = auth
         self.memories = memories
         self.personaSelfFacts = personaSelfFacts
+        self.moderation = moderation
     }
 
     var messages: [ChatMessage] { chat.messages }
@@ -83,6 +100,18 @@ final class ChatViewModel {
         !composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             && !streamingState.isStreamInFlight
     }
+
+    static let freeMessageQuota = 10
+
+    var userMessageCount: Int {
+        chat.messages.lazy.filter { $0.role == .user }.count
+    }
+
+    var isOverFreeQuota: Bool {
+        userMessageCount >= Self.freeMessageQuota
+    }
+
+    var showPaywall: Bool = false
 
     private var hasPendingComposerDraft: Bool {
         !composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -120,6 +149,24 @@ final class ChatViewModel {
         currentTask = Task { @MainActor [weak self] in
             guard let self else { return }
             do {
+                if userMessage.imageData == nil, !userMessage.text.isEmpty {
+                    do {
+                        try await self.moderation.check(userMessage.text)
+                    } catch let ModerationError.flagged(categories) {
+                        HapticFeedback.error()
+                        self.chat.updateStatus(id: userMessage.id, status: .failed)
+                        self.moderationAlert = ModerationAlert(
+                            messageId: userMessage.id,
+                            originalText: userMessage.text,
+                            categories: categories
+                        )
+                        Log.chat.notice("Moderation flagged \(errorLabel, privacy: .public): \(categories.joined(separator: ","), privacy: .public)")
+                        return
+                    }
+                    // Network/transient errors fall through — fail open so the
+                    // user isn't blocked from sending by a flaky moderation
+                    // round-trip; the chat callable retries server-side.
+                }
                 try await self.chat.sendUserMessage(userMessage, uid: uid)
                 self.chat.updateStatus(id: userMessage.id, status: .sent)
 
@@ -144,6 +191,22 @@ final class ChatViewModel {
                 Log.chat.error("\(errorLabel, privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
             }
         }
+    }
+
+    /// Acknowledge a moderation flag from the alert's OK button: drop the
+    /// failed bubble and put the rejected text back in the composer so the
+    /// user can edit and resend. If the user has already started typing a
+    /// follow-up, prepend the rejected text so nothing they typed gets
+    /// clobbered.
+    func acknowledgeModerationAlert() {
+        guard let alert = moderationAlert else { return }
+        chat.delete(id: alert.messageId)
+        if composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            composerText = alert.originalText
+        } else {
+            composerText = alert.originalText + "\n\n" + composerText
+        }
+        moderationAlert = nil
     }
 
     func cancelStream() {

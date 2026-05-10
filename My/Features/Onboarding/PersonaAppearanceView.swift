@@ -2,7 +2,10 @@ import SwiftUI
 
 struct PersonaAppearanceView: View {
     @Environment(OnboardingViewModel.self) private var vm
+    @Environment(ModerationService.self) private var moderation
     @FocusState private var focused: Bool
+    @State private var isChecking = false
+    @State private var moderationError: String?
     let onNext: () -> Void
 
     private let maxLength = 280
@@ -42,7 +45,15 @@ struct PersonaAppearanceView: View {
                         if new.count > maxLength {
                             input.appearancePrompt = String(new.prefix(maxLength))
                         }
+                        // Stale moderation result — let the user edit and retry.
+                        if moderationError != nil { moderationError = nil }
                     }
+
+                if let moderationError {
+                    Text(moderationError)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                }
 
                 HStack {
                     Label("Don't describe real people or minors.", systemImage: "info.circle")
@@ -60,12 +71,39 @@ struct PersonaAppearanceView: View {
                 }
             }
         } footer: {
-            PrimaryButton(title: "Continue", isEnabled: canProceed, action: onNext)
+            PrimaryButton(
+                title: isChecking ? "Checking…" : "Continue",
+                isEnabled: canProceed && !isChecking,
+                action: handleContinue
+            )
         }
     }
 
     private var canProceed: Bool {
         vm.input.trimmedAppearance.count >= 12
+    }
+
+    private func handleContinue() {
+        focused = false
+        isChecking = true
+        moderationError = nil
+        Task {
+            defer { isChecking = false }
+            do {
+                try await moderation.check(vm.input.trimmedAppearance)
+                onNext()
+            } catch let ModerationError.flagged(categories) {
+                HapticFeedback.error()
+                moderationError = "This description can't be used"
+                    + (categories.isEmpty ? "." : " (\(categories.joined(separator: ", "))).")
+                    + " Please revise it and try again."
+            } catch {
+                // Fail open: don't block onboarding on a flaky moderation
+                // round-trip — the server-side persona generator does its
+                // own safety filtering downstream.
+                onNext()
+            }
+        }
     }
 }
 
@@ -74,6 +112,7 @@ struct PersonaAppearanceView: View {
     NavigationStack {
         PersonaAppearanceView(onNext: {})
             .environment(OnboardingViewModel.preview())
+            .environment(ModerationService())
             .environment(Palette())
     }
     .preferredColorScheme(.dark)

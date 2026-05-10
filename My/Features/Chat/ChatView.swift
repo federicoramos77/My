@@ -10,20 +10,23 @@ struct ChatView: View {
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
     @Environment(PushService.self) private var push
+    @Environment(StoreKitService.self) private var storeKit
 
     init(
         chat: ChatRepository,
         persona: PersonaRepository,
         auth: AuthService,
         memories: MemoryRepository,
-        personaSelfFacts: PersonaSelfFactRepository
+        personaSelfFacts: PersonaSelfFactRepository,
+        moderation: ModerationService
     ) {
         _vm = State(initialValue: ChatViewModel(
             chat: chat,
             persona: persona,
             auth: auth,
             memories: memories,
-            personaSelfFacts: personaSelfFacts
+            personaSelfFacts: personaSelfFacts,
+            moderation: moderation
         ))
     }
 
@@ -63,12 +66,30 @@ struct ChatView: View {
                             }
                     }
                 }
+                .alert(item: Binding(
+                    get: { vm.moderationAlert },
+                    set: { newValue in
+                        // The alert is dismissed by setting `moderationAlert`
+                        // to nil — route that through the VM so we also
+                        // delete the bubble and restore the composer text.
+                        if newValue == nil { vm.acknowledgeModerationAlert() }
+                    }
+                )) { alert in
+                    Alert(
+                        title: Text("Message can't be sent"),
+                        message: Text(alert.displayMessage),
+                        dismissButton: .default(Text("OK"))
+                    )
+                }
         }
         .task {
             await vm.bootstrap()
         }
         .task {
             await push.requestAuthorizationIfNeeded()
+        }
+        .fullScreenCover(isPresented: Bindable(vm).showPaywall) {
+            PaywallContainer()
         }
     }
 
@@ -81,7 +102,13 @@ struct ChatView: View {
                     set: { vm.composerText = $0 }
                 ),
                 isStreaming: vm.streamingState.isStreamInFlight,
-                onSend: vm.send,
+                onSend: {
+                    if !storeKit.isSubscribed && vm.isOverFreeQuota {
+                        vm.showPaywall = true
+                    } else {
+                        vm.send()
+                    }
+                },
                 onCameraTap: {
                     HapticFeedback.tap(.medium)
                     presentingCamera = true
@@ -118,13 +145,20 @@ struct ChatView: View {
                     }
                     streamingCell
                         .id("streaming")
+                    // Stable sentinel always at the very bottom. Scrolling
+                    // here keeps the typing indicator in view between
+                    // consecutive bubbles and survives photo bubbles growing
+                    // after their image decodes asynchronously.
+                    Color.clear
+                        .frame(height: 1)
+                        .id(Self.bottomAnchorID)
                 }
                 .padding(.top, 12)
                 .padding(.bottom, 12)
             }
             .defaultScrollAnchor(.bottom)
             .scrollDismissesKeyboard(.interactively)
-            .onChange(of: vm.messages.last?.id) { _, _ in scrollToBottom(proxy) }
+            .onChange(of: vm.messages.count) { _, _ in scrollToBottom(proxy) }
             .onChange(of: vm.streamingState.phase) { _, _ in scrollToBottom(proxy) }
         }
     }
@@ -229,15 +263,9 @@ struct ChatView: View {
         return messages[idx - 1].role
     }
 
+    private static let bottomAnchorID = "__chat_bottom__"
+
     private func scrollToBottom(_ proxy: ScrollViewProxy) {
-        let target: String
-        if vm.streamingState.isActive {
-            target = "streaming"
-        } else if let last = vm.messages.last {
-            target = last.id
-        } else {
-            return
-        }
         // Bubble pacing fires .onChange in rapid succession; cancel any
         // in-flight scroll Task so animations don't compound.
         scrollTask?.cancel()
@@ -247,9 +275,45 @@ struct ChatView: View {
             try? await Task.sleep(for: .milliseconds(16))
             guard !Task.isCancelled else { return }
             withAnimation(.smooth(duration: 0.22)) {
-                proxy.scrollTo(target, anchor: .bottom)
+                proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
+            }
+            // Photo bubbles decode their image inside `.task(id:)` and grow
+            // ~240pt after first render. A second pass catches that growth
+            // (and is a visual no-op for plain text bubbles already at the
+            // bottom).
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            withAnimation(.smooth(duration: 0.22)) {
+                proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
             }
         }
+    }
+}
+
+private struct PaywallContainer: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(StoreKitService.self) private var storeKit
+
+    var body: some View {
+        Color.clear
+            .requiresPremium()
+            .ignoresSafeArea()
+            .overlay(alignment: .topLeading) {
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .padding(.top, 8)
+                .padding(.leading, 8)
+            }
+            .onChange(of: storeKit.isSubscribed) { _, subscribed in
+                if subscribed { dismiss() }
+            }
     }
 }
 
@@ -367,7 +431,8 @@ private struct ChatPreviewHost: View {
             persona: personaRepo,
             auth: auth,
             memories: memoryRepo,
-            personaSelfFacts: selfFactRepo
+            personaSelfFacts: selfFactRepo,
+            moderation: ModerationService()
         )
         vm.setForPreview(streamingPhase: streamingPhase)
         return ChatView(previewViewModel: vm)

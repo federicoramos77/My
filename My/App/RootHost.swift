@@ -10,6 +10,7 @@ struct RootHost: View {
     @Environment(ChatRepository.self) private var chat
     @Environment(MemoryRepository.self) private var memories
     @Environment(PersonaSelfFactRepository.self) private var personaSelfFacts
+    @Environment(ModerationService.self) private var moderation
 
     @State private var pendingCreateSeed: PersonaInput.Snapshot?
     @State private var didCheckPending = false
@@ -37,7 +38,8 @@ struct RootHost: View {
                     persona: persona,
                     auth: auth,
                     memories: memories,
-                    personaSelfFacts: personaSelfFacts
+                    personaSelfFacts: personaSelfFacts,
+                    moderation: moderation
                 )
             }
         }

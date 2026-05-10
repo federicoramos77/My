@@ -21,6 +21,9 @@ struct MyApp: App {
     @State private var push: PushService
     @State private var proactive: ProactiveOrchestrator
     @State private var pendingJobStore: PendingPersonaJobStore
+    @State private var moderation = ModerationService()
+    @State private var storeKit = StoreKitService()
+    @State private var entitlementMirror = EntitlementMirror(recorder: CallableEntitlementRecorder())
 
     init() {
         // Firebase MUST be configured before AnonymousAuthManager is created —
@@ -90,6 +93,9 @@ struct MyApp: App {
                 .environment(palette)
                 .environment(push)
                 .environment(proactive)
+                .environment(moderation)
+                .environment(storeKit)
+                .environment(entitlementMirror)
                 .modelContainer(chatContainer)
                 .preferredColorScheme(.dark)
                 .tint(palette.accent)
@@ -108,6 +114,16 @@ struct MyApp: App {
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     guard phase == .active else { return }
                     Task { await proactive.syncTimeZoneIfNeeded() }
+                }
+                .task(id: storeKit.isSubscribed) {
+                    let active = storeKit.isSubscribed
+                    let productId = storeKit.activeProductID
+                    let expiresAt = storeKit.activeExpiresAt
+                    await entitlementMirror.handleChange(
+                        active: active,
+                        productId: productId,
+                        expiresAt: expiresAt
+                    )
                 }
         }
     }
