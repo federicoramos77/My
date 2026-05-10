@@ -6,11 +6,14 @@ struct DeleteDataView: View {
     @Environment(MemoryRepository.self) private var memoryRepo
     @Environment(PersonaSelfFactRepository.self) private var personaSelfFactRepo
     @Environment(PendingPersonaJobStore.self) private var pendingJobStore
+    @Environment(PersonaService.self) private var personaService
+    @Environment(AuthService.self) private var auth
     @Environment(\.dismiss) private var dismiss
 
     @State private var showFirstConfirm = false
     @State private var showSecondConfirm = false
     @State private var isDeleting = false
+    @State private var deleteError: String?
 
     var body: some View {
         ZStack {
@@ -68,13 +71,38 @@ struct DeleteDataView: View {
         } message: {
             Text("Tap Delete everything to confirm.")
         }
+        .alert(
+            "Couldn't delete server data",
+            isPresented: Binding(
+                get: { deleteError != nil },
+                set: { if !$0 { deleteError = nil } }
+            )
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(deleteError ?? "")
+        }
     }
 
     private func performDelete() {
+        guard let uid = auth.currentUid else {
+            deleteError = "You're not signed in. Try again."
+            return
+        }
         isDeleting = true
         HapticFeedback.warning()
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(450))
+            // Server-side wipe must complete before the local SwiftData reset:
+            // otherwise the next onboarding's persona-doc listener fires from
+            // local cache with the previous persona's fields and surfaces it
+            // as the "newly created" persona.
+            do {
+                try await personaService.deleteUserData(uid: uid)
+            } catch {
+                deleteError = error.localizedDescription
+                isDeleting = false
+                return
+            }
             personaRepo.resetForDelete()
             chatRepo.deleteAllLocalMessages()
             memoryRepo.resetForDelete()
@@ -107,6 +135,8 @@ struct DeleteDataView: View {
     .environment(memoryRepo)
     .environment(personaSelfFactRepo)
     .environment(pendingJobStore)
+    .environment(PersonaService(backend: MockPersonaBackend()))
+    .environment(AuthService.preview())
     .environment(Palette())
     .preferredColorScheme(.dark)
 }

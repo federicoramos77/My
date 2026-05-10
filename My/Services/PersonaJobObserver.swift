@@ -54,7 +54,8 @@ final class PersonaJobObserver: PersonaJobObserving {
             self.timeoutTask = Task { [weak self] in
                 try? await Task.sleep(for: .seconds(Self.resolveTimeoutSeconds))
                 guard !Task.isCancelled else { return }
-                await self?.emit(.failed(reason: "Generation timed out."))
+                self?.emit(.failed(reason: "Generation timed out."))
+                self?.detach()
             }
             continuation.onTermination = { @Sendable _ in
                 Task { @MainActor [weak self] in self?.detach() }
@@ -76,7 +77,12 @@ final class PersonaJobObserver: PersonaJobObserving {
             Log.persona.error("PersonaJobObserver snapshot error: \(error.localizedDescription, privacy: .public)")
             return
         }
-        guard let data = snapshot?.data() else { return }
+        guard let snapshot else { return }
+        // Cached snapshots can replay a previous persona's doc before the
+        // server confirms a delete + new write — promoting that to
+        // `.readyAfterCreate` would resurrect the deleted persona.
+        if snapshot.metadata.isFromCache { return }
+        guard let data = snapshot.data() else { return }
         guard let outcome = Self.parse(data: data, expectedKind: expectedKind) else { return }
         emit(outcome)
         if case .running = outcome { return }

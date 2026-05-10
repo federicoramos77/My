@@ -82,9 +82,10 @@ final class PersonaRepository {
         Log.persona.info("Onboarding committed by user.")
     }
 
-    /// Wipes the local persona descriptor and all image rows. The Firestore
-    /// doc and Storage assets remain server-side until a future
-    /// `deleteUserData` callable sweeps them.
+    /// Wipes the local persona descriptor and all image rows. Server-side
+    /// cleanup of the Firestore doc and Storage assets is performed inline
+    /// by the `deleteUserData` callable — `DeleteDataView` invokes that
+    /// before calling `resetForDelete`.
     func resetForDelete() {
         do {
             try store.deleteAll()

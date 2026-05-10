@@ -24,7 +24,7 @@ iOS app (Swift)
 ├── SwiftData store          ← messages, cached images, memory keywords (primary)
 ├── Firestore listener       ← only the persona doc at users/{uid}/persona/main
 ├── Storage download         ← persona reference + portrait images
-└── Functions callable       ← onboardCreatePersona, generatePersonaImage, deleteUserData
+└── Functions callable       ← onboardCreatePersona, regeneratePersonaImages, chat, registerFcmToken, deleteUserData
 ```
 
 The Swift app talks to Firebase only through:
@@ -54,12 +54,13 @@ The `chat` callable returns the assistant reply as a sequence of **complete bubb
 
 Exported from `cloud-functions-my/functions/src/index.ts`:
 
-- `onboardCreatePersona(personaInput) -> { personaId: "main", referenceURL, headshotURL, fullBodyURL, … }`
+- `onboardCreatePersona(personaInput) -> { personaId: "main", referenceURL, headshotURL, fullBodyURL, … }` — also bumps `users/{uid}.personasCreated` (lifetime counter, preserved across data-delete).
 - `regeneratePersonaImages() -> { personaId, headshotStoragePath, headshotURL, fullBodyStoragePath, fullBodyURL }` — re-derives portrait + full-body from the existing reference sheet.
 - `chat({ messageId }) -> bubbles` — assistant reply emitted as complete bubbles (not token-streamed).
 - `registerFcmToken({ token }) -> { ok }` — pairs an APNs/FCM token with the UID for push.
+- `deleteUserData() -> { ok: true }` — user-initiated wipe of the persona doc, persona-bound subcollections (`lifeClock`, `proactivePings`, `usage`), and the Storage tree at `personas/{uid}/`. Preserves `users/{uid}` itself, `premium/state`, and `fcmTokens/main`. Must be invoked **before** the iOS-side SwiftData wipe — without it, the next onboarding's persona-doc listener fires from the local Firestore cache with the previous persona's fields and surfaces the deleted persona as the "newly generated" one. The 30-day `pruneStaleUsers` cron remains as a backstop for users who uninstall without explicitly deleting.
 
-Not yet implemented (referenced in older designs): `generatePersonaImage` (chat-time image), `deleteUserData` (UID teardown). Add these as new callables when the features land.
+Not yet implemented (referenced in older designs): `generatePersonaImage` (chat-time image). Add as a new callable when chat-time image messages land.
 
 Replicate is invoked server-side; the iOS app never holds the Replicate or OpenAI key.
 

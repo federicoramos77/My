@@ -11,6 +11,13 @@ protocol PersonaBackend: Sendable {
     /// the existing reference as the identity anchor. The reference itself
     /// is preserved so the persona's underlying identity stays stable.
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona
+
+    /// Wipes the persona doc, persona-bound subcollections, and Storage
+    /// tree under `personas/{uid}/`. The user root doc, premium mirror, and
+    /// fcm tokens are preserved server-side. Must run before the local
+    /// SwiftData wipe — without it, the next onboarding's snapshot listener
+    /// resurrects the prior persona from the cached Firestore doc.
+    func deleteUserData(uid: String) async throws
 }
 
 struct MockPersonaBackend: PersonaBackend {
@@ -22,6 +29,10 @@ struct MockPersonaBackend: PersonaBackend {
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {
         try await Task.sleep(for: .seconds(1.5))
         return mockPersona(from: snapshot)
+    }
+
+    func deleteUserData(uid: String) async throws {
+        try await Task.sleep(for: .milliseconds(300))
     }
 
     private func mockPersona(from snapshot: PersonaInput.Snapshot) -> Persona {
@@ -51,7 +62,8 @@ struct MockPersonaBackend: PersonaBackend {
     }
 }
 
-final class PersonaService: Sendable {
+@Observable
+final class PersonaService {
     let backend: PersonaBackend
 
     init(backend: PersonaBackend) {
@@ -64,5 +76,9 @@ final class PersonaService: Sendable {
 
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {
         try await backend.regeneratePersonaImages(uid: uid, snapshot: snapshot)
+    }
+
+    func deleteUserData(uid: String) async throws {
+        try await backend.deleteUserData(uid: uid)
     }
 }

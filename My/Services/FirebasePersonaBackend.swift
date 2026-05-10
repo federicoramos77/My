@@ -5,26 +5,39 @@ import PersonalFirebase
 ///
 /// We deliberately bypass `PersonalFirebase.OpenAI<R>` here: that wrapper
 /// uses the Firebase SDK's default callable timeout (~70s) which is shorter
-/// than gpt-image-2's reference-sheet generation. Instead we configure
-/// the callable directly with a 10-minute timeout matching the cloud
-/// function's `timeoutSeconds: 600`.
+/// than gpt-image-2's reference-sheet generation. Instead we configure the
+/// callable directly with a per-call timeout that matches each cloud
+/// function's `timeoutSeconds`.
 struct FirebasePersonaBackend: PersonaBackend {
-    /// Matches the cloud functions' server-side `timeoutSeconds: 600`.
-    private static let callTimeoutSeconds: TimeInterval = 600
+    /// 10 minutes — matches the gpt-image-2 reference-sheet functions.
+    private static let imageGenTimeout: TimeInterval = 600
+    /// 70 seconds — matches the SDK default and the lightweight callables
+    /// (`deleteUserData` server-side `timeoutSeconds: 60`).
+    private static let lightCallTimeout: TimeInterval = 70
 
     func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String) async throws -> Persona {
         let context = OnboardCreatePersonaContext(snapshot: snapshot)
         let response: OnboardCreatePersonaResponse = try await Self.callOnMain(
             functionName: "onboardCreatePersona",
-            context: context
+            context: context,
+            timeoutSeconds: Self.imageGenTimeout
         )
         return persona(from: response, snapshot: snapshot)
+    }
+
+    func deleteUserData(uid: String) async throws {
+        let _: DeleteUserDataResponse = try await Self.callOnMain(
+            functionName: "deleteUserData",
+            context: EmptyContext(),
+            timeoutSeconds: Self.lightCallTimeout
+        )
     }
 
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {
         let response: RegeneratePersonaImagesResponse = try await Self.callOnMain(
             functionName: "regeneratePersonaImages",
-            context: EmptyContext()
+            context: EmptyContext(),
+            timeoutSeconds: Self.imageGenTimeout
         )
         // The reference is unchanged, but we don't know its path/URL from
         // this response — the Firestore listener will surface the canonical
@@ -88,7 +101,8 @@ struct FirebasePersonaBackend: PersonaBackend {
     @MainActor
     private static func callOnMain<R: DecodableResponse>(
         functionName: String,
-        context: RequestContext
+        context: RequestContext,
+        timeoutSeconds: TimeInterval
     ) async throws -> R {
         // No retries: the call triggers paid Replicate generations. The user
         // can re-tap "Try again" / "Regenerate" on failure.
@@ -97,7 +111,7 @@ struct FirebasePersonaBackend: PersonaBackend {
         }
 
         let callable = Functions.functions().httpsCallable(functionName)
-        callable.timeoutInterval = callTimeoutSeconds
+        callable.timeoutInterval = timeoutSeconds
 
         let result = try await callable.call(context.dictionary)
 
@@ -163,4 +177,8 @@ struct RegeneratePersonaImagesResponse: DecodableResponse {
     let fullBodyURL: String
     let fullBodyStoragePath: String
     let regenerateCount: Int
+}
+
+struct DeleteUserDataResponse: DecodableResponse {
+    let ok: Bool
 }

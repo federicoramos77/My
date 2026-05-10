@@ -85,6 +85,7 @@ struct MyApp: App {
                 .environment(auth)
                 .environment(authManager)
                 .environment(persona)
+                .environment(personaService)
                 .environment(router)
                 .environment(chat)
                 .environment(memories)
