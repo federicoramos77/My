@@ -2,29 +2,37 @@ import Foundation
 import OSLog
 import PersonalFirebase
 
-/// Real `ChatStreamer` — invokes the `chat` and (when needed)
-/// `generateChatPhoto` callables and synthesizes the same `StreamEvent`
-/// sequence the consumer used to receive over a streaming callable. The
-/// move away from streaming kills a class of "Unexpected format for
-/// streamed response" SDK errors and makes each call independently
-/// retryable. ChatViewModel's reducer is unchanged.
+/// Real `ChatStreamer` — kicks off the `chat` callable and then listens to
+/// the response doc at `users/{uid}/chatResponses/{responseId}` for
+/// server-paced bubbles. The callable returns immediately with just the
+/// `responseId`; bubbles, fact candidates, and the optional photo intent
+/// arrive over the Firestore snapshot listener as the server writes them.
+///
+/// Why a doc-driven transport: the server now owns bubble pacing
+/// (`typingDelayMs` in `chat.ts`), so a backgrounded app keeps receiving
+/// updates that the listener picks up on resume. Per-bubble FCM pushes are
+/// fired by the server when our `presence/main` doc says the user isn't
+/// foreground, mirroring a real messenger.
 ///
 /// Flow per turn:
-/// 1. Yield `.status(.thinking)` immediately (consumer flips on the
-///    typing indicator while the round trip is in flight).
-/// 2. Call `chat` → returns bubbles, optional photo intent + scene,
-///    user-fact + persona self-fact candidates, and a responseId.
-/// 3. Yield each bubble back-to-back (consumer paces them locally).
-/// 4. If a photo is wanted, yield `.photoIntent` (consumer flips to
-///    "sending photo…"), then call `generateChatPhoto` and yield the
-///    bytes — or `.photoFailed` if it errored.
-/// 5. Yield user-fact and self-fact candidates then `.done`.
+/// 1. Yield `.status(.thinking)` immediately so the typing indicator turns
+///    on while the kickoff is in flight.
+/// 2. Call `chat`. Returns `{ ok, responseId }` (or a fast-path
+///    `{ ok: false, errorCode, errorMessage }` for daily caps etc.).
+/// 3. Attach a snapshot listener on `users/{uid}/chatResponses/{responseId}`.
+///    On every snapshot, diff `bubbles[]` (sorted by `sequence`) against
+///    what we've already yielded and emit `.bubble` for each new entry.
+/// 4. When `status == "done"`, yield user-fact + self-fact candidates and
+///    (if present) `.photoIntent` → call `generateChatPhoto` → yield the
+///    photo bytes (or `.photoFailed`). Then yield `.done` and finish.
+/// 5. Delete the response doc fire-and-forget. TTL on `expiresAt` is the
+///    backstop for force-kill / network-drop cases.
 struct FirebaseChatStreamer: ChatStreamer {
     private static let maxHistory = 40
-    /// Matches the chat function's server-side `timeoutSeconds: 120`.
-    /// Default callable timeout (~70s) isn't enough for cold start +
-    /// model generation.
-    private static let chatTimeout: TimeInterval = 150
+    /// Matches the chat function's server-side `timeoutSeconds: 600`.
+    /// Server-side bubble pacing means the callable can stay open for the
+    /// full pacing window if delivery is slow.
+    private static let chatTimeout: TimeInterval = 600
     /// Matches the photo function's server-side `timeoutSeconds: 300`.
     private static let photoTimeout: TimeInterval = 300
 
@@ -53,68 +61,26 @@ struct FirebaseChatStreamer: ChatStreamer {
                         personaSelfFacts: personaSelfFacts,
                         lastMessageISO: lastMessageISO
                     )
-                    let chatResponse = try await callChat(request: request)
-                    if !chatResponse.ok {
+                    let kickoff = try await callChat(request: request)
+                    if !kickoff.ok {
                         continuation.yield(.error(
-                            code: chatResponse.errorCode ?? "unknown",
-                            message: chatResponse.errorMessage ?? "Unknown error"
+                            code: kickoff.errorCode ?? "unknown",
+                            message: kickoff.errorMessage ?? "Unknown error"
                         ))
                         continuation.finish()
                         return
                     }
-
-                    for bubble in chatResponse.bubbles {
-                        continuation.yield(.bubble(id: bubble.id, text: bubble.text.chatSafe))
+                    guard let responseId = kickoff.responseId else {
+                        throw ChatStreamerError.invalidResponse
                     }
 
-                    if let intent = chatResponse.photoIntent {
-                        let framing = PhotoFraming(rawValue: intent.framing) ?? .selfie
-                        continuation.yield(.photoIntent(id: intent.id, framing: framing))
-                        do {
-                            let photo = try await callGenerateChatPhoto(
-                                scene: intent.scene,
-                                intentId: intent.id,
-                                persona: persona,
-                                framing: framing
-                            )
-                            if photo.ok, let b64 = photo.base64Image, let mime = photo.mimeType {
-                                continuation.yield(.photo(
-                                    id: intent.id,
-                                    base64: b64,
-                                    mimeType: mime,
-                                    scene: intent.scene,
-                                    framing: framing
-                                ))
-                            } else {
-                                continuation.yield(.photoFailed(id: intent.id))
-                            }
-                        } catch {
-                            Log.chat.error("generateChatPhoto threw: \(error.localizedDescription, privacy: .public)")
-                            continuation.yield(.photoFailed(id: intent.id))
-                        }
-                    }
-
-                    for candidate in chatResponse.userFactCandidates {
-                        continuation.yield(.userFactCandidate(
-                            text: candidate.text,
-                            importance: candidate.importance
-                        ))
-                    }
-
-                    for candidate in chatResponse.selfFactCandidates {
-                        guard let kind = SelfFactKind(rawValue: candidate.kind) else {
-                            Log.chat.warning("Skipping self-fact with unknown kind=\(candidate.kind, privacy: .public).")
-                            continue
-                        }
-                        continuation.yield(.selfFactCandidate(
-                            text: candidate.text,
-                            kind: kind,
-                            importance: candidate.importance
-                        ))
-                    }
-
-                    continuation.yield(.done(responseId: chatResponse.responseId))
-                    continuation.finish()
+                    let uid = try await Self.currentUid()
+                    try await observeResponseDoc(
+                        uid: uid,
+                        responseId: responseId,
+                        persona: persona,
+                        continuation: continuation
+                    )
                 } catch {
                     Log.chat.error("chat call failed: \(error.localizedDescription, privacy: .public)")
                     continuation.finish(throwing: error)
@@ -126,15 +92,155 @@ struct FirebaseChatStreamer: ChatStreamer {
         }
     }
 
+    // MARK: - Response-doc listener
+
+    /// Attach a snapshot listener and translate doc updates into stream
+    /// events. Returns when `status == "done"` (or `"error"`) is observed
+    /// or the surrounding task is cancelled.
+    private func observeResponseDoc(
+        uid: String,
+        responseId: String,
+        persona: Persona,
+        continuation: AsyncThrowingStream<StreamEvent, Error>.Continuation
+    ) async throws {
+        let docRef = Firestore.firestore()
+            .document("users/\(uid)/chatResponses/\(responseId)")
+
+        var emittedBubbleIds: Set<String> = []
+        var photoIntentHandled = false
+        var factsEmitted = false
+
+        let snapshotStream = AsyncThrowingStream<ResponseDocSnapshot, Error> { inner in
+            let registration = docRef.addSnapshotListener { snap, err in
+                if let err {
+                    inner.finish(throwing: err)
+                    return
+                }
+                guard let snap, snap.exists else { return }
+                // Cached snapshots can replay an older state right after the
+                // doc is created — let the server confirmation win so we
+                // don't yield ghost bubbles.
+                if snap.metadata.isFromCache { return }
+                guard let data = snap.data() else { return }
+                guard let parsed = ResponseDocSnapshot(data: data) else {
+                    Log.chat.warning("Skipping unparseable chatResponse snapshot.")
+                    return
+                }
+                inner.yield(parsed)
+            }
+            inner.onTermination = { _ in
+                registration.remove()
+            }
+        }
+
+        do {
+            for try await snapshot in snapshotStream {
+                if snapshot.status == "error" {
+                    continuation.yield(.error(
+                        code: snapshot.errorCode ?? "unknown",
+                        message: snapshot.errorMessage ?? "Generation failed."
+                    ))
+                    continuation.finish()
+                    deleteResponseDoc(docRef: docRef)
+                    return
+                }
+
+                // Bubbles always arrive in `sequence` order on the wire, but
+                // sort defensively in case the listener delivers an out-of-
+                // order snapshot mid-update.
+                let sorted = snapshot.bubbles.sorted { $0.sequence < $1.sequence }
+                for bubble in sorted where !emittedBubbleIds.contains(bubble.id) {
+                    emittedBubbleIds.insert(bubble.id)
+                    continuation.yield(.bubble(id: bubble.id, text: bubble.text.chatSafe))
+                }
+
+                guard snapshot.status == "done" else { continue }
+
+                // Fact candidates only land in the final write — emit once.
+                if !factsEmitted {
+                    factsEmitted = true
+                    for candidate in snapshot.userFactCandidates {
+                        continuation.yield(.userFactCandidate(
+                            text: candidate.text,
+                            importance: candidate.importance
+                        ))
+                    }
+                    for candidate in snapshot.selfFactCandidates {
+                        guard let kind = SelfFactKind(rawValue: candidate.kind) else {
+                            Log.chat.warning("Skipping self-fact with unknown kind=\(candidate.kind, privacy: .public).")
+                            continue
+                        }
+                        continuation.yield(.selfFactCandidate(
+                            text: candidate.text,
+                            kind: kind,
+                            importance: candidate.importance
+                        ))
+                    }
+                }
+
+                if let intent = snapshot.photoIntent, !photoIntentHandled {
+                    photoIntentHandled = true
+                    let framing = PhotoFraming(rawValue: intent.framing) ?? .selfie
+                    continuation.yield(.photoIntent(id: intent.id, framing: framing))
+                    do {
+                        let photo = try await callGenerateChatPhoto(
+                            scene: intent.scene,
+                            intentId: intent.id,
+                            persona: persona,
+                            framing: framing
+                        )
+                        if photo.ok, let b64 = photo.base64Image, let mime = photo.mimeType {
+                            continuation.yield(.photo(
+                                id: intent.id,
+                                base64: b64,
+                                mimeType: mime,
+                                scene: intent.scene,
+                                framing: framing
+                            ))
+                        } else {
+                            continuation.yield(.photoFailed(id: intent.id))
+                        }
+                    } catch {
+                        Log.chat.error("generateChatPhoto threw: \(error.localizedDescription, privacy: .public)")
+                        continuation.yield(.photoFailed(id: intent.id))
+                    }
+                }
+
+                continuation.yield(.done(responseId: responseId))
+                continuation.finish()
+                deleteResponseDoc(docRef: docRef)
+                return
+            }
+        } catch {
+            // Listener-level errors (Firestore SDK) bubble up as stream
+            // failures so the consumer can surface a retry affordance.
+            continuation.finish(throwing: error)
+            deleteResponseDoc(docRef: docRef)
+            throw error
+        }
+    }
+
+    private func deleteResponseDoc(docRef: DocumentReference) {
+        // Fire-and-forget; the TTL field is the backstop if this never
+        // completes (force-kill, network drop).
+        Task {
+            do {
+                try await docRef.delete()
+            } catch {
+                Log.chat.warning("Failed to delete chatResponse doc: \(error.localizedDescription, privacy: .public)")
+            }
+        }
+    }
+
     // MARK: - Callable plumbing
 
     @MainActor
-    private func callChat(request: [String: any Sendable]) async throws -> ChatResponseDTO {
+    private func callChat(request: [String: any Sendable]) async throws -> ChatKickoffDTO {
         try await Self.ensureSignedIn()
         let callable = Functions.functions().httpsCallable("chat")
         callable.timeoutInterval = Self.chatTimeout
         let result = try await callable.call(request)
-        return try Self.decode(result.data, as: ChatResponseDTO.self)
+        return try Self.decode(result.data, as: ChatKickoffDTO.self)
     }
 
     @MainActor
@@ -161,6 +267,15 @@ struct FirebaseChatStreamer: ChatStreamer {
         if Auth.auth().currentUser == nil {
             _ = try await Auth.auth().signInAnonymously()
         }
+    }
+
+    @MainActor
+    private static func currentUid() async throws -> String {
+        try await ensureSignedIn()
+        guard let uid = Auth.auth().currentUser?.uid else {
+            throw ChatStreamerError.notAuthenticated
+        }
+        return uid
     }
 
     private static func decode<T: Decodable>(_ raw: Any?, as: T.Type) throws -> T {
@@ -320,50 +435,26 @@ extension ISO8601DateFormatter {
 private enum ChatStreamerError: LocalizedError {
     case missingPersona
     case invalidResponse
+    case notAuthenticated
 
     var errorDescription: String? {
         switch self {
         case .missingPersona: "Persona isn't loaded yet — try again in a moment."
         case .invalidResponse: "The server replied with an unexpected payload."
+        case .notAuthenticated: "Couldn't authenticate — try again in a moment."
         }
     }
 }
 
 // MARK: - Wire DTOs
 
-nonisolated private struct ChatResponseDTO: Decodable, Sendable {
+/// Kickoff response from the `chat` callable. The bubbles no longer ride
+/// here — they arrive on the response doc.
+nonisolated private struct ChatKickoffDTO: Decodable, Sendable {
     let ok: Bool
-    let bubbles: [BubbleDTO]
-    let photoIntent: PhotoIntentDTO?
-    let userFactCandidates: [UserFactCandidateDTO]
-    let selfFactCandidates: [SelfFactCandidateDTO]
-    let responseId: String
+    let responseId: String?
     let errorCode: String?
     let errorMessage: String?
-}
-
-nonisolated private struct BubbleDTO: Decodable, Sendable {
-    let id: String
-    let text: String
-}
-
-nonisolated private struct PhotoIntentDTO: Decodable, Sendable {
-    let id: String
-    let scene: String
-    let framing: String
-}
-
-nonisolated private struct UserFactCandidateDTO: Decodable, Sendable {
-    let text: String
-    let importance: Double
-}
-
-nonisolated private struct SelfFactCandidateDTO: Decodable, Sendable {
-    let text: String
-    /// Raw `SelfFactKind`; decoded into the typed enum at yield time so a
-    /// future server-side kind doesn't crash the client.
-    let kind: String
-    let importance: Double
 }
 
 nonisolated private struct GenerateChatPhotoResponseDTO: Decodable, Sendable {
@@ -371,4 +462,91 @@ nonisolated private struct GenerateChatPhotoResponseDTO: Decodable, Sendable {
     let base64Image: String?
     let mimeType: String?
     let errorCode: String?
+}
+
+/// Wire shape of `users/{uid}/chatResponses/{responseId}`. Mirrors
+/// `ChatResponseDoc` in the cloud function's `chat/types.ts`. Hand-parsed
+/// from `[String: Any]` so we don't pull every field through a decoder
+/// when only a handful matter on each snapshot.
+private struct ResponseDocSnapshot {
+    let status: String
+    let bubbles: [Bubble]
+    let userFactCandidates: [UserFactCandidate]
+    let selfFactCandidates: [SelfFactCandidate]
+    let photoIntent: PhotoIntent?
+    let errorCode: String?
+    let errorMessage: String?
+
+    struct Bubble {
+        let id: String
+        let text: String
+        let sequence: Int
+    }
+
+    struct UserFactCandidate {
+        let text: String
+        let importance: Double
+    }
+
+    struct SelfFactCandidate {
+        let text: String
+        let kind: String
+        let importance: Double
+    }
+
+    struct PhotoIntent {
+        let id: String
+        let scene: String
+        let framing: String
+    }
+
+    init?(data: [String: Any]) {
+        guard let status = data["status"] as? String else { return nil }
+        self.status = status
+
+        let bubblesRaw = data["bubbles"] as? [[String: Any]] ?? []
+        self.bubbles = bubblesRaw.compactMap { dict in
+            guard
+                let id = dict["id"] as? String,
+                let text = dict["text"] as? String,
+                let sequence = (dict["sequence"] as? Int) ?? (dict["sequence"] as? Double).map(Int.init)
+            else { return nil }
+            return Bubble(id: id, text: text, sequence: sequence)
+        }
+
+        let userFacts = data["userFactCandidates"] as? [[String: Any]] ?? []
+        self.userFactCandidates = userFacts.compactMap { dict in
+            guard let text = dict["text"] as? String else { return nil }
+            let importance = ResponseDocSnapshot.coerceImportance(dict["importance"])
+            return UserFactCandidate(text: text, importance: importance)
+        }
+
+        let selfFacts = data["selfFactCandidates"] as? [[String: Any]] ?? []
+        self.selfFactCandidates = selfFacts.compactMap { dict in
+            guard
+                let text = dict["text"] as? String,
+                let kind = dict["kind"] as? String
+            else { return nil }
+            let importance = ResponseDocSnapshot.coerceImportance(dict["importance"])
+            return SelfFactCandidate(text: text, kind: kind, importance: importance)
+        }
+
+        if let pi = data["photoIntent"] as? [String: Any],
+           let id = pi["id"] as? String,
+           let scene = pi["scene"] as? String,
+           let framing = pi["framing"] as? String {
+            self.photoIntent = PhotoIntent(id: id, scene: scene, framing: framing)
+        } else {
+            self.photoIntent = nil
+        }
+
+        self.errorCode = data["errorCode"] as? String
+        self.errorMessage = data["errorMessage"] as? String
+    }
+
+    private static func coerceImportance(_ raw: Any?) -> Double {
+        if let n = raw as? Double { return n }
+        if let n = raw as? Int { return Double(n) }
+        return 0.5
+    }
 }

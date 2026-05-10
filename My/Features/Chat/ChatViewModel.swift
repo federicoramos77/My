@@ -215,10 +215,10 @@ final class ChatViewModel {
         streamingState = .init()
     }
 
-    /// Bubbles arrive from the server back-to-back; we pace them locally with
-    /// a per-bubble typing delay so the chat feels human. Photo intents flip
-    /// to `.sendingPhoto` so the user doesn't stare at dead air while
-    /// Replicate generates.
+    /// Drains the assistant stream onto the chat store. `.bubble` events
+    /// arrive already paced (the server writes them to the response doc at
+    /// realistic intervals). Photo intents flip to `.sendingPhoto` so the
+    /// user doesn't stare at dead air while Replicate generates.
     private func consumeAssistantStream(userMessageId: String) async {
         streamingState = ChatStreamingState(phase: .thinking)
 
@@ -242,8 +242,6 @@ final class ChatViewModel {
                     streamingState.phase = .thinking
 
                 case .bubble(let id, let text):
-                    let delay = typingDelay(forCharacters: text.count)
-                    try? await Task.sleep(for: .seconds(delay))
                     if Task.isCancelled { return }
                     chat.append(
                         ChatMessage(
@@ -349,13 +347,6 @@ final class ChatViewModel {
         #endif
 
         streamingState = .init()
-    }
-
-    private func typingDelay(forCharacters count: Int) -> Double {
-        let raw = ChatPlayback.typingBaseSeconds
-            + Double(count) * ChatPlayback.typingPerCharacterSeconds
-        let jittered = raw * Double.random(in: ChatPlayback.typingJitterRange)
-        return min(max(jittered, ChatPlayback.typingMinSeconds), ChatPlayback.typingMaxSeconds)
     }
 
     #if DEBUG

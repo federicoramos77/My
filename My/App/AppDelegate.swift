@@ -67,12 +67,15 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
-        // The personaReady push exists to pull users back when they've left
-        // during generation. In foreground the await is already resolving
-        // and the UI is about to transition — a banner over DoneView would
-        // double-announce the same event.
+        // Suppress foreground banners for our own pushes when the app is
+        // already showing the relevant UI:
+        // - personaReady: the await is resolving and the UI is about to
+        //   transition; banner over DoneView double-announces the event.
+        // - chatBubble: bubbles are already rendering live from the
+        //   response-doc listener; a banner would duplicate that.
         let info = notification.request.content.userInfo
-        if let kind = info["kind"] as? String, kind == "personaReady" {
+        if let kind = info["kind"] as? String,
+           kind == "personaReady" || kind == "chatBubble" {
             completionHandler([])
             return
         }

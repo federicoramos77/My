@@ -24,6 +24,7 @@ struct MyApp: App {
     @State private var moderation = ModerationService()
     @State private var storeKit = StoreKitService()
     @State private var entitlementMirror = EntitlementMirror(recorder: CallableEntitlementRecorder())
+    @State private var presence = PresenceService()
 
     init() {
         // Firebase MUST be configured before AnonymousAuthManager is created —
@@ -113,6 +114,7 @@ struct MyApp: App {
                     await self.runBackgroundRegenerateRecoveryIfNeeded(uid: uid)
                 }
                 .onChange(of: scenePhase, initial: true) { _, phase in
+                    presence.wireToScenePhase(phase)
                     guard phase == .active else { return }
                     Task { await proactive.syncTimeZoneIfNeeded() }
                 }

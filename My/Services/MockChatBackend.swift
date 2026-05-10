@@ -19,7 +19,12 @@ struct MockChatStreamer: ChatStreamer {
                 // does the per-bubble pacing on top of this.
                 try? await Task.sleep(for: .milliseconds(620))
 
+                // Mock-side pacing for previews/tests; production pacing
+                // lives in the cloud function.
                 for text in bubbles {
+                    if Task.isCancelled { break }
+                    let delay = mockTypingDelay(forCharacters: text.count)
+                    try? await Task.sleep(for: .seconds(delay))
                     if Task.isCancelled { break }
                     continuation.yield(.bubble(id: UUID().uuidString, text: text))
                 }
@@ -33,6 +38,13 @@ struct MockChatStreamer: ChatStreamer {
             }
         }
     }
+}
+
+private func mockTypingDelay(forCharacters count: Int) -> Double {
+    let raw = ChatPlayback.typingBaseSeconds
+        + Double(count) * ChatPlayback.typingPerCharacterSeconds
+    let jittered = raw * Double.random(in: ChatPlayback.typingJitterRange)
+    return min(max(jittered, ChatPlayback.typingMinSeconds), ChatPlayback.typingMaxSeconds)
 }
 
 enum MockReplyComposer {
