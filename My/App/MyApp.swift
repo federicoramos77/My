@@ -117,6 +117,7 @@ struct MyApp: App {
                     presence.wireToScenePhase(phase)
                     guard phase == .active else { return }
                     Task { await proactive.syncTimeZoneIfNeeded() }
+                    Task { await push.clearDeliveredNotifications() }
                 }
                 .task(id: storeKit.isSubscribed) {
                     let active = storeKit.isSubscribed

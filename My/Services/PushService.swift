@@ -48,6 +48,19 @@ final class PushService {
         await uploadToken(token)
     }
 
+    /// Clears the Notification Center tray and resets the app icon badge.
+    /// Called when the app becomes active so the user doesn't return to a
+    /// stack of pushes they've already seen by opening the app.
+    func clearDeliveredNotifications() async {
+        let center = UNUserNotificationCenter.current()
+        center.removeAllDeliveredNotifications()
+        do {
+            try await center.setBadgeCount(0)
+        } catch {
+            Log.push.error("setBadgeCount(0) failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
     private func refreshAuthStatus() async {
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         let new: AuthStatus = switch settings.authorizationStatus {
