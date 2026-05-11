@@ -9,13 +9,14 @@ enum ChatPlayback {
     /// messages without the persona jumping in mid-thought.
     static let preReplyDelay: ClosedRange<Double> = 3.5...5.0
 
-    /// After the base pre-reply delay, if the composer still has unsent text
-    /// the user is mid-thought — poll every `composerIdleDelay` seconds and
-    /// hold the chat call until the composer is empty (i.e. the follow-up
-    /// got sent or abandoned). Caps at `maxComposerWait` so the persona
-    /// can't be blocked forever by someone leaving text in the box.
-    static let composerIdleDelay: Double = 1.0
-    static let maxComposerWait: Double = 12.0
+    /// Polled wait that holds the reply until the composer has been empty
+    /// *and* untouched for `composerQuietPeriod` seconds. The quiet
+    /// requirement is what catches the "send, then immediately pick the
+    /// keyboard back up" case the empty check alone misses. Capped so the
+    /// persona can't be blocked forever.
+    static let composerIdleDelay: Double = 0.4
+    static let composerQuietPeriod: Double = 2.5
+    static let maxComposerWait: Double = 30.0
 
     static let typingBaseSeconds: Double = 1.2
     static let typingPerCharacterSeconds: Double = 0.10
@@ -32,8 +33,13 @@ enum ChatPlayback {
 @MainActor
 final class ChatViewModel {
     private(set) var streamingState = ChatStreamingState()
-    var composerText: String = ""
+    var composerText: String = "" {
+        didSet { lastComposerActivityAt = Date() }
+    }
     var moderationAlert: ModerationAlert?
+
+    @ObservationIgnored
+    private var lastComposerActivityAt: Date = Date()
 
     struct ModerationAlert: Identifiable, Equatable {
         let id = UUID()
@@ -176,11 +182,14 @@ final class ChatViewModel {
 
                 // Hold the reply while the user is mid-thought — keeps the
                 // persona from cutting in if they're still typing a follow-up.
-                var extraWait: Double = 0
-                while self.hasPendingComposerDraft, extraWait < ChatPlayback.maxComposerWait {
+                let waitStart = Date()
+                while Date().timeIntervalSince(waitStart) < ChatPlayback.maxComposerWait {
+                    let quietFor = Date().timeIntervalSince(self.lastComposerActivityAt)
+                    if !self.hasPendingComposerDraft, quietFor >= ChatPlayback.composerQuietPeriod {
+                        break
+                    }
                     try? await Task.sleep(for: .seconds(ChatPlayback.composerIdleDelay))
                     if Task.isCancelled { return }
-                    extraWait += ChatPlayback.composerIdleDelay
                 }
 
                 await self.consumeAssistantStream(userMessageId: userMessage.id)
