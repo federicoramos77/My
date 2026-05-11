@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7A2F5AC02FB1DD66004905C4 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7A2F5ABF2FB1DD66004905C4 /* StoreKit.framework */; };
 		7A7DFA392FAC8D8D00EEA53E /* PersonalCamera in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA382FAC8D8D00EEA53E /* PersonalCamera */; };
 		7A7DFA3B2FAC8D8D00EEA53E /* PersonalFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA3A2FAC8D8D00EEA53E /* PersonalFirebase */; };
 		7A7DFA3D2FAC8D8D00EEA53E /* PersonalNetworking in Frameworks */ = {isa = PBXBuildFile; productRef = 7A7DFA3C2FAC8D8D00EEA53E /* PersonalNetworking */; };
@@ -31,6 +32,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		7A2F5ABF2FB1DD66004905C4 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		7A7DF9872FABDF2F00EEA53E /* My.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = My.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A7DF9962FABDF3100EEA53E /* MyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A7DF9A02FABDF3100EEA53E /* MyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -81,6 +83,7 @@
 			files = (
 				7A7DFA392FAC8D8D00EEA53E /* PersonalCamera in Frameworks */,
 				7A7DFA3D2FAC8D8D00EEA53E /* PersonalNetworking in Frameworks */,
+				7A2F5AC02FB1DD66004905C4 /* StoreKit.framework in Frameworks */,
 				7A7DFA3B2FAC8D8D00EEA53E /* PersonalFirebase in Frameworks */,
 				7A7DFA3F2FAC8D8D00EEA53E /* PersonalPackage in Frameworks */,
 			);
@@ -103,12 +106,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7A2F5ABE2FB1DD66004905C4 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				7A2F5ABF2FB1DD66004905C4 /* StoreKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		7A7DF97E2FABDF2F00EEA53E = {
 			isa = PBXGroup;
 			children = (
 				7A7DF9892FABDF2F00EEA53E /* My */,
 				7A7DF9992FABDF3100EEA53E /* MyTests */,
 				7A7DF9A32FABDF3100EEA53E /* MyUITests */,
+				7A2F5ABE2FB1DD66004905C4 /* Frameworks */,
 				7A7DF9882FABDF2F00EEA53E /* Products */,
 			);
 			sourceTree = "<group>";

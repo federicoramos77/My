@@ -8,6 +8,8 @@ struct RequiresPremiumModifier: ViewModifier {
         if Self.shouldShowPaywall(isSubscribed: storeKit.isSubscribed) {
             SubscriptionStoreView(groupID: StoreKitService.subscriptionGroupID)
                 .storeButton(.visible, for: .restorePurchases)
+                .storeButton(.visible, for: .policies)
+                .storeButton(.visible, for: .redeemCode)
                 .subscriptionStoreControlStyle(.prominentPicker)
         } else {
             content

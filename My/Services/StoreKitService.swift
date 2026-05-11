@@ -6,7 +6,7 @@ import PersonalPackage
 @Observable
 @MainActor
 final class StoreKitService {
-    static let subscriptionGroupID = "premium"
+    static let subscriptionGroupID = "Premium"
     static let weeklyProductID = "premium.weekly"
     static let yearlyProductID = "premium.yearly"
 
