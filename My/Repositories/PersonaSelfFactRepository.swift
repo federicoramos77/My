@@ -199,17 +199,14 @@ final class PersonaSelfFactRepository {
         }
     }
 
-    /// Same dedup heuristic as `MemoryRepository.isDuplicate(text:personaId:)`.
-    /// Cheap substring-containment in either direction; catches "Got lost in
-    /// Berlin" vs "That time I got lost in Berlin trying to find a bookstore"
-    /// without semantic matching.
+    /// Routes through `textIsNearDuplicate` so dedup stays in lockstep with
+    /// `MemoryRepository`. Catches substring restates ("Got lost in Berlin"
+    /// vs "That time I got lost in Berlin trying to find a bookstore") and
+    /// shared-bigram near-restates.
     private func isDuplicate(text: String, personaId: String) -> Bool {
-        let needle = text.lowercased()
-        for existing in facts where existing.personaId == personaId {
-            let hay = existing.text.lowercased()
-            if hay == needle { return true }
-            if hay.contains(needle) || needle.contains(hay) { return true }
-        }
-        return false
+        let existing = facts
+            .filter { $0.personaId == personaId }
+            .map(\.text)
+        return textIsNearDuplicate(of: text, in: existing)
     }
 }

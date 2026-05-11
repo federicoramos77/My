@@ -139,7 +139,7 @@ struct MyApp: App {
             pending.kind == .regenerateImages
         else { return }
         let observer = PersonaJobObserver()
-        let stream = observer.observe(uid: uid, expectedKind: .regenerateImages)
+        let stream = observer.observe(uid: uid, expectedKind: .regenerateImages, mode: .resumeExisting)
         for await outcome in stream {
             switch outcome {
             case .running:
@@ -149,12 +149,7 @@ struct MyApp: App {
                     try? pendingJobStore.clear()
                     return
                 }
-                current.headshotURL = payload.headshotURL
-                current.headshotStoragePath = payload.headshotStoragePath
-                current.fullBodyURL = payload.fullBodyURL
-                current.fullBodyStoragePath = payload.fullBodyStoragePath
-                current.regenerateCount = payload.regenerateCount
-                current.updatedAt = .now
+                current.apply(regenerate: payload)
                 persona.save(current)
                 await PersonaImageHydrator(repository: persona).hydrate(persona: current, force: true)
                 try? pendingJobStore.clear()

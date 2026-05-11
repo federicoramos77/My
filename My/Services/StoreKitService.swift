@@ -6,7 +6,9 @@ import PersonalPackage
 @Observable
 @MainActor
 final class StoreKitService {
-    static let subscriptionGroupID = "Premium"
+    /// Opaque ID from App Store Connect → Subscriptions → group "Premium".
+    /// Must match the `subscriptionGroupID` in `My/Resources/Local.storekit`.
+    static let subscriptionGroupID = "22077285"
     static let weeklyProductID = "premium.weekly"
     static let yearlyProductID = "premium.yearly"
 

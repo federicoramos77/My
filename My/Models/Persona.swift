@@ -68,6 +68,15 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
         return trimmed.last == "." ? trimmed : trimmed + "."
     }
 
+    mutating func apply(regenerate payload: PersonaJobOutcome.RegeneratePayload) {
+        headshotURL = payload.headshotURL
+        headshotStoragePath = payload.headshotStoragePath
+        fullBodyURL = payload.fullBodyURL
+        fullBodyStoragePath = payload.fullBodyStoragePath
+        regenerateCount = payload.regenerateCount
+        updatedAt = .now
+    }
+
     static let preview = Persona(
         id: "main",
         displayName: "Mira",

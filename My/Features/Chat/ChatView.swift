@@ -6,6 +6,7 @@ struct ChatView: View {
     @State private var showMemories: Bool = false
     @State private var presentingCamera: Bool = false
     @State private var scrollTask: Task<Void, Never>?
+    @FocusState private var composerFocused: Bool
 
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
@@ -98,6 +99,7 @@ struct ChatView: View {
                     set: { vm.composerText = $0 }
                 ),
                 isStreaming: vm.streamingState.isStreamInFlight,
+                focused: $composerFocused,
                 onSend: {
                     if !storeKit.isSubscribed && vm.isOverFreeQuota {
                         vm.showPaywall = true
@@ -156,6 +158,9 @@ struct ChatView: View {
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: vm.messages.count) { _, _ in scrollToBottom(proxy) }
             .onChange(of: vm.streamingState.phase) { _, _ in scrollToBottom(proxy) }
+            .onChange(of: composerFocused) { _, isFocused in
+                if isFocused { scrollToBottom(proxy) }
+            }
         }
     }
 

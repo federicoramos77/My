@@ -6,9 +6,15 @@ import Testing
 final class FakeJobObserver: PersonaJobObserving, @unchecked Sendable {
     var continuation: AsyncStream<PersonaJobOutcome>.Continuation?
     var observedKinds: [PersonaJobKind] = []
+    var observedModes: [PersonaJobAttachMode] = []
 
-    func observe(uid: String, expectedKind: PersonaJobKind) -> AsyncStream<PersonaJobOutcome> {
+    func observe(
+        uid: String,
+        expectedKind: PersonaJobKind,
+        mode: PersonaJobAttachMode
+    ) -> AsyncStream<PersonaJobOutcome> {
         observedKinds.append(expectedKind)
+        observedModes.append(mode)
         return AsyncStream { continuation in
             self.continuation = continuation
         }
@@ -102,5 +108,37 @@ struct OnboardingViewModelGenerateTests {
         await task.value
 
         #expect(try pendingStore.current() == nil)
+    }
+
+    /// `.generate` is the entry point for the user tapping "Create" — the
+    /// doc on the server may still hold the previous install's persona, so
+    /// the observer must run in freshStart to filter the stale first snapshot.
+    @Test func generateAttachesObserverInFreshStartMode() async throws {
+        let observer = FakeJobObserver()
+        let (vm, _, _) = Self.makeViewModel(observer: observer)
+
+        let task = Task { await vm.generate(uid: "user-1") }
+        try await Task.sleep(for: .milliseconds(50))
+
+        #expect(observer.observedModes == [.freshStart])
+
+        observer.emit(.readyAfterCreate(.preview))
+        await task.value
+    }
+
+    /// `.attachExistingCreateJob` is the cold-launch recovery path — the
+    /// callable was already invoked before the kill, and the doc may already
+    /// hold the completed persona we're trying to resume.
+    @Test func attachExistingCreateJobUsesResumeExistingMode() async throws {
+        let observer = FakeJobObserver()
+        let (vm, _, _) = Self.makeViewModel(observer: observer)
+
+        let task = Task { await vm.attachExistingCreateJob(uid: "user-1") }
+        try await Task.sleep(for: .milliseconds(50))
+
+        #expect(observer.observedModes == [.resumeExisting])
+
+        observer.emit(.readyAfterCreate(.preview))
+        await task.value
     }
 }

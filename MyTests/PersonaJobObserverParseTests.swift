@@ -108,4 +108,67 @@ struct PersonaJobObserverParseTests {
         let outcome = PersonaJobObserver.parse(data: doc, expectedKind: .create)
         #expect(outcome == nil)
     }
+
+    // MARK: - shouldEmit (freshStart vs resumeExisting)
+
+    @Test func resumeExistingEmitsEveryOutcomeUnconditionally() {
+        let outcomes: [PersonaJobOutcome] = [
+            .running,
+            .readyAfterCreate(.preview),
+            .readyAfterRegenerate(
+                .init(
+                    headshotURL: URL(string: "https://example.com/h.png")!,
+                    headshotStoragePath: "p/h.png",
+                    fullBodyURL: URL(string: "https://example.com/f.png")!,
+                    fullBodyStoragePath: "p/f.png",
+                    regenerateCount: 1
+                )
+            ),
+            .failed(reason: "stale"),
+        ]
+        for outcome in outcomes {
+            #expect(
+                PersonaJobObserver.shouldEmit(
+                    outcome: outcome,
+                    hasSeenMatchingRunning: false,
+                    mode: .resumeExisting
+                )
+            )
+        }
+    }
+
+    private static let sampleRegeneratePayload = PersonaJobOutcome.RegeneratePayload(
+        headshotURL: URL(string: "https://example.com/h.png")!,
+        headshotStoragePath: "p/h.png",
+        fullBodyURL: URL(string: "https://example.com/f.png")!,
+        fullBodyStoragePath: "p/f.png",
+        regenerateCount: 1
+    )
+
+    /// `.freshStart` must suppress every terminal outcome from the doc's
+    /// first snapshot until a matching `.running` confirms the current
+    /// attempt is in flight — this is the regression check for the
+    /// uninstall-then-reinstall bug where the same anonymous-auth uid
+    /// inherited the previous install's persona doc.
+    @Test(arguments: [
+        (PersonaJobOutcome.running,                                 false, true),
+        (.readyAfterCreate(.preview),                               false, false),
+        (.readyAfterCreate(.preview),                               true,  true),
+        (.readyAfterRegenerate(sampleRegeneratePayload),            false, false),
+        (.failed(reason: "stale"),                                  false, false),
+        (.failed(reason: "current attempt failed"),                 true,  true),
+    ])
+    func freshStartShouldEmit(
+        outcome: PersonaJobOutcome,
+        hasSeenMatchingRunning: Bool,
+        expected: Bool
+    ) {
+        #expect(
+            PersonaJobObserver.shouldEmit(
+                outcome: outcome,
+                hasSeenMatchingRunning: hasSeenMatchingRunning,
+                mode: .freshStart
+            ) == expected
+        )
+    }
 }

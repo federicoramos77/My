@@ -32,7 +32,7 @@
   },
   "subscriptionGroups" : [
     {
-      "id" : "695EC4FE",
+      "id" : "22077285",
       "localizations" : [
         {
           "description" : "asdfasdf",
@@ -56,7 +56,7 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "sdfsdf",
+              "description" : "Premium access for a week",
               "displayName" : "Premium Weekly",
               "locale" : "en_US"
             }
@@ -64,7 +64,7 @@
           "productID" : "premium.weekly",
           "recurringSubscriptionPeriod" : "P1W",
           "referenceName" : "Premium Weekly",
-          "subscriptionGroupID" : "695EC4FE",
+          "subscriptionGroupID" : "22077285",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
 
@@ -84,15 +84,15 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "sdfsdf",
+              "description" : "Premium access for a year",
               "displayName" : "Premium Yearly",
               "locale" : "en_US"
             }
           ],
-          "productID" : "premium.yerly",
+          "productID" : "premium.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Premium Yearly",
-          "subscriptionGroupID" : "695EC4FE",
+          "subscriptionGroupID" : "22077285",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
 

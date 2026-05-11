@@ -34,6 +34,16 @@ struct PersonaSelfFactRepositoryTests {
         #expect(repo.facts.count == 1)
     }
 
+    @Test func dedupRejectsSharedBigramNearRestate() {
+        let repo = Self.makeRepo()
+        _ = repo.add(text: "I love jazz music", kind: .preference, importance: 0.6)
+        // Different verbs, different framing, same distinctive bigram
+        // ("jazz music"). Should be flagged as a duplicate.
+        let result = repo.add(text: "I listen to jazz music every morning", kind: .preference, importance: 0.7)
+        #expect(result == .dropped(reason: .duplicate))
+        #expect(repo.facts.count == 1)
+    }
+
     @Test func emptyTextDropped() {
         let repo = Self.makeRepo()
         let result = repo.add(text: "   ", kind: .preference, importance: 0.5)
@@ -62,9 +72,11 @@ struct PersonaSelfFactRepositoryTests {
 
     @Test func identityAndOtherKindsHaveSeparateBuckets() {
         let repo = Self.makeRepo()
-        // Fill identity bucket below cap.
+        // Fill identity bucket below cap. Each row's text collapses to a
+        // unique two-token bigram so neither substring nor shared-bigram
+        // dedup collapses them together.
         for i in 0..<3 {
-            _ = repo.add(text: "Identity fact #\(i)", kind: .identity, importance: 0.9)
+            _ = repo.add(text: "slot-\(String(format: "%03d", i))", kind: .identity, importance: 0.9)
         }
         // Anecdote should not affect identity-bucket population.
         _ = repo.add(text: "Random anecdote about Lisbon", kind: .anecdote, importance: 0.3)
@@ -76,12 +88,12 @@ struct PersonaSelfFactRepositoryTests {
 
     @Test func evictionWithinSharedOtherKindsBucket() {
         let repo = Self.makeRepo()
-        // Saturate the "other kinds" bucket with low-importance rows. Names
-        // are zero-padded to equal length so substring-containment dedup does
-        // NOT collapse "fact 1" into "fact 10".
+        // Saturate the "other kinds" bucket with low-importance rows. Each
+        // row collapses to a unique two-token bigram ("slot NNN"), avoiding
+        // both substring containment and the shared-bigram dedup.
         let cap = PersonaSelfFactRepository.otherKindsCap
         for i in 0..<cap {
-            _ = repo.add(text: "low-imp fact \(String(format: "%03d", i))", kind: .anecdote, importance: 0.1)
+            _ = repo.add(text: "slot-\(String(format: "%03d", i))", kind: .anecdote, importance: 0.1)
         }
         #expect(repo.facts.filter { $0.kind == .anecdote }.count == cap)
 

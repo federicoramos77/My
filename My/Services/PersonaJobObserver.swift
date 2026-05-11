@@ -4,7 +4,11 @@ import PersonalFirebase
 
 protocol PersonaJobObserving: Sendable {
     @MainActor
-    func observe(uid: String, expectedKind: PersonaJobKind) -> AsyncStream<PersonaJobOutcome>
+    func observe(
+        uid: String,
+        expectedKind: PersonaJobKind,
+        mode: PersonaJobAttachMode
+    ) -> AsyncStream<PersonaJobOutcome>
     @MainActor
     func detach()
 }
@@ -24,6 +28,21 @@ enum PersonaJobOutcome: Sendable, Equatable {
     }
 }
 
+enum PersonaJobAttachMode: Sendable {
+    /// The client is initiating a fresh job — the callable was either just
+    /// invoked or is about to be. The doc may still hold the previous
+    /// install's persona (the iOS keychain restores the same Anonymous Auth
+    /// uid after reinstall, so `users/{uid}/persona/main` survives until the
+    /// callable rewrites it). Ignore any terminal outcome until we observe
+    /// a matching `.running` confirming THIS attempt is in flight.
+    case freshStart
+    /// Re-attaching to a job that was already underway (cold-launch
+    /// recovery). The job may have completed while the app was killed, so
+    /// any matching outcome is treated as authoritative without first
+    /// requiring `.running`.
+    case resumeExisting
+}
+
 /// Subscribes to `users/{uid}/persona/main` and translates snapshot changes
 /// into `PersonaJobOutcome` events. The Firestore SDK reattaches its
 /// listener on app resume, so this survives backgrounding in a way that the
@@ -38,17 +57,27 @@ final class PersonaJobObserver: PersonaJobObserving {
     private var registration: ListenerRegistration?
     private var continuation: AsyncStream<PersonaJobOutcome>.Continuation?
     private var timeoutTask: Task<Void, Never>?
+    private var hasSeenMatchingRunning: Bool = false
 
     nonisolated init() {}
 
-    func observe(uid: String, expectedKind: PersonaJobKind) -> AsyncStream<PersonaJobOutcome> {
+    func observe(
+        uid: String,
+        expectedKind: PersonaJobKind,
+        mode: PersonaJobAttachMode
+    ) -> AsyncStream<PersonaJobOutcome> {
         detach()
         let docRef = Firestore.firestore().document("users/\(uid)/persona/main")
         return AsyncStream { continuation in
             self.continuation = continuation
             self.registration = docRef.addSnapshotListener { [weak self] snapshot, error in
                 Task { @MainActor in
-                    self?.handle(snapshot: snapshot, error: error, expectedKind: expectedKind)
+                    self?.handle(
+                        snapshot: snapshot,
+                        error: error,
+                        expectedKind: expectedKind,
+                        mode: mode
+                    )
                 }
             }
             self.timeoutTask = Task { [weak self] in
@@ -70,9 +99,15 @@ final class PersonaJobObserver: PersonaJobObserving {
         timeoutTask = nil
         continuation?.finish()
         continuation = nil
+        hasSeenMatchingRunning = false
     }
 
-    private func handle(snapshot: DocumentSnapshot?, error: Error?, expectedKind: PersonaJobKind) {
+    private func handle(
+        snapshot: DocumentSnapshot?,
+        error: Error?,
+        expectedKind: PersonaJobKind,
+        mode: PersonaJobAttachMode
+    ) {
         if let error {
             Log.persona.error("PersonaJobObserver snapshot error: \(error.localizedDescription, privacy: .public)")
             return
@@ -84,9 +119,46 @@ final class PersonaJobObserver: PersonaJobObserving {
         if snapshot.metadata.isFromCache { return }
         guard let data = snapshot.data() else { return }
         guard let outcome = Self.parse(data: data, expectedKind: expectedKind) else { return }
+
+        if case .running = outcome {
+            hasSeenMatchingRunning = true
+        }
+
+        guard Self.shouldEmit(
+            outcome: outcome,
+            hasSeenMatchingRunning: hasSeenMatchingRunning,
+            mode: mode
+        ) else {
+            Log.persona.info("PersonaJobObserver ignoring stale snapshot pre-running.")
+            return
+        }
+
         emit(outcome)
         if case .running = outcome { return }
         detach()
+    }
+
+    /// In `.freshStart` mode, a terminal outcome (`.readyAfterCreate`,
+    /// `.readyAfterRegenerate`, `.failed`) parsed from the doc's *first*
+    /// snapshot is suspicious — it's almost certainly the previous persona
+    /// (or previous job's failure), not the attempt we just kicked off. Wait
+    /// for the server-side `.running` write to confirm this is our run.
+    nonisolated static func shouldEmit(
+        outcome: PersonaJobOutcome,
+        hasSeenMatchingRunning: Bool,
+        mode: PersonaJobAttachMode
+    ) -> Bool {
+        switch mode {
+        case .resumeExisting:
+            return true
+        case .freshStart:
+            switch outcome {
+            case .running:
+                return true
+            case .readyAfterCreate, .readyAfterRegenerate, .failed:
+                return hasSeenMatchingRunning
+            }
+        }
     }
 
     private func emit(_ outcome: PersonaJobOutcome) {

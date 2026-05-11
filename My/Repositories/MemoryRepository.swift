@@ -206,16 +206,14 @@ final class MemoryRepository {
         return trimmed
     }
 
-    /// Cheap text-level dedup: case-insensitive substring containment in
-    /// either direction. Catches "Has a dog" vs "Has a dog named Maple"
-    /// without semantic matching. Semantic dedup is a v2 problem.
+    /// Routes through `textIsNearDuplicate` so dedup stays in lockstep with
+    /// `PersonaSelfFactRepository`. Catches both substring restates ("Has a
+    /// dog" vs "Has a dog named Maple") and shared-bigram near-restates
+    /// ("likes Men I Trust" vs "is interested in Men I Trust").
     private func isDuplicate(text: String, personaId: String) -> Bool {
-        let needle = text.lowercased()
-        for existing in memories where existing.personaId == personaId {
-            let hay = existing.text.lowercased()
-            if hay == needle { return true }
-            if hay.contains(needle) || needle.contains(hay) { return true }
-        }
-        return false
+        let existing = memories
+            .filter { $0.personaId == personaId }
+            .map(\.text)
+        return textIsNearDuplicate(of: text, in: existing)
     }
 }

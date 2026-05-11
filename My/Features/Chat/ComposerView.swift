@@ -3,10 +3,10 @@ import SwiftUI
 struct ComposerView: View {
     @Binding var text: String
     let isStreaming: Bool
+    @FocusState.Binding var focused: Bool
     let onSend: () -> Void
     let onCameraTap: () -> Void
 
-    @FocusState private var focused: Bool
     @Environment(Palette.self) private var palette
 
     private var trimmedIsEmpty: Bool {
@@ -71,9 +71,10 @@ struct ComposerView: View {
 #if DEBUG
 #Preview("Empty") {
     @Previewable @State var text = ""
+    @Previewable @FocusState var focused: Bool
     VStack {
         Spacer()
-        ComposerView(text: $text, isStreaming: false, onSend: {}, onCameraTap: {})
+        ComposerView(text: $text, isStreaming: false, focused: $focused, onSend: {}, onCameraTap: {})
     }
     .background(Theme.Ink.surface)
     .environment(Palette())
@@ -82,9 +83,10 @@ struct ComposerView: View {
 
 #Preview("Typed") {
     @Previewable @State var text = "okay but really, are penguins ok?"
+    @Previewable @FocusState var focused: Bool
     VStack {
         Spacer()
-        ComposerView(text: $text, isStreaming: false, onSend: {}, onCameraTap: {})
+        ComposerView(text: $text, isStreaming: false, focused: $focused, onSend: {}, onCameraTap: {})
     }
     .background(Theme.Ink.surface)
     .environment(Palette())
@@ -96,9 +98,10 @@ struct ComposerView: View {
     just thinking about how the past few days have felt slower than the rest of the year
     not in a bad way — kind of nice actually
     """
+    @Previewable @FocusState var focused: Bool
     VStack {
         Spacer()
-        ComposerView(text: $text, isStreaming: false, onSend: {}, onCameraTap: {})
+        ComposerView(text: $text, isStreaming: false, focused: $focused, onSend: {}, onCameraTap: {})
     }
     .background(Theme.Ink.surface)
     .environment(Palette())
@@ -107,9 +110,10 @@ struct ComposerView: View {
 
 #Preview("Streaming (disabled)") {
     @Previewable @State var text = "this should be locked while streaming"
+    @Previewable @FocusState var focused: Bool
     VStack {
         Spacer()
-        ComposerView(text: $text, isStreaming: true, onSend: {}, onCameraTap: {})
+        ComposerView(text: $text, isStreaming: true, focused: $focused, onSend: {}, onCameraTap: {})
     }
     .background(Theme.Ink.surface)
     .environment(Palette())

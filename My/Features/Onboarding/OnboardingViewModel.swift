@@ -115,7 +115,7 @@ final class OnboardingViewModel {
 
         let observer = observerFactory()
         activeObserver = observer
-        let stream = observer.observe(uid: uid, expectedKind: .create)
+        let stream = observer.observe(uid: uid, expectedKind: .create, mode: .freshStart)
 
         let callableTask = Task<Void, Error> { [personaService] in
             _ = try await personaService.onboardCreatePersona(snapshot, uid: uid)
@@ -132,7 +132,7 @@ final class OnboardingViewModel {
 
         let observer = observerFactory()
         activeObserver = observer
-        let stream = observer.observe(uid: uid, expectedKind: .create)
+        let stream = observer.observe(uid: uid, expectedKind: .create, mode: .resumeExisting)
         let noopTask = Task<Void, Error> { }
         await consume(stream: stream, callableTask: noopTask, expectedKind: .create)
     }
@@ -155,7 +155,10 @@ final class OnboardingViewModel {
 
         let observer = observerFactory()
         activeObserver = observer
-        let stream = observer.observe(uid: uid, expectedKind: .regenerateImages)
+        // The doc already carries the current image URLs — without waiting for
+        // `job: running` we'd emit `.readyAfterRegenerate` with the *old* URLs
+        // and cancel the in-flight callable before it ever wrote new ones.
+        let stream = observer.observe(uid: uid, expectedKind: .regenerateImages, mode: .freshStart)
 
         let snapshot = input.snapshot
         let callableTask = Task<Void, Error> { [personaService] in
@@ -230,12 +233,7 @@ final class OnboardingViewModel {
 
     private func applyRegenerated(payload: PersonaJobOutcome.RegeneratePayload) {
         guard var current = personaRepository.persona else { return }
-        current.headshotURL = payload.headshotURL
-        current.headshotStoragePath = payload.headshotStoragePath
-        current.fullBodyURL = payload.fullBodyURL
-        current.fullBodyStoragePath = payload.fullBodyStoragePath
-        current.regenerateCount = payload.regenerateCount
-        current.updatedAt = .now
+        current.apply(regenerate: payload)
         personaRepository.save(current)
         Task { @MainActor in
             await PersonaImageHydrator(repository: personaRepository).hydrate(persona: current, force: true)
