@@ -4,12 +4,14 @@ struct GeneratingView: View {
     @Environment(OnboardingViewModel.self) private var vm
     @Environment(AuthService.self) private var auth
     @Environment(Palette.self) private var palette
+    @Environment(PushService.self) private var push
     let attachExistingJob: Bool
     let onComplete: () -> Void
     let onRetry: () -> Void
 
     @State private var pulseScale: CGFloat = 0.95
     @State private var ripple = false
+    @State private var isRequestingPush = false
 
     init(attachExistingJob: Bool = false, onComplete: @escaping () -> Void, onRetry: @escaping () -> Void) {
         self.attachExistingJob = attachExistingJob
@@ -71,6 +73,15 @@ struct GeneratingView: View {
 
                 Spacer()
 
+                if shouldOfferPushOptIn {
+                    PrimaryButton(title: "Notify me when ready", isLoading: isRequestingPush) {
+                        HapticFeedback.tap()
+                        Task { await requestPush() }
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 32)
+                }
+
                 if case .failed(let message) = vm.generationPhase {
                     VStack(spacing: 12) {
                         Text(message)
@@ -92,6 +103,7 @@ struct GeneratingView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task {
+            await push.refresh()
             guard vm.generationPhase == .idle else { return }
             if attachExistingJob {
                 await vm.attachExistingCreateJob(uid: auth.currentUid ?? "anonymous")
@@ -133,6 +145,20 @@ struct GeneratingView: View {
         let trimmed = vm.input.trimmedDisplayName
         return trimmed.isEmpty ? "them" : trimmed
     }
+
+    private var shouldOfferPushOptIn: Bool {
+        guard push.authStatus == .undetermined else { return false }
+        switch vm.generationPhase {
+        case .idle, .generating: return true
+        case .complete, .failed: return false
+        }
+    }
+
+    private func requestPush() async {
+        isRequestingPush = true
+        await push.requestAuthorizationIfNeeded()
+        isRequestingPush = false
+    }
 }
 
 #if DEBUG
@@ -154,6 +180,7 @@ struct GeneratingView: View {
             .environment(AuthService.preview())
             .environment(repo)
             .environment(Palette())
+            .environment(PushService())
     }
     .preferredColorScheme(.dark)
 }
