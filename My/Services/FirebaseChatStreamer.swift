@@ -314,15 +314,10 @@ struct FirebaseChatStreamer: ChatStreamer {
         personaSelfFacts: [String],
         lastMessageISO: String?
     ) -> [String: any Sendable] {
-        let entries = Array(history)
-        let lastIndex = entries.indices.last
-        let mapped: [[String: any Sendable]] = entries.enumerated().map { idx, msg in
-            historyEntry(msg, isLast: idx == lastIndex)
-        }
         var dict: [String: any Sendable] = [
             "userMessageId": userMessageId,
             "persona": personaContextDictionary(persona),
-            "history": mapped,
+            "history": Self.buildHistoryEntries(Array(history)),
             "memories": memories,
             "personaSelfFacts": personaSelfFacts,
             "userTimezone": TimeZone.current.identifier,
@@ -337,18 +332,33 @@ struct FirebaseChatStreamer: ChatStreamer {
     /// Past photos collapse to a text tag so the persona retains memory of
     /// where it was (without it: "I'm at a coffee shop" → "where are you?" →
     /// "I'm in my kitchen", because the photo's setting was never in the
-    /// transcript). Only the latest user photo forwards bytes inline so the
-    /// payload stays bounded across turns.
-    private func historyEntry(
+    /// transcript). Photos in the *unanswered tail* — the run of consecutive
+    /// user messages at the end of history since the last assistant reply —
+    /// forward their bytes inline so the model can react to what's actually
+    /// in them. Earlier photos (the model already replied past them) collapse
+    /// to the placeholder so the per-turn payload stays bounded.
+    ///
+    /// The tail can hold more than one entry when the user fires off a photo
+    /// and a follow-up text in quick succession: the text becomes "last" but
+    /// the photo's bytes still need to ship or the model has nothing visual
+    /// to respond to.
+    static func buildHistoryEntries(_ history: [ChatMessage]) -> [[String: any Sendable]] {
+        let tailStart = (history.lastIndex(where: { $0.role == .assistant }) ?? -1) + 1
+        return history.enumerated().map { idx, msg in
+            historyEntry(msg, forwardImageBytes: idx >= tailStart)
+        }
+    }
+
+    private static func historyEntry(
         _ message: ChatMessage,
-        isLast: Bool
+        forwardImageBytes: Bool
     ) -> [String: any Sendable] {
         if message.role == .assistant, message.imageData != nil {
             let combined = combineWithPlaceholder(message.text, placeholder: photoPlaceholder(scene: message.imageScene))
             return ["role": message.role.rawValue, "text": combined]
         }
         if message.role == .user, let data = message.imageData {
-            if isLast {
+            if forwardImageBytes {
                 return [
                     "role": message.role.rawValue,
                     "text": message.text,
@@ -362,12 +372,12 @@ struct FirebaseChatStreamer: ChatStreamer {
         return ["role": message.role.rawValue, "text": message.text]
     }
 
-    private func photoPlaceholder(scene: String?) -> String {
+    private static func photoPlaceholder(scene: String?) -> String {
         let trimmed = scene?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return trimmed.isEmpty ? "[I sent a photo]" : "[I sent a photo: \(trimmed)]"
     }
 
-    private func combineWithPlaceholder(_ text: String, placeholder: String) -> String {
+    private static func combineWithPlaceholder(_ text: String, placeholder: String) -> String {
         text.isEmpty ? placeholder : "\(text)\n\(placeholder)"
     }
 

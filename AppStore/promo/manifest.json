@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-05-11T14:44:13.747Z",
+  "count": 10,
+  "skippedPersonasNoReference": [
+    "3sSQIlMh5ebCmyanZBXL3mloCDy1",
+    "4szeJ6Ap6QZqG9F0hdnkjvPS8D62",
+    "50XIQcnvfifg9UGR9aSlG7eHKFk2",
+    "6KIw0CQ3P0N3gySXTwmR1Jr1mwX2",
+    "6xlira4RV2XFLQTbxd5Kcz62c8x1",
+    "7Bj5EZcSyWewcbpHiHcffFmnO0F2",
+    "7eeD4wCdOihcAKn4XI6UBEDX5KT2",
+    "7qtq2n3fWTbGOWE0596zAI3wuy82",
+    "91OdiQClUUXBtRf6IZZwNZ6gJUC3",
+    "9HPyLG5IwSSn8PhNVNdzV5tuQE53"
+  ],
+  "images": [
+    {
+      "filename": "01-persona-pov.png",
+      "uid": "3sSQIlMh5ebCmyanZBXL3mloCDy1",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "my coffee mug on the kitchen counter, morning light"
+    },
+    {
+      "filename": "02-persona-pov.png",
+      "uid": "4szeJ6Ap6QZqG9F0hdnkjvPS8D62",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "the view from my balcony at golden hour"
+    },
+    {
+      "filename": "03-persona-pov.png",
+      "uid": "50XIQcnvfifg9UGR9aSlG7eHKFk2",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "an open notebook and a pen on a cafe table, warm light"
+    },
+    {
+      "filename": "04-persona-pov.png",
+      "uid": "6KIw0CQ3P0N3gySXTwmR1Jr1mwX2",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "the city skyline from a rooftop at sunset"
+    },
+    {
+      "filename": "05-persona-pov.png",
+      "uid": "6xlira4RV2XFLQTbxd5Kcz62c8x1",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "my dog curled up on the couch beside me"
+    },
+    {
+      "filename": "06-persona-pov.png",
+      "uid": "7Bj5EZcSyWewcbpHiHcffFmnO0F2",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "the trail ahead on a hike, mountains in the distance"
+    },
+    {
+      "filename": "07-persona-pov.png",
+      "uid": "7eeD4wCdOihcAKn4XI6UBEDX5KT2",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "a candle and a glass of wine on a dinner table at night"
+    },
+    {
+      "filename": "08-persona-pov.png",
+      "uid": "7qtq2n3fWTbGOWE0596zAI3wuy82",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "rain on a window with the street blurry beyond"
+    },
+    {
+      "filename": "09-persona-pov.png",
+      "uid": "91OdiQClUUXBtRf6IZZwNZ6gJUC3",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "an open book on my lap with afternoon sun across the page"
+    },
+    {
+      "filename": "10-persona-pov.png",
+      "uid": "9HPyLG5IwSSn8PhNVNdzV5tuQE53",
+      "displayName": null,
+      "framing": "pov",
+      "scene": "the steam from a bowl of ramen in front of me"
+    }
+  ],
+  "selfieBatch": {
+    "generatedAt": "2026-05-11T14:57:55.200Z",
+    "totalPersonasScanned": 63,
+    "qualifyingPersonas": 6,
+    "count": 10,
+    "images": [
+      {
+        "filename": "01-chad-selfie.png",
+        "uid": "Ttl4ciJnm3P8l3U8a335DISmbM72",
+        "displayName": "Chad",
+        "framing": "selfie",
+        "scene": "at the kitchen counter making morning coffee, soft window light"
+      },
+      {
+        "filename": "02-chad-selfie.png",
+        "uid": "Ttl4ciJnm3P8l3U8a335DISmbM72",
+        "displayName": "Chad",
+        "framing": "selfie",
+        "scene": "in a cozy cafe corner, warm pendant light, latte on the table"
+      },
+      {
+        "filename": "03-sol-selfie.png",
+        "uid": "Ak11c1jBjBVBlH4NTInmzl0Z8w43",
+        "displayName": "Sol",
+        "framing": "selfie",
+        "scene": "on a city street at golden hour, soft backlight in the hair"
+      },
+      {
+        "filename": "04-sol-selfie.png",
+        "uid": "Ak11c1jBjBVBlH4NTInmzl0Z8w43",
+        "displayName": "Sol",
+        "framing": "selfie",
+        "scene": "at a rooftop bar at sunset, drink in hand, skyline behind"
+      },
+      {
+        "filename": "05-alex-selfie.png",
+        "uid": "tm8eJsjPbfcrBTuU2HKZDLPP4dq2",
+        "displayName": "Alex",
+        "framing": "selfie",
+        "scene": "lounging on the couch with a book, warm lamp light"
+      },
+      {
+        "filename": "06-alex-selfie.png",
+        "uid": "tm8eJsjPbfcrBTuU2HKZDLPP4dq2",
+        "displayName": "Alex",
+        "framing": "selfie",
+        "scene": "out for a walk in a park, autumn leaves around"
+      },
+      {
+        "filename": "07-billie-selfie.png",
+        "uid": "wgCzursJBAXGfUzonFZPsPk0HuM2",
+        "displayName": "Billie",
+        "framing": "selfie",
+        "scene": "getting ready in front of the bathroom mirror, soft daylight"
+      },
+      {
+        "filename": "08-billie-selfie.png",
+        "uid": "wgCzursJBAXGfUzonFZPsPk0HuM2",
+        "displayName": "Billie",
+        "framing": "selfie",
+        "scene": "at a restaurant booth at night, candle on the table"
+      },
+      {
+        "filename": "09-robert-selfie.png",
+        "uid": "RlCeQnPjbXfpcmgIzKnWAOKkTDo2",
+        "displayName": "Robert",
+        "framing": "selfie",
+        "scene": "on a hike with mountains in the background, late afternoon light"
+      },
+      {
+        "filename": "10-eli-selfie.png",
+        "uid": "Cn6D6Ldyema6U6G2TDIUJuM0pqq2",
+        "displayName": "Eli",
+        "framing": "selfie",
+        "scene": "in bed in the morning, sheets messy, soft daylight through curtains"
+      }
+    ]
+  }
+}

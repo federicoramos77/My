@@ -1,0 +1,9 @@
+{
+  "platforms": [
+    { "id": "iphone", "target": "My", "family": 1, "render_frame": [1170, 2532] }
+  ],
+  "skipped": [
+    { "id": "ipad", "reason": "Per user direction — My is iPhone-only despite TARGETED_DEVICE_FAMILY=1,2 in build settings" },
+    { "id": "mac-designed-for-ipad", "reason": "SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD only — not a native Mac build" }
+  ]
+}

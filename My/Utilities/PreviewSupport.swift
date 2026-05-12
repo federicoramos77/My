@@ -104,7 +104,7 @@ extension Memory {
         importance: 1.0,
         createdAt: Date().addingTimeInterval(-86_400 * 14),
         updatedAt: Date().addingTimeInterval(-86_400 * 14),
-        source: .user,
+        source: .auto,
         personaId: Persona.defaultId,
         isEnabled: true
     )
@@ -139,7 +139,7 @@ extension Memory {
         updatedAt: Date().addingTimeInterval(-86_400 * 2),
         source: .auto,
         personaId: Persona.defaultId,
-        isEnabled: false
+        isEnabled: true
     )
 
     static let previewSet: [Memory] = [

@@ -1,0 +1,68 @@
+{
+  "platforms": {
+    "iphone": [
+      {
+        "slot": 1,
+        "slug": "personality",
+        "view": "PersonaPersonalityView",
+        "preview_file": "My/AppStorePreviews/iPhone/PersonaPersonalityView+AppStore.swift",
+        "preview_index": 0,
+        "feature": "Customisable persona — pick personality traits during onboarding",
+        "rationale": "Front-loads the customisation pitch: this isn't a single chatbot, you design who they are. Chip selection reads instantly in a hero shot. Traits picked are randomised at render time so the chosen 4 vary run-to-run."
+      },
+      {
+        "slot": 2,
+        "slug": "interests",
+        "view": "PersonaInterestsView",
+        "preview_file": "My/AppStorePreviews/iPhone/PersonaInterestsView+AppStore.swift",
+        "preview_index": 0,
+        "feature": "Customisable persona — pick their interests during onboarding",
+        "rationale": "Second customisation step. Same chip pattern as personality but concrete (coffee, photography, hiking…) instead of abstract traits — reinforces that you're designing a whole person, not just toggling a vibe. Selection randomised per render."
+      },
+      {
+        "slot": 3,
+        "slug": "persona-ready",
+        "view": "DoneView",
+        "preview_file": "My/AppStorePreviews/iPhone/DoneView+AppStore.swift",
+        "preview_index": 0,
+        "feature": "AI-generated persona portrait + full body — the reveal moment",
+        "rationale": "Reveal screen at end of onboarding — 'Meet Mira' with hero full-body photo and the circular headshot inset. Sells the generated face."
+      },
+      {
+        "slot": 4,
+        "slug": "chat",
+        "view": "ChatView",
+        "preview_file": "My/AppStorePreviews/iPhone/ChatView+AppStore.swift",
+        "preview_index": 0,
+        "feature": "Texting-style AI persona chat with double-bubble runs, emoji, and POV photo attachments",
+        "rationale": "Core product shot. Rich single-evening exchange with Mira shows real texting rhythm — multiple consecutive assistant bubbles, casual emoji, and a persona-sent POV photo of her sunset balcony."
+      },
+      {
+        "slot": 5,
+        "slug": "chat-selfie",
+        "view": "ChatView",
+        "preview_file": "My/AppStorePreviews/iPhone/ChatView+AppStore.swift",
+        "preview_index": 1,
+        "feature": "Different persona, selfie photo attachments — sells persona variety",
+        "rationale": "Second chat with a different persona (John, the male example-4) and a selfie attachment instead of a POV. Demonstrates two things at once: (a) you design who they are — same product, different person, and (b) the persona can send selfies, not just first-person views."
+      },
+      {
+        "slot": 6,
+        "slug": "memories",
+        "view": "MemoriesListView",
+        "preview_file": "My/AppStorePreviews/iPhone/MemoriesListView+AppStore.swift",
+        "preview_index": 0,
+        "feature": "On-device memory system — the persona remembers facts about you",
+        "rationale": "Differentiator vs generic chatbots: pinned + auto-extracted facts with importance dots and per-item controls."
+      }
+    ]
+  },
+  "narrative_arc": "Customise personality → Customise interests → Reveal (Meet Mira) → Use (chat with POVs + emojis) → Variety (different persona + selfie) → They know you (memories).",
+  "notes": [
+    "Preview Swift files live under My/AppStorePreviews/<platform>/ instead of AppStore/Previews/<platform>/ because the Xcode project uses synchronized file groups rooted at My/. Files outside My/ are not automatic target members.",
+    "All preview files are #if DEBUG-guarded so marketing fixtures are stripped from release builds.",
+    "Slot 5 was originally a dedicated photos screen (PersonaPhotosView) but read as a settings sub-page. Replaced with a second chat preview so the slot earns its hero placement.",
+    "Slot 5's selfie attachment must live in the last ~6 messages of the fixture because ChatView opens scrolled to the latest message; earlier messages are above the fold in the snapshot.",
+    "Slots 1 and 2 randomise their chip selection per render. Re-rendering will produce a different highlighted set, which is intentional — emphasises that the user is picking from a real catalog."
+  ]
+}
