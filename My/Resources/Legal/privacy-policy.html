@@ -134,9 +134,9 @@
         <h3>3.2 Data stored on our backend</h3>
         <p>To operate the persona-creation, persona-image, push-notification, and subscription features, the App stores a limited amount of data on a backend hosted on Google Firebase, scoped to an anonymous identifier described in §3.3:</p>
         <ul>
-            <li><strong>Persona descriptor</strong> at <code>users/{uid}/persona/main</code> in Cloud Firestore — the persona's name, traits, age group, voice ID, and similar configuration values you enter during onboarding. We need a server copy because some derived assets (for example a cloned voice) are produced and managed server-side.</li>
-            <li><strong>Persona reference, portrait, and full-body images</strong> in Cloud Storage at <code>personas/{uid}/…</code> — used as a visual blueprint to keep the persona consistent across future image generations. These are images of a fictional persona that you co-design; they do not depict you.</li>
-            <li><strong>A credit balance</strong> at <code>users/{uid}</code> in Cloud Firestore — a single integer used to meter premium features.</li>
+            <li><strong>Persona descriptor</strong> — the persona's name, traits, age group, voice ID, and similar configuration values you enter during onboarding. We need a server copy because some derived assets (for example a cloned voice) are produced and managed server-side.</li>
+            <li><strong>Persona reference, portrait, and full-body images</strong> — used as a visual blueprint to keep the persona consistent across future image generations. These are images of a fictional persona that you co-design; they do not depict you.</li>
+            <li><strong>A credit balance</strong> — a single integer used to meter premium features.</li>
             <li><strong>An Apple Push Notification (APNs) / Firebase Cloud Messaging token</strong>, paired with your anonymous identifier, used solely to send proactive in-app notifications when enabled.</li>
             <li><strong>A subscription entitlement record</strong> indicating whether your StoreKit subscription is currently active and, where available, when it expires.</li>
         </ul>

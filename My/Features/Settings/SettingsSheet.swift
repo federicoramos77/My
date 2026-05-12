@@ -4,7 +4,10 @@ struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
-    
+    @Environment(StoreKitService.self) private var storeKit
+
+    @State private var showPaywall = false
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -34,7 +37,33 @@ struct SettingsSheet: View {
                     }
                     
                     Section {
-                        
+
+                        Button {
+                            showPaywall = true
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "sparkles")
+                                    .font(.system(size: 16, weight: .medium))
+                                    .foregroundStyle(palette.accent)
+                                    .frame(width: 24)
+                                Text("Premium")
+                                    .foregroundStyle(Theme.Ink.textPrimary)
+                                Spacer()
+                                if storeKit.isSubscribed {
+                                    Text("Active")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(palette.accent)
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 3)
+                                        .background(palette.accentSoft, in: Capsule())
+                                }
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundStyle(Theme.Ink.textTertiary)
+                            }
+                        }
+                        .listRowBackground(Theme.Ink.card)
+
                         NavigationLink {
                             PersonaPhotosView()
                         } label: {
@@ -84,7 +113,7 @@ struct SettingsSheet: View {
                             } label: {
                                 settingsRow(
                                     icon: "person.text.rectangle",
-                                    label: "About \(persona.displayName)"
+                                    label: "About \(persona.displayName) (DEBUG)"
                                 )
                             }
                             .listRowBackground(Theme.Ink.card)
@@ -132,6 +161,10 @@ struct SettingsSheet: View {
                         .foregroundStyle(palette.accent)
                 }
             }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+                    .preferredColorScheme(.dark)
+            }
         }
     }
     
@@ -166,6 +199,7 @@ struct SettingsSheet: View {
         .environment(PreviewSupport.memoryRepo(seed: Memory.previewSet))
         .environment(PreviewSupport.personaSelfFactRepo(seed: PersonaSelfFact.previewSet))
         .environment(Palette())
+        .environment(StoreKitService())
         .preferredColorScheme(.dark)
 }
 
@@ -177,6 +211,7 @@ struct SettingsSheet: View {
         .environment(PreviewSupport.memoryRepo())
         .environment(PreviewSupport.personaSelfFactRepo())
         .environment(Palette())
+        .environment(StoreKitService())
         .preferredColorScheme(.dark)
 }
 
@@ -186,6 +221,7 @@ struct SettingsSheet: View {
         .environment(PreviewSupport.memoryRepo())
         .environment(PreviewSupport.personaSelfFactRepo())
         .environment(Palette())
+        .environment(StoreKitService())
         .preferredColorScheme(.dark)
 }
 #endif
