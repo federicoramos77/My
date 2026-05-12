@@ -2,6 +2,7 @@ import Foundation
 import OSLog
 import PersonalFirebase
 import SwiftUI
+import UIKit
 
 /// Writes a tiny `users/{uid}/presence/main` document that the `chat` cloud
 /// function reads before each bubble. When the app is backgrounded (or has
@@ -70,11 +71,32 @@ final class PresenceService {
             "inForeground": foreground,
             "updatedAt": FieldValue.serverTimestamp(),
         ]
+        // The background→foreground flip is the easy case (the app is running).
+        // The active→background flip is the dangerous one: iOS suspends our
+        // process within seconds and the detached Firestore write never makes
+        // it onto the wire, so the server keeps treating the user as
+        // foreground and the FCM-push fallback never fires. beginBackgroundTask
+        // buys ~30s of execution time after the scene goes background, which
+        // is more than enough for one small Firestore write.
+        let app = UIApplication.shared
+        var bgTaskID: UIBackgroundTaskIdentifier = .invalid
+        bgTaskID = app.beginBackgroundTask(withName: "presence.write") {
+            if bgTaskID != .invalid {
+                app.endBackgroundTask(bgTaskID)
+                bgTaskID = .invalid
+            }
+        }
         Task {
             do {
                 try await docRef.setData(payload, merge: true)
             } catch {
                 Log.chat.warning("Presence write failed: \(error.localizedDescription, privacy: .public)")
+            }
+            // endBackgroundTask is thread-safe per UIKit docs; call directly
+            // rather than hopping back to the main actor for a one-liner.
+            if bgTaskID != .invalid {
+                app.endBackgroundTask(bgTaskID)
+                bgTaskID = .invalid
             }
         }
     }

@@ -76,27 +76,22 @@ struct MessageBubbleView: View {
     }
 
     private func imageBubble(image: UIImage) -> some View {
-        Button {
+        // Square tile crops the portrait source; tap-to-zoom shows the
+        // full uncropped frame via ZoomablePhotoContainer.
+        let tileShape = RoundedRectangle(cornerRadius: Theme.Bubble.cornerRadius, style: .continuous)
+        return Button {
             HapticFeedback.tap()
             isZoomed = true
         } label: {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
-                .frame(width: 240, height: 240 * imageAspect(image))
-                .clipShape(RoundedRectangle(cornerRadius: Theme.Bubble.cornerRadius, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: Theme.Bubble.cornerRadius, style: .continuous)
-                        .stroke(Theme.Ink.separator, lineWidth: 0.5)
-                )
+                .frame(width: 240, height: 240)
+                .clipShape(tileShape)
+                .overlay(tileShape.stroke(Theme.Ink.separator, lineWidth: 0.5))
+                .contentShape(tileShape)
         }
         .buttonStyle(.plain)
-    }
-
-    private func imageAspect(_ image: UIImage) -> CGFloat {
-        guard image.size.width > 0 else { return 1 }
-        let ratio = image.size.height / image.size.width
-        return min(max(ratio, 0.6), 1.7)
     }
 }
 

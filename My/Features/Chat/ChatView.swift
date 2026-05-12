@@ -156,7 +156,19 @@ struct ChatView: View {
             }
             .defaultScrollAnchor(.bottom)
             .scrollDismissesKeyboard(.interactively)
-            .onChange(of: vm.messages.count) { _, _ in scrollToBottom(proxy) }
+            .onChange(of: vm.hasLoaded) { _, loaded in
+                // `defaultScrollAnchor(.bottom)` resolves before bootstrap
+                // populates messages — snap to the real bottom once history
+                // lands. Unanimated so a fresh open looks like a stable
+                // position, not an auto-scroll.
+                if loaded { scrollToBottom(proxy, animated: false) }
+            }
+            .onChange(of: vm.messages.count) { oldCount, _ in
+                // Skip the 0→N bootstrap edge; the hasLoaded handler owns
+                // the initial snap and would be cancelled by an animated
+                // scroll firing on the same tick.
+                if oldCount > 0 { scrollToBottom(proxy) }
+            }
             .onChange(of: vm.streamingState.phase) { _, _ in scrollToBottom(proxy) }
             .onChange(of: composerFocused) { _, isFocused in
                 if isFocused { scrollToBottom(proxy) }
@@ -266,25 +278,33 @@ struct ChatView: View {
 
     private static let bottomAnchorID = "__chat_bottom__"
 
-    private func scrollToBottom(_ proxy: ScrollViewProxy) {
+    private func scrollToBottom(_ proxy: ScrollViewProxy, animated: Bool = true) {
         // Bubble pacing fires .onChange in rapid succession; cancel any
-        // in-flight scroll Task so animations don't compound.
+        // in-flight scroll Task so animations don't compound. Also reused
+        // for the unanimated initial snap after bootstrap so both paths
+        // share the same cancellation slot.
         scrollTask?.cancel()
         scrollTask = Task { @MainActor in
             // LazyVStack hasn't realized a freshly-appended row at the instant
             // .onChange fires; one frame of slack lets layout catch up.
             try? await Task.sleep(for: .milliseconds(16))
             guard !Task.isCancelled else { return }
-            withAnimation(.smooth(duration: 0.22)) {
-                proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
-            }
+            scrollNow()
             // Photo bubbles decode their image inside `.task(id:)` and grow
             // ~240pt after first render. A second pass catches that growth
             // (and is a visual no-op for plain text bubbles already at the
             // bottom).
             try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
-            withAnimation(.smooth(duration: 0.22)) {
+            scrollNow()
+        }
+
+        func scrollNow() {
+            if animated {
+                withAnimation(.smooth(duration: 0.22)) {
+                    proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
+                }
+            } else {
                 proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
             }
         }

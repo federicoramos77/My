@@ -8,14 +8,16 @@ struct PersonaImage: View {
 
     let kind: PersonaImageKind
     let displayName: String
-    let size: CGFloat
+    /// When nil, the view fills its parent; the parent is responsible for
+    /// supplying the aspect ratio (e.g. via `.aspectRatio(_:contentMode:)`).
+    let size: CGFloat?
     let aspectRatio: CGFloat       // height / width — 1.0 for circle/square
     let cornerRadius: CGFloat?     // nil → circle clip
 
     init(
         kind: PersonaImageKind,
         displayName: String,
-        size: CGFloat = 40,
+        size: CGFloat? = 40,
         aspectRatio: CGFloat = 1.0,
         cornerRadius: CGFloat? = nil
     ) {
@@ -26,10 +28,6 @@ struct PersonaImage: View {
         self.cornerRadius = cornerRadius
     }
 
-    private var width: CGFloat { size }
-    private var height: CGFloat { size * aspectRatio }
-    private var fallbackMarkSize: CGFloat { min(width, height) }
-
     var body: some View {
         let image = repo.image(kind: kind)
         Group {
@@ -39,10 +37,10 @@ struct PersonaImage: View {
                     .scaledToFill()
                     .transition(.opacity)
             } else {
-                PersonaMark(size: fallbackMarkSize)
+                PersonaMark(size: size.map { min($0, $0 * aspectRatio) } ?? 80)
             }
         }
-        .frame(width: width, height: height)
+        .modifier(SizingModifier(size: size, aspectRatio: aspectRatio))
         .clipShape(clipShape)
         .animation(.smooth, value: image == nil)
     }
@@ -52,6 +50,19 @@ struct PersonaImage: View {
             AnyShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         } else {
             AnyShape(Circle())
+        }
+    }
+}
+
+private struct SizingModifier: ViewModifier {
+    let size: CGFloat?
+    let aspectRatio: CGFloat
+
+    func body(content: Content) -> some View {
+        if let size {
+            content.frame(width: size, height: size * aspectRatio)
+        } else {
+            content.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 }

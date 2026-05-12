@@ -80,6 +80,17 @@ struct GeneratingView: View {
                     }
                     .padding(.horizontal, 24)
                     .padding(.bottom, 32)
+                } else if shouldShowPushEnabledConfirmation {
+                    HStack(spacing: 8) {
+                        Image(systemName: "bell.badge.fill")
+                            .foregroundStyle(palette.accent)
+                        Text("We'll notify you when \(name) is ready.")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.Ink.textSecondary)
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 32)
+                    .transition(.opacity)
                 }
 
                 if case .failed(let message) = vm.generationPhase {
@@ -148,6 +159,14 @@ struct GeneratingView: View {
 
     private var shouldOfferPushOptIn: Bool {
         guard push.authStatus == .undetermined else { return false }
+        switch vm.generationPhase {
+        case .idle, .generating: return true
+        case .complete, .failed: return false
+        }
+    }
+
+    private var shouldShowPushEnabledConfirmation: Bool {
+        guard push.authStatus == .granted || push.authStatus == .provisional else { return false }
         switch vm.generationPhase {
         case .idle, .generating: return true
         case .complete, .failed: return false
