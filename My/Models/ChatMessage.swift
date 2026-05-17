@@ -45,6 +45,26 @@ struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
     var imageFraming: PhotoFraming?
 
     var hasImage: Bool { imageData != nil }
+
+    /// Collapsed text projection used when this message ships in a chat-
+    /// history wire payload (chat callable, proactive bundle). Photo
+    /// bubbles render text-free in the UI, so without expanding them here
+    /// the LLM sees an empty turn where a photo went. The assistant's
+    /// `imageScene` is replayed so the persona keeps memory of where it
+    /// was; user photos collapse to a bare placeholder because we don't
+    /// snapshot the user's scene.
+    var historyText: String {
+        guard imageData != nil else { return text }
+        let placeholder: String
+        if role == .assistant,
+           let scene = imageScene?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !scene.isEmpty {
+            placeholder = "[I sent a photo: \(scene)]"
+        } else {
+            placeholder = "[I sent a photo]"
+        }
+        return text.isEmpty ? placeholder : "\(text)\n\(placeholder)"
+    }
 }
 
 extension ChatMessage {

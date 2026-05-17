@@ -1,10 +1,7 @@
 import Foundation
 
-/// Assembles a `ProactiveContextBundle` for the `proactiveMessage` callable.
-///
-/// Pure value transform: takes already-loaded persona / message / memory
-/// state and packages them into the wire shape. Lives as its own type so
-/// the assembly can be unit-tested without booting the orchestrator.
+/// Builds the `ProactiveContextBundle` for `setProactiveContext`, snapped
+/// on app background so the cron has fresh context when it next fires.
 ///
 /// ### Why a 40-message tail
 /// Same cap as the chat callable (`MAX_HISTORY = 40`). Going wider buys
@@ -32,7 +29,7 @@ nonisolated struct ProactiveContextBundler: Sendable {
             .map { msg in
                 ProactiveContextBundle.ChatHistoryItem(
                     role: msg.role.rawValue,
-                    text: msg.text
+                    text: msg.historyText
                 )
             }
 

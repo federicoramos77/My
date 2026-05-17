@@ -2,30 +2,21 @@ import Foundation
 import OSLog
 import PersonalFirebase
 
-/// Coordinates the silent-push wake-up flow and the device → server time-
-/// zone sync that feeds the scheduler's local-hour curve.
+/// Coordinates the device-side half of the proactive flow:
 ///
-/// When APNs delivers a `kind == "proactive"` payload, `AppDelegate` routes
-/// to `handleSilentPush(pingId:)`. This type:
+/// 1. On app background, snapshots persona + recent chat history + enabled
+///    memories and uploads them via `setProactiveContext` so the cron has
+///    fresh context to generate from when it next fires.
+/// 2. On app foreground, syncs the device IANA time zone to the persona
+///    doc so the scheduler's local-hour curve stays accurate.
 ///
-/// 1. Snapshots persona / recent chat history / enabled memories on-device.
-/// 2. Calls the `proactiveMessage` cloud function with that bundle.
-/// 3. If the server returns bubbles (i.e. the ping was the orchestrator's
-///    to claim), persists them via `ChatRepository.receiveProactiveReply`.
-///
-/// Privacy posture: the bundle is wire-only. The server function never
-/// writes any of it to Firestore — same pattern as the chat callable.
-///
-/// Phase 1: no local notification posted yet (Phase 2 wires that). Phase 1
-/// also doesn't post-process the `imageHint` field (Phase 3 wires that).
+/// The cron itself does generation + alert push + writes the response doc
+/// at `users/{uid}/proactiveResponses/{pingId}`. `ProactiveResponseRepository`
+/// listens to that collection and routes each new doc into the local chat
+/// surface, then deletes the server-side doc.
 @Observable
 @MainActor
 final class ProactiveOrchestrator {
-    /// Match the function's onCall timeoutSeconds (60s) but stay well
-    /// inside the iOS silent-push 30s budget. Anything that takes longer
-    /// is dropped on the floor — the next tick re-evaluates.
-    private static let callableTimeout: TimeInterval = 25
-
     private let chat: ChatRepository
     private let memories: MemoryRepository
     private let personaSelfFacts: PersonaSelfFactRepository
@@ -46,13 +37,16 @@ final class ProactiveOrchestrator {
         self.personaSource = personaSource
     }
 
-    /// Invoked by `AppDelegate.application(_:didReceiveRemoteNotification:fetchCompletionHandler:)`
-    /// when a silent push with `kind == "proactive"` arrives. Returns when
-    /// the work is done or has been definitively dropped (so the caller can
-    /// invoke iOS's fetchCompletionHandler).
-    func handleSilentPush(pingId: String) async {
+    /// Uploads the latest conversational context so the proactive scheduler
+    /// has something to generate from when it fires next. Called from
+    /// `scenePhase` → `.background` in `MyApp` — the last reliable moment
+    /// before iOS may suspend us. The bundle is persisted at
+    /// `users/{uid}/proactiveContext/main` with a server-side TTL (~30h).
+    /// Each call overwrites the doc; misses on rapid backgrounding are
+    /// harmless because only the freshest snapshot matters.
+    func uploadContextSnapshot() async {
         guard let persona = personaSource() else {
-            Log.proactive.warning("Drop silent push: no persona loaded yet (ping=\(pingId, privacy: .public)).")
+            Log.proactive.info("Skip context upload: no persona loaded yet.")
             return
         }
 
@@ -63,35 +57,23 @@ final class ProactiveOrchestrator {
             personaSelfFactTexts: personaSelfFacts.enabledTexts(for: persona.id)
         )
 
-        var callable: Callable<ProactiveMessageRequest, ProactiveMessageResponse> =
+        let callable: Callable<ProactiveContextBundle, SetProactiveContextResponse> =
             Functions.functions().httpsCallable(
-                "proactiveMessage",
-                requestAs: ProactiveMessageRequest.self,
-                responseAs: ProactiveMessageResponse.self
+                "setProactiveContext",
+                requestAs: ProactiveContextBundle.self,
+                responseAs: SetProactiveContextResponse.self
             )
-        callable.timeoutInterval = Self.callableTimeout
 
-        let request = ProactiveMessageRequest(pingId: pingId, context: bundle)
-        let response: ProactiveMessageResponse
         do {
-            response = try await callable(request)
+            let response = try await callable(bundle)
+            guard response.ok else {
+                Log.proactive.warning("setProactiveContext returned ok=false.")
+                return
+            }
+            Log.proactive.info("Uploaded context snapshot (history=\(bundle.history.count, privacy: .public)).")
         } catch {
-            Log.proactive.error("proactiveMessage failed for ping=\(pingId, privacy: .public): \(error.localizedDescription, privacy: .public)")
-            return
+            Log.proactive.warning("setProactiveContext failed: \(error.localizedDescription, privacy: .public)")
         }
-
-        if response.alreadyClaimed {
-            Log.proactive.info("Ping=\(pingId, privacy: .public) was already claimed; skipping.")
-            return
-        }
-
-        chat.receiveProactiveReply(
-            pingId: pingId,
-            bubbles: response.bubbles,
-            imageHint: response.imageHint
-        )
-
-        Log.proactive.info("Delivered \(response.bubbles.count, privacy: .public) bubble(s) for archetype=\(response.archetype ?? "unknown", privacy: .public).")
     }
 
     /// Fire-and-forget: ensures the server has the current device IANA time

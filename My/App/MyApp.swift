@@ -20,6 +20,7 @@ struct MyApp: App {
     @State private var palette = Palette()
     @State private var push: PushService
     @State private var proactive: ProactiveOrchestrator
+    @State private var proactiveResponses: ProactiveResponseRepository
     @State private var pendingJobStore: PendingPersonaJobStore
     @State private var moderation = ModerationService()
     @State private var storeKit = StoreKitService()
@@ -62,8 +63,6 @@ struct MyApp: App {
         let pushService = PushService()
         _push = State(initialValue: pushService)
 
-        // Same wire-now-not-later motivation: a silent push can arrive before
-        // any SwiftUI .task runs (e.g. cold launch from the OS waking us).
         let orchestrator = ProactiveOrchestrator(
             chat: repo,
             memories: memoryRepo,
@@ -71,10 +70,12 @@ struct MyApp: App {
             personaSource: { personaRepo.persona }
         )
         _proactive = State(initialValue: orchestrator)
+        _proactiveResponses = State(
+            initialValue: ProactiveResponseRepository(chat: repo)
+        )
 
         // All stored properties initialized — `self.appDelegate` is now safe.
         appDelegate.pushService = pushService
-        appDelegate.proactiveOrchestrator = orchestrator
     }
 
     var body: some Scene {
@@ -105,19 +106,32 @@ struct MyApp: App {
                     await push.bootstrap()
                 }
                 .task(id: auth.currentUid) {
+                    proactiveResponses.detach()
                     guard let uid = auth.currentUid else { return }
                     async let p: () = persona.bootstrap(uid: uid)
                     async let c: () = chat.bootstrap(uid: uid)
                     async let m: () = memories.bootstrap()
                     async let s: () = personaSelfFacts.bootstrap()
                     _ = await (p, c, m, s)
+                    proactiveResponses.attach(uid: uid)
                     await self.runBackgroundRegenerateRecoveryIfNeeded(uid: uid)
                 }
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     presence.wireToScenePhase(phase)
-                    guard phase == .active else { return }
-                    Task { await proactive.syncTimeZoneIfNeeded() }
-                    Task { await push.clearDeliveredNotifications() }
+                    switch phase {
+                    case .active:
+                        Task { await proactive.syncTimeZoneIfNeeded() }
+                        Task { await push.clearDeliveredNotifications() }
+                    case .background:
+                        // Last reliable hook before iOS may suspend us: snap
+                        // the latest chat tail + memories to the server so
+                        // the proactive cron has something to generate from.
+                        Task { await proactive.uploadContextSnapshot() }
+                    case .inactive:
+                        break
+                    @unknown default:
+                        break
+                    }
                 }
                 .task(id: storeKit.isSubscribed) {
                     let active = storeKit.isSubscribed

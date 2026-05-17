@@ -6,6 +6,7 @@ struct ChatView: View {
     @State private var showMemories: Bool = false
     @State private var presentingCamera: Bool = false
     @State private var scrollTask: Task<Void, Never>?
+    @State private var isNearBottom: Bool = true
     @FocusState private var composerFocused: Bool
 
     @Environment(PersonaRepository.self) private var personaRepo
@@ -156,6 +157,23 @@ struct ChatView: View {
             }
             .defaultScrollAnchor(.bottom)
             .scrollDismissesKeyboard(.interactively)
+            .onScrollGeometryChange(for: Bool.self) { geometry in
+                // Distance from current scroll position to the very bottom of
+                // the content. 120pt threshold hides the jump button as soon
+                // as the user is "close enough" — anything tighter feels
+                // flickery during bubble pacing.
+                let maxOffset = geometry.contentSize.height
+                    - geometry.containerSize.height
+                    + geometry.contentInsets.bottom
+                return maxOffset - geometry.contentOffset.y <= 120
+            } action: { _, nearBottom in
+                isNearBottom = nearBottom
+            }
+            .overlay(alignment: .bottomTrailing) {
+                jumpToBottomButton(proxy: proxy)
+                    .padding(.trailing, 12)
+                    .padding(.bottom, 12)
+            }
             .onChange(of: vm.hasLoaded) { _, loaded in
                 // `defaultScrollAnchor(.bottom)` resolves before bootstrap
                 // populates messages — snap to the real bottom once history
@@ -207,6 +225,33 @@ struct ChatView: View {
             }
             .animation(.easeOut(duration: 0.25), value: pills + selfFactPills)
         }
+    }
+
+    @ViewBuilder
+    private func jumpToBottomButton(proxy: ScrollViewProxy) -> some View {
+        Button {
+            HapticFeedback.tap()
+            scrollToBottom(proxy)
+        } label: {
+            Image(systemName: "chevron.down")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Theme.Ink.textPrimary)
+                .frame(width: 36, height: 36)
+                .background(
+                    Circle()
+                        .fill(Theme.Ink.card)
+                        .shadow(color: .black.opacity(0.25), radius: 6, y: 2)
+                )
+                .overlay(
+                    Circle().strokeBorder(Theme.Ink.separatorStrong, lineWidth: 0.5)
+                )
+        }
+        .buttonStyle(.plain)
+        .opacity(isNearBottom ? 0 : 1)
+        .scaleEffect(isNearBottom ? 0.85 : 1)
+        .animation(.smooth(duration: 0.2), value: isNearBottom)
+        .allowsHitTesting(!isNearBottom)
+        .accessibilityLabel("Jump to latest message")
     }
 
     @ViewBuilder

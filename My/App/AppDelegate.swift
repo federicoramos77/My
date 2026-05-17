@@ -6,7 +6,6 @@ import PersonalFirebase
 final class AppDelegate: NSObject, UIApplicationDelegate {
     /// Weak to avoid a retain cycle; `MyApp` keeps the strong reference.
     weak var pushService: PushService?
-    weak var proactiveOrchestrator: ProactiveOrchestrator?
 
     func application(
         _ application: UIApplication,
@@ -31,34 +30,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     ) {
         Log.push.error("APNs registration failed: \(error.localizedDescription, privacy: .public)")
     }
-
-    /// Silent-push entry point. APNs delivers `kind == "proactive"` payloads
-    /// here regardless of foreground state. Anything that isn't ours is a
-    /// `.noData` no-op — we don't crowd the existing notification surface.
-    func application(
-        _ application: UIApplication,
-        didReceiveRemoteNotification userInfo: [AnyHashable: Any],
-        fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
-    ) {
-        guard
-            let kind = userInfo["kind"] as? String,
-            kind == "proactive",
-            let pingId = userInfo["pingId"] as? String
-        else {
-            completionHandler(.noData)
-            return
-        }
-
-        Task { @MainActor in
-            guard let orchestrator = self.proactiveOrchestrator else {
-                Log.proactive.warning("Silent push arrived but orchestrator not yet wired (ping=\(pingId, privacy: .public)).")
-                completionHandler(.noData)
-                return
-            }
-            await orchestrator.handleSilentPush(pingId: pingId)
-            completionHandler(.newData)
-        }
-    }
 }
 
 extension AppDelegate: UNUserNotificationCenterDelegate {
@@ -73,9 +44,13 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         //   transition; banner over DoneView double-announces the event.
         // - chatBubble: bubbles are already rendering live from the
         //   response-doc listener; a banner would duplicate that.
+        // - proactive: ProactiveResponseRepository is already streaming the
+        //   newly-written response doc into ChatRepository, so the chat
+        //   surface reflects the bubbles in real time. The banner is only
+        //   useful when the app is backgrounded.
         let info = notification.request.content.userInfo
         if let kind = info["kind"] as? String,
-           kind == "personaReady" || kind == "chatBubble" {
+           kind == "personaReady" || kind == "chatBubble" || kind == "proactive" {
             completionHandler([])
             return
         }

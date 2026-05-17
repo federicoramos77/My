@@ -42,6 +42,7 @@
 		7A7DFA2C2FABEB0000EEA53E /* Exceptions for "My" folder in "My" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Info.plist,
 				"Resources/My(design)/.design-canvas.state.json",
 				"Resources/My(design)/design-canvas.jsx",
 				"Resources/My(design)/ios-frame.jsx",
@@ -454,6 +455,7 @@
 				DEVELOPMENT_TEAM = SL5T87PUN5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = My/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Send photos to your persona straight from camera.";
@@ -496,6 +498,7 @@
 				DEVELOPMENT_TEAM = SL5T87PUN5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = My/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Send photos to your persona straight from camera.";

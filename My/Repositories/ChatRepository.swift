@@ -146,14 +146,18 @@ final class ChatRepository {
     /// `ChatMessage` row with `meta.kind == "proactive"` so the UI and any
     /// future analytics can tell the two flows apart.
     ///
-    /// Phase 1 ignores `imageHint` — Phase 3 wires the URLSession image
-    /// follow-up. Argument is kept here so the orchestrator's call site is
-    /// stable across phases.
+    /// Photo-moment pings deliver the response in two snapshots — text
+    /// bubbles first, then the same doc updated with an inline image. The
+    /// repository re-invokes this method on the second snapshot; upserts
+    /// keep the bubble rows stable, and the image lands as an extra
+    /// assistant message with `imageData` populated, appended after the
+    /// text bubbles. The photo row's id is derived from the pingId so the
+    /// second call is also idempotent.
     @discardableResult
     func receiveProactiveReply(
         pingId: String,
         bubbles: [ProactiveBubble],
-        imageHint: ProactiveImageHint?
+        image: ProactiveImage?
     ) -> [ChatMessage] {
         guard !bubbles.isEmpty else { return [] }
         var inserted: [ChatMessage] = []
@@ -172,7 +176,26 @@ final class ChatRepository {
             upsert(message)
             inserted.append(message)
         }
-        Log.chat.info("Persisted \(inserted.count, privacy: .public) proactive bubbles for ping=\(pingId, privacy: .public).")
+        if let image {
+            // Stable id from pingId so a second `.modified` snapshot (or a
+            // listener reattach replaying the cached doc) doesn't append
+            // a duplicate photo bubble.
+            let imageId = "proactive-photo-\(pingId)"
+            let photoMessage = ChatMessage(
+                id: imageId,
+                role: .assistant,
+                text: image.caption ?? "",
+                createdAt: now.addingTimeInterval(0.001),
+                clientCreatedAt: now.addingTimeInterval(0.001),
+                status: .sent,
+                meta: .init(kind: "proactive", responseId: pingId),
+                imageData: image.data,
+                imageMimeType: image.mimeType
+            )
+            upsert(photoMessage)
+            inserted.append(photoMessage)
+        }
+        Log.chat.info("Persisted \(inserted.count, privacy: .public) proactive items for ping=\(pingId, privacy: .public) (image=\(image != nil, privacy: .public)).")
         return inserted
     }
 

@@ -58,12 +58,7 @@ nonisolated struct PersonaContextDTO: Codable, Sendable {
     }
 }
 
-// MARK: - proactiveMessage
-
-nonisolated struct ProactiveMessageRequest: Codable, Sendable {
-    let pingId: String
-    let context: ProactiveContextBundle
-}
+// MARK: - Bubble + inline image (shared shapes)
 
 nonisolated struct ProactiveBubble: Codable, Sendable, Hashable {
     let id: String
@@ -71,37 +66,13 @@ nonisolated struct ProactiveBubble: Codable, Sendable, Hashable {
     let displayDelayMs: Int
 }
 
-nonisolated struct ProactiveImageHint: Codable, Sendable, Hashable {
-    nonisolated enum Kind: String, Codable, Sendable {
-        case selfie
-        case contextual
-    }
-
-    let kind: Kind
-    let scene: String
-    let caption: String?
-}
-
-nonisolated struct ProactiveMessageResponse: Codable, Sendable {
-    let bubbles: [ProactiveBubble]
-    let imageHint: ProactiveImageHint?
-    /// "follow-up" / "spontaneous" / "lived-experience" / "photo-moment".
-    /// `nil` when `alreadyClaimed == true`.
-    let archetype: String?
-    let alreadyClaimed: Bool
-}
-
-// MARK: - generateChatTimeImage (Phase 3 — declared early so the
-// proactiveMessage response shape is stable)
-
-nonisolated struct GenerateChatTimeImageRequest: Codable, Sendable {
-    let pingId: String
-    let hint: ProactiveImageHint
-}
-
-nonisolated struct GenerateChatTimeImageResponse: Codable, Sendable {
-    let kind: ProactiveImageHint.Kind
-    let base64Image: String
+/// Inline photo payload attached to a proactive response by the cron's
+/// follow-up pass. Bytes ride inside the Firestore doc rather than via
+/// Storage — chat-time images live only on-device per the privacy posture,
+/// and the response doc is deleted by the listener after pickup.
+nonisolated struct ProactiveImage: Sendable, Hashable {
+    /// Decoded JPEG/WebP bytes ready to hand to `ChatMessage(imageData:)`.
+    let data: Data
     let mimeType: String
     let caption: String?
 }
@@ -113,5 +84,13 @@ nonisolated struct SetUserTimeZoneRequest: Codable, Sendable {
 }
 
 nonisolated struct SetUserTimeZoneResponse: Codable, Sendable {
+    let ok: Bool
+}
+
+// MARK: - setProactiveContext
+
+/// Server response for the `setProactiveContext` callable. Request shape
+/// is `ProactiveContextBundle` sent directly (no wrapping).
+nonisolated struct SetProactiveContextResponse: Codable, Sendable {
     let ok: Bool
 }

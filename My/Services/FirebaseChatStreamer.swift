@@ -353,32 +353,17 @@ struct FirebaseChatStreamer: ChatStreamer {
         _ message: ChatMessage,
         forwardImageBytes: Bool
     ) -> [String: any Sendable] {
-        if message.role == .assistant, message.imageData != nil {
-            let combined = combineWithPlaceholder(message.text, placeholder: photoPlaceholder(scene: message.imageScene))
-            return ["role": message.role.rawValue, "text": combined]
+        if message.role == .user,
+           let data = message.imageData,
+           forwardImageBytes {
+            return [
+                "role": message.role.rawValue,
+                "text": message.text,
+                "imageBase64": data.base64EncodedString(),
+                "imageMimeType": message.imageMimeType ?? ChatMessage.defaultImageMimeType,
+            ]
         }
-        if message.role == .user, let data = message.imageData {
-            if forwardImageBytes {
-                return [
-                    "role": message.role.rawValue,
-                    "text": message.text,
-                    "imageBase64": data.base64EncodedString(),
-                    "imageMimeType": message.imageMimeType ?? ChatMessage.defaultImageMimeType,
-                ]
-            }
-            let combined = combineWithPlaceholder(message.text, placeholder: photoPlaceholder(scene: nil))
-            return ["role": message.role.rawValue, "text": combined]
-        }
-        return ["role": message.role.rawValue, "text": message.text]
-    }
-
-    private static func photoPlaceholder(scene: String?) -> String {
-        let trimmed = scene?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return trimmed.isEmpty ? "[I sent a photo]" : "[I sent a photo: \(trimmed)]"
-    }
-
-    private static func combineWithPlaceholder(_ text: String, placeholder: String) -> String {
-        text.isEmpty ? placeholder : "\(text)\n\(placeholder)"
+        return ["role": message.role.rawValue, "text": message.historyText]
     }
 
     private func personaContextDictionary(_ persona: Persona) -> [String: any Sendable] {
