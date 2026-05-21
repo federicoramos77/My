@@ -36,6 +36,12 @@ final class ChatViewModel {
     var composerText: String = "" {
         didSet { lastComposerActivityAt = Date() }
     }
+    /// Mirrors `ChatView`'s camera sheet. Holds the persona's reply while
+    /// open and bypasses `maxComposerWait` — an open camera is active
+    /// attention, not a forgotten draft.
+    var isComposingPhoto: Bool = false {
+        didSet { lastComposerActivityAt = Date() }
+    }
     var moderationAlert: ModerationAlert?
 
     @ObservationIgnored
@@ -121,6 +127,7 @@ final class ChatViewModel {
 
     private var hasPendingComposerDraft: Bool {
         !composerText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || isComposingPhoto
     }
 
     func bootstrap() async {
@@ -181,16 +188,23 @@ final class ChatViewModel {
                 if Task.isCancelled { return }
 
                 // Hold the reply while the user is mid-thought — keeps the
-                // persona from cutting in if they're still typing a follow-up.
+                // persona from cutting in if they're still typing a follow-up
+                // or framing a photo in the camera. The cap is a backstop
+                // against forgotten text drafts; an open camera is deliberate
+                // attention, so it never trips the cap.
                 let waitStart = Date()
-                while Date().timeIntervalSince(waitStart) < ChatPlayback.maxComposerWait {
-                    let quietFor = Date().timeIntervalSince(self.lastComposerActivityAt)
-                    if !self.hasPendingComposerDraft, quietFor >= ChatPlayback.composerQuietPeriod {
-                        break
-                    }
+                while !Task.isCancelled {
+                    let now = Date()
+                    let quietFor = now.timeIntervalSince(self.lastComposerActivityAt)
+                    let waitedFor = now.timeIntervalSince(waitStart)
+                    let userIdle = !self.hasPendingComposerDraft
+                        && quietFor >= ChatPlayback.composerQuietPeriod
+                    let capReached = waitedFor >= ChatPlayback.maxComposerWait
+                        && !self.isComposingPhoto
+                    if userIdle || capReached { break }
                     try? await Task.sleep(for: .seconds(ChatPlayback.composerIdleDelay))
-                    if Task.isCancelled { return }
                 }
+                if Task.isCancelled { return }
 
                 await self.consumeAssistantStream(userMessageId: userMessage.id)
             } catch {

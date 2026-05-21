@@ -7,6 +7,7 @@ struct ChatView: View {
     @State private var presentingCamera: Bool = false
     @State private var scrollTask: Task<Void, Never>?
     @State private var isNearBottom: Bool = true
+    @State private var scrollPosition: ScrollPosition = .init(edge: .bottom)
     @FocusState private var composerFocused: Bool
 
     @Environment(PersonaRepository.self) private var personaRepo
@@ -124,73 +125,67 @@ struct ChatView: View {
                 onCancel: { presentingCamera = false }
             )
         }
+        .onChange(of: presentingCamera, initial: false) { _, isPresented in
+            vm.isComposingPhoto = isPresented
+        }
     }
 
     private var messageList: some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                LazyVStack(spacing: 4) {
-                    ForEach(rows) { row in
-                        switch row {
-                        case .timestamp(let date):
-                            TimestampLabel(date: date)
-                                .padding(.vertical, 8)
-                                .id(row.id)
-                        case .message(let message, let isLastInRun):
-                            messageRow(message: message, isLastInRun: isLastInRun)
-                                .padding(.top, message.role == previousRole(beforeId: message.id) ? 2 : 8)
-                                .id(row.id)
-                        }
+        ScrollView {
+            LazyVStack(spacing: 4) {
+                ForEach(rows) { row in
+                    switch row {
+                    case .timestamp(let date):
+                        TimestampLabel(date: date)
+                            .padding(.vertical, 8)
+                            .id(row.id)
+                    case .message(let message, let isLastInRun):
+                        messageRow(message: message, isLastInRun: isLastInRun)
+                            .padding(.top, message.role == previousRole(beforeId: message.id) ? 2 : 8)
+                            .id(row.id)
                     }
-                    streamingCell
-                        .id("streaming")
-                    // Stable sentinel always at the very bottom. Scrolling
-                    // here keeps the typing indicator in view between
-                    // consecutive bubbles and survives photo bubbles growing
-                    // after their image decodes asynchronously.
-                    Color.clear
-                        .frame(height: 1)
-                        .id(Self.bottomAnchorID)
                 }
-                .padding(.top, 12)
+                streamingCell
+                    .id("streaming")
+            }
+            .padding(.top, 12)
+            .padding(.bottom, 12)
+        }
+        .defaultScrollAnchor(.bottom)
+        .scrollPosition($scrollPosition, anchor: .bottom)
+        .scrollDismissesKeyboard(.interactively)
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+            // Distance from current scroll position to the very bottom of
+            // the content. 120pt threshold hides the jump button as soon
+            // as the user is "close enough" — anything tighter feels
+            // flickery during bubble pacing.
+            let maxOffset = geometry.contentSize.height
+                - geometry.containerSize.height
+                + geometry.contentInsets.bottom
+            return maxOffset - geometry.contentOffset.y <= 120
+        } action: { _, nearBottom in
+            isNearBottom = nearBottom
+        }
+        .overlay(alignment: .bottomTrailing) {
+            jumpToBottomButton
+                .padding(.trailing, 12)
                 .padding(.bottom, 12)
-            }
-            .defaultScrollAnchor(.bottom)
-            .scrollDismissesKeyboard(.interactively)
-            .onScrollGeometryChange(for: Bool.self) { geometry in
-                // Distance from current scroll position to the very bottom of
-                // the content. 120pt threshold hides the jump button as soon
-                // as the user is "close enough" — anything tighter feels
-                // flickery during bubble pacing.
-                let maxOffset = geometry.contentSize.height
-                    - geometry.containerSize.height
-                    + geometry.contentInsets.bottom
-                return maxOffset - geometry.contentOffset.y <= 120
-            } action: { _, nearBottom in
-                isNearBottom = nearBottom
-            }
-            .overlay(alignment: .bottomTrailing) {
-                jumpToBottomButton(proxy: proxy)
-                    .padding(.trailing, 12)
-                    .padding(.bottom, 12)
-            }
-            .onChange(of: vm.hasLoaded) { _, loaded in
-                // `defaultScrollAnchor(.bottom)` resolves before bootstrap
-                // populates messages — snap to the real bottom once history
-                // lands. Unanimated so a fresh open looks like a stable
-                // position, not an auto-scroll.
-                if loaded { scrollToBottom(proxy, animated: false) }
-            }
-            .onChange(of: vm.messages.count) { oldCount, _ in
-                // Skip the 0→N bootstrap edge; the hasLoaded handler owns
-                // the initial snap and would be cancelled by an animated
-                // scroll firing on the same tick.
-                if oldCount > 0 { scrollToBottom(proxy) }
-            }
-            .onChange(of: vm.streamingState.phase) { _, _ in scrollToBottom(proxy) }
-            .onChange(of: composerFocused) { _, isFocused in
-                if isFocused { scrollToBottom(proxy) }
-            }
+        }
+        .onChange(of: vm.hasLoaded) { _, loaded in
+            // `defaultScrollAnchor(.bottom)` resolves before bootstrap
+            // populates messages — re-assert the .bottom edge once history
+            // lands so the first frame isn't an empty viewport.
+            if loaded { scrollToBottom(animated: false) }
+        }
+        .onChange(of: vm.messages.count) { oldCount, _ in
+            // Skip the 0→N bootstrap edge; the hasLoaded handler owns
+            // the initial snap and would be cancelled by an animated
+            // scroll firing on the same tick.
+            if oldCount > 0 { scrollToBottom() }
+        }
+        .onChange(of: vm.streamingState.phase) { _, _ in scrollToBottom() }
+        .onChange(of: composerFocused) { _, isFocused in
+            if isFocused { scrollToBottom() }
         }
     }
 
@@ -228,10 +223,10 @@ struct ChatView: View {
     }
 
     @ViewBuilder
-    private func jumpToBottomButton(proxy: ScrollViewProxy) -> some View {
+    private var jumpToBottomButton: some View {
         Button {
             HapticFeedback.tap()
-            scrollToBottom(proxy)
+            scrollToBottom()
         } label: {
             Image(systemName: "chevron.down")
                 .font(.system(size: 15, weight: .semibold))
@@ -321,9 +316,7 @@ struct ChatView: View {
         return messages[idx - 1].role
     }
 
-    private static let bottomAnchorID = "__chat_bottom__"
-
-    private func scrollToBottom(_ proxy: ScrollViewProxy, animated: Bool = true) {
+    private func scrollToBottom(animated: Bool = true) {
         // Bubble pacing fires .onChange in rapid succession; cancel any
         // in-flight scroll Task so animations don't compound. Also reused
         // for the unanimated initial snap after bootstrap so both paths
@@ -347,10 +340,10 @@ struct ChatView: View {
         func scrollNow() {
             if animated {
                 withAnimation(.smooth(duration: 0.22)) {
-                    proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
+                    scrollPosition.scrollTo(edge: .bottom)
                 }
             } else {
-                proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
+                scrollPosition.scrollTo(edge: .bottom)
             }
         }
     }

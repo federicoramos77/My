@@ -114,6 +114,25 @@ struct ProactiveResponseParseTests {
         #expect(ProactiveResponseRepository.parse(data: doc) == nil)
     }
 
+    /// Firestore round-trips JS numbers as `Double`. Before the fix this
+    /// caused every bubble to fall through `as? Int` and the whole doc to
+    /// be discarded as "malformed" — the user's symptom was push arriving
+    /// but the message never appearing in chat.
+    @Test func parsesBubblesWhenDisplayDelayIsDouble() {
+        let doc: [String: Any] = [
+            "pingId": "p-firestore",
+            "archetype": "spontaneous",
+            "bubbles": [
+                ["id": "b1", "text": "hey", "displayDelayMs": Double(1400)],
+                ["id": "b2", "text": "you up?", "displayDelayMs": Double(3600)],
+            ],
+        ]
+        let parsed = ProactiveResponseRepository.parse(data: doc)
+        #expect(parsed?.bubbles.count == 2)
+        #expect(parsed?.bubbles[0].displayDelayMs == 1400)
+        #expect(parsed?.bubbles[1].displayDelayMs == 3600)
+    }
+
     @Test func malformedImagePayloadDoesNotPoisonParse() {
         let doc: [String: Any] = [
             "pingId": "p8",

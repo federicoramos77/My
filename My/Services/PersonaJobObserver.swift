@@ -203,7 +203,7 @@ final class PersonaJobObserver: PersonaJobObserving {
             let fullBodyURL = (data["fullBodyURL"] as? String).flatMap(URL.init(string:)),
             let fullBodyStoragePath = data["fullBodyStoragePath"] as? String
         else { return nil }
-        let count = (data["regenerateCount"] as? Int) ?? 0
+        let count = FirestoreCoercion.int(data["regenerateCount"]) ?? 0
         return .readyAfterRegenerate(
             PersonaJobOutcome.RegeneratePayload(
                 headshotURL: headshotURL,
@@ -238,10 +238,10 @@ final class PersonaJobObserver: PersonaJobObserving {
             let fullBodyURL = (data["fullBodyURL"] as? String).flatMap(URL.init(string:))
         else { return nil }
 
-        let age = (data["age"] as? Int)
+        let age = FirestoreCoercion.int(data["age"])
         let traits = (data["personalityTraits"] as? [String]) ?? []
         let interests = (data["interests"] as? [String]) ?? []
-        let regenerateCount = (data["regenerateCount"] as? Int) ?? 0
+        let regenerateCount = FirestoreCoercion.int(data["regenerateCount"]) ?? 0
 
         let backstory: PersonaBackstory? = {
             guard let raw = data["backstory"] else { return nil }

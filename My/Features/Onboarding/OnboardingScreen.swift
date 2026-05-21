@@ -25,28 +25,28 @@ struct OnboardingScreen<Content: View, Footer: View>: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
-                    OnboardingHeader(
-                        step: step,
-                        totalSteps: OnboardingStep.totalProgressSteps,
-                        title: title,
-                        subtitle: subtitle
-                    )
-                    content()
-                }
-                .padding(.horizontal, 24)
-                .padding(.top, 12)
-                .padding(.bottom, 40)
-            }
-            .scrollContentBackground(.hidden)
-            VStack {
-                footer()
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                OnboardingHeader(
+                    step: step,
+                    totalSteps: OnboardingStep.totalProgressSteps,
+                    title: title,
+                    subtitle: subtitle
+                )
+                content()
             }
             .padding(.horizontal, 24)
             .padding(.top, 12)
-            .padding(.bottom, 16)
+            .padding(.bottom, 24)
+        }
+        .scrollContentBackground(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            footer()
+                .padding(.horizontal, 24)
+                .padding(.top, 12)
+                .padding(.bottom, 16)
+                .background(Theme.Ink.surface)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.Ink.surface)

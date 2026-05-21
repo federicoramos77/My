@@ -68,7 +68,7 @@ extension StreamEvent {
             self = .photoFailed(id: id)
         case "user_fact_candidate":
             guard let text = json["text"] as? String else { return nil }
-            self = .userFactCandidate(text: text, importance: Self.coerceImportance(json["importance"]))
+            self = .userFactCandidate(text: text, importance: FirestoreCoercion.double(json["importance"], fallback: 0.5))
         case "self_fact_candidate":
             guard let text = json["text"] as? String,
                   let kindRaw = json["kind"] as? String,
@@ -76,7 +76,7 @@ extension StreamEvent {
             self = .selfFactCandidate(
                 text: text,
                 kind: kind,
-                importance: Self.coerceImportance(json["importance"])
+                importance: FirestoreCoercion.double(json["importance"], fallback: 0.5)
             )
         case "done":
             guard let rid = json["responseId"] as? String else { return nil }
@@ -88,11 +88,5 @@ extension StreamEvent {
         default:
             return nil
         }
-    }
-
-    private static func coerceImportance(_ raw: Any?) -> Double {
-        if let n = raw as? Double { return n }
-        if let n = raw as? Int { return Double(n) }
-        return 0.5
     }
 }

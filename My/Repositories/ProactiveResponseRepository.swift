@@ -116,7 +116,7 @@ final class ProactiveResponseRepository {
             guard
                 let id = raw["id"] as? String,
                 let text = raw["text"] as? String,
-                let displayDelayMs = raw["displayDelayMs"] as? Int
+                let displayDelayMs = FirestoreCoercion.int(raw["displayDelayMs"])
             else { continue }
             bubbles.append(ProactiveBubble(id: id, text: text, displayDelayMs: displayDelayMs))
         }

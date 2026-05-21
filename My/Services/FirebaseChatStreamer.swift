@@ -522,7 +522,7 @@ private struct ResponseDocSnapshot {
             guard
                 let id = dict["id"] as? String,
                 let text = dict["text"] as? String,
-                let sequence = (dict["sequence"] as? Int) ?? (dict["sequence"] as? Double).map(Int.init)
+                let sequence = FirestoreCoercion.int(dict["sequence"])
             else { return nil }
             return Bubble(id: id, text: text, sequence: sequence)
         }
@@ -530,7 +530,7 @@ private struct ResponseDocSnapshot {
         let userFacts = data["userFactCandidates"] as? [[String: Any]] ?? []
         self.userFactCandidates = userFacts.compactMap { dict in
             guard let text = dict["text"] as? String else { return nil }
-            let importance = ResponseDocSnapshot.coerceImportance(dict["importance"])
+            let importance = FirestoreCoercion.double(dict["importance"], fallback: 0.5)
             return UserFactCandidate(text: text, importance: importance)
         }
 
@@ -540,7 +540,7 @@ private struct ResponseDocSnapshot {
                 let text = dict["text"] as? String,
                 let kind = dict["kind"] as? String
             else { return nil }
-            let importance = ResponseDocSnapshot.coerceImportance(dict["importance"])
+            let importance = FirestoreCoercion.double(dict["importance"], fallback: 0.5)
             return SelfFactCandidate(text: text, kind: kind, importance: importance)
         }
 
@@ -555,11 +555,5 @@ private struct ResponseDocSnapshot {
 
         self.errorCode = data["errorCode"] as? String
         self.errorMessage = data["errorMessage"] as? String
-    }
-
-    private static func coerceImportance(_ raw: Any?) -> Double {
-        if let n = raw as? Double { return n }
-        if let n = raw as? Int { return Double(n) }
-        return 0.5
     }
 }
