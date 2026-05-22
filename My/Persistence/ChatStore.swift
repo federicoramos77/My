@@ -64,6 +64,14 @@ final class ChatStore {
             existing.createdAt = message.createdAt
             existing.metaKind = message.meta?.kind
             existing.metaResponseId = message.meta?.responseId
+            // Image fields land on the second upsert for two-pass flows
+            // (proactive photo-moment text-then-image, chat-recovery
+            // photo follow-up). Skipping them on update silently dropped
+            // photos on the existing-row branch.
+            existing.imageData = message.imageData
+            existing.imageMimeType = message.imageMimeType
+            existing.imageScene = message.imageScene
+            existing.imageFramingRaw = message.imageFraming?.rawValue
         } else {
             context.insert(ChatMessageEntity(from: message))
         }

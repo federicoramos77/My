@@ -21,6 +21,7 @@ struct MyApp: App {
     @State private var push: PushService
     @State private var proactive: ProactiveOrchestrator
     @State private var proactiveResponses: ProactiveResponseRepository
+    @State private var chatRecovery: ChatResponseRecoveryRepository
     @State private var pendingJobStore: PendingPersonaJobStore
     @State private var moderation = ModerationService()
     @State private var storeKit = StoreKitService()
@@ -73,6 +74,9 @@ struct MyApp: App {
         _proactiveResponses = State(
             initialValue: ProactiveResponseRepository(chat: repo)
         )
+        _chatRecovery = State(
+            initialValue: ChatResponseRecoveryRepository(chat: repo)
+        )
 
         // All stored properties initialized — `self.appDelegate` is now safe.
         appDelegate.pushService = pushService
@@ -107,6 +111,7 @@ struct MyApp: App {
                 }
                 .task(id: auth.currentUid) {
                     proactiveResponses.detach()
+                    chatRecovery.detach()
                     guard let uid = auth.currentUid else { return }
                     async let p: () = persona.bootstrap(uid: uid)
                     async let c: () = chat.bootstrap(uid: uid)
@@ -114,6 +119,10 @@ struct MyApp: App {
                     async let s: () = personaSelfFacts.bootstrap()
                     _ = await (p, c, m, s)
                     proactiveResponses.attach(uid: uid)
+                    // Run after chat.bootstrap so recovered bubbles upsert
+                    // into a populated in-memory list rather than a hollow
+                    // pre-load array.
+                    chatRecovery.attach(uid: uid)
                     await self.runBackgroundRegenerateRecoveryIfNeeded(uid: uid)
                 }
                 .onChange(of: scenePhase, initial: true) { _, phase in

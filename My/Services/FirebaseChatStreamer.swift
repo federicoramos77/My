@@ -29,8 +29,13 @@ import PersonalFirebase
 ///    `bubbles[]` (sorted by `sequence`) against what we've already
 ///    yielded and emit `.bubble` for each new entry.
 /// 4. When `status == "done"`, yield user-fact + self-fact candidates and
-///    (if present) `.photoIntent` → call `generateChatPhoto` → yield the
-///    photo bytes (or `.photoFailed`). Then yield `.done` and finish.
+///    (if present) `.photoIntent`. If a photo is expected the server
+///    attaches the bytes in a follow-up `image: {...}` update on the same
+///    doc; we wait for that update (or `imageFailed: true`) before yielding
+///    `.done`. The HTTPS callable that used to fetch the photo is gone —
+///    keeping it inside the chat function means bytes survive client
+///    backgrounding because they ride a Firestore listener instead of an
+///    open URLSession.
 /// 5. Delete the response doc fire-and-forget. TTL on `expiresAt` is the
 ///    backstop for force-kill / network-drop cases. Daily-cap fast-path
 ///    failures (`{ ok: false, errorCode }`) are surfaced from the kickoff
@@ -41,8 +46,6 @@ struct FirebaseChatStreamer: ChatStreamer {
     /// Server-side bubble pacing means the callable can stay open for the
     /// full pacing window if delivery is slow.
     private static let chatTimeout: TimeInterval = 600
-    /// Matches the photo function's server-side `timeoutSeconds: 300`.
-    private static let photoTimeout: TimeInterval = 300
 
     func streamAssistantReply(
         userMessageId: String,
@@ -196,31 +199,27 @@ struct FirebaseChatStreamer: ChatStreamer {
                     }
                 }
 
-                if let intent = snapshot.photoIntent, !photoIntentHandled {
-                    photoIntentHandled = true
+                if let intent = snapshot.photoIntent {
                     let framing = PhotoFraming(rawValue: intent.framing) ?? .selfie
-                    continuation.yield(.photoIntent(id: intent.id, framing: framing))
-                    do {
-                        let photo = try await callGenerateChatPhoto(
-                            scene: intent.scene,
-                            intentId: intent.id,
-                            persona: persona,
+                    if !photoIntentHandled {
+                        photoIntentHandled = true
+                        continuation.yield(.photoIntent(id: intent.id, framing: framing))
+                    }
+                    if let image = snapshot.image {
+                        continuation.yield(.photo(
+                            id: image.intentId,
+                            base64: image.base64Image,
+                            mimeType: image.mimeType,
+                            scene: image.scene,
                             framing: framing
-                        )
-                        if photo.ok, let b64 = photo.base64Image, let mime = photo.mimeType {
-                            continuation.yield(.photo(
-                                id: intent.id,
-                                base64: b64,
-                                mimeType: mime,
-                                scene: intent.scene,
-                                framing: framing
-                            ))
-                        } else {
-                            continuation.yield(.photoFailed(id: intent.id))
-                        }
-                    } catch {
-                        Log.chat.error("generateChatPhoto threw: \(error.localizedDescription, privacy: .public)")
+                        ))
+                    } else if snapshot.imageFailed {
                         continuation.yield(.photoFailed(id: intent.id))
+                    } else {
+                        // status: done but image still in flight — wait for
+                        // the follow-up snapshot. Yielding .done now would
+                        // freeze the photo bubble in "sending" forever.
+                        continue
                     }
                 }
 
@@ -259,26 +258,6 @@ struct FirebaseChatStreamer: ChatStreamer {
         callable.timeoutInterval = Self.chatTimeout
         let result = try await callable.call(request)
         return try Self.decode(result.data, as: ChatKickoffDTO.self)
-    }
-
-    @MainActor
-    private func callGenerateChatPhoto(
-        scene: String,
-        intentId: String,
-        persona: Persona,
-        framing: PhotoFraming
-    ) async throws -> GenerateChatPhotoResponseDTO {
-        try await Self.ensureSignedIn()
-        let callable = Functions.functions().httpsCallable("generateChatPhoto")
-        callable.timeoutInterval = Self.photoTimeout
-        let body: [String: any Sendable] = [
-            "scene": scene,
-            "intentId": intentId,
-            "persona": personaContextDictionary(persona),
-            "framing": framing.rawValue,
-        ]
-        let result = try await callable.call(body)
-        return try Self.decode(result.data, as: GenerateChatPhotoResponseDTO.self)
     }
 
     private static func ensureSignedIn() async throws {
@@ -470,13 +449,6 @@ nonisolated private struct ChatKickoffDTO: Decodable, Sendable {
     let errorMessage: String?
 }
 
-nonisolated private struct GenerateChatPhotoResponseDTO: Decodable, Sendable {
-    let ok: Bool
-    let base64Image: String?
-    let mimeType: String?
-    let errorCode: String?
-}
-
 /// Wire shape of `users/{uid}/chatResponses/{responseId}`. Mirrors
 /// `ChatResponseDoc` in the cloud function's `chat/types.ts`. Hand-parsed
 /// from `[String: Any]` so we don't pull every field through a decoder
@@ -487,6 +459,8 @@ private struct ResponseDocSnapshot {
     let userFactCandidates: [UserFactCandidate]
     let selfFactCandidates: [SelfFactCandidate]
     let photoIntent: PhotoIntent?
+    let image: ImagePayload?
+    let imageFailed: Bool
     let errorCode: String?
     let errorMessage: String?
 
@@ -511,6 +485,14 @@ private struct ResponseDocSnapshot {
         let id: String
         let scene: String
         let framing: String
+    }
+
+    struct ImagePayload {
+        let base64Image: String
+        let mimeType: String
+        let intentId: String
+        let framing: String
+        let scene: String
     }
 
     init?(data: [String: Any]) {
@@ -552,6 +534,25 @@ private struct ResponseDocSnapshot {
         } else {
             self.photoIntent = nil
         }
+
+        if let img = data["image"] as? [String: Any],
+           let b64 = img["base64Image"] as? String,
+           let mime = img["mimeType"] as? String,
+           let iid = img["intentId"] as? String,
+           let framing = img["framing"] as? String,
+           let scene = img["scene"] as? String {
+            self.image = ImagePayload(
+                base64Image: b64,
+                mimeType: mime,
+                intentId: iid,
+                framing: framing,
+                scene: scene
+            )
+        } else {
+            self.image = nil
+        }
+
+        self.imageFailed = (data["imageFailed"] as? Bool) ?? false
 
         self.errorCode = data["errorCode"] as? String
         self.errorMessage = data["errorMessage"] as? String

@@ -199,6 +199,59 @@ final class ChatRepository {
         return inserted
     }
 
+    /// Persist a chat-response doc the streamer never finished consuming —
+    /// usually because the user force-killed the app while the cloud
+    /// function was mid-flight. Mirrors `receiveProactiveReply` but the
+    /// kind is `"chat-recovery"` so analytics can tell the two flows apart.
+    /// Bubble IDs are server-issued (sequence-scoped) so an upsert keeps
+    /// the rows stable if recovery and a live snapshot somehow overlap.
+    @discardableResult
+    func receiveChatRecovery(
+        responseId: String,
+        bubbles: [ProactiveBubble],
+        image: ProactiveImage?,
+        imageScene: String?,
+        imageFraming: PhotoFraming?
+    ) -> [ChatMessage] {
+        guard !bubbles.isEmpty || image != nil else { return [] }
+        var inserted: [ChatMessage] = []
+        let now = Date()
+        for (offset, bubble) in bubbles.enumerated() {
+            let id = UUID(uuidString: bubble.id)?.uuidString ?? bubble.id
+            let message = ChatMessage(
+                id: id,
+                role: .assistant,
+                text: bubble.text.chatSafe,
+                createdAt: now.addingTimeInterval(Double(offset) * 0.001),
+                clientCreatedAt: now.addingTimeInterval(Double(offset) * 0.001),
+                status: .sent,
+                meta: .init(kind: "chat-recovery", responseId: responseId)
+            )
+            upsert(message)
+            inserted.append(message)
+        }
+        if let image {
+            let imageId = "chat-recovery-photo-\(responseId)"
+            let photoMessage = ChatMessage(
+                id: imageId,
+                role: .assistant,
+                text: "",
+                createdAt: now.addingTimeInterval(Double(bubbles.count) * 0.001),
+                clientCreatedAt: now.addingTimeInterval(Double(bubbles.count) * 0.001),
+                status: .sent,
+                meta: .init(kind: "chat-recovery", responseId: responseId),
+                imageData: image.data,
+                imageMimeType: image.mimeType,
+                imageScene: imageScene,
+                imageFraming: imageFraming
+            )
+            upsert(photoMessage)
+            inserted.append(photoMessage)
+        }
+        Log.chat.info("Recovered \(inserted.count, privacy: .public) chat items for responseId=\(responseId, privacy: .public) (image=\(image != nil, privacy: .public)).")
+        return inserted
+    }
+
     private func persist(_ message: ChatMessage) {
         do {
             try store.upsert(message)
@@ -211,11 +264,14 @@ final class ChatRepository {
     /// `lastMessageISO` field. Excludes the user's just-sent draft so the
     /// server can compute "time since the last reply" rather than zero.
     nonisolated static func lastMessageISO(in messages: [ChatMessage], excludingId: String) -> String? {
-        messages
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        return messages
             .lazy
             .filter { $0.id != excludingId }
             .map(\.createdAt)
             .max()
-            .map { ISO8601DateFormatter.chatRequestFormatter.string(from: $0) }
+            .map { formatter.string(from: $0) }
     }
 }
