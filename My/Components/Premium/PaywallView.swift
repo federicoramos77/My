@@ -3,6 +3,8 @@ import StoreKit
 
 struct PaywallView: View {
     @Environment(Palette.self) private var palette
+    @Environment(StoreKitService.self) private var storeKit
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         SubscriptionStoreView(groupID: StoreKitService.subscriptionGroupID) {
@@ -38,6 +40,9 @@ struct PaywallView: View {
         }
         .subscriptionStorePolicyDestination(for: .termsOfService) {
             TermsOfServiceView()
+        }
+        .onChange(of: storeKit.isSubscribed) { _, subscribed in
+            if subscribed { dismiss() }
         }
     }
 
