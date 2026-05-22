@@ -1,6 +1,6 @@
 import Foundation
 import OSLog
-import PersonalFirebase
+@preconcurrency import PersonalFirebase
 
 /// Real `ChatStreamer` — attaches a Firestore snapshot listener at
 /// `users/{uid}/chatResponses/{userMessageId}` *before* invoking the `chat`
@@ -132,7 +132,7 @@ struct FirebaseChatStreamer: ChatStreamer {
         var factsEmitted = false
 
         let snapshotStream = AsyncThrowingStream<ResponseDocSnapshot, Error> { inner in
-            let registration = docRef.addSnapshotListener { snap, err in
+            nonisolated(unsafe) let registration = docRef.addSnapshotListener { snap, err in
                 if let err {
                     inner.finish(throwing: err)
                     return

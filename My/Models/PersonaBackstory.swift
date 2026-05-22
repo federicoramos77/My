@@ -20,7 +20,7 @@ import Foundation
 /// with `family: String` are upgraded server-side on the next chat call;
 /// the decoder here also accepts both shapes so a stale local payload
 /// round-trips safely.
-struct PersonaBackstory: Codable, Equatable, Sendable {
+nonisolated struct PersonaBackstory: Codable, Equatable, Sendable {
     var birthday: String
     var birthplace: String
     var currentCity: String
@@ -95,25 +95,25 @@ struct PersonaBackstory: Codable, Equatable, Sendable {
 /// follow-ups without inventing fresh-and-inconsistent details. The model
 /// is instructed to emit a non-empty `name`; an empty string only appears
 /// when we synthesize a placeholder for a legacy `family: String` doc.
-struct PersonaParent: Codable, Equatable, Sendable {
+nonisolated struct PersonaParent: Codable, Equatable, Sendable {
     var name: String
     var alive: Bool
     var occupation: String
     var relationship: String
 }
 
-struct PersonaSibling: Codable, Equatable, Sendable {
+nonisolated struct PersonaSibling: Codable, Equatable, Sendable {
     var name: String
     var age: Int
     var relationship: String
 }
 
-struct PersonaCloseFriend: Codable, Equatable, Sendable {
+nonisolated struct PersonaCloseFriend: Codable, Equatable, Sendable {
     var name: String
     var howMet: String
 }
 
-struct PersonaFamily: Codable, Equatable, Sendable {
+nonisolated struct PersonaFamily: Codable, Equatable, Sendable {
     var mother: PersonaParent
     var father: PersonaParent
     var siblings: [PersonaSibling]

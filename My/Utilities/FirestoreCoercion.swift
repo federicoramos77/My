@@ -9,14 +9,14 @@ import Foundation
 /// this helper keeps that rule in one place.
 enum FirestoreCoercion {
     /// Returns `nil` only when the value is missing or non-numeric.
-    static func int(_ value: Any?) -> Int? {
+    nonisolated static func int(_ value: Any?) -> Int? {
         if let i = value as? Int { return i }
         if let d = value as? Double { return Int(d) }
         return nil
     }
 
     /// Returns `fallback` when the value is missing or non-numeric.
-    static func double(_ value: Any?, fallback: Double) -> Double {
+    nonisolated static func double(_ value: Any?, fallback: Double) -> Double {
         if let d = value as? Double { return d }
         if let i = value as? Int { return Double(i) }
         return fallback

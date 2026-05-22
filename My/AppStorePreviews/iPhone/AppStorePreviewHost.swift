@@ -17,14 +17,14 @@ enum AppStorePreviewHost {
         let fullbody: String
 
         /// example-1: warm-portrait female persona (Mira).
-        static let mira = PersonaAssets(
+        nonisolated static let mira = PersonaAssets(
             headshot: "example-1-headshot",
             fullbody: "example-1-fullbody"
         )
 
         /// example-4: male persona with curly dark hair + beard (John).
         /// Matches `01-chad-selfie` and `02-chad-selfie` visually.
-        static let john = PersonaAssets(
+        nonisolated static let john = PersonaAssets(
             headshot: "example-4-headshot",
             fullbody: "example-4-fullbody"
         )

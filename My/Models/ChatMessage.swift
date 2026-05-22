@@ -53,7 +53,7 @@ struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
     /// `imageScene` is replayed so the persona keeps memory of where it
     /// was; user photos collapse to a bare placeholder because we don't
     /// snapshot the user's scene.
-    var historyText: String {
+    nonisolated var historyText: String {
         guard imageData != nil else { return text }
         let placeholder: String
         if role == .assistant,

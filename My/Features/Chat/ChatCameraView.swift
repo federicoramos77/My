@@ -321,8 +321,8 @@ final class ChatCameraSession {
             }
             session.commitConfiguration()
             guard let newInput else { return }
+            guard let self else { return }
             await MainActor.run {
-                guard let self else { return }
                 self.currentInput = newInput
                 self.position = next
                 self.applyMirroring()
@@ -332,8 +332,8 @@ final class ChatCameraSession {
 
     func takePhoto() {
         let delegate = PhotoDelegate { [weak self] data, sender in
+            guard let self else { return }
             Task { @MainActor in
-                guard let self else { return }
                 self.continuation.yield(data)
                 self.pendingDelegates.removeAll { $0 === sender }
             }

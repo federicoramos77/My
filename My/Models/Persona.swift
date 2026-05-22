@@ -77,7 +77,7 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
         updatedAt = .now
     }
 
-    static let preview = Persona(
+    nonisolated static let preview = Persona(
         id: "main",
         displayName: "Mira",
         relationship: .friend,

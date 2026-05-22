@@ -21,6 +21,8 @@ protocol PersonaBackend: Sendable {
 }
 
 struct MockPersonaBackend: PersonaBackend {
+    nonisolated init() {}
+
     func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String) async throws -> Persona {
         try await Task.sleep(for: .seconds(2.5))
         return mockPersona(from: snapshot)
