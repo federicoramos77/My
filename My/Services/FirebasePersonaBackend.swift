@@ -149,6 +149,7 @@ struct OnboardCreatePersonaContext: RequestContext {
             "textingStyle": snapshot.textingStyle.rawValue,
             "textingFrequency": snapshot.textingFrequency.rawValue,
             "appearancePrompt": snapshot.appearancePrompt,
+            "notes": snapshot.notes,
             "userTimezone": TimeZone.current.identifier,
         ]
     }

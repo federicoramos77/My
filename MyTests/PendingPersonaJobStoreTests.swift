@@ -19,7 +19,8 @@ struct PendingPersonaJobStoreTests {
             interests: ["coffee", "reading"],
             textingStyle: .casual,
             textingFrequency: .medium,
-            appearancePrompt: "warm smile, brown hair, candid"
+            appearancePrompt: "warm smile, brown hair, candid",
+            notes: "huge Real Madrid fan"
         )
     }
 

@@ -13,6 +13,10 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
     var textingStyle: TextingStyle
     var textingFrequency: TextingFrequency
     var appearancePrompt: String
+    /// Optional free-text notes captured at onboarding. `nil` for personas
+    /// created before this field landed (not backfilled, same policy as
+    /// `backstory` and `timezone`).
+    var notes: String? = nil
     // Generated past life — birthday, hometown, family, job, etc. Optional
     // because it was added after launch; existing personas don't have one
     // and aren't backfilled.
@@ -41,16 +45,12 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
     /// local time in the system prompt. `nil` until the server fills it in.
     var timezone: String? = nil
 
-    /// Two-line flavor blurb for the "ready to chat" reveal. Synthesized on
-    /// device from the backstory's career sentence and first quirk so it reads
-    /// like a self-introduction instead of a settings row. Returns `nil` if
-    /// the persona predates the backstory addition.
+    /// One-line flavor blurb for the "ready to chat" reveal — the career
+    /// sentence from the backstory, rendered as a self-introduction. Returns
+    /// `nil` if the persona predates the backstory addition.
     nonisolated var displayTagline: String? {
         guard let backstory else { return nil }
-        let career = Persona.firstSentence(in: backstory.career)
-        let quirk = backstory.quirks.first.flatMap(Persona.terminate)
-        let lines: [String] = [career, quirk].compactMap { $0 }
-        return lines.isEmpty ? nil : lines.joined(separator: "\n")
+        return Persona.firstSentence(in: backstory.career)
     }
 
     nonisolated private static func firstSentence(in text: String) -> String? {
@@ -88,6 +88,7 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
         textingStyle: .casual,
         textingFrequency: .medium,
         appearancePrompt: "warm smile, brown hair, soft lighting, candid",
+        notes: "huge Real Madrid fan",
         backstory: PersonaBackstory(
             birthday: "1996-04-15",
             birthplace: "Lisbon, Portugal",

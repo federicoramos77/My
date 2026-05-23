@@ -24,6 +24,9 @@ final class PersonaEntity {
     var textingStyleRaw: String
     var textingFrequencyRaw: String
     var appearancePrompt: String
+    /// Optional free-text notes mirrored from the persona doc; `nil` for rows
+    /// written before this field was introduced.
+    var notes: String?
     /// Optional backstory encoded as JSON. `Data?` keeps the SwiftData
     /// schema simple and lets us evolve `PersonaBackstory` fields without a
     /// store migration; decoding is best-effort and silently drops malformed
@@ -62,6 +65,7 @@ final class PersonaEntity {
         textingStyleRaw: String,
         textingFrequencyRaw: String,
         appearancePrompt: String,
+        notes: String?,
         backstoryData: Data?,
         referenceStoragePath: String?,
         headshotStoragePath: String?,
@@ -83,6 +87,7 @@ final class PersonaEntity {
         self.textingStyleRaw = textingStyleRaw
         self.textingFrequencyRaw = textingFrequencyRaw
         self.appearancePrompt = appearancePrompt
+        self.notes = notes
         self.backstoryData = backstoryData
         self.referenceStoragePath = referenceStoragePath
         self.headshotStoragePath = headshotStoragePath
@@ -109,6 +114,7 @@ extension PersonaEntity {
             textingStyleRaw: "",
             textingFrequencyRaw: "",
             appearancePrompt: "",
+            notes: nil,
             backstoryData: nil,
             referenceStoragePath: nil,
             headshotStoragePath: nil,
@@ -134,6 +140,7 @@ extension PersonaEntity {
         textingStyleRaw = persona.textingStyle.rawValue
         textingFrequencyRaw = persona.textingFrequency.rawValue
         appearancePrompt = persona.appearancePrompt
+        notes = persona.notes
         timezone = persona.timezone
         backstoryData = PersonaEntity.encode(persona.backstory)
         referenceStoragePath = persona.referenceStoragePath
@@ -166,6 +173,7 @@ extension PersonaEntity {
             textingStyle: textingStyle,
             textingFrequency: textingFrequency,
             appearancePrompt: appearancePrompt,
+            notes: notes,
             backstory: PersonaEntity.decode(backstoryData),
             referenceStoragePath: referenceStoragePath,
             referenceURL: nil,

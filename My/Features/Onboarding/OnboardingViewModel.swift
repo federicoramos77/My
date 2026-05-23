@@ -7,6 +7,7 @@ enum OnboardingStep: Hashable {
     case relationship
     case personality
     case interests
+    case notes
     case style
     case palette
     case appearance
@@ -17,7 +18,7 @@ enum OnboardingStep: Hashable {
 }
 
 extension OnboardingStep {
-    static let totalProgressSteps: Int = 9
+    static let totalProgressSteps: Int = 10
 
     var progressIndex: Int {
         switch self {
@@ -26,10 +27,11 @@ extension OnboardingStep {
         case .relationship: return 3
         case .personality: return 4
         case .interests: return 5
-        case .style: return 6
-        case .palette: return 7
-        case .appearance: return 8
-        case .review: return 9
+        case .notes: return 6
+        case .style: return 7
+        case .palette: return 8
+        case .appearance: return 9
+        case .review: return 10
         case .generating, .done, .notify: return 0
         }
     }
@@ -100,6 +102,7 @@ final class OnboardingViewModel {
         input.textingStyle = snapshot.textingStyle
         input.textingFrequency = snapshot.textingFrequency
         input.appearancePrompt = snapshot.appearancePrompt
+        input.notes = snapshot.notes
     }
 
     func generate(uid: String) async {

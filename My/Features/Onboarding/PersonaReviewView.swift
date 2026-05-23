@@ -26,6 +26,9 @@ struct PersonaReviewView: View {
                 summaryRow(label: "Voice", value: vm.input.textingStyle.label)
                 summaryRow(label: "Texts you", value: vm.input.textingFrequency.label.lowercased())
                 summaryRow(label: "Looks like", value: vm.input.trimmedAppearance, multiline: true)
+                if !vm.input.trimmedNotes.isEmpty {
+                    summaryRow(label: "Notes", value: vm.input.trimmedNotes, multiline: true)
+                }
             }
             .padding(18)
             .background(Theme.Ink.card)

@@ -12,6 +12,7 @@ final class PersonaInput {
     var textingStyle: TextingStyle = .casual
     var textingFrequency: TextingFrequency = .medium
     var appearancePrompt: String = ""
+    var notes: String = ""
 
     var trimmedDisplayName: String {
         displayName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -19,6 +20,10 @@ final class PersonaInput {
 
     var trimmedAppearance: String {
         appearancePrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    var trimmedNotes: String {
+        notes.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     var isValid: Bool {
@@ -40,7 +45,8 @@ final class PersonaInput {
             interests: interests,
             textingStyle: textingStyle,
             textingFrequency: textingFrequency,
-            appearancePrompt: trimmedAppearance
+            appearancePrompt: trimmedAppearance,
+            notes: trimmedNotes
         )
     }
 
@@ -54,6 +60,7 @@ final class PersonaInput {
         let textingStyle: TextingStyle
         let textingFrequency: TextingFrequency
         let appearancePrompt: String
+        let notes: String
     }
 }
 

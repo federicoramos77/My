@@ -53,7 +53,9 @@ struct OnboardingFlow: View {
         case .personality:
             PersonaPersonalityView { path.append(.interests) }
         case .interests:
-            PersonaInterestsView { path.append(.style) }
+            PersonaInterestsView { path.append(.notes) }
+        case .notes:
+            PersonaNotesView { path.append(.style) }
         case .style:
             PersonaStyleView { path.append(.palette) }
         case .palette:

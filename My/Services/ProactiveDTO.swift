@@ -38,6 +38,7 @@ nonisolated struct PersonaContextDTO: Codable, Sendable {
     let gender: String
     let personalityTraits: [String]
     let interests: [String]
+    let notes: String?
     let textingStyle: String
     let textingFrequency: String
     /// Optional: only personas onboarded after the backstory feature shipped
@@ -52,6 +53,7 @@ nonisolated struct PersonaContextDTO: Codable, Sendable {
         self.gender = persona.gender.rawValue
         self.personalityTraits = persona.personalityTraits
         self.interests = persona.interests
+        self.notes = persona.notes
         self.textingStyle = persona.textingStyle.rawValue
         self.textingFrequency = persona.textingFrequency.rawValue
         self.backstory = persona.backstory

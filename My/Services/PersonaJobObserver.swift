@@ -241,6 +241,7 @@ final class PersonaJobObserver: PersonaJobObserving {
         let age = FirestoreCoercion.int(data["age"])
         let traits = (data["personalityTraits"] as? [String]) ?? []
         let interests = (data["interests"] as? [String]) ?? []
+        let notes = (data["notes"] as? String).flatMap { $0.isEmpty ? nil : $0 }
         let regenerateCount = FirestoreCoercion.int(data["regenerateCount"]) ?? 0
 
         let backstory: PersonaBackstory? = {
@@ -263,6 +264,7 @@ final class PersonaJobObserver: PersonaJobObserving {
             textingStyle: textingStyle,
             textingFrequency: textingFrequency,
             appearancePrompt: appearancePrompt,
+            notes: notes,
             backstory: backstory,
             referenceStoragePath: referenceStoragePath,
             referenceURL: referenceURL,

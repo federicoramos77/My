@@ -91,5 +91,6 @@ struct PersonaBackstoryMigrationTests {
         let roundTripped = try #require(reloaded.backstory)
         #expect(roundTripped.family.mother.name == p.backstory?.family.mother.name)
         #expect(roundTripped.closeFriends.count == (p.backstory?.closeFriends.count ?? 0))
+        #expect(reloaded.notes == p.notes)
     }
 }

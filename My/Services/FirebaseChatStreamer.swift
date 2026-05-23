@@ -358,6 +358,9 @@ struct FirebaseChatStreamer: ChatStreamer {
         if let age = persona.age {
             dict["age"] = age
         }
+        if let notes = persona.notes, !notes.isEmpty {
+            dict["notes"] = notes
+        }
         if let backstory = persona.backstory {
             dict["backstory"] = backstoryDictionary(backstory)
         }
