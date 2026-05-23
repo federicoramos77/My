@@ -9,8 +9,6 @@ struct GeneratingView: View {
     let onComplete: () -> Void
     let onRetry: () -> Void
 
-    @State private var pulseScale: CGFloat = 0.95
-    @State private var ripple = false
     @State private var isRequestingPush = false
 
     init(attachExistingJob: Bool = false, onComplete: @escaping () -> Void, onRetry: @escaping () -> Void) {
@@ -31,33 +29,11 @@ struct GeneratingView: View {
 
             VStack(spacing: 32) {
                 Spacer()
-                ZStack {
-                    ForEach(0..<3, id: \.self) { index in
-                        Circle()
-                            .stroke(palette.accent, lineWidth: 2)
-                            .frame(width: 160, height: 160)
-                            .scaleEffect(ripple ? 1.4 : 0.85)
-                            .opacity(ripple ? 0 : 0.55)
-                            .animation(
-                                .easeOut(duration: 2.4)
-                                    .repeatForever(autoreverses: false)
-                                    .delay(Double(index) * 0.8),
-                                value: ripple
-                            )
-                    }
-                    PersonaImage(
-                        kind: .headshot,
-                        displayName: vm.input.trimmedDisplayName,
-                        size: 130
-                    )
-                    .scaleEffect(pulseScale)
-                }
-                .onAppear {
-                    ripple = true
-                    withAnimation(.smooth(duration: 1.6).repeatForever(autoreverses: true)) {
-                        pulseScale = 1.05
-                    }
-                }
+                PersonaGeneratingHalo(
+                    displayName: vm.input.trimmedDisplayName,
+                    accent: palette.accent,
+                    accentSoft: palette.accentSoft
+                )
 
                 VStack(spacing: 10) {
                     Text(headline)
