@@ -203,13 +203,30 @@ final class ChatRepository {
     /// usually because the user force-killed the app while the cloud
     /// function was mid-flight. Mirrors `receiveProactiveReply` but the
     /// kind is `"chat-recovery"` so analytics can tell the two flows apart.
-    /// Bubble IDs are server-issued (sequence-scoped) so an upsert keeps
-    /// the rows stable if recovery and a live snapshot somehow overlap.
+    ///
+    /// Bubble and photo row keys go through
+    /// `FirebaseChatStreamer.canonicalBubbleId(_:)` so they match what the
+    /// live `FirebaseChatStreamer` path persists for the same server-issued
+    /// ids. Without that shared canonicalisation a live bubble (raw
+    /// lowercase server UUID) and the same bubble re-arriving via
+    /// recovery (UUID-normalised, uppercase) landed under two different
+    /// row keys and SwiftData's case-sensitive `.unique` constraint kept
+    /// both — surfacing as duplicated assistant bubbles after the user
+    /// backgrounded mid-photo.
+    ///
+    /// `imageIntentId` is the server-issued intent id from the orphan
+    /// doc's `image` payload. When present, the photo row's id is the
+    /// canonical form of that intent id — same key the live `.photo`
+    /// event would land under, so a live photo + recovery photo collapse
+    /// into one upsert. `nil` falls back to the legacy
+    /// `"chat-recovery-photo-{responseId}"` derivation so docs written by
+    /// older cloud-function builds still land their photo somewhere.
     @discardableResult
     func receiveChatRecovery(
         responseId: String,
         bubbles: [ProactiveBubble],
         image: ProactiveImage?,
+        imageIntentId: String?,
         imageScene: String?,
         imageFraming: PhotoFraming?
     ) -> [ChatMessage] {
@@ -217,7 +234,7 @@ final class ChatRepository {
         var inserted: [ChatMessage] = []
         let now = Date()
         for (offset, bubble) in bubbles.enumerated() {
-            let id = UUID(uuidString: bubble.id)?.uuidString ?? bubble.id
+            let id = FirebaseChatStreamer.canonicalBubbleId(bubble.id)
             let message = ChatMessage(
                 id: id,
                 role: .assistant,
@@ -231,7 +248,9 @@ final class ChatRepository {
             inserted.append(message)
         }
         if let image {
-            let imageId = "chat-recovery-photo-\(responseId)"
+            let imageId = imageIntentId
+                .map(FirebaseChatStreamer.canonicalBubbleId)
+                ?? "chat-recovery-photo-\(responseId)"
             let photoMessage = ChatMessage(
                 id: imageId,
                 role: .assistant,

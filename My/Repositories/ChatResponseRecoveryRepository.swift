@@ -76,6 +76,7 @@ final class ChatResponseRecoveryRepository {
             responseId: parsed.responseId,
             bubbles: parsed.bubbles,
             image: parsed.image,
+            imageIntentId: parsed.imageIntentId,
             imageScene: parsed.imageScene,
             imageFraming: parsed.imageFraming
         )
@@ -93,6 +94,12 @@ final class ChatResponseRecoveryRepository {
         let responseId: String
         let bubbles: [ProactiveBubble]
         let image: ProactiveImage?
+        /// Server-issued intent id from the orphan doc's `image` payload,
+        /// when present. Keeps the recovered photo row keyed by the same
+        /// canonical id the live `.photo` stream event would land under,
+        /// so a live photo + recovery photo dedup through SwiftData's
+        /// `.unique` constraint instead of stacking up as two rows.
+        let imageIntentId: String?
         let imageScene: String?
         let imageFraming: PhotoFraming?
         /// Recovery should run only when the response is settled:
@@ -117,6 +124,7 @@ final class ChatResponseRecoveryRepository {
         }
 
         var image: ProactiveImage?
+        var imageIntentId: String?
         var imageScene: String?
         var imageFraming: PhotoFraming?
         if let imageRaw = data["image"] as? [String: Any],
@@ -124,6 +132,7 @@ final class ChatResponseRecoveryRepository {
            let mimeType = imageRaw["mimeType"] as? String,
            let bytes = Data(base64Encoded: base64) {
             image = ProactiveImage(data: bytes, mimeType: mimeType, caption: nil)
+            imageIntentId = imageRaw["intentId"] as? String
             imageScene = imageRaw["scene"] as? String
             if let framingRaw = imageRaw["framing"] as? String {
                 imageFraming = PhotoFraming(rawValue: framingRaw)
@@ -146,6 +155,7 @@ final class ChatResponseRecoveryRepository {
             responseId: responseId,
             bubbles: bubbles,
             image: image,
+            imageIntentId: imageIntentId,
             imageScene: imageScene,
             imageFraming: imageFraming,
             isComplete: isComplete

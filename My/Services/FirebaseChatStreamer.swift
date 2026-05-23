@@ -172,7 +172,10 @@ struct FirebaseChatStreamer: ChatStreamer {
                 let sorted = snapshot.bubbles.sorted { $0.sequence < $1.sequence }
                 for bubble in sorted where !emittedBubbleIds.contains(bubble.id) {
                     emittedBubbleIds.insert(bubble.id)
-                    continuation.yield(.bubble(id: bubble.id, text: bubble.text.chatSafe))
+                    continuation.yield(.bubble(
+                        id: Self.canonicalBubbleId(bubble.id),
+                        text: bubble.text.chatSafe
+                    ))
                 }
 
                 guard snapshot.status == "done" else { continue }
@@ -207,7 +210,7 @@ struct FirebaseChatStreamer: ChatStreamer {
                     }
                     if let image = snapshot.image {
                         continuation.yield(.photo(
-                            id: image.intentId,
+                            id: Self.canonicalBubbleId(image.intentId),
                             base64: image.base64Image,
                             mimeType: image.mimeType,
                             scene: image.scene,
@@ -281,6 +284,27 @@ struct FirebaseChatStreamer: ChatStreamer {
         }
         let data = try JSONSerialization.data(withJSONObject: dict)
         return try JSONDecoder().decode(T.self, from: data)
+    }
+
+    // MARK: - Id canonicalisation
+
+    /// Single source of truth for the SwiftData row key derived from a
+    /// server-issued bubble / photo-intent id. The cloud function emits
+    /// these via Node's `crypto.randomUUID()` (lowercase canonical UUID
+    /// strings). `ChatRepository.receiveChatRecovery` independently
+    /// normalises the same value through `UUID(uuidString:)?.uuidString`
+    /// (uppercase). Without a shared canonicalisation, a live-streamed
+    /// bubble and the same bubble re-arriving via orphan-doc recovery
+    /// would land under two different ids and SwiftData's case-sensitive
+    /// `.unique` constraint would store both — surfaced as duplicated
+    /// assistant bubbles after the user backgrounded mid-photo.
+    ///
+    /// Round-trips through `UUID` so any valid UUID — whatever its input
+    /// case — collapses to the same uppercase canonical form. Non-UUID
+    /// inputs (e.g. legacy custom ids) pass through unchanged so we
+    /// don't silently rewrite keys we don't own.
+    static func canonicalBubbleId(_ raw: String) -> String {
+        UUID(uuidString: raw)?.uuidString ?? raw
     }
 
     // MARK: - Request payload builders
