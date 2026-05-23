@@ -3,7 +3,7 @@ import SwiftUI
 struct PersonaRelationshipView: View {
     @Environment(OnboardingViewModel.self) private var vm
     let onNext: () -> Void
-
+    
     var body: some View {
         @Bindable var vm = vm
         OnboardingScreen(
@@ -32,9 +32,9 @@ private struct RelationshipCard: View {
     let relationship: Relationship
     let isSelected: Bool
     let action: () -> Void
-
+    
     @Environment(Palette.self) private var palette
-
+    
     var body: some View {
         Button(action: action) {
             HStack(spacing: 16) {
@@ -44,7 +44,7 @@ private struct RelationshipCard: View {
                     .frame(width: 48, height: 48)
                     .background(isSelected ? palette.accent : palette.accentSoft)
                     .clipShape(.rect(cornerRadius: 12))
-
+                
                 VStack(alignment: .leading, spacing: 2) {
                     Text(relationship.label)
                         .font(.system(size: 17, weight: .semibold))
@@ -55,10 +55,6 @@ private struct RelationshipCard: View {
                         .multilineTextAlignment(.leading)
                 }
                 Spacer()
-                if isSelected {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(palette.accent)
-                }
             }
             .padding(16)
             .background(Theme.Ink.card)
@@ -67,26 +63,33 @@ private struct RelationshipCard: View {
                     .stroke(isSelected ? palette.accent : Theme.Ink.separator, lineWidth: isSelected ? 1.5 : 0.6)
             )
             .clipShape(.rect(cornerRadius: 14))
+            .overlay(alignment: .trailing) {
+                if isSelected {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(palette.accent)
+                        .padding(.trailing)
+                }
+            }
         }
         .buttonStyle(.plain)
         .animation(.smooth(duration: 0.15), value: isSelected)
     }
-
+    
     private var icon: String {
         switch relationship {
-        case .friend: "person.2.fill"
-        case .partner: "heart.fill"
-        case .mentor: "graduationcap.fill"
-        case .sibling: "person.crop.circle.fill"
+            case .friend: "person.2.fill"
+            case .partner: "heart.fill"
+            case .mentor: "graduationcap.fill"
+            case .sibling: "person.crop.circle.fill"
         }
     }
-
+    
     private var blurb: String {
         switch relationship {
-        case .friend: "Casual, supportive, easy to talk to."
-        case .partner: "Warmer, more personal, knows you well."
-        case .mentor: "Asks better questions than they answer."
-        case .sibling: "Honest, teasing, in your corner."
+            case .friend: "Casual, supportive, easy to talk to."
+            case .partner: "Warmer, more personal, knows you well."
+            case .mentor: "Asks better questions than they answer."
+            case .sibling: "Honest, teasing, in your corner."
         }
     }
 }
