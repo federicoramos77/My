@@ -25,33 +25,77 @@ struct OnboardingScreen<Content: View, Footer: View>: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
-                OnboardingHeader(
-                    step: step,
-                    totalSteps: OnboardingStep.totalProgressSteps,
-                    title: title,
-                    subtitle: subtitle
-                )
-                content()
+        // Sticky-footer layout. Keyboard avoidance is load-bearing here:
+        // input-bearing steps (Name, Notes) put their focused field inside
+        // `content()`, which sits inside the ScrollView. To keep the footer
+        // above the keyboard we want the system's bottom-safe-area inset to
+        // land on the *outer* VStack — not be swallowed by an
+        // `.ignoresSafeArea` or a fixed `.frame(maxHeight:)` further out.
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 28) {
+                    OnboardingHeader(
+                        step: step,
+                        totalSteps: OnboardingStep.totalProgressSteps,
+                        title: title,
+                        subtitle: subtitle
+                    )
+                    content()
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 12)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 24)
-            .padding(.top, 12)
-            .padding(.bottom, 24)
-        }
-        .scrollContentBackground(.hidden)
-        .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+            .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+
             footer()
                 .padding(.horizontal, 24)
                 .padding(.top, 12)
                 .padding(.bottom, 16)
                 .background(Theme.Ink.surface)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.Ink.surface)
         .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }
+
+#if DEBUG
+#Preview {
+    NavigationStack {
+        OnboardingScreen(
+            step: 2,
+            title: "What's their name?",
+            subtitle: "It's how their texts will appear. You can change it later."
+        ) {
+            VStack(alignment: .leading, spacing: 16) {
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Theme.Ink.card)
+                    .frame(height: 64)
+                    .overlay(alignment: .leading) {
+                        Text("Name")
+                            .font(Theme.Typography.serif(size: 32, weight: .medium))
+                            .foregroundStyle(Theme.Ink.placeholder)
+                            .padding(.leading, 18)
+                    }
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(Theme.Ink.card)
+                    .frame(height: 48)
+                HStack(spacing: 8) {
+                    ForEach(0..<3, id: \.self) { _ in
+                        RoundedRectangle(cornerRadius: 12)
+                            .fill(Theme.Ink.card)
+                            .frame(height: 42)
+                    }
+                }
+            }
+        } footer: {
+            PrimaryButton(title: "Continue", isEnabled: true) {}
+        }
+    }
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif
