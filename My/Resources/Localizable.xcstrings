@@ -797,8 +797,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : ""
+            "state" : "translated",
+            "value" : "%lld"
           }
         },
         "hr" : {
@@ -12531,6 +12531,9 @@
           }
         }
       }
+    },
+    "My supports one person at a time. To create someone new, tap Delete all data and start over." : {
+
     },
     "my." : {
       "localizations" : {

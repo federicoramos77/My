@@ -145,6 +145,10 @@ struct SettingsSheet: View {
                             }
                         }
                         .listRowBackground(Theme.Ink.card)
+                    } footer: {
+                        Text("My supports one person at a time. To create someone new, tap Delete all data and start over.")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.Ink.textSecondary)
                     }
                 }
                 .scrollContentBackground(.hidden)
