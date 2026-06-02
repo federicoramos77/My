@@ -84,7 +84,20 @@ struct MyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootHost(
+            #if DEBUG
+            if let shot = DebugFlags.appStoreShot {
+                AppStoreShotScene(name: shot)
+            } else {
+                rootHost
+            }
+            #else
+            rootHost
+            #endif
+        }
+    }
+
+    private var rootHost: some View {
+        RootHost(
                 personaService: personaService,
                 pendingJobStore: pendingJobStore
             )
@@ -152,7 +165,6 @@ struct MyApp: App {
                         expiresAt: expiresAt
                     )
                 }
-        }
     }
 
     @MainActor

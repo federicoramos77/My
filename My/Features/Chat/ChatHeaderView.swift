@@ -4,6 +4,14 @@ struct ChatHeaderView: View {
     let persona: Persona?
     let onTapInfo: () -> Void
 
+    private var isAppStoreShot: Bool {
+        #if DEBUG
+        return DebugFlags.appStoreShot != nil
+        #else
+        return false
+        #endif
+    }
+
     var body: some View {
         Button(action: onTapInfo) {
             HStack(spacing: 10) {
@@ -15,7 +23,12 @@ struct ChatHeaderView: View {
                 Text(persona?.displayName ?? "Loading…")
                     .font(Theme.Typography.serifItalic(size: 18))
                     .foregroundStyle(Theme.Ink.textPrimary)
-                Spacer(minLength: 8)
+                // Marketing screenshots render the principal toolbar item at its
+                // compact ideal size, so the greedy spacer is dropped in shot mode
+                // to keep the persona name centered like the rest of the set.
+                if !isAppStoreShot {
+                    Spacer(minLength: 8)
+                }
                 Image(systemName: "chevron.right")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(Theme.Ink.textTertiary)

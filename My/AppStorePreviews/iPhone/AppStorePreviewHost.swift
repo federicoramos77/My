@@ -28,6 +28,14 @@ enum AppStorePreviewHost {
             headshot: "example-4-headshot",
             fullbody: "example-4-fullbody"
         )
+
+        /// example-2: dark-haired woman with bangs, black tee, layered
+        /// necklaces, small tattoo (Sol). Matches `03-sol-selfie` and
+        /// `04-sol-selfie` visually.
+        nonisolated static let sol = PersonaAssets(
+            headshot: "example-2-headshot",
+            fullbody: "example-2-fullbody"
+        )
     }
 
     @MainActor

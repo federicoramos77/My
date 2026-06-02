@@ -122,7 +122,7 @@ struct GeneratingView: View {
     private var subhead: String {
         switch vm.generationPhase {
         case .idle, .generating:
-            return "This can take a few minutes — feel free to leave the app. We'll let you know when \(name) is ready."
+            return "This usually takes 5–10 minutes — that's normal, the app hasn't frozen. Feel free to leave; we'll let you know when \(name) is ready."
         case .complete: return ""
         case .failed: return ""
         }

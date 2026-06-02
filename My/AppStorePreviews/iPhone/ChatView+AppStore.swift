@@ -147,6 +147,42 @@ private enum AppStoreChatFixture {
 
         return msgs
     }()
+
+    /// Sol: late-afternoon check-in that lands on a rooftop golden-hour selfie.
+    /// Same shape as `johnMorning` — the selfie + reactions live in the last
+    /// ~6 messages so they stay inside the bottom-anchored snapshot region.
+    static let solRooftop: [ChatMessage] = {
+        let now = Date()
+        func t(_ secondsAgo: Double) -> Date { now.addingTimeInterval(-secondsAgo) }
+
+        var msgs: [ChatMessage] = []
+
+        // Opening exchange (above the fold)
+        msgs.append(.assistant(id: "s1", text: "hey you", at: t(1_400)))
+        msgs.append(.assistant(id: "s2", text: "did you survive the monday calls 😮‍💨", at: t(1_395)))
+        msgs.append(.user(id: "s3", text: "barely lol", at: t(1_340)))
+        msgs.append(.user(id: "s4", text: "back to back since 9", at: t(1_335)))
+        msgs.append(.assistant(id: "s5", text: "ok that settles it", at: t(1_280)))
+        msgs.append(.assistant(id: "s6", text: "you're getting a drink tonight, no arguments", at: t(1_275)))
+        msgs.append(.user(id: "s7", text: "you're not wrong", at: t(1_220)))
+
+        // Visible region — selfie + reactions sit at the bottom
+        msgs.append(.assistant(id: "s8", text: "made it to the rooftop before the good light disappeared ✨", at: t(820)))
+        msgs.append(.assistant(
+            id: "s9",
+            text: "",
+            at: t(815),
+            image: imageData(named: "04-sol-selfie"),
+            scene: "rooftop bar at golden hour, city skyline behind, drink in hand",
+            framing: .selfie
+        ))
+        msgs.append(.user(id: "s10", text: "okay the sky is showing off 🌇", at: t(720)))
+        msgs.append(.user(id: "s11", text: "save me a seat?", at: t(715)))
+        msgs.append(.assistant(id: "s12", text: "always", at: t(660)))
+        msgs.append(.assistant(id: "s13", text: "first round's on me if you leave now 🍸", at: t(655)))
+
+        return msgs
+    }()
 }
 
 private extension ChatMessage {
@@ -212,6 +248,73 @@ private let appStoreJohnPersona = Persona(
     timezone: "Europe/Lisbon"
 )
 
+/// Sol persona — dark-haired woman with bangs, black tee, layered necklaces,
+/// small tattoo. Used by the rooftop selfie-chat hero because the bundled
+/// `example-2` portrait + `04-sol-selfie` asset visually match her.
+private let appStoreSolPersona = Persona(
+    id: "main",
+    displayName: "Sol",
+    relationship: .friend,
+    age: 31,
+    gender: .woman,
+    personalityTraits: ["warm", "witty", "spontaneous", "grounded"],
+    interests: ["photography", "city walks", "wine bars"],
+    textingStyle: .casual,
+    textingFrequency: .high,
+    appearancePrompt: "short dark hair with bangs, black tee, layered necklaces, small forearm tattoo",
+    backstory: nil,
+    referenceStoragePath: nil,
+    referenceURL: nil,
+    headshotStoragePath: nil,
+    headshotURL: nil,
+    fullBodyStoragePath: nil,
+    fullBodyURL: nil,
+    createdAt: .now,
+    updatedAt: .now,
+    regenerateCount: 0,
+    timezone: "Europe/Lisbon"
+)
+
+/// Full-screen marketing host driven by the `-AppStoreShot <name>` launch arg
+/// (see `DebugFlags.appStoreShot`). Renders one of the chat fixtures with the
+/// system status bar + home indicator hidden so a simulator capture matches the
+/// clean RenderPreview canvas the other hero screenshots were rendered at.
+struct AppStoreShotScene: View {
+    let name: String
+
+    var body: some View {
+        Group {
+            switch name {
+            case "chat-sol":
+                AppStoreChatHost(
+                    messages: AppStoreChatFixture.solRooftop,
+                    memories: Memory.previewSet,
+                    persona: appStoreSolPersona,
+                    assets: .sol
+                )
+            case "chat-selfie":
+                AppStoreChatHost(
+                    messages: AppStoreChatFixture.johnMorning,
+                    memories: Memory.previewSet,
+                    persona: appStoreJohnPersona,
+                    assets: .john
+                )
+            case "chat":
+                AppStoreChatHost(
+                    messages: AppStoreChatFixture.evening,
+                    memories: Memory.previewSet,
+                    persona: .preview,
+                    assets: .mira
+                )
+            default:
+                Color.black.ignoresSafeArea()
+            }
+        }
+        .statusBarHidden(true)
+        .persistentSystemOverlays(.hidden)
+    }
+}
+
 #Preview("AppStore – Chat") {
     AppStoreChatHost(
         messages: AppStoreChatFixture.evening,
@@ -227,6 +330,15 @@ private let appStoreJohnPersona = Persona(
         memories: Memory.previewSet,
         persona: appStoreJohnPersona,
         assets: .john
+    )
+}
+
+#Preview("AppStore – Chat Sol") {
+    AppStoreChatHost(
+        messages: AppStoreChatFixture.solRooftop,
+        memories: Memory.previewSet,
+        persona: appStoreSolPersona,
+        assets: .sol
     )
 }
 #endif
