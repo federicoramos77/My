@@ -10,6 +10,7 @@ struct GeneratingView: View {
     let onRetry: () -> Void
 
     @State private var isRequestingPush = false
+    @State private var copyAnchor: Date = .init()
 
     init(attachExistingJob: Bool = false, onComplete: @escaping () -> Void, onRetry: @escaping () -> Void) {
         self.attachExistingJob = attachExistingJob
@@ -40,7 +41,7 @@ struct GeneratingView: View {
                         .font(Theme.Typography.serif(size: 22, weight: .medium))
                         .multilineTextAlignment(.center)
                         .foregroundStyle(Theme.Ink.textPrimary)
-                    Text(subhead)
+                    subheadView
                         .font(.callout)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.center)
@@ -119,12 +120,25 @@ struct GeneratingView: View {
         }
     }
 
-    private var subhead: String {
+    @ViewBuilder
+    private var subheadView: some View {
         switch vm.generationPhase {
         case .idle, .generating:
-            return "This usually takes 5–10 minutes — that's normal, the app hasn't frozen. Feel free to leave; we'll let you know when \(name) is ready."
-        case .complete: return ""
-        case .failed: return ""
+            // The progress line is a pure function of elapsed time, so derive it
+            // from a TimelineView clock — the same way `PersonaGeneratingHalo`
+            // drives its animation on this screen — rather than polling a `@State`
+            // index. `.periodic` ticks once per step (not per frame); `stepIndex`
+            // clamps and holds on the final line until the view navigates away.
+            TimelineView(.periodic(from: copyAnchor, by: GeneratingCopy.stepInterval)) { context in
+                let index = GeneratingCopy.stepIndex(
+                    forElapsed: context.date.timeIntervalSince(copyAnchor)
+                )
+                Text(GeneratingCopy.steps[index])
+                    .contentTransition(.opacity)
+                    .animation(.easeInOut(duration: 0.4), value: index)
+            }
+        case .complete, .failed:
+            EmptyView()
         }
     }
 

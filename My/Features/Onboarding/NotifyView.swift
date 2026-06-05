@@ -39,7 +39,7 @@ struct NotifyView: View {
                         .font(Theme.Typography.serif(size: 30, weight: .medium))
                         .foregroundStyle(Theme.Ink.textPrimary)
                         .multilineTextAlignment(.center)
-                    Text("Turn on notifications so messages from \(name) feel like they're coming from a real person — not buried in the app.")
+                    Text("Turn on notifications so \(name)'s texts reach you the moment they're sent — not buried in the app.")
                         .font(.callout)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.center)
