@@ -7,7 +7,6 @@ import SwiftUI
 /// which is why the rings cannot drift out of phase with the portrait pulse
 /// the way the previous implementation did.
 struct PersonaGeneratingHalo: View {
-    let displayName: String
     let accent: Color
     let accentSoft: Color
     let portraitSize: CGFloat
@@ -24,7 +23,6 @@ struct PersonaGeneratingHalo: View {
     // Leans on the Metal ripple shader; restrained rings keep focus on the
     // portrait while the distortion + warm specular do the heavy lifting.
     init(
-        displayName: String,
         accent: Color,
         accentSoft: Color,
         portraitSize: CGFloat = 130,
@@ -35,7 +33,6 @@ struct PersonaGeneratingHalo: View {
         bloomIntensity: Double = 0.85,
         specularStrength: Double = 0.34
     ) {
-        self.displayName = displayName
         self.accent = accent
         self.accentSoft = accentSoft
         self.portraitSize = portraitSize
@@ -129,11 +126,7 @@ struct PersonaGeneratingHalo: View {
                 .frame(width: portraitSize + 6, height: portraitSize + 6)
                 .blur(radius: 1.2)
 
-            PersonaImage(
-                kind: .headshot,
-                displayName: displayName,
-                size: portraitSize
-            )
+            PersonaMark(size: portraitSize)
             .distortionEffect(
                 ShaderLibrary.personaRipple(
                     .float2(Float(portraitSize), Float(portraitSize)),
@@ -179,7 +172,6 @@ struct PersonaGeneratingHalo: View {
         )
         .ignoresSafeArea()
         PersonaGeneratingHalo(
-            displayName: "Mira",
             accent: palette.accent,
             accentSoft: palette.accentSoft,
             period: 5.0,
@@ -211,7 +203,6 @@ struct PersonaGeneratingHalo: View {
         )
         .ignoresSafeArea()
         PersonaGeneratingHalo(
-            displayName: "Mira",
             accent: palette.accent,
             accentSoft: palette.accentSoft
         )
@@ -237,7 +228,6 @@ struct PersonaGeneratingHalo: View {
         )
         .ignoresSafeArea()
         PersonaGeneratingHalo(
-            displayName: "Mira",
             accent: palette.accent,
             accentSoft: palette.accentSoft,
             period: 6.5,
@@ -269,7 +259,6 @@ struct PersonaGeneratingHalo: View {
         )
         .ignoresSafeArea()
         PersonaGeneratingHalo(
-            displayName: "Mira",
             accent: palette.accent,
             accentSoft: palette.accentSoft,
             period: 2.6,
@@ -301,7 +290,6 @@ struct PersonaGeneratingHalo: View {
         )
         .ignoresSafeArea()
         PersonaGeneratingHalo(
-            displayName: "Mira",
             accent: palette.accent,
             accentSoft: palette.accentSoft,
             period: 4.0,

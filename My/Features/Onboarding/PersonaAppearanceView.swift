@@ -33,7 +33,7 @@ struct PersonaAppearanceView: View {
                     )
                     .overlay(alignment: .topLeading) {
                         if input.appearancePrompt.isEmpty {
-                            Text("Brown hair, soft smile, warm lighting…")
+                            Text("Brown hair, soft smile, freckles…")
                                 .font(.system(size: 16))
                                 .foregroundStyle(Theme.Ink.placeholder)
                                 .padding(.top, 20)

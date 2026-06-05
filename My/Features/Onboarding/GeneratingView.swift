@@ -10,7 +10,6 @@ struct GeneratingView: View {
     let onRetry: () -> Void
 
     @State private var isRequestingPush = false
-    @State private var copyAnchor: Date = .init()
 
     init(attachExistingJob: Bool = false, onComplete: @escaping () -> Void, onRetry: @escaping () -> Void) {
         self.attachExistingJob = attachExistingJob
@@ -31,7 +30,6 @@ struct GeneratingView: View {
             VStack(spacing: 32) {
                 Spacer()
                 PersonaGeneratingHalo(
-                    displayName: vm.input.trimmedDisplayName,
                     accent: palette.accent,
                     accentSoft: palette.accentSoft
                 )
@@ -124,19 +122,7 @@ struct GeneratingView: View {
     private var subheadView: some View {
         switch vm.generationPhase {
         case .idle, .generating:
-            // The progress line is a pure function of elapsed time, so derive it
-            // from a TimelineView clock — the same way `PersonaGeneratingHalo`
-            // drives its animation on this screen — rather than polling a `@State`
-            // index. `.periodic` ticks once per step (not per frame); `stepIndex`
-            // clamps and holds on the final line until the view navigates away.
-            TimelineView(.periodic(from: copyAnchor, by: GeneratingCopy.stepInterval)) { context in
-                let index = GeneratingCopy.stepIndex(
-                    forElapsed: context.date.timeIntervalSince(copyAnchor)
-                )
-                Text(GeneratingCopy.steps[index])
-                    .contentTransition(.opacity)
-                    .animation(.easeInOut(duration: 0.4), value: index)
-            }
+            GeneratingSubhead()
         case .complete, .failed:
             EmptyView()
         }
@@ -167,6 +153,29 @@ struct GeneratingView: View {
         isRequestingPush = true
         await push.requestAuthorizationIfNeeded()
         isRequestingPush = false
+    }
+}
+
+/// Rotates through `GeneratingCopy.steps` beneath the halo: cross-fades one line
+/// into the next on a fixed cadence and holds on the final line. The visible
+/// index lives in this view's own `@State`, advanced only by its timer — so
+/// unrelated re-evaluations of `GeneratingView` (push status, button taps)
+/// can't reset the line or replay its transition. It simply rotates the text.
+private struct GeneratingSubhead: View {
+    @State private var index = 0
+
+    var body: some View {
+        Text(GeneratingCopy.steps[index])
+            .contentTransition(.opacity)
+            .task {
+                while index < GeneratingCopy.steps.count - 1 {
+                    try? await Task.sleep(for: .seconds(GeneratingCopy.stepInterval))
+                    if Task.isCancelled { return }
+                    withAnimation(.easeInOut(duration: 0.4)) {
+                        index += 1
+                    }
+                }
+            }
     }
 }
 

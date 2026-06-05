@@ -2785,7 +2785,7 @@
         }
       }
     },
-    "Brown hair, soft smile, warm lighting…" : {
+    "Brown hair, soft smile, freckles…" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -2826,25 +2826,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Brown hair, soft smile, warm lighting…"
+            "value" : "Brown hair, soft smile, freckles…"
           }
         },
         "en-AU" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brown hair, soft smile, warm lighting…"
+            "value" : "Brown hair, soft smile, freckles…"
           }
         },
         "en-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brown hair, gentle smile, warm lighting…"
+            "value" : "Brown hair, gentle smile, freckles…"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brown hair, soft smile, warm lighting…"
+            "value" : "Brown hair, soft smile, freckles…"
           }
         },
         "es" : {

@@ -7,8 +7,9 @@ import Foundation
 /// what signals "this isn't frozen" — so there's no static reassurance copy.
 enum GeneratingCopy {
     /// Ordered progress lines. They loosely narrate the server pipeline —
-    /// personality + backstory + wardrobe, then the reference sheet, then the
-    /// derived portrait — without promising exact timing.
+    /// personality, backstory and relationships, then the look, then the
+    /// portrait — without promising exact timing. `GeneratingView` cross-fades
+    /// them one at a time and holds on the last line.
     static let steps: [String] = [
         "Lighting the spark…",
         "Shaping a personality…",
@@ -17,20 +18,9 @@ enum GeneratingCopy {
         "Settling on a look…",
         "Picking out an outfit…",
         "Bringing their face into focus…",
-        "Adding the final touches…",
+        "Almost ready to say hi…",
     ]
 
     /// How long each line shows before advancing to the next.
     static let stepInterval: TimeInterval = 10
-
-    /// Which line is visible after `elapsed` seconds. Clamps into range and
-    /// holds on the last line, so the sequence never loops or runs off the end.
-    static func stepIndex(
-        forElapsed elapsed: TimeInterval,
-        interval: TimeInterval = stepInterval
-    ) -> Int {
-        guard interval > 0 else { return 0 }
-        let raw = Int(elapsed / interval)
-        return min(max(raw, 0), steps.count - 1)
-    }
 }
