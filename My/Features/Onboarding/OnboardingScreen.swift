@@ -5,6 +5,7 @@ import SwiftUI
 /// surface throughout.
 struct OnboardingScreen<Content: View, Footer: View>: View {
     let step: Int
+    let totalSteps: Int
     let title: String
     let subtitle: String?
     @ViewBuilder var content: () -> Content
@@ -12,12 +13,14 @@ struct OnboardingScreen<Content: View, Footer: View>: View {
 
     init(
         step: Int,
+        totalSteps: Int = OnboardingStep.totalProgressSteps,
         title: String,
         subtitle: String? = nil,
         @ViewBuilder content: @escaping () -> Content,
         @ViewBuilder footer: @escaping () -> Footer
     ) {
         self.step = step
+        self.totalSteps = totalSteps
         self.title = title
         self.subtitle = subtitle
         self.content = content
@@ -36,7 +39,7 @@ struct OnboardingScreen<Content: View, Footer: View>: View {
                 VStack(alignment: .leading, spacing: 28) {
                     OnboardingHeader(
                         step: step,
-                        totalSteps: OnboardingStep.totalProgressSteps,
+                        totalSteps: totalSteps,
                         title: title,
                         subtitle: subtitle
                     )

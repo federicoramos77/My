@@ -73,7 +73,9 @@ struct OnboardingFlow: View {
         case .done:
             DoneView { path.append(.notify) }
         case .notify:
-            NotifyView { commitPersona() }
+            NotifyView(
+                personaName: vm.generatedPersona?.displayName ?? vm.input.trimmedDisplayName
+            ) { commitPersona() }
         }
     }
 

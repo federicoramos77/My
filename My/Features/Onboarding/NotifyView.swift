@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct NotifyView: View {
-    @Environment(OnboardingViewModel.self) private var vm
     @Environment(Palette.self) private var palette
     @Environment(PushService.self) private var push
+    let personaName: String
     let onContinue: () -> Void
 
     @State private var iconAppeared = false
@@ -93,27 +93,13 @@ struct NotifyView: View {
         onContinue()
     }
 
-    private var name: String {
-        vm.generatedPersona?.displayName ?? vm.input.trimmedDisplayName
-    }
+    private var name: String { personaName }
 }
 
 #if DEBUG
 #Preview {
-    let container = ChatStore.makeInMemoryContainer()
-    let store = PersonaStore(container: container)
-    let repo = PersonaRepository(store: store)
-    repo.setForPreview(.preview)
-    let vm = OnboardingViewModel(
-        personaService: PersonaService(backend: MockPersonaBackend()),
-        personaRepository: repo,
-        pendingJobStore: PendingPersonaJobStore(container: container)
-    )
-    vm.generatedPersona = .preview
-    vm.input.displayName = Persona.preview.displayName
-    return NavigationStack {
-        NotifyView(onContinue: {})
-            .environment(vm)
+    NavigationStack {
+        NotifyView(personaName: Persona.preview.displayName, onContinue: {})
             .environment(Palette())
             .environment(PushService())
     }
