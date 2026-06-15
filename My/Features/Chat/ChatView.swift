@@ -13,6 +13,10 @@ struct ChatView: View {
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
     @Environment(StoreKitService.self) private var storeKit
+    @Environment(PersonaService.self) private var personaService
+    @Environment(PendingPersonaJobStore.self) private var pendingJobStore
+
+    @State private var createFlow: CreateFlowPresentation?
 
     init(
         chat: ChatRepository,
@@ -54,7 +58,7 @@ struct ChatView: View {
                 .toolbarBackground(.visible, for: .navigationBar)
                 .toolbarColorScheme(.dark, for: .navigationBar)
                 .sheet(isPresented: $showSettings) {
-                    SettingsSheet()
+                    SettingsSheet(onCreatePersona: { createFlow = .fresh })
                 }
                 .sheet(isPresented: $showMemories) {
                     NavigationStack {
@@ -86,9 +90,24 @@ struct ChatView: View {
         }
         .task {
             await vm.bootstrap()
+            if createFlow == nil,
+               personaRepo.persona != nil,
+               let pending = try? pendingJobStore.current(),
+               pending.kind == .create {
+                createFlow = .recover
+            }
         }
         .fullScreenCover(isPresented: Bindable(vm).showPaywall) {
             PaywallContainer()
+        }
+        .fullScreenCover(item: $createFlow) { presentation in
+            CreatePersonaFlow(
+                mode: presentation.mode,
+                personaService: personaService,
+                personaRepository: personaRepo,
+                pendingJobStore: pendingJobStore,
+                onDismiss: { createFlow = nil }
+            )
         }
     }
 
@@ -349,6 +368,23 @@ struct ChatView: View {
     }
 }
 
+enum CreateFlowPresentation: Identifiable {
+    case fresh
+    case recover
+    var id: String {
+        switch self {
+        case .fresh: return "fresh"
+        case .recover: return "recover"
+        }
+    }
+    var mode: CreatePersonaFlow.Mode {
+        switch self {
+        case .fresh: return .fresh
+        case .recover: return .recover
+        }
+    }
+}
+
 private struct PaywallContainer: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(StoreKitService.self) private var storeKit
@@ -500,6 +536,9 @@ private struct ChatPreviewHost: View {
             .environment(selfFactRepo)
             .environment(auth)
             .environment(palette)
+            .environment(PersonaService(backend: MockPersonaBackend()))
+            .environment(PendingPersonaJobStore(container: container))
+            .environment(StoreKitService())
             .preferredColorScheme(.dark)
     }
 }
