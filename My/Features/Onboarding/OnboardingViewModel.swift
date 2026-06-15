@@ -18,21 +18,21 @@ enum OnboardingStep: Hashable {
 }
 
 extension OnboardingStep {
-    static let totalProgressSteps: Int = 10
+    /// The eight questionnaire steps shown in Flow B (create-your-own). Age-gate
+    /// and palette are Flow-A/app-level and are not part of this header.
+    static let totalProgressSteps: Int = 8
 
     var progressIndex: Int {
         switch self {
-        case .ageGate: return 1
-        case .name: return 2
-        case .relationship: return 3
-        case .personality: return 4
-        case .interests: return 5
-        case .notes: return 6
-        case .style: return 7
-        case .palette: return 8
-        case .appearance: return 9
-        case .review: return 10
-        case .generating, .done, .notify: return 0
+        case .name: return 1
+        case .relationship: return 2
+        case .personality: return 3
+        case .interests: return 4
+        case .notes: return 5
+        case .style: return 6
+        case .appearance: return 7
+        case .review: return 8
+        case .ageGate, .palette, .generating, .done, .notify: return 0
         }
     }
 }
