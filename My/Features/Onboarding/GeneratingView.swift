@@ -8,13 +8,20 @@ struct GeneratingView: View {
     let attachExistingJob: Bool
     let onComplete: () -> Void
     let onRetry: () -> Void
+    let onCancel: (() -> Void)?
 
     @State private var isRequestingPush = false
 
-    init(attachExistingJob: Bool = false, onComplete: @escaping () -> Void, onRetry: @escaping () -> Void) {
+    init(
+        attachExistingJob: Bool = false,
+        onComplete: @escaping () -> Void,
+        onRetry: @escaping () -> Void,
+        onCancel: (() -> Void)? = nil
+    ) {
         self.attachExistingJob = attachExistingJob
         self.onComplete = onComplete
         self.onRetry = onRetry
+        self.onCancel = onCancel
     }
 
     var body: some View {
@@ -65,6 +72,29 @@ struct GeneratingView: View {
                     }
                     .padding(.horizontal, 24)
                     .padding(.bottom, 32)
+                    .transition(.opacity)
+                }
+
+                if showCancelControls {
+                    VStack(spacing: 14) {
+                        Text("This usually takes about 2 minutes. You can keep waiting or cancel.")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.Ink.textSecondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 32)
+                        Button {
+                            HapticFeedback.tap()
+                            onCancel?()
+                        } label: {
+                            Text("Cancel")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(Theme.Ink.textSecondary)
+                                .padding(.vertical, 10)
+                                .padding(.horizontal, 28)
+                                .background(Theme.Ink.card, in: Capsule())
+                        }
+                    }
+                    .padding(.bottom, 24)
                     .transition(.opacity)
                 }
 
@@ -143,6 +173,14 @@ struct GeneratingView: View {
 
     private var shouldShowPushEnabledConfirmation: Bool {
         guard push.authStatus == .granted || push.authStatus == .provisional else { return false }
+        switch vm.generationPhase {
+        case .idle, .generating: return true
+        case .complete, .failed: return false
+        }
+    }
+
+    private var showCancelControls: Bool {
+        guard onCancel != nil else { return false }
         switch vm.generationPhase {
         case .idle, .generating: return true
         case .complete, .failed: return false
