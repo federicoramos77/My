@@ -9,7 +9,7 @@ import Foundation
 ///
 /// Two decode paths: `init?(presetId:data:)` from a Firestore document
 /// dictionary, and `Codable` for the on-device cache.
-struct PresetPersona: Identifiable, Equatable, Sendable, Codable {
+struct PresetPersona: Identifiable, Equatable, Hashable, Sendable, Codable {
     var id: String { presetId }
 
     let presetId: String
