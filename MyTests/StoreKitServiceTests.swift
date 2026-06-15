@@ -13,6 +13,8 @@ struct StoreKitServiceTests {
     }
 
     @Test func subscriptionGroupIdMatchesPremium() {
-        #expect(StoreKitService.subscriptionGroupID == "premium")
+        // Must match the `subscriptionGroupID` in the .storekit config files
+        // (Local.storekit / Connect.storekit) — the real App Store Connect group id.
+        #expect(StoreKitService.subscriptionGroupID == "22077285")
     }
 }
