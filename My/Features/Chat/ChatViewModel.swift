@@ -86,6 +86,7 @@ final class ChatViewModel {
     private let memories: MemoryRepository
     private let personaSelfFacts: PersonaSelfFactRepository
     private let moderation: ModerationService
+    private let quotaLedger: ChatQuotaLedger
 
     private var currentTask: Task<Void, Never>?
 
@@ -95,7 +96,8 @@ final class ChatViewModel {
         auth: AuthService,
         memories: MemoryRepository,
         personaSelfFacts: PersonaSelfFactRepository,
-        moderation: ModerationService
+        moderation: ModerationService,
+        quotaLedger: ChatQuotaLedger = UserDefaultsChatQuotaLedger()
     ) {
         self.chat = chat
         self.persona = persona
@@ -103,6 +105,7 @@ final class ChatViewModel {
         self.memories = memories
         self.personaSelfFacts = personaSelfFacts
         self.moderation = moderation
+        self.quotaLedger = quotaLedger
     }
 
     var messages: [ChatMessage] { chat.messages }
@@ -116,7 +119,8 @@ final class ChatViewModel {
     static let freeMessageQuota = 10
 
     var userMessageCount: Int {
-        chat.messages.lazy.filter { $0.role == .user }.count
+        quotaLedger.carriedUserMessageCount
+            + chat.messages.lazy.filter { $0.role == .user }.count
     }
 
     var isOverFreeQuota: Bool {
