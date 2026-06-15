@@ -12,6 +12,11 @@ protocol PersonaBackend: Sendable {
     /// is preserved so the persona's underlying identity stays stable.
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona
 
+    /// Copies a server-side preset persona descriptor onto the user's
+    /// `persona/main` doc (Flow A — no image generation) and returns the
+    /// persona ready to render.
+    func selectPresetPersona(presetId: String, uid: String) async throws -> Persona
+
     /// Wipes the persona doc, persona-bound subcollections, and Storage
     /// tree under `personas/{uid}/`. The user root doc, premium mirror, and
     /// fcm tokens are preserved server-side. Must run before the local
@@ -31,6 +36,13 @@ struct MockPersonaBackend: PersonaBackend {
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {
         try await Task.sleep(for: .seconds(1.5))
         return mockPersona(from: snapshot)
+    }
+
+    func selectPresetPersona(presetId: String, uid: String) async throws -> Persona {
+        try await Task.sleep(for: .milliseconds(300))
+        var persona = Persona.preview
+        persona.displayName = presetId.capitalized
+        return persona
     }
 
     func deleteUserData(uid: String) async throws {
@@ -78,6 +90,10 @@ final class PersonaService {
 
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {
         try await backend.regeneratePersonaImages(uid: uid, snapshot: snapshot)
+    }
+
+    func selectPresetPersona(presetId: String, uid: String) async throws -> Persona {
+        try await backend.selectPresetPersona(presetId: presetId, uid: uid)
     }
 
     func deleteUserData(uid: String) async throws {

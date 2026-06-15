@@ -69,6 +69,19 @@ struct FirebasePersonaBackend: PersonaBackend {
         )
     }
 
+    func selectPresetPersona(presetId: String, uid: String) async throws -> Persona {
+        let context = SelectPresetPersonaContext(
+            presetId: presetId,
+            userTimezone: TimeZone.current.identifier
+        )
+        let response: SelectPresetPersonaResponse = try await Self.callOnMain(
+            functionName: "selectPresetPersona",
+            context: context,
+            timeoutSeconds: Self.lightCallTimeout
+        )
+        return response.toPersona()
+    }
+
     private func persona(
         from response: OnboardCreatePersonaResponse,
         snapshot: PersonaInput.Snapshot
@@ -182,4 +195,66 @@ struct RegeneratePersonaImagesResponse: DecodableResponse {
 
 struct DeleteUserDataResponse: DecodableResponse {
     let ok: Bool
+}
+
+struct SelectPresetPersonaContext: RequestContext {
+    let presetId: String
+    let userTimezone: String
+
+    var dictionary: [String: any Sendable] {
+        ["presetId": presetId, "userTimezone": userTimezone]
+    }
+}
+
+/// Mirrors the `selectPresetPersona` callable's return shape (the persona
+/// descriptor copied onto `persona/main`). `wardrobe` is intentionally omitted
+/// — the Swift `Persona` model doesn't carry it (it's server-only).
+struct SelectPresetPersonaResponse: DecodableResponse {
+    let displayName: String
+    let relationship: Relationship
+    let age: Int?
+    let gender: Gender
+    let personalityTraits: [String]
+    let interests: [String]
+    let textingStyle: TextingStyle
+    let textingFrequency: TextingFrequency
+    let appearancePrompt: String
+    let notes: String?
+    let backstory: PersonaBackstory?
+    let timezone: String?
+    let referenceStoragePath: String?
+    let referenceURL: URL?
+    let headshotStoragePath: String?
+    let headshotURL: URL?
+    let fullBodyStoragePath: String?
+    let fullBodyURL: URL?
+    let regenerateCount: Int
+
+    func toPersona() -> Persona {
+        let now = Date.now
+        return Persona(
+            id: Persona.defaultId,
+            displayName: displayName,
+            relationship: relationship,
+            age: age,
+            gender: gender,
+            personalityTraits: personalityTraits,
+            interests: interests,
+            textingStyle: textingStyle,
+            textingFrequency: textingFrequency,
+            appearancePrompt: appearancePrompt,
+            notes: notes,
+            backstory: backstory,
+            referenceStoragePath: referenceStoragePath,
+            referenceURL: referenceURL,
+            headshotStoragePath: headshotStoragePath,
+            headshotURL: headshotURL,
+            fullBodyStoragePath: fullBodyStoragePath,
+            fullBodyURL: fullBodyURL,
+            createdAt: now,
+            updatedAt: now,
+            regenerateCount: regenerateCount,
+            timezone: timezone
+        )
+    }
 }
