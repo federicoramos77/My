@@ -63,6 +63,8 @@ final class OnboardingViewModel {
     private let pendingJobStore: PendingPersonaJobStore
     private let observerFactory: () -> PersonaJobObserving
     private var activeObserver: PersonaJobObserving?
+    private var activeCreateTask: Task<Void, Error>?
+    private var createCancelled = false
 
     init(
         personaService: PersonaService,
@@ -107,6 +109,7 @@ final class OnboardingViewModel {
 
     func generate(uid: String) async {
         guard generationPhase != .complete else { return }
+        createCancelled = false
         generationPhase = .generating
 
         let snapshot = input.snapshot
@@ -123,6 +126,7 @@ final class OnboardingViewModel {
         let callableTask = Task<Void, Error> { [personaService] in
             _ = try await personaService.onboardCreatePersona(snapshot, uid: uid)
         }
+        activeCreateTask = callableTask
 
         await consume(stream: stream, callableTask: callableTask, expectedKind: .create)
     }
@@ -144,6 +148,21 @@ final class OnboardingViewModel {
         generationPhase = .idle
         generatedPersona = nil
         await generate(uid: uid)
+    }
+
+    /// User-initiated cancel of an in-flight Flow-B create. Tears down the
+    /// listener + client wait and clears the pending-job record. Deliberately
+    /// non-destructive: it does NOT save a persona and does NOT surface a
+    /// failure — the current persona/chat stay exactly as they were.
+    func cancelActiveCreate() {
+        createCancelled = true
+        activeObserver?.detach()
+        activeCreateTask?.cancel()
+        clearPendingSafely()
+        generationPhase = .idle
+        generatedPersona = nil
+        activeObserver = nil
+        activeCreateTask = nil
     }
 
     func regenerateImages(uid: String) async {
@@ -226,12 +245,14 @@ final class OnboardingViewModel {
             if resolved { break }
         }
 
-        if !resolved, case .failure(let error) = await callableTask.result {
+        if !resolved, !createCancelled,
+           case .failure(let error) = await callableTask.result {
             generationPhase = .failed(error.localizedDescription)
             clearPendingSafely()
         }
 
         activeObserver = nil
+        activeCreateTask = nil
     }
 
     private func applyRegenerated(payload: PersonaJobOutcome.RegeneratePayload) {
