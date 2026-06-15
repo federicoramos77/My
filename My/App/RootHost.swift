@@ -26,12 +26,19 @@ struct RootHost: View {
             case .loading:
                 LoadingView()
             case .onboarding:
-                OnboardingFlow(
-                    personaService: personaService,
-                    personaRepository: persona,
-                    pendingJobStore: pendingJobStore,
-                    seedInput: pendingCreateSeed
-                )
+                if let seed = pendingCreateSeed {
+                    OnboardingFlow(
+                        personaService: personaService,
+                        personaRepository: persona,
+                        pendingJobStore: pendingJobStore,
+                        seedInput: seed
+                    )
+                } else {
+                    FirstRunFlow(
+                        personaService: personaService,
+                        personaRepository: persona
+                    )
+                }
             case .chat:
                 ChatView(
                     chat: chat,

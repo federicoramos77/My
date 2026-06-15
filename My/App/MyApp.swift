@@ -23,6 +23,7 @@ struct MyApp: App {
     @State private var proactiveResponses: ProactiveResponseRepository
     @State private var chatRecovery: ChatResponseRecoveryRepository
     @State private var pendingJobStore: PendingPersonaJobStore
+    @State private var presets: PresetPersonaRepository
     @State private var moderation = ModerationService()
     @State private var storeKit = StoreKitService()
     @State private var entitlementMirror = EntitlementMirror(recorder: CallableEntitlementRecorder())
@@ -43,6 +44,8 @@ struct MyApp: App {
         let personaStore = PersonaStore(container: container)
         let pendingStore = PendingPersonaJobStore(container: container)
         _pendingJobStore = State(initialValue: pendingStore)
+        let presetRepo = PresetPersonaRepository(fetch: FirstRunPresetFetcher.fetch)
+        _presets = State(initialValue: presetRepo)
         let personaSelfFactStore = PersonaSelfFactStore(container: container)
         let personaRepo = PersonaRepository(store: personaStore)
         _persona = State(initialValue: personaRepo)
@@ -110,6 +113,7 @@ struct MyApp: App {
                 .environment(memories)
                 .environment(personaSelfFacts)
                 .environment(pendingJobStore)
+                .environment(presets)
                 .environment(palette)
                 .environment(push)
                 .environment(proactive)
