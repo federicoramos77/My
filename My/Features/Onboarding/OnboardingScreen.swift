@@ -59,8 +59,7 @@ struct OnboardingScreen<Content: View, Footer: View>: View {
                 .background(Theme.Ink.surface)
         }
         .background(Theme.Ink.surface)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }

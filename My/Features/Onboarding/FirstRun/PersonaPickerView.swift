@@ -29,8 +29,7 @@ struct PersonaPickerView: View {
         }
         .scrollContentBackground(.hidden)
         .background(Theme.Ink.surface)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .task { await presets.load() }
     }
