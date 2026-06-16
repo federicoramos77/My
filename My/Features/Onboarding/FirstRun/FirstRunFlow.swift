@@ -3,6 +3,7 @@ import SwiftUI
 struct FirstRunFlow: View {
     @Environment(AuthService.self) private var auth
     @Environment(PersonaRepository.self) private var personaRepository
+    @Environment(PresetPersonaRepository.self) private var presets
     @State private var vm: FirstRunViewModel
     @State private var path: [FirstRunStep] = []
 
@@ -21,6 +22,9 @@ struct FirstRunFlow: View {
                 }
         }
         .environment(vm)
+        // Kick the roster fetch + image prefetch off at the age gate so the
+        // picker's photos are already cached by the time it appears.
+        .task { await presets.load() }
     }
 
     @ViewBuilder

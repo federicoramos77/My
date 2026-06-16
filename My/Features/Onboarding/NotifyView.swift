@@ -53,7 +53,7 @@ struct NotifyView: View {
                 Spacer()
 
                 VStack(spacing: 12) {
-                    PrimaryButton(title: "Notify me", isLoading: isRequesting) {
+                    PrimaryButton(title: "Enable notifications", isLoading: isRequesting) {
                         HapticFeedback.tap()
                         Task { await requestAndContinue() }
                     }

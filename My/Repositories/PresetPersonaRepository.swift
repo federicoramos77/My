@@ -1,5 +1,6 @@
 import Foundation
 import OSLog
+import PersonalNetworking
 
 /// Persists the last-fetched preset roster so the grid renders instantly on
 /// relaunch, even offline.
@@ -32,6 +33,7 @@ final class PresetPersonaRepository {
 
     private let cache: PresetPersonaCaching
     private let fetch: @Sendable () async throws -> [PresetPersona]
+    private var isLoading = false
 
     init(
         cache: PresetPersonaCaching = UserDefaultsPresetCache(),
@@ -46,11 +48,18 @@ final class PresetPersonaRepository {
     }
 
     func load() async {
+        // Coalesce: the roster is static for a session, so once it's loaded
+        // (or a load is in flight) further calls — e.g. the picker's own
+        // `.task` after the flow already kicked one off — are no-ops.
+        guard !isLoading, !hasLoaded else { return }
+        isLoading = true
+        defer { isLoading = false }
         do {
             let fetched = try await fetch()
             guard !fetched.isEmpty else {
                 applyFallbackIfNeeded()
                 hasLoaded = true
+                prefetchImages()
                 return
             }
             let sorted = fetched.sorted { $0.order < $1.order }
@@ -61,6 +70,16 @@ final class PresetPersonaRepository {
             applyFallbackIfNeeded()
         }
         hasLoaded = true
+        prefetchImages()
+    }
+
+    /// Warm Kingfisher's cache with every roster image — headshots (grid) and
+    /// full-body shots (preview) — so those views render instantly instead of
+    /// flashing a `ProgressView` while each downloads on appear.
+    private func prefetchImages() {
+        let urls = presets.flatMap { [$0.headshotURL, $0.fullBodyURL] }.compactMap { $0 }
+        guard !urls.isEmpty else { return }
+        ImagePrefetcher(urls: urls).start()
     }
 
     /// Keep whatever the cache seeded; if there's nothing, use the bundled

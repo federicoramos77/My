@@ -14,20 +14,36 @@ struct PersonaPreviewView: View {
         return nil
     }
 
+    private var heroComposition: some View {
+        NetworkImage(urlString: preset.fullBodyURL?.absoluteString ?? "")
+            .aspectRatio(2.0 / 3.0, contentMode: .fit)
+            .frame(maxWidth: .infinity)
+            .clipShape(RoundedRectangle(cornerRadius: 24))
+            .overlay(alignment: .bottomLeading) {
+                NetworkImage(urlString: preset.headshotURL?.absoluteString ?? "")
+                    .aspectRatio(1, contentMode: .fill)
+                    .frame(width: 92, height: 92)
+                    .clipShape(Circle())
+                    .padding(5)
+                    .background(Circle().fill(Theme.Ink.surface))
+                    .shadow(color: palette.accent.opacity(0.45), radius: 16, x: 0, y: 0)
+                    .shadow(color: .black.opacity(0.5), radius: 10, x: 0, y: 6)
+                    .offset(x: -16, y: 16)
+            }
+            .shadow(color: palette.accentDeep.opacity(0.32), radius: 26, x: 0, y: 14)
+            .padding(.horizontal, 32)
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                NetworkImage(urlString: preset.fullBodyURL?.absoluteString ?? "")
-                    .aspectRatio(2.0 / 3.0, contentMode: .fill)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 420)
-                    .clipShape(RoundedRectangle(cornerRadius: 24))
+                heroComposition
 
                 VStack(spacing: 8) {
                     Text("Meet \(preset.displayName)")
                         .font(Theme.Typography.serif(size: 30, weight: .medium))
                         .foregroundStyle(Theme.Ink.textPrimary)
-                    Text("\(preset.age) · \(preset.relationship.label)")
+                    Text("\(preset.age)")
                         .font(.callout)
                         .foregroundStyle(Theme.Ink.textSecondary)
                     Text(preset.gridTagline)

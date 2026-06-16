@@ -120,13 +120,6 @@ struct SettingsSheet: View {
                         .listRowBackground(Theme.Ink.card)
                         
                         NavigationLink {
-                            AboutView()
-                        } label: {
-                            settingsRow(icon: "info.circle", label: "About")
-                        }
-                        .listRowBackground(Theme.Ink.card)
-                        
-                        NavigationLink {
                             PrivacyView()
                         } label: {
                             settingsRow(icon: "lock.shield", label: "Privacy")
