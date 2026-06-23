@@ -27,7 +27,12 @@ final class PersonaInput {
     }
 
     var isValid: Bool {
-        (ageGroup?.isAdult ?? false)
+        // Block only an explicit under-18 declaration. A `nil` age group is
+        // fine: the create-your-own flow has no age-gate step (the user was
+        // already age-verified during onboarding), so adulthood there rests on
+        // `age >= 18`. Requiring a non-nil adult group would leave that flow's
+        // confirm button permanently disabled.
+        ageGroup != .under18
             && !trimmedDisplayName.isEmpty
             && age >= 18
             && (2...6).contains(personalityTraits.count)

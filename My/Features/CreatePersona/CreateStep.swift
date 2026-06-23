@@ -1,8 +1,9 @@
 import Foundation
 
 /// The Flow-B (create-your-own) steps. A subset of the questionnaire — no
-/// age-gate, palette, done, or notify (those are Flow A / app-level). The
-/// reveal is `GeneratingView`'s own "Ready." state; success dismisses the flow.
+/// age-gate, palette, or notify (those are Flow A / app-level). `.done` is the
+/// "Meet X" reveal (`DoneView`); its "Say hi" button dismisses the flow into a
+/// fresh chat.
 enum CreateStep: Hashable {
     case name
     case relationship
@@ -13,4 +14,5 @@ enum CreateStep: Hashable {
     case appearance
     case review
     case generating
+    case done
 }

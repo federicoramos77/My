@@ -228,7 +228,12 @@ final class OnboardingViewModel {
                 continue
             case .readyAfterCreate(let persona):
                 personaRepository.save(persona)
-                await PersonaImageHydrator(repository: personaRepository).hydrate(persona: persona)
+                // `force` so a *replacement* persona re-downloads its images.
+                // Without it, the previous persona's cached headshot/full-body
+                // satisfy `hasImage` and hydration is skipped, leaving the new
+                // persona wearing the old one's face. (Matches the regenerate
+                // path, which already forces.)
+                await PersonaImageHydrator(repository: personaRepository).hydrate(persona: persona, force: true)
                 generatedPersona = persona
                 generationPhase = .complete
                 clearPendingSafely()

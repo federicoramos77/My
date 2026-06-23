@@ -8,7 +8,10 @@ import SwiftUI
 ///   exists, so this is reached from `ChatView`, not the onboarding route). The
 ///   path starts at `.generating` in attach-existing mode.
 struct CreatePersonaFlow: View {
-    enum Mode: Equatable { case fresh, recover }
+    enum Mode: String, Identifiable, Equatable {
+        case fresh, recover
+        var id: String { rawValue }
+    }
 
     let mode: Mode
     let onDismiss: () -> Void
@@ -85,10 +88,11 @@ struct CreatePersonaFlow: View {
         case .generating:
             GeneratingView(
                 attachExistingJob: mode == .recover,
-                onComplete: { finishSuccess() },
-                onRetry: {},
+                onComplete: { path.append(.done) },
                 onCancel: { cancel() }
             )
+        case .done:
+            DoneView(onSayHi: { finishSuccess() })
         }
     }
 

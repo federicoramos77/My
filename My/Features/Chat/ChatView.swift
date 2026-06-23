@@ -16,7 +16,7 @@ struct ChatView: View {
     @Environment(PersonaService.self) private var personaService
     @Environment(PendingPersonaJobStore.self) private var pendingJobStore
 
-    @State private var createFlow: CreateFlowPresentation?
+    @State private var createFlow: CreatePersonaFlow.Mode?
 
     init(
         chat: ChatRepository,
@@ -100,9 +100,9 @@ struct ChatView: View {
         .fullScreenCover(isPresented: Bindable(vm).showPaywall) {
             PaywallContainer()
         }
-        .fullScreenCover(item: $createFlow) { presentation in
+        .fullScreenCover(item: $createFlow) { mode in
             CreatePersonaFlow(
-                mode: presentation.mode,
+                mode: mode,
                 personaService: personaService,
                 personaRepository: personaRepo,
                 pendingJobStore: pendingJobStore,
@@ -364,23 +364,6 @@ struct ChatView: View {
             } else {
                 scrollPosition.scrollTo(edge: .bottom)
             }
-        }
-    }
-}
-
-enum CreateFlowPresentation: Identifiable {
-    case fresh
-    case recover
-    var id: String {
-        switch self {
-        case .fresh: return "fresh"
-        case .recover: return "recover"
-        }
-    }
-    var mode: CreatePersonaFlow.Mode {
-        switch self {
-        case .fresh: return .fresh
-        case .recover: return .recover
         }
     }
 }

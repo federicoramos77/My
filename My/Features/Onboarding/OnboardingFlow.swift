@@ -67,8 +67,7 @@ struct OnboardingFlow: View {
         case .generating:
             GeneratingView(
                 attachExistingJob: recoveringPendingCreate,
-                onComplete: { path.append(.done) },
-                onRetry: {}
+                onComplete: { path.append(.done) }
             )
         case .done:
             DoneView { path.append(.notify) }

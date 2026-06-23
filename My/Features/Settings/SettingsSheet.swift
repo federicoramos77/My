@@ -214,7 +214,9 @@ struct SettingsSheet: View {
         let uid = auth.currentUid
         let serverCount: Int
         if let uid {
-            serverCount = (try? await PersonaCreationLedger.personasCreated(uid: uid)) ?? 0
+            // Bounded so a stalled read can't pin this button in its checking
+            // state forever — on timeout the local fallback flag gates instead.
+            serverCount = await PersonaCreationLedger.personasCreated(uid: uid, timeout: .seconds(6)) ?? 0
         } else {
             serverCount = 0
         }

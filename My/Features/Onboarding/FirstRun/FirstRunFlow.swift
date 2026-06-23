@@ -30,14 +30,14 @@ struct FirstRunFlow: View {
     @ViewBuilder
     private func destination(for step: FirstRunStep) -> some View {
         switch step {
-        case .ageGate:
-            FirstRunAgeGateView { path.append(.picker) }
         case .picker:
             PersonaPickerView { preset in path.append(.preview(preset)) }
         case .preview(let preset):
             PersonaPreviewView(preset: preset) { path.append(.palette) }
         case .palette:
-            FirstRunPaletteView { path.append(.notify) }
+            PersonaPaletteView(step: 3, totalSteps: FirstRunStep.totalProgressSteps) {
+                path.append(.notify)
+            }
         case .notify:
             NotifyView(
                 personaName: personaRepository.persona?.displayName ?? "them"

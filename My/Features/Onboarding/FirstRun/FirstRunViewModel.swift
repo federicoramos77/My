@@ -13,7 +13,6 @@ final class FirstRunViewModel {
 
     var ageGroup: AgeGroup?
     var selectionPhase: SelectionPhase = .idle
-    private(set) var selectedPreset: PresetPersona?
 
     private let personaService: PersonaService
     private let personaRepository: PersonaRepository
@@ -30,7 +29,6 @@ final class FirstRunViewModel {
     /// the notify step.
     func selectPreset(_ preset: PresetPersona, uid: String) async {
         guard selectionPhase != .selecting else { return }
-        selectedPreset = preset
         selectionPhase = .selecting
         do {
             let persona = try await personaService.selectPresetPersona(
@@ -43,11 +41,5 @@ final class FirstRunViewModel {
             Log.onboarding.error("Preset selection failed: \(error.localizedDescription, privacy: .public)")
             selectionPhase = .failed(error.localizedDescription)
         }
-    }
-
-    func retry(uid: String) async {
-        guard let preset = selectedPreset else { return }
-        selectionPhase = .idle
-        await selectPreset(preset, uid: uid)
     }
 }

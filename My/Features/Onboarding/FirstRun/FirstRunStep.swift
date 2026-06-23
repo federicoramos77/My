@@ -1,7 +1,6 @@
 import SwiftUI
 
 enum FirstRunStep: Hashable {
-    case ageGate
     case picker
     case preview(PresetPersona)
     case palette

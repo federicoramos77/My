@@ -7,23 +7,20 @@ struct GeneratingView: View {
     @Environment(PushService.self) private var push
     let attachExistingJob: Bool
     let onComplete: () -> Void
-    let onRetry: () -> Void
     let onCancel: (() -> Void)?
-
+    
     @State private var isRequestingPush = false
-
+    
     init(
         attachExistingJob: Bool = false,
         onComplete: @escaping () -> Void,
-        onRetry: @escaping () -> Void,
         onCancel: (() -> Void)? = nil
     ) {
         self.attachExistingJob = attachExistingJob
         self.onComplete = onComplete
-        self.onRetry = onRetry
         self.onCancel = onCancel
     }
-
+    
     var body: some View {
         ZStack {
             RadialGradient(
@@ -33,14 +30,14 @@ struct GeneratingView: View {
                 endRadius: 600
             )
             .ignoresSafeArea()
-
+            
             VStack(spacing: 32) {
                 Spacer()
                 PersonaGeneratingHalo(
                     accent: palette.accent,
                     accentSoft: palette.accentSoft
                 )
-
+                
                 VStack(spacing: 10) {
                     Text(headline)
                         .font(Theme.Typography.serif(size: 22, weight: .medium))
@@ -52,16 +49,25 @@ struct GeneratingView: View {
                         .multilineTextAlignment(.center)
                 }
                 .padding(.horizontal, 24)
-
+                
                 Spacer()
-
+                
+                if showCancelControls {
+                    Text("This usually takes just a few minutes...")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.Ink.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 32)
+                        .transition(.opacity)
+                }
+                
                 if shouldOfferPushOptIn {
                     PrimaryButton(title: "Notify me when ready", isLoading: isRequestingPush) {
                         HapticFeedback.tap()
                         Task { await requestPush() }
                     }
                     .padding(.horizontal, 24)
-                    .padding(.bottom, 32)
+                    .padding(.bottom, showCancelControls ? 0 : 32)
                 } else if shouldShowPushEnabledConfirmation {
                     HStack(spacing: 8) {
                         Image(systemName: "bell.badge.fill")
@@ -71,33 +77,26 @@ struct GeneratingView: View {
                             .foregroundStyle(Theme.Ink.textSecondary)
                     }
                     .padding(.horizontal, 24)
-                    .padding(.bottom, 32)
+                    .padding(.bottom, showCancelControls ? 0 : 32)
                     .transition(.opacity)
                 }
-
+                
                 if showCancelControls {
-                    VStack(spacing: 14) {
-                        Text("This usually takes about 2 minutes. You can keep waiting or cancel.")
-                            .font(.footnote)
+                    Button {
+                        HapticFeedback.tap()
+                        onCancel?()
+                    } label: {
+                        Text("Cancel")
+                            .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(Theme.Ink.textSecondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 32)
-                        Button {
-                            HapticFeedback.tap()
-                            onCancel?()
-                        } label: {
-                            Text("Cancel")
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(Theme.Ink.textSecondary)
-                                .padding(.vertical, 10)
-                                .padding(.horizontal, 28)
-                                .background(Theme.Ink.card, in: Capsule())
-                        }
+                            .padding(.vertical, 10)
+                            .padding(.horizontal, 28)
+                            .background(Theme.Ink.card, in: Capsule())
                     }
                     .padding(.bottom, 24)
                     .transition(.opacity)
                 }
-
+                
                 if case .failed(let message) = vm.generationPhase {
                     VStack(spacing: 12) {
                         Text(message)
@@ -129,64 +128,64 @@ struct GeneratingView: View {
         }
         .onChange(of: vm.generationPhase) { _, new in
             switch new {
-            case .complete:
-                HapticFeedback.success()
-                onComplete()
-            case .failed:
-                HapticFeedback.error()
-            case .idle, .generating:
-                break
+                case .complete:
+                    HapticFeedback.success()
+                    onComplete()
+                case .failed:
+                    HapticFeedback.error()
+                case .idle, .generating:
+                    break
             }
         }
     }
-
+    
     private var headline: String {
         switch vm.generationPhase {
-        case .idle, .generating: return "Bringing \(name) to life…"
-        case .complete: return "Ready."
-        case .failed: return "Something went wrong."
+            case .idle, .generating: return "Bringing \(name) to life…"
+            case .complete: return "Ready."
+            case .failed: return "Something went wrong."
         }
     }
-
+    
     @ViewBuilder
     private var subheadView: some View {
         switch vm.generationPhase {
-        case .idle, .generating:
-            GeneratingSubhead()
-        case .complete, .failed:
-            EmptyView()
+            case .idle, .generating:
+                GeneratingSubhead()
+            case .complete, .failed:
+                EmptyView()
         }
     }
-
+    
     private var name: String {
         let trimmed = vm.input.trimmedDisplayName
         return trimmed.isEmpty ? "them" : trimmed
     }
-
+    
     private var shouldOfferPushOptIn: Bool {
         guard push.authStatus == .undetermined else { return false }
         switch vm.generationPhase {
-        case .idle, .generating: return true
-        case .complete, .failed: return false
+            case .idle, .generating: return true
+            case .complete, .failed: return false
         }
     }
-
+    
     private var shouldShowPushEnabledConfirmation: Bool {
         guard push.authStatus == .granted || push.authStatus == .provisional else { return false }
         switch vm.generationPhase {
-        case .idle, .generating: return true
-        case .complete, .failed: return false
+            case .idle, .generating: return true
+            case .complete, .failed: return false
         }
     }
-
+    
     private var showCancelControls: Bool {
         guard onCancel != nil else { return false }
         switch vm.generationPhase {
-        case .idle, .generating: return true
-        case .complete, .failed: return false
+            case .idle, .generating: return true
+            case .complete, .failed: return false
         }
     }
-
+    
     private func requestPush() async {
         isRequestingPush = true
         await push.requestAuthorizationIfNeeded()
@@ -201,7 +200,7 @@ struct GeneratingView: View {
 /// can't reset the line or replay its transition. It simply rotates the text.
 private struct GeneratingSubhead: View {
     @State private var index = 0
-
+    
     var body: some View {
         Text(GeneratingCopy.steps[index])
             .contentTransition(.opacity)
@@ -231,7 +230,7 @@ private struct GeneratingSubhead: View {
     )
     vm.input.displayName = "Mira"
     return NavigationStack {
-        GeneratingView(onComplete: {}, onRetry: {})
+        GeneratingView(onComplete: {})
             .environment(vm)
             .environment(AuthService.preview())
             .environment(repo)

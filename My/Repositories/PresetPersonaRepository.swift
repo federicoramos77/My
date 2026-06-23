@@ -56,15 +56,13 @@ final class PresetPersonaRepository {
         defer { isLoading = false }
         do {
             let fetched = try await fetch()
-            guard !fetched.isEmpty else {
+            if fetched.isEmpty {
                 applyFallbackIfNeeded()
-                hasLoaded = true
-                prefetchImages()
-                return
+            } else {
+                let sorted = fetched.sorted { $0.order < $1.order }
+                presets = sorted
+                cache.save(sorted)
             }
-            let sorted = fetched.sorted { $0.order < $1.order }
-            presets = sorted
-            cache.save(sorted)
         } catch {
             Log.persona.error("Preset fetch failed: \(error.localizedDescription, privacy: .public)")
             applyFallbackIfNeeded()
