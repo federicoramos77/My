@@ -57,6 +57,9 @@ final class OnboardingViewModel {
     var generationPhase: GenerationPhase = .idle
     var regenerationPhase: RegenerationPhase = .idle
     var generatedPersona: Persona?
+    var hasLiveActivity = false
+    var isCancelling = false
+    var cancellationError: String?
 
     private let personaService: PersonaService
     private let personaRepository: PersonaRepository
@@ -65,17 +68,28 @@ final class OnboardingViewModel {
     private var activeObserver: PersonaJobObserving?
     private var activeCreateTask: Task<Void, Error>?
     private var createCancelled = false
+    private var activeRequestID: String?
+    private var activeUid: String?
+    private let onCreationSuccess: @MainActor () -> Void
+    private let activityTracker: PersonaCreationActivityTracking
+    private let markCreationConsumed: @MainActor () -> Void
 
     init(
         personaService: PersonaService,
         personaRepository: PersonaRepository,
         pendingJobStore: PendingPersonaJobStore,
-        observerFactory: @escaping () -> PersonaJobObserving = { PersonaJobObserver() }
+        observerFactory: @escaping () -> PersonaJobObserving = { PersonaJobObserver() },
+        markCreationConsumed: (@MainActor () -> Void)? = nil,
+        activityTracker: PersonaCreationActivityTracking? = nil,
+        onCreationSuccess: @escaping @MainActor () -> Void = {}
     ) {
         self.personaService = personaService
         self.personaRepository = personaRepository
         self.pendingJobStore = pendingJobStore
         self.observerFactory = observerFactory
+        self.onCreationSuccess = onCreationSuccess
+        self.activityTracker = activityTracker ?? PersonaCreationActivity.shared
+        self.markCreationConsumed = markCreationConsumed ?? { PersonaCreationLedger.markFreeCreateConsumed() }
     }
 
     #if DEBUG
@@ -108,23 +122,44 @@ final class OnboardingViewModel {
     }
 
     func generate(uid: String) async {
-        guard generationPhase != .complete else { return }
+        guard generationPhase != .complete, generationPhase != .generating else { return }
         createCancelled = false
+        cancellationError = nil
+        let requestID = UUID().uuidString
+        activeRequestID = requestID
+        activeUid = uid
         generationPhase = .generating
 
         let snapshot = input.snapshot
         do {
-            try pendingJobStore.markPending(.create, inputSnapshot: snapshot)
+            try pendingJobStore.markPending(.create, inputSnapshot: snapshot, requestID: requestID)
         } catch {
-            Log.onboarding.error("Pending job persist failed: \(error.localizedDescription, privacy: .public)")
+            generationPhase = .failed("We couldn't save your creation progress. Please try again.")
+            return
         }
 
+        hasLiveActivity = await activityTracker.start(requestID: requestID, personaName: snapshot.displayName, startedAt: .now)
+        guard !createCancelled, activeRequestID == requestID else { return }
         let observer = observerFactory()
         activeObserver = observer
-        let stream = observer.observe(uid: uid, expectedKind: .create, mode: .freshStart)
+        let stream = observer.observe(uid: uid, expectedKind: .create, mode: .freshStart, requestID: requestID)
 
         let callableTask = Task<Void, Error> { [personaService] in
-            _ = try await personaService.onboardCreatePersona(snapshot, uid: uid)
+            do {
+                _ = try await personaService.onboardCreatePersona(snapshot, uid: uid, requestID: requestID)
+            } catch {
+                // Access rejection can happen before a job document exists.
+                // End the listener immediately instead of waiting eleven minutes.
+                if case PersonaBackendError.creationRejected = error,
+                   self.activeRequestID == requestID,
+                   !self.createCancelled, !self.isCancelling, self.generationPhase != .complete {
+                    self.generationPhase = .failed(error.localizedDescription)
+                    self.clearPendingSafely()
+                    observer.detach()
+                    await self.activityTracker.finish(requestID: requestID, phase: .failed, headshot: nil)
+                }
+                throw error
+            }
         }
         activeCreateTask = callableTask
 
@@ -136,10 +171,18 @@ final class OnboardingViewModel {
     func attachExistingCreateJob(uid: String) async {
         guard generationPhase != .complete else { return }
         generationPhase = .generating
+        activeUid = uid
+        activeRequestID = (try? pendingJobStore.current())?.requestID
+        if let pending = try? pendingJobStore.current() {
+            if let snapshot = pending.inputSnapshot { seed(input: snapshot) }
+            if let requestID = pending.requestID {
+                hasLiveActivity = await activityTracker.start(requestID: requestID, personaName: input.trimmedDisplayName, startedAt: pending.startedAt)
+            }
+        }
 
         let observer = observerFactory()
         activeObserver = observer
-        let stream = observer.observe(uid: uid, expectedKind: .create, mode: .resumeExisting)
+        let stream = observer.observe(uid: uid, expectedKind: .create, mode: .resumeExisting, requestID: activeRequestID)
         let noopTask = Task<Void, Error> { }
         await consume(stream: stream, callableTask: noopTask, expectedKind: .create)
     }
@@ -150,10 +193,37 @@ final class OnboardingViewModel {
         await generate(uid: uid)
     }
 
-    /// User-initiated cancel of an in-flight Flow-B create. Tears down the
-    /// listener + client wait and clears the pending-job record. Deliberately
-    /// non-destructive: it does NOT save a persona and does NOT surface a
-    /// failure — the current persona/chat stay exactly as they were.
+    /// Wait for server acknowledgement before leaving. This keeps a late
+    /// generation from replacing a preset chosen after cancellation.
+    func cancelCreate() async -> Bool {
+        guard !isCancelling else { return false }
+        if generationPhase == .complete { return false }
+        guard let uid = activeUid, let requestID = activeRequestID else {
+            cancelActiveCreate()
+            return true
+        }
+        isCancelling = true
+        // Removing the job restores the prior persona on the server. Detach
+        // first so that snapshot cannot be mistaken for the new persona.
+        activeObserver?.detach()
+        cancellationError = nil
+        defer { isCancelling = false }
+        do {
+            let completed = try await personaService.cancelPersonaCreation(uid: uid, requestID: requestID)
+            if completed {
+                Task { await self.attachExistingCreateJob(uid: uid) }
+                return false
+            }
+            await activityTracker.finish(requestID: requestID, phase: .cancelled, headshot: nil)
+            cancelActiveCreate()
+            return true
+        } catch {
+            cancellationError = "Couldn't cancel yet. Check your connection and try again."
+            Task { await self.attachExistingCreateJob(uid: uid) }
+            return false
+        }
+    }
+
     func cancelActiveCreate() {
         createCancelled = true
         activeObserver?.detach()
@@ -180,7 +250,7 @@ final class OnboardingViewModel {
         // The doc already carries the current image URLs — without waiting for
         // `job: running` we'd emit `.readyAfterRegenerate` with the *old* URLs
         // and cancel the in-flight callable before it ever wrote new ones.
-        let stream = observer.observe(uid: uid, expectedKind: .regenerateImages, mode: .freshStart)
+        let stream = observer.observe(uid: uid, expectedKind: .regenerateImages, mode: .freshStart, requestID: nil)
 
         let snapshot = input.snapshot
         let callableTask = Task<Void, Error> { [personaService] in
@@ -189,6 +259,7 @@ final class OnboardingViewModel {
 
         var resolved = false
         for await outcome in stream {
+            guard !createCancelled else { break }
             switch outcome {
             case .running:
                 continue
@@ -221,43 +292,55 @@ final class OnboardingViewModel {
         callableTask: Task<Void, Error>,
         expectedKind: PersonaJobKind
     ) async {
+        let consumedRequestID = activeRequestID
         var resolved = false
         for await outcome in stream {
+            guard !createCancelled, activeRequestID == consumedRequestID else { break }
             switch outcome {
             case .running:
                 continue
             case .readyAfterCreate(let persona):
+                markCreationConsumed()
+                onCreationSuccess()
                 personaRepository.save(persona)
                 // `force` so a *replacement* persona re-downloads its images.
                 // Without it, the previous persona's cached headshot/full-body
                 // satisfy `hasImage` and hydration is skipped, leaving the new
                 // persona wearing the old one's face. (Matches the regenerate
                 // path, which already forces.)
-                await PersonaImageHydrator(repository: personaRepository).hydrate(persona: persona, force: true)
                 generatedPersona = persona
-                generationPhase = .complete
                 clearPendingSafely()
+                generationPhase = .complete
+                await PersonaImageHydrator(repository: personaRepository).hydrate(persona: persona, force: true)
+                if let requestID = activeRequestID {
+                    await activityTracker.finish(requestID: requestID, phase: .ready, headshot: personaRepository.image(kind: .headshot))
+                }
                 callableTask.cancel()
                 resolved = true
             case .failed(let reason):
-                generationPhase = .failed(reason)
                 clearPendingSafely()
                 callableTask.cancel()
                 resolved = true
+                generationPhase = .failed(reason)
+                if let requestID = consumedRequestID {
+                    await activityTracker.finish(requestID: requestID, phase: .failed, headshot: nil)
+                }
             case .readyAfterRegenerate:
                 continue
             }
             if resolved { break }
         }
 
-        if !resolved, !createCancelled,
+        if !resolved, !createCancelled, !isCancelling, activeRequestID == consumedRequestID,
            case .failure(let error) = await callableTask.result {
             generationPhase = .failed(error.localizedDescription)
             clearPendingSafely()
         }
 
-        activeObserver = nil
-        activeCreateTask = nil
+        if !isCancelling, activeRequestID == consumedRequestID {
+            activeObserver = nil
+            activeCreateTask = nil
+        }
     }
 
     private func applyRegenerated(payload: PersonaJobOutcome.RegeneratePayload) {

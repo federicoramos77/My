@@ -171,4 +171,33 @@ struct PersonaJobObserverParseTests {
             ) == expected
         )
     }
+    @Test func recoveryRejectsOldPersonaAfterCancellation() {
+        let outcome = PersonaJobObserver.parse(data: Self.readyDoc(), expectedKind: .create, requestID: "new-create")
+        guard case .failed = outcome else {
+            Issue.record("An old preset must not be treated as the newly created persona")
+            return
+        }
+    }
+
+    @Test func recoveryAcceptsOnlyMatchingCompletedRequest() {
+        var doc = Self.readyDoc()
+        doc["creationRequestID"] = "new-create"
+        let outcome = PersonaJobObserver.parse(data: doc, expectedKind: .create, requestID: "new-create")
+        guard case .readyAfterCreate = outcome else {
+            Issue.record("Expected matching completed creation")
+            return
+        }
+    }
+
+    @Test func matchingRequestCanFinishEvenIfRunningSnapshotWasMissed() {
+        #expect(PersonaJobObserver.shouldEmit(
+            outcome: .readyAfterCreate(.preview), hasSeenMatchingRunning: false,
+            mode: .freshStart, matchesRequestID: true
+        ))
+        #expect(PersonaJobObserver.shouldEmit(
+            outcome: .failed(reason: "Failed"), hasSeenMatchingRunning: false,
+            mode: .freshStart, matchesRequestID: true
+        ))
+    }
+
 }

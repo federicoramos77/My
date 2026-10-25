@@ -3,8 +3,10 @@ import PersonalNetworking
 
 struct PersonaPickerView: View {
     @Environment(PresetPersonaRepository.self) private var presets
+    @Environment(FeatureFlags.self) private var featureFlags
     @Environment(Palette.self) private var palette
     let onPick: (PresetPersona) -> Void
+    var onCreate: () -> Void = {}
 
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
@@ -15,12 +17,19 @@ struct PersonaPickerView: View {
                     step: 2,
                     totalSteps: FirstRunStep.totalProgressSteps,
                     title: "Who do you want to talk to?",
-                    subtitle: "Pick someone to start. You can create your own later in Settings."
+                    subtitle: featureFlags.onboardingCustomPersonaEnabled
+                        ? "Pick a ready-made persona to start chatting right away. Or create your own, now or later in Settings."
+                        : "Pick someone to start chatting right away. You can create your own later in Settings."
                 )
                 LazyVGrid(columns: columns, spacing: 14) {
                     ForEach(presets.presets) { preset in
                         card(preset)
                     }
+                }
+                if featureFlags.onboardingCustomPersonaEnabled {
+                    CreatePersonaButton(onCreate: onCreate)
+                        .padding(16)
+                        .background(Theme.Ink.card, in: .rect(cornerRadius: 20))
                 }
             }
             .padding(.horizontal, 24)
@@ -70,6 +79,8 @@ struct PersonaPickerView: View {
         PersonaPickerView(onPick: { _ in })
             .environment(PresetPersonaRepository { PresetPersona.bundledFallback })
             .environment(Palette())
+            .environment(AuthService.preview())
+            .environment(FeatureFlags())
     }
     .preferredColorScheme(.dark)
 }

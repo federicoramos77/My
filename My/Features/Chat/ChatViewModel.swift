@@ -116,7 +116,7 @@ final class ChatViewModel {
             && !streamingState.isStreamInFlight
     }
 
-    static let freeMessageQuota = 10
+    static let freeMessageQuota = 20
 
     var userMessageCount: Int {
         quotaLedger.carriedUserMessageCount

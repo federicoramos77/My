@@ -16,6 +16,7 @@ final class PendingPersonaJobStore {
     struct Pending: Equatable {
         let kind: PersonaJobKind
         let inputSnapshot: PersonaInput.Snapshot?
+        let requestID: String?
         let startedAt: Date
     }
 
@@ -38,12 +39,13 @@ final class PendingPersonaJobStore {
         let snapshot = entity.inputSnapshotData.flatMap {
             try? JSONDecoder().decode(PersonaInput.Snapshot.self, from: $0)
         }
-        return Pending(kind: kind, inputSnapshot: snapshot, startedAt: entity.startedAt)
+        return Pending(kind: kind, inputSnapshot: snapshot, requestID: entity.requestID, startedAt: entity.startedAt)
     }
 
-    func markPending(_ kind: PersonaJobKind, inputSnapshot: PersonaInput.Snapshot?) throws {
+    func markPending(_ kind: PersonaJobKind, inputSnapshot: PersonaInput.Snapshot?, requestID: String? = nil) throws {
         let snapshotData = try inputSnapshot.map { try JSONEncoder().encode($0) }
         if let entity = try fetchEntity() {
+            entity.requestID = requestID
             entity.kindRaw = kind.rawValue
             entity.inputSnapshotData = snapshotData
             entity.startedAt = .now
@@ -54,6 +56,7 @@ final class PendingPersonaJobStore {
                 inputSnapshotData: snapshotData,
                 startedAt: .now
             )
+            entity.requestID = requestID
             context.insert(entity)
         }
         try context.save()

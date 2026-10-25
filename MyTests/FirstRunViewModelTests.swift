@@ -51,12 +51,13 @@ struct FirstRunViewModelTests {
 }
 
 struct ThrowingPresetBackend: PersonaBackend {
-    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String) async throws -> Persona {
+    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String, requestID: String) async throws -> Persona {
         throw URLError(.badServerResponse)
     }
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {
         throw URLError(.badServerResponse)
     }
+    func cancelPersonaCreation(uid: String, requestID: String) async throws -> Bool { false }
     func deleteUserData(uid: String) async throws {}
     func selectPresetPersona(presetId: String, uid: String) async throws -> Persona {
         throw URLError(.badServerResponse)

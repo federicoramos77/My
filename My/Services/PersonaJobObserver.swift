@@ -7,7 +7,8 @@ protocol PersonaJobObserving: Sendable {
     func observe(
         uid: String,
         expectedKind: PersonaJobKind,
-        mode: PersonaJobAttachMode
+        mode: PersonaJobAttachMode,
+        requestID: String?
     ) -> AsyncStream<PersonaJobOutcome>
     @MainActor
     func detach()
@@ -64,7 +65,8 @@ final class PersonaJobObserver: PersonaJobObserving {
     func observe(
         uid: String,
         expectedKind: PersonaJobKind,
-        mode: PersonaJobAttachMode
+        mode: PersonaJobAttachMode,
+        requestID: String? = nil
     ) -> AsyncStream<PersonaJobOutcome> {
         detach()
         let docRef = Firestore.firestore().document("users/\(uid)/persona/main")
@@ -76,7 +78,8 @@ final class PersonaJobObserver: PersonaJobObserving {
                         snapshot: snapshot,
                         error: error,
                         expectedKind: expectedKind,
-                        mode: mode
+                        mode: mode,
+                        requestID: requestID
                     )
                 }
             }
@@ -106,7 +109,8 @@ final class PersonaJobObserver: PersonaJobObserving {
         snapshot: DocumentSnapshot?,
         error: Error?,
         expectedKind: PersonaJobKind,
-        mode: PersonaJobAttachMode
+        mode: PersonaJobAttachMode,
+        requestID: String?
     ) {
         if let error {
             Log.persona.error("PersonaJobObserver snapshot error: \(error.localizedDescription, privacy: .public)")
@@ -117,8 +121,14 @@ final class PersonaJobObserver: PersonaJobObserving {
         // server confirms a delete + new write — promoting that to
         // `.readyAfterCreate` would resurrect the deleted persona.
         if snapshot.metadata.isFromCache { return }
-        guard let data = snapshot.data() else { return }
-        guard let outcome = Self.parse(data: data, expectedKind: expectedKind) else { return }
+        guard let data = snapshot.data() else {
+            if requestID != nil, mode == .resumeExisting || hasSeenMatchingRunning {
+                emit(.failed(reason: "This creation is no longer active. You can try again or choose a ready-made persona."))
+                detach()
+            }
+            return
+        }
+        guard let outcome = Self.parse(data: data, expectedKind: expectedKind, requestID: requestID) else { return }
 
         if case .running = outcome {
             hasSeenMatchingRunning = true
@@ -127,7 +137,10 @@ final class PersonaJobObserver: PersonaJobObserving {
         guard Self.shouldEmit(
             outcome: outcome,
             hasSeenMatchingRunning: hasSeenMatchingRunning,
-            mode: mode
+            mode: mode,
+            matchesRequestID: requestID.map { id in
+                ((data["job"] as? [String: Any])?["id"] as? String) == id || (data["creationRequestID"] as? String) == id
+            } ?? false
         ) else {
             Log.persona.info("PersonaJobObserver ignoring stale snapshot pre-running.")
             return
@@ -146,8 +159,10 @@ final class PersonaJobObserver: PersonaJobObserving {
     nonisolated static func shouldEmit(
         outcome: PersonaJobOutcome,
         hasSeenMatchingRunning: Bool,
-        mode: PersonaJobAttachMode
+        mode: PersonaJobAttachMode,
+        matchesRequestID: Bool = false
     ) -> Bool {
+        if matchesRequestID { return true }
         switch mode {
         case .resumeExisting:
             return true
@@ -167,8 +182,16 @@ final class PersonaJobObserver: PersonaJobObserving {
 
     nonisolated static func parse(
         data: [String: Any],
-        expectedKind: PersonaJobKind
+        expectedKind: PersonaJobKind,
+        requestID: String? = nil
     ) -> PersonaJobOutcome? {
+        if let requestID {
+            let jobID = (data["job"] as? [String: Any])?["id"] as? String
+            let completedID = data["creationRequestID"] as? String
+            if (jobID ?? completedID) != requestID {
+                return .failed(reason: "This creation is no longer active. You can try again or choose a ready-made persona.")
+            }
+        }
         if let job = data["job"] as? [String: Any] {
             let kindRaw = job["kind"] as? String
             guard kindRaw == expectedKind.rawValue else { return nil }
