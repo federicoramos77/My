@@ -7,6 +7,7 @@ import UIKit
 @MainActor
 final class PersonaCreationActivity: PersonaCreationActivityTracking {
     static let shared = PersonaCreationActivity()
+    private var openedReadyRequestIDs: Set<String> = []
     private var tokenTasks: [String: Task<Void, Never>] = [:]
 
     func start(requestID: String, personaName: String, startedAt: Date) async -> Bool {
@@ -39,10 +40,23 @@ final class PersonaCreationActivity: PersonaCreationActivityTracking {
             let state = PersonaCreationAttributes.ContentState(phase: phase, headshotBase64: thumbnail)
             await activity.end(
                 ActivityContent(state: state, staleDate: nil),
-                dismissalPolicy: phase == .cancelled ? .immediate : .after(.now.addingTimeInterval(15 * 60))
+                dismissalPolicy: phase == .cancelled || openedReadyRequestIDs.contains(requestID) ? .immediate : .after(.now.addingTimeInterval(15 * 60))
             )
         }
         tokenTasks.removeValue(forKey: requestID)?.cancel()
+    }
+
+    func handleOpenURL(_ url: URL) async {
+        guard let requestID = PersonaActivityLink.readyRequestID(from: url) else { return }
+        // Only the ready widget emits this URL. ActivityKit's in-process
+        // content can lag behind the widget, so don't re-check its phase here.
+        // A pending image hydration must also retain immediate dismissal.
+        openedReadyRequestIDs.insert(requestID)
+        for activity in Activity<PersonaCreationAttributes>.activities
+        where activity.attributes.requestID == requestID {
+            await activity.end(nil, dismissalPolicy: .immediate)
+            tokenTasks.removeValue(forKey: requestID)?.cancel()
+        }
     }
 
     func reconcile(pendingRequestID: String?) async {

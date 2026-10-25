@@ -1,3 +1,9 @@
+# Working agreement
+
+- Work on a dedicated task branch, never directly on `main`, `master`, or `develop`, unless explicitly requested for this task.
+- Do not create commits unless the user explicitly asks for a commit in the current request. Earlier commit permission does not carry forward.
+- Review the complete diff before reporting work complete. Builds, tests, and preview checks support the review; they do not replace it.
+
 # Live Activity conventions
 
 - Use Avanti’s `Avanti/Views/Generate/GenerationActivityArtwork.swift` in the sibling Avanti project as the reference for Live Activity artwork.

@@ -9,6 +9,7 @@ struct PersonaActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: PersonaCreationAttributes.self) { context in
             PersonaActivityCard(attributes: context.attributes, state: context.state, isStale: context.isStale || isStalePreview)
+                .widgetURL(context.state.phase == .ready ? PersonaActivityLink.readyURL(requestID: context.attributes.requestID) : nil)
                 .activityBackgroundTint(Theme.Ink.surface)
                 .activitySystemActionForegroundColor(PersonaActivityAppearance(hue: context.attributes.hue).accent)
         } dynamicIsland: { context in
@@ -40,6 +41,7 @@ struct PersonaActivity: Widget {
             } minimal: {
                 PersonaActivityPortrait(state: context.state, appearance: appearance, size: 24, isStale: isStale)
             }
+            .widgetURL(context.state.phase == .ready ? PersonaActivityLink.readyURL(requestID: context.attributes.requestID) : nil)
             .keylineTint(appearance.accent)
         }
     }

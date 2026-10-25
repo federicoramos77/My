@@ -90,17 +90,22 @@ struct MyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            #if DEBUG
-            if CommandLine.arguments.contains("-PersonaActivityDemo") {
-                PersonaActivityDemoView()
-            } else if let shot = DebugFlags.appStoreShot {
-                AppStoreShotScene(name: shot)
-            } else {
+            Group {
+                #if DEBUG
+                if CommandLine.arguments.contains("-PersonaActivityDemo") {
+                    PersonaActivityDemoView()
+                } else if let shot = DebugFlags.appStoreShot {
+                    AppStoreShotScene(name: shot)
+                } else {
+                    rootHost
+                }
+                #else
                 rootHost
+                #endif
             }
-            #else
-            rootHost
-            #endif
+            .onOpenURL { url in
+                Task { await PersonaCreationActivity.shared.handleOpenURL(url) }
+            }
         }
     }
 
