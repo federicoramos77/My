@@ -49,6 +49,7 @@ struct OnboardingScreen<Content: View, Footer: View>: View {
                 .padding(.top, 12)
                 .padding(.bottom, 24)
             }
+            .softScrollEdges()
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
 

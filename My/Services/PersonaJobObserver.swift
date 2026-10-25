@@ -73,7 +73,7 @@ final class PersonaJobObserver: PersonaJobObserving {
         return AsyncStream { continuation in
             self.continuation = continuation
             self.registration = docRef.addSnapshotListener { [weak self] snapshot, error in
-                Task { @MainActor in
+                Task { @MainActor [weak self] in
                     self?.handle(
                         snapshot: snapshot,
                         error: error,
@@ -89,7 +89,7 @@ final class PersonaJobObserver: PersonaJobObserving {
                 self?.emit(.failed(reason: "Generation timed out."))
                 self?.detach()
             }
-            continuation.onTermination = { @Sendable _ in
+            continuation.onTermination = { @Sendable [weak self] _ in
                 Task { @MainActor [weak self] in self?.detach() }
             }
         }

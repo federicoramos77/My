@@ -1,13 +1,15 @@
 import SwiftUI
 
-/// Shared entry point so onboarding and Settings use the same lifetime gate.
+/// Shared entry point so onboarding and Settings use the same creation allowance.
 struct CreatePersonaButton: View {
     @Environment(AuthService.self) private var auth
     @Environment(Palette.self) private var palette
+    @Environment(StoreKitService.self) private var storeKit
     @AppStorage(PersonaCreationLedger.didConsumeFreeCreateKey) private var usedCreation = false
     @State private var isChecking = false
     @State private var showAccessMessage = false
     @State private var accessMessage = ""
+    @State private var showPaywall = false
     let onCreate: () -> Void
 
     var body: some View {
@@ -19,10 +21,10 @@ struct CreatePersonaButton: View {
                     .foregroundStyle(palette.accent)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(usedCreation ? "Custom persona already created" : "Create your own")
+                    Text(usedCreation && !storeKit.isSubscribed ? "Subscribe to create more" : "Create your own")
                         .font(.body.weight(.medium))
                         .foregroundStyle(Theme.Ink.textPrimary)
-                    Text(usedCreation ? "Your one-time creation has been used." : "Optional · One custom persona, free · About 2 minutes to generate")
+                    Text(storeKit.isSubscribed ? "Create more custom personas with Premium." : usedCreation ? "You've used your one-time free creation." : "Create one custom persona for free, during onboarding or later.")
                         .font(.footnote)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.leading)
@@ -34,14 +36,19 @@ struct CreatePersonaButton: View {
             }
             .padding(.vertical, 8)
         }
-        .disabled(isChecking || usedCreation)
+        .disabled(isChecking)
         .alert("Custom persona", isPresented: $showAccessMessage) {} message: {
             Text(accessMessage)
         }
+        .sheet(isPresented: $showPaywall) { PaywallView() }
     }
 
     private func checkAccess() async {
         guard !isChecking else { return }
+        if usedCreation && !storeKit.isSubscribed {
+            showPaywall = true
+            return
+        }
         isChecking = true
         defer { isChecking = false }
         let count: Int?
@@ -51,13 +58,12 @@ struct CreatePersonaButton: View {
             count = nil
         }
         guard !Task.isCancelled else { return }
-        switch resolveCreatePersonaAccess(personasCreated: count, didConsumeFreeCreateLocally: usedCreation) {
+        switch resolveCreatePersonaAccess(personasCreated: count, didConsumeFreeCreateLocally: usedCreation, isSubscribed: storeKit.isSubscribed) {
         case .allowed:
             onCreate()
         case .alreadyCreated:
             PersonaCreationLedger.markFreeCreateConsumed()
-            accessMessage = "You can create one custom persona. You've already used this creation, including if you created it during onboarding."
-            showAccessMessage = true
+            showPaywall = true
         case .unavailable:
             accessMessage = "We couldn't check your creation allowance. Check your connection and try again."
             showAccessMessage = true

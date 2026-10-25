@@ -182,6 +182,7 @@ struct ChatView: View {
             .padding(.top, 12)
             .padding(.bottom, 12)
         }
+        .softScrollEdges()
         .defaultScrollAnchor(.bottom)
         .scrollPosition($scrollPosition, anchor: .bottom)
         .scrollDismissesKeyboard(.interactively)

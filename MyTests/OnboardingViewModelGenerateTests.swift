@@ -41,7 +41,7 @@ struct OnboardingViewModelGenerateTests {
     private static func makeViewModel(
         observer: PersonaJobObserving,
         backend: PersonaBackend = MockPersonaBackend(),
-        markCreationConsumed: @escaping () -> Void = {}
+        markCreationConsumed: @escaping @MainActor () -> Void = {}
     ) -> (OnboardingViewModel, PersonaRepository, PendingPersonaJobStore) {
         let container = ChatStore.makeInMemoryContainer()
         let store = PersonaStore(container: container)

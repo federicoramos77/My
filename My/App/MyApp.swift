@@ -1,11 +1,14 @@
 import SwiftUI
 import SwiftData
 import PersonalFirebase
+import PersonalPackage
+import PersonalDiagnostics
 
 @main
 struct MyApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let chatContainer: ModelContainer
 
@@ -31,6 +34,8 @@ struct MyApp: App {
     @State private var featureFlags = FeatureFlags()
 
     init() {
+        PersonalDiagnostics.start()
+        AppDiagnostics.lifecycle.info("App services initializing")
         // Configure Firebase before wiring services that use its SDKs.
         FirebaseBootstrap.configure()
         let manager = IdentityManager()
@@ -134,6 +139,12 @@ struct MyApp: App {
                 .modelContainer(chatContainer)
                 .preferredColorScheme(.dark)
                 .tint(palette.accent)
+                .softScrollEdges()
+                .showSplashScreen(
+                    background: Theme.Ink.surface,
+                    imageName: "paywall-icon-\(HueOption.all.first { $0.value == palette.hue }?.id ?? HueOption.rose.id)",
+                    for: reduceMotion ? .milliseconds(300) : .milliseconds(1200)
+                )
                 .task { await auth.signIn() }
                 .task { await featureFlags.start() }
                 .task {
@@ -215,3 +226,15 @@ struct MyApp: App {
         }
     }
 }
+
+#if DEBUG
+#Preview("Vibe splash") {
+    Theme.Ink.surface
+        .showSplashScreen(
+            background: Theme.Ink.surface,
+            imageName: "paywall-icon-sage",
+            for: .seconds(30)
+        )
+        .preferredColorScheme(.dark)
+}
+#endif

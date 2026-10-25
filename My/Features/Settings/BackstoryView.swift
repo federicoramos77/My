@@ -17,8 +17,7 @@ struct BackstoryView: View {
         }
         .navigationTitle(navTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .appNavigationBarBackground()
     }
 
     private var navTitle: String {
@@ -38,6 +37,7 @@ struct BackstoryView: View {
                 quirksSection(backstory)
                 footerSection
             }
+            .softScrollEdges()
             .scrollContentBackground(.hidden)
         } else {
             // Defensive: SettingsSheet hides the entry point when backstory is

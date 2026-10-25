@@ -1,4 +1,5 @@
 import SwiftUI
+import PersonalPackage
 
 struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
@@ -9,6 +10,7 @@ struct SettingsSheet: View {
     var onCreatePersona: () -> Void = {}
 
     @State private var showPaywall = false
+    @State private var showDiagnostics = false
 
     var body: some View {
         NavigationStack {
@@ -48,8 +50,10 @@ struct SettingsSheet: View {
                                     .font(.system(size: 16, weight: .medium))
                                     .foregroundStyle(palette.accent)
                                     .frame(width: 24)
-                                Text("Premium")
-                                    .foregroundStyle(Theme.Ink.textPrimary)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Premium")
+                                        .foregroundStyle(Theme.Ink.textPrimary)
+                                }
                                 Spacer()
                                 if storeKit.isSubscribed {
                                     Text("Active")
@@ -132,6 +136,28 @@ struct SettingsSheet: View {
 #endif
                     }
                     
+                    Section("Support") {
+                        Button {
+                            showDiagnostics = true
+                        } label: {
+                            settingsRow(icon: "stethoscope", label: "Support & Diagnostics")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+
+                        NavigationLink {
+                            MoreAppsView(
+                                backgroundColor: Theme.Ink.surface,
+                                tileBackgroundColor: Theme.Ink.card,
+                                tileFontColor: Theme.Ink.textPrimary,
+                                subtitleFontColor: Theme.Ink.textSecondary
+                            )
+                            .softScrollEdges()
+                        } label: {
+                            settingsRow(icon: "square.grid.2x2", label: "More Apps")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+                    }
+
                     Section {
                         NavigationLink {
                             DeleteDataView()
@@ -152,12 +178,12 @@ struct SettingsSheet: View {
                             .foregroundStyle(Theme.Ink.textSecondary)
                     }
                 }
+                .softScrollEdges()
                 .scrollContentBackground(.hidden)
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .appNavigationBarBackground()
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -168,6 +194,12 @@ struct SettingsSheet: View {
             }
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
+                    .preferredColorScheme(.dark)
+            }
+            .sheet(isPresented: $showDiagnostics) {
+                PersonalPackage().contactSupportView()
+                    .softScrollEdges()
+                    .tint(palette.accent)
                     .preferredColorScheme(.dark)
             }
         }
@@ -198,6 +230,27 @@ struct SettingsSheet: View {
 }
 
 #if DEBUG
+#Preview("Support & Diagnostics") {
+    PersonalPackage().contactSupportView()
+        .softScrollEdges()
+        .tint(Palette().accent)
+        .preferredColorScheme(.dark)
+}
+
+#Preview("More Apps") {
+    NavigationStack {
+        MoreAppsView(
+            backgroundColor: Theme.Ink.surface,
+            tileBackgroundColor: Theme.Ink.card,
+            tileFontColor: Theme.Ink.textPrimary,
+            subtitleFontColor: Theme.Ink.textSecondary
+        )
+        .softScrollEdges()
+    }
+    .tint(Palette().accent)
+    .preferredColorScheme(.dark)
+}
+
 #Preview("With backstory") {
     SettingsSheet()
         .environment(PreviewSupport.personaRepo())

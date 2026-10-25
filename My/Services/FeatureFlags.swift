@@ -1,10 +1,10 @@
 import Foundation
-import PersonalFirebase
+@preconcurrency import FirebaseRemoteConfig
 
 @Observable
 @MainActor
 final class FeatureFlags {
-    static let onboardingCustomPersonaKey = "onboarding_custom_persona_enabled"
+    nonisolated static let onboardingCustomPersonaKey = "onboarding_custom_persona_enabled"
     /// Also provides a single compile-time switch for a future build.
     static let onboardingCustomPersonaDefault = true
 
@@ -27,8 +27,9 @@ final class FeatureFlags {
         registration = config.addOnConfigUpdateListener { [weak self] update, error in
             guard error == nil, update?.updatedKeys.contains(Self.onboardingCustomPersonaKey) == true else { return }
             Task { @MainActor [weak self] in
+                guard let self, let config = self.remoteConfig else { return }
                 _ = try? await config.activate()
-                self?.apply(config)
+                self.apply(config)
             }
         }
         _ = try? await config.fetchAndActivate()

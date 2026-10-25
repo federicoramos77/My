@@ -13,7 +13,7 @@ struct PaywallView: View {
                     .resizable()
                     .interpolation(.high)
                     .aspectRatio(contentMode: .fit)
-                    .frame(width: 96, height: 96)
+                    .frame(width: 80, height: 80)
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 VStack(spacing: 6) {
                     Text("Keep the conversation going")
@@ -24,12 +24,17 @@ struct PaywallView: View {
                         .font(.subheadline)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.center)
+                    Text("Create more custom personas with Premium.")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.Ink.textSecondary)
+                        .multilineTextAlignment(.center)
                 }
                 .padding(.horizontal, 24)
             }
             .padding(.top, 32)
             .padding(.bottom, 8)
         }
+        .softScrollEdges()
         .storeButton(.visible, for: .restorePurchases)
         .storeButton(.visible, for: .policies)
         .storeButton(.visible, for: .redeemCode)

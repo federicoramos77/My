@@ -36,13 +36,13 @@ final class PresetPersonaRepository {
     private var isLoading = false
 
     init(
-        cache: PresetPersonaCaching = UserDefaultsPresetCache(),
+        cache: PresetPersonaCaching? = nil,
         fetch: @escaping @Sendable () async throws -> [PresetPersona]
     ) {
-        self.cache = cache
+        self.cache = cache ?? UserDefaultsPresetCache()
         self.fetch = fetch
         // Seed synchronously from cache so the first render isn't empty.
-        if let cached = cache.load(), !cached.isEmpty {
+        if let cached = self.cache.load(), !cached.isEmpty {
             presets = cached.sorted { $0.order < $1.order }
         }
     }

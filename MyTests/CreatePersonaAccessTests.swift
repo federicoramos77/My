@@ -1,7 +1,16 @@
 import Testing
 @testable import My
 
+@MainActor
 struct CreatePersonaAccessTests {
+    @Test(arguments: [0, 1, 10, 20]) func subscriberCanEnterCreationRegardlessOfLifetimeCount(count: Int) {
+        #expect(resolveCreatePersonaAccess(personasCreated: count, didConsumeFreeCreateLocally: true, isSubscribed: true) == .allowed)
+    }
+
+    @Test func subscriberWithUnknownCountDefersMonthlyAllowanceToBackend() {
+        #expect(resolveCreatePersonaAccess(personasCreated: nil, didConsumeFreeCreateLocally: true, isSubscribed: true) == .allowed)
+    }
+
     @Test func firstCustomCreationIsAllowed() {
         #expect(resolveCreatePersonaAccess(personasCreated: 0, didConsumeFreeCreateLocally: false) == .allowed)
     }

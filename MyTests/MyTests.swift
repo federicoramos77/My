@@ -2,6 +2,7 @@ import Testing
 import Foundation
 @testable import My
 
+@MainActor
 struct ChatReducerTests {
     @Test func thinkingStatusEntersThinkingPhase() {
         var state = ChatStreamingState()
@@ -32,6 +33,7 @@ struct ChatReducerTests {
     }
 }
 
+@MainActor
 struct StreamEventDecoderTests {
     @Test func parsesStatusChunk() {
         let json: [String: Any] = ["type": "status", "value": "thinking"]
@@ -64,6 +66,7 @@ struct StreamEventDecoderTests {
     }
 }
 
+@MainActor
 struct PersonaCodableTests {
     @Test func roundTripPreservesFields() throws {
         let persona = Persona.preview

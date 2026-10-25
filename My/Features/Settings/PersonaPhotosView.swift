@@ -43,8 +43,7 @@ struct PersonaPhotosView: View {
         }
         .navigationTitle(personaRepo.persona?.displayName ?? "Photos")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .appNavigationBarBackground()
         .fullScreenCover(item: $zoomedKind) { kind in
             ZoomedPhotoView(kind: kind, displayName: personaRepo.persona?.displayName ?? "")
         }
@@ -68,6 +67,7 @@ struct PersonaPhotosView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 32)
         }
+        .softScrollEdges()
     }
 
     @ViewBuilder
@@ -99,6 +99,7 @@ struct PersonaPhotosView: View {
                 .padding(.horizontal, 2)
                 .padding(.bottom, 32)
             }
+            .softScrollEdges()
         }
     }
 

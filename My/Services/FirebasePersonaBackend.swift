@@ -1,5 +1,6 @@
 import Foundation
 import PersonalFirebase
+import PersonalDiagnostics
 
 /// Real `PersonaBackend` — calls the persona cloud functions.
 ///
@@ -16,6 +17,7 @@ struct FirebasePersonaBackend: PersonaBackend {
     private static let lightCallTimeout: TimeInterval = 70
 
     func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String, requestID: String) async throws -> Persona {
+        AppDiagnostics.creation.info("Custom persona creation requested")
         let context = OnboardCreatePersonaContext(snapshot: snapshot, requestID: requestID)
         do {
             let response: OnboardCreatePersonaResponse = try await Self.callOnMain(
@@ -23,12 +25,14 @@ struct FirebasePersonaBackend: PersonaBackend {
                 context: context,
                 timeoutSeconds: Self.imageGenTimeout
             )
+            AppDiagnostics.creation.info("Custom persona creation completed")
             return persona(from: response, snapshot: snapshot)
         } catch {
+            AppDiagnostics.creation.error("Custom persona callable failed: \(error)")
             let nsError = error as NSError
             if nsError.domain == FunctionsErrorDomain,
                let code = FunctionsErrorCode(rawValue: nsError.code),
-               [.invalidArgument, .failedPrecondition, .alreadyExists, .permissionDenied, .unauthenticated].contains(code) {
+               [.invalidArgument, .failedPrecondition, .resourceExhausted, .alreadyExists, .permissionDenied, .unauthenticated].contains(code) {
                 throw PersonaBackendError.creationRejected(error.localizedDescription)
             }
             // A transport error does not mean the server stopped generation.

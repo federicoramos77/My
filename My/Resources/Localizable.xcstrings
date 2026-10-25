@@ -4653,7 +4653,11 @@
         }
       }
     },
+    "Couldn't delete all data" : {
+
+    },
     "Couldn't delete server data" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4884,6 +4888,15 @@
           }
         }
       }
+    },
+    "Create more custom personas with Premium." : {
+
+    },
+    "Create one custom persona for free, during onboarding or later." : {
+
+    },
+    "Create one custom persona for free, during onboarding or later. Subscribe to create more. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs." : {
+
     },
     "Create someone new" : {
       "extractionState" : "stale",
@@ -5819,9 +5832,6 @@
       }
     },
     "Custom persona" : {
-
-    },
-    "Custom persona already created" : {
 
     },
     "Delete" : {
@@ -16504,9 +16514,6 @@
         }
       }
     },
-    "Optional · One custom persona, free · About 2 minutes to generate" : {
-
-    },
     "Palette" : {
       "localizations" : {
         "ar" : {
@@ -21152,6 +21159,12 @@
         }
       }
     },
+    "Subscribe to create more" : {
+
+    },
+    "Support" : {
+
+    },
     "Switch camera" : {
       "localizations" : {
         "ar" : {
@@ -23704,9 +23717,6 @@
         }
       }
     },
-    "This uses your one custom persona creation once generation succeeds. It usually takes about 2 minutes; you can cancel while it runs." : {
-
-    },
     "This usually takes about 2 minutes. You can keep waiting or cancel." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -26031,10 +26041,10 @@
         }
       }
     },
-    "You can create one custom persona, free. Generation usually takes about 2 minutes after the questions, and may take longer. You can cancel while it runs." : {
+    "You've used your one-time free creation." : {
 
     },
-    "Your one-time creation has been used." : {
+    "Your first custom persona is free. Premium lets you create more. Creation usually takes about 2 minutes; you can cancel while it runs." : {
 
     },
     "Your persona keeps up to %lld memories about you. The most important ones stick." : {
