@@ -17,6 +17,7 @@ import PersonalFirebase
 @Observable
 @MainActor
 final class ProactiveOrchestrator {
+    private let identity: IdentityManager
     private let chat: ChatRepository
     private let memories: MemoryRepository
     private let personaSelfFacts: PersonaSelfFactRepository
@@ -28,8 +29,10 @@ final class ProactiveOrchestrator {
         memories: MemoryRepository,
         personaSelfFacts: PersonaSelfFactRepository,
         bundler: ProactiveContextBundler = .init(),
+        identity: IdentityManager? = nil,
         personaSource: @escaping () -> Persona?
     ) {
+        self.identity = identity ?? IdentityManager()
         self.chat = chat
         self.memories = memories
         self.personaSelfFacts = personaSelfFacts
@@ -88,8 +91,13 @@ final class ProactiveOrchestrator {
 
         let api = OpenAI<SetUserTimeZoneResponse>(functionName: "setUserTimeZone")
         let context = SetUserTimeZoneContext(timeZone: current)
-        guard let response = await api.request(context: context, maxRetries: 1),
-              response.ok else {
+        do {
+            let response = try await api.request(context: context, identity: identity, maxRetries: 1)
+            guard response.ok else {
+                Log.proactive.warning("setUserTimeZone returned ok=false.")
+                return
+            }
+        } catch {
             Log.proactive.warning("setUserTimeZone failed (tz=\(current, privacy: .public)).")
             return
         }

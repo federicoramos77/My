@@ -8,7 +8,7 @@ enum FirebaseBootstrap {
     /// Configures `FirebaseApp` and (in DEBUG) routes the SDK at the local
     /// emulator suite. Idempotent — safe to call multiple times.
     /// MUST be called before any code touches `Auth`, `Firestore`, `Functions`,
-    /// or `Storage` (e.g. before `AnonymousAuthManager()` is constructed).
+    /// or `Storage` (e.g. before the shared identity starts signing in).
     static func configure() {
         guard !didConfigure else { return }
         didConfigure = true

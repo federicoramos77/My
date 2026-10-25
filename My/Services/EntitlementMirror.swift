@@ -39,6 +39,7 @@ final class EntitlementMirror {
 @MainActor
 struct CallableEntitlementRecorder: EntitlementRecording {
     enum CallableError: Error { case rejected }
+    let identity: IdentityManager
 
     func record(active: Bool, productId: String?, expiresAt: Date?) async throws {
         let context = RecordEntitlementContext(
@@ -47,9 +48,7 @@ struct CallableEntitlementRecorder: EntitlementRecording {
             expiresAtMs: expiresAt.map { $0.timeIntervalSince1970 * 1000 }
         )
         let api = OpenAI<RecordEntitlementResponse>(functionName: "recordEntitlement")
-        guard let response = await api.request(context: context, maxRetries: 3) else {
-            throw CallableError.rejected
-        }
+        let response = try await api.request(context: context, identity: identity, maxRetries: 3)
         guard response.ok else { throw CallableError.rejected }
     }
 }

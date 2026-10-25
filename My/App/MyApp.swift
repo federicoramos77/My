@@ -9,7 +9,7 @@ struct MyApp: App {
 
     private let chatContainer: ModelContainer
 
-    @State private var authManager: AnonymousAuthManager
+    @State private var authManager: IdentityManager
     @State private var auth: AuthService
     @State private var persona: PersonaRepository
     @State private var router = AppRouter()
@@ -24,19 +24,20 @@ struct MyApp: App {
     @State private var chatRecovery: ChatResponseRecoveryRepository
     @State private var pendingJobStore: PendingPersonaJobStore
     @State private var presets: PresetPersonaRepository
-    @State private var moderation = ModerationService()
+    @State private var moderation: ModerationService
     @State private var storeKit = StoreKitService()
-    @State private var entitlementMirror = EntitlementMirror(recorder: CallableEntitlementRecorder())
+    @State private var entitlementMirror: EntitlementMirror
     @State private var presence = PresenceService()
     @State private var featureFlags = FeatureFlags()
 
     init() {
-        // Firebase MUST be configured before AnonymousAuthManager is created —
-        // its init touches Auth.auth() / Firestore.firestore() immediately.
+        // Configure Firebase before wiring services that use its SDKs.
         FirebaseBootstrap.configure()
-        let manager = AnonymousAuthManager()
+        let manager = IdentityManager()
         _authManager = State(initialValue: manager)
         _auth = State(initialValue: AuthService(manager: manager))
+        _moderation = State(initialValue: ModerationService(identity: manager))
+        _entitlementMirror = State(initialValue: EntitlementMirror(recorder: CallableEntitlementRecorder(identity: manager)))
 
         let container = ChatStore.makeContainer()
         self.chatContainer = container
@@ -65,13 +66,14 @@ struct MyApp: App {
         // Wired in init so the AppDelegate has the PushService before FCM can
         // emit its first token — assigning later in a uid-keyed task races
         // against early `messaging(_:didReceiveRegistrationToken:)` callbacks.
-        let pushService = PushService()
+        let pushService = PushService(identity: manager)
         _push = State(initialValue: pushService)
 
         let orchestrator = ProactiveOrchestrator(
             chat: repo,
             memories: memoryRepo,
             personaSelfFacts: selfFactRepo,
+            identity: manager,
             personaSource: { personaRepo.persona }
         )
         _proactive = State(initialValue: orchestrator)
@@ -127,6 +129,7 @@ struct MyApp: App {
                 .modelContainer(chatContainer)
                 .preferredColorScheme(.dark)
                 .tint(palette.accent)
+                .task { await auth.signIn() }
                 .task { await featureFlags.start() }
                 .task {
                     await push.bootstrap()
