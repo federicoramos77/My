@@ -6,12 +6,14 @@ enum CreatePersonaAccess: Equatable {
     case unavailable
 }
 
-/// A successful custom creation uses the lifetime allowance, regardless of
-/// subscription. An unknown server count must never grant another creation.
+/// Free users get one successful creation across onboarding and Settings.
+/// Subscribers can create more; the backend enforces their monthly allowance.
 func resolveCreatePersonaAccess(
     personasCreated: Int?,
-    didConsumeFreeCreateLocally: Bool
+    didConsumeFreeCreateLocally: Bool,
+    isSubscribed: Bool = false
 ) -> CreatePersonaAccess {
+    if isSubscribed { return .allowed }
     if didConsumeFreeCreateLocally || (personasCreated ?? 0) >= 1 {
         return .alreadyCreated
     }

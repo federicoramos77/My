@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import My
 
+@MainActor
 struct PersonaJobObserverParseTests {
     private static func runningCreateDoc() -> [String: Any] {
         [
@@ -137,7 +138,7 @@ struct PersonaJobObserverParseTests {
         }
     }
 
-    private static let sampleRegeneratePayload = PersonaJobOutcome.RegeneratePayload(
+    private nonisolated static let sampleRegeneratePayload = PersonaJobOutcome.RegeneratePayload(
         headshotURL: URL(string: "https://example.com/h.png")!,
         headshotStoragePath: "p/h.png",
         fullBodyURL: URL(string: "https://example.com/f.png")!,

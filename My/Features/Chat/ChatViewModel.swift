@@ -97,7 +97,7 @@ final class ChatViewModel {
         memories: MemoryRepository,
         personaSelfFacts: PersonaSelfFactRepository,
         moderation: ModerationService,
-        quotaLedger: ChatQuotaLedger = UserDefaultsChatQuotaLedger()
+        quotaLedger: ChatQuotaLedger? = nil
     ) {
         self.chat = chat
         self.persona = persona
@@ -105,7 +105,7 @@ final class ChatViewModel {
         self.memories = memories
         self.personaSelfFacts = personaSelfFacts
         self.moderation = moderation
-        self.quotaLedger = quotaLedger
+        self.quotaLedger = quotaLedger ?? UserDefaultsChatQuotaLedger()
     }
 
     var messages: [ChatMessage] { chat.messages }

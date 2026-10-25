@@ -19,6 +19,7 @@ struct PersonaNotesView: View {
         ) {
             VStack(alignment: .leading, spacing: 12) {
                 TextEditor(text: $input.notes)
+                    .softScrollEdges()
                     .focused($focused)
                     .font(.system(size: 16))
                     .foregroundStyle(Theme.Ink.textPrimary)

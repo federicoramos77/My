@@ -19,11 +19,11 @@ struct HuePickerView: View {
                 }
                 .padding(.bottom, 32)
             }
+            .softScrollEdges()
         }
         .navigationTitle("Palette")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .appNavigationBarBackground()
     }
 }
 

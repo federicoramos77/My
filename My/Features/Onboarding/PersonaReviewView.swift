@@ -38,7 +38,7 @@ struct PersonaReviewView: View {
                     .stroke(Theme.Ink.separator, lineWidth: 0.6)
             )
         } footer: {
-            Text("This uses your one custom persona creation once generation succeeds. It usually takes about 2 minutes; you can cancel while it runs.")
+            Text("Your first custom persona is free. Premium lets you create more. Creation usually takes about 2 minutes; you can cancel while it runs.")
                 .font(.footnote)
                 .foregroundStyle(Theme.Ink.textSecondary)
                 .multilineTextAlignment(.center)

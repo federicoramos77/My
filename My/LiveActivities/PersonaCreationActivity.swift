@@ -9,6 +9,8 @@ final class PersonaCreationActivity: PersonaCreationActivityTracking {
     static let shared = PersonaCreationActivity()
     private var openedReadyRequestIDs: Set<String> = []
     private var tokenTasks: [String: Task<Void, Never>] = [:]
+    private var registrationTasks: [String: Task<Void, Never>] = [:]
+    private var messagingToken: String?
 
     func start(requestID: String, personaName: String, startedAt: Date) async -> Bool {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return false }
@@ -44,6 +46,7 @@ final class PersonaCreationActivity: PersonaCreationActivityTracking {
             )
         }
         tokenTasks.removeValue(forKey: requestID)?.cancel()
+        registrationTasks.removeValue(forKey: requestID)?.cancel()
     }
 
     func handleOpenURL(_ url: URL) async {
@@ -56,6 +59,7 @@ final class PersonaCreationActivity: PersonaCreationActivityTracking {
         where activity.attributes.requestID == requestID {
             await activity.end(nil, dismissalPolicy: .immediate)
             tokenTasks.removeValue(forKey: requestID)?.cancel()
+            registrationTasks.removeValue(forKey: requestID)?.cancel()
         }
     }
 
@@ -67,29 +71,51 @@ final class PersonaCreationActivity: PersonaCreationActivityTracking {
         }
     }
 
+    /// Reuse Messaging's automatic registration and token refresh delegate.
+    /// Keep the existing FCM transport; register() requires a separate FID migration.
+    func updateMessagingToken(_ token: String) {
+        messagingToken = token
+        for activity in Activity<PersonaCreationAttributes>.activities {
+            if let activityToken = activity.pushToken {
+                register(activity, token: activityToken)
+            }
+        }
+    }
+
     private func observeToken(_ activity: Activity<PersonaCreationAttributes>) {
         let requestID = activity.attributes.requestID
         guard tokenTasks[requestID] == nil else { return }
+        if let token = activity.pushToken { register(activity, token: token) }
         tokenTasks[requestID] = Task {
             for await token in activity.pushTokenUpdates {
                 guard !Task.isCancelled else { return }
-                // Retry transient registration failures while the activity is active.
-                for attempt in 0..<3 {
-                    do {
-                        let fcmToken = try await Messaging.messaging().token()
-                        let callable = Functions.functions().httpsCallable("registerPersonaActivity")
-                        callable.timeoutInterval = 10
-                        _ = try await callable.call([
-                            "requestID": requestID,
-                            "liveActivityToken": token.map { String(format: "%02x", $0) }.joined(),
-                            "fcmToken": fcmToken,
-                        ])
-                        break
-                    } catch {
-                        guard !Task.isCancelled else { return }
-                        Log.onboarding.info("Live Activity registration attempt \(attempt + 1) failed")
-                        try? await Task.sleep(for: .seconds(2))
-                    }
+                register(activity, token: token)
+            }
+        }
+    }
+
+    private func register(_ activity: Activity<PersonaCreationAttributes>, token: Data) {
+        guard let fcmToken = messagingToken,
+              activity.activityState == .active || activity.activityState == .stale else { return }
+        let requestID = activity.attributes.requestID
+        registrationTasks.removeValue(forKey: requestID)?.cancel()
+        registrationTasks[requestID] = Task {
+            // Either token may arrive first; registration starts once both exist.
+            for attempt in 0..<3 {
+                guard !Task.isCancelled else { return }
+                do {
+                    let callable = Functions.functions().httpsCallable("registerPersonaActivity")
+                    callable.timeoutInterval = 10
+                    _ = try await callable.call([
+                        "requestID": requestID,
+                        "liveActivityToken": token.map { String(format: "%02x", $0) }.joined(),
+                        "fcmToken": fcmToken,
+                    ])
+                    break
+                } catch {
+                    guard !Task.isCancelled else { return }
+                    Log.onboarding.info("Live Activity registration attempt \(attempt + 1) failed")
+                    try? await Task.sleep(for: .seconds(2))
                 }
             }
         }

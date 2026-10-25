@@ -4,7 +4,7 @@ import Testing
 
 @MainActor
 struct PresetPersonaRepositoryTests {
-    private nonisolated func preset(_ id: String, order: Int) -> PresetPersona {
+    private func preset(_ id: String, order: Int) -> PresetPersona {
         PresetPersona(
             presetId: id, order: order, gridTagline: "\(id) line",
             displayName: id.capitalized, relationship: .friend, age: 28,
@@ -16,7 +16,7 @@ struct PresetPersonaRepositoryTests {
     @Test func loadSortsFetchedPresetsByOrder() async {
         let repo = PresetPersonaRepository(
             cache: InMemoryPresetCache(),
-            fetch: { [self.preset("b", order: 2), self.preset("a", order: 1)] }
+            fetch: { await [self.preset("b", order: 2), self.preset("a", order: 1)] }
         )
         await repo.load()
         #expect(repo.presets.map(\.presetId) == ["a", "b"])
@@ -48,7 +48,7 @@ struct PresetPersonaRepositoryTests {
         let cache = InMemoryPresetCache()
         let repo = PresetPersonaRepository(
             cache: cache,
-            fetch: { [self.preset("a", order: 1)] }
+            fetch: { await [self.preset("a", order: 1)] }
         )
         await repo.load()
         #expect(cache.load()?.map(\.presetId) == ["a"])

@@ -19,6 +19,7 @@ struct PersonaAppearanceView: View {
         ) {
             VStack(alignment: .leading, spacing: 12) {
                 TextEditor(text: $input.appearancePrompt)
+                    .softScrollEdges()
                     .focused($focused)
                     .font(.system(size: 16))
                     .foregroundStyle(Theme.Ink.textPrimary)

@@ -8,9 +8,9 @@ In Firebase Console → Remote Config, add or edit the Boolean parameter `onboar
 
 The app loads the last activated value immediately, fetches without blocking onboarding, and listens for real-time changes. A device must reach Firebase to receive a new value; an offline device keeps its last activated value (or the bundled default). The flag hides the onboarding entry and adjusts the picker text. Settings and an already-started creation/recovery remain available. No production Remote Config template was changed by this implementation.
 
-## One-time allowance
+## Creation allowance
 
-One successful custom creation per retained anonymous Firebase user ID, regardless of subscription. Choosing a preset does not consume it. A Firestore transaction publishes the generated persona and increments the existing lifetime counter together. Concurrent creation requests are serialized; the local consumed flag is set when success is observed, before the final screen is dismissed. The existing delete-data flow preserves the counter and local flag. This is not identity verification across different accounts/devices.
+Free users get one successful custom creation per retained anonymous Firebase user ID, shared between onboarding and Settings. Subscribers can create more, with a server-enforced allowance of ten successful creations per UTC calendar month. Successful free creations also count toward that month when upgrading. The UI describes the subscriber benefit without publishing a numeric cap. Choosing a preset does not consume it. A Firestore transaction publishes the generated persona and increments the lifetime and monthly counters together. Old and new apps use the same callable and allowance; older payloads without a request ID receive a server-generated ID. Concurrent creation requests are serialized; the local consumed flag is set when success is observed, before the final screen is dismissed. The existing delete-data flow preserves the counter and local flag. This is not identity verification across different accounts/devices.
 
 Failed/cancelled attempts do not consume the allowance. Cancellation is acknowledged by the backend before exiting; a request ID fences delayed completion and survives app relaunch. Cancellation may not stop an image provider request already executing, but its result cannot replace the current persona. If completion wins the race, the app displays the completed persona and consumes the allowance.
 
@@ -40,7 +40,7 @@ The Firebase backend is a separate repository reached by the `cloud-functions-my
 
 ## Suggested App Review notes
 
-“Onboarding offers ready-made personas that let users start without AI generation. Creating a custom persona is an optional alternative, also available later in Settings. Before starting, the app explains that generation usually takes about two minutes and may take longer. Users can cancel generation and choose a ready-made persona instead. Custom creation is free and limited to one successful creation per account.”
+“Onboarding offers ready-made personas that let users start without AI generation. Creating a custom persona is an optional alternative, also available later in Settings. Before starting, the app explains that generation usually takes about two minutes and may take longer. Users can cancel generation and choose a ready-made persona instead. The first custom creation is free; subscribers can create more.”
 
 Keep the feature configuration consistent for review and normal users, and describe the optional route explicitly. This addresses the reported onboarding-delay concern but cannot guarantee approval. See Apple's App Review Guidelines, sections 2.1 and 2.3: https://developer.apple.com/app-store/review/guidelines/.
 

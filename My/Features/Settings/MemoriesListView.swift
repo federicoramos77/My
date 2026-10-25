@@ -40,12 +40,12 @@ struct MemoriesListView: View {
                     deleteAllSection
                 }
             }
+            .softScrollEdges()
             .scrollContentBackground(.hidden)
         }
         .navigationTitle("Memories")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .appNavigationBarBackground()
         .navigationDestination(isPresented: $showCreate) {
             EditMemoryView(mode: .create)
         }

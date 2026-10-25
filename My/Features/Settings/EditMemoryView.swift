@@ -66,12 +66,12 @@ struct EditMemoryView: View {
                         .listRowBackground(Theme.Ink.card)
                 }
             }
+            .softScrollEdges()
             .scrollContentBackground(.hidden)
         }
         .navigationTitle(navTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .appNavigationBarBackground()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Save") { save() }

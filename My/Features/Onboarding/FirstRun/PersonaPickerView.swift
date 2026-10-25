@@ -36,6 +36,7 @@ struct PersonaPickerView: View {
             .padding(.top, 12)
             .padding(.bottom, 24)
         }
+        .softScrollEdges()
         .scrollContentBackground(.hidden)
         .background(Theme.Ink.surface)
         .toolbarBackground(.hidden, for: .navigationBar)
@@ -75,11 +76,13 @@ struct PersonaPickerView: View {
 
 #if DEBUG
 #Preview {
+    let presets = PresetPersona.bundledFallback
     NavigationStack {
         PersonaPickerView(onPick: { _ in })
-            .environment(PresetPersonaRepository { PresetPersona.bundledFallback })
+            .environment(PresetPersonaRepository { presets })
             .environment(Palette())
             .environment(AuthService.preview())
+            .environment(StoreKitService())
             .environment(FeatureFlags())
     }
     .preferredColorScheme(.dark)

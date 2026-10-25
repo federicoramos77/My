@@ -24,8 +24,7 @@ struct PersonaSelfFactsDebugView: View {
         }
         .navigationTitle("Persona self-facts (DEBUG)")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .appNavigationBarBackground()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(role: .destructive) {
@@ -73,6 +72,7 @@ struct PersonaSelfFactsDebugView: View {
                     }
                 }
             }
+            .softScrollEdges()
             .scrollContentBackground(.hidden)
         }
     }

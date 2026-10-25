@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import My
 
+@MainActor
 struct PresetPersonaTests {
     private func validDict() -> [String: Any] {
         [

@@ -65,6 +65,7 @@ struct PersonaPreviewView: View {
             .padding(.horizontal, 24)
             .padding(.vertical, 24)
         }
+        .softScrollEdges()
         .scrollContentBackground(.hidden)
         .background(Theme.Ink.surface)
         .toolbarBackground(.hidden, for: .navigationBar)

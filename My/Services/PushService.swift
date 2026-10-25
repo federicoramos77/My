@@ -3,6 +3,7 @@ import OSLog
 import UIKit
 import UserNotifications
 import PersonalFirebase
+import PersonalDiagnostics
 
 @Observable
 @MainActor
@@ -91,9 +92,11 @@ final class PushService {
             }
         } catch {
             Log.push.error("registerFcmToken failed")
+            AppDiagnostics.push.error("Push registration failed: \(error)")
             return
         }
         fcmToken = token
+        AppDiagnostics.push.info("Push registration completed")
         Log.push.info("FCM token registered with backend")
         #if DEBUG
         print("FCM token: \(token)")
