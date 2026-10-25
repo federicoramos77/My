@@ -3,29 +3,41 @@ import UIKit
 
 struct PersonaActivityPortrait: View {
     let state: PersonaCreationAttributes.ContentState
+    let appearance: PersonaActivityAppearance
     let size: CGFloat
+    var isStale = false
 
     var body: some View {
-        ZStack {
-            Circle().fill(.purple.opacity(0.18))
-            if let encoded = state.headshotBase64,
+        Group {
+            if state.phase == .ready,
+               let encoded = state.headshotBase64,
                let bytes = Data(base64Encoded: encoded),
                let image = UIImage(data: bytes) {
                 Image(uiImage: image)
                     .resizable()
+                    .renderingMode(.original)
                     .scaledToFill()
             } else {
-                Circle()
-                    .stroke(.purple.opacity(0.35), lineWidth: 1)
-                    .padding(size * 0.1)
-                Image(systemName: state.phase.symbol)
-                    .font(.system(size: size * 0.32, weight: .medium))
-                    .foregroundStyle(Color(red: 0.83, green: 0.75, blue: 1))
+                Image(appearance.iconName(for: size))
+                    .resizable()
+                    .renderingMode(.original)
+                    .scaledToFill()
             }
         }
         .frame(width: size, height: size)
-        .clipShape(.circle)
-        .overlay(Circle().stroke(.white.opacity(0.16), lineWidth: 1))
-        .accessibilityLabel(state.phase == .ready ? "Your persona's portrait" : state.phase.label)
+        .clipShape(.rect(cornerRadius: size * 0.23))
+        .overlay(alignment: .bottomTrailing) {
+            if state.phase != .generating || isStale {
+                Image(systemName: isStale ? "clock" : state.phase.symbol)
+                    .font(.system(size: size * 0.19, weight: .bold))
+                    .foregroundStyle(Theme.Ink.surface)
+                    .frame(width: size * 0.38, height: size * 0.38)
+                    .background(appearance.accent, in: .circle)
+                    .overlay(Circle().strokeBorder(Theme.Ink.surface, lineWidth: size * 0.035))
+                    .offset(x: size * 0.04, y: size * 0.04)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(isStale ? "Taking longer than usual" : state.phase.label)
     }
 }

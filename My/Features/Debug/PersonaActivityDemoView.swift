@@ -26,7 +26,7 @@ struct PersonaActivityDemoView: View {
         if let activity { await activity.end(nil, dismissalPolicy: .immediate) }
         do {
             activity = try Activity.request(
-                attributes: PersonaCreationAttributes(requestID: "demo-\(UUID())", personaName: "Mira", startedAt: .now),
+                attributes: PersonaCreationAttributes(requestID: "demo-\(UUID())", personaName: "Mira", startedAt: .now, hue: Palette.savedHue),
                 content: ActivityContent(state: .init(phase: .generating), staleDate: .now.addingTimeInterval(660)),
                 pushType: nil
             )

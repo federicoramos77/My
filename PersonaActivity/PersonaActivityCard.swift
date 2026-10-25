@@ -6,45 +6,35 @@ struct PersonaActivityCard: View {
     let attributes: PersonaCreationAttributes
     let state: PersonaCreationAttributes.ContentState
     var isStale = false
-    private let lilac = Color(red: 0.78, green: 0.69, blue: 1)
+
+    private var appearance: PersonaActivityAppearance { .init(hue: attributes.hue) }
 
     var body: some View {
         HStack(spacing: 16) {
-            PersonaActivityPortrait(state: state, size: 64)
+            PersonaActivityPortrait(state: state, appearance: appearance, size: 64, isStale: isStale)
             VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("MY · YOUR PERSONA")
-                        .font(.caption2.weight(.semibold))
-                        .tracking(1.4)
-                        .foregroundStyle(lilac)
-                    Spacer(minLength: 4)
-                    if !state.phase.isTerminal, !isStale {
-                        Text(attributes.startedAt, style: .timer)
-                            .font(.caption.monospacedDigit())
-                            .foregroundStyle(.white.opacity(0.55))
-                            .frame(maxWidth: 60, alignment: .trailing)
-                    }
-                }
                 Text(state.phase == .ready ? "Meet \(attributes.personaName)" : attributes.personaName)
                     .font(.system(.title3, design: .serif, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.Ink.textPrimary)
                     .lineLimit(1)
                 Text(isStale ? "Taking longer than usual. Tap to check." : subtitle)
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.68))
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.Ink.textSecondary)
                     .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             if state.phase == .ready {
                 Image(systemName: "arrow.up.right")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(lilac)
+                    .foregroundStyle(appearance.accent)
                     .accessibilityHidden(true)
             }
         }
         .padding(18)
         .background {
-            LinearGradient(colors: [lilac.opacity(0.14), .clear], startPoint: .topLeading, endPoint: .bottomTrailing)
-                .background(Color(red: 0.065, green: 0.055, blue: 0.09))
+            LinearGradient(colors: [appearance.accent.opacity(0.14), .clear], startPoint: .topLeading, endPoint: .bottomTrailing)
+                .background(Theme.Ink.surface)
         }
     }
 

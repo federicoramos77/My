@@ -36,4 +36,6 @@ nonisolated struct PersonaCreationAttributes: ActivityAttributes {
     let requestID: String
     let personaName: String
     let startedAt: Date
+    /// Snapshot the chosen vibe so remote updates retain it without shared defaults.
+    var hue: Double? = nil
 }

@@ -15,11 +15,25 @@ struct PersonaCreationActivityTests {
         #expect(bytes.count <= 1800)
         #expect(UIImage(data: bytes) != nil)
         let state = PersonaCreationAttributes.ContentState(phase: .ready, headshotBase64: encoded)
-        let attributes = PersonaCreationAttributes(requestID: UUID().uuidString, personaName: String(repeating: "M", count: 40), startedAt: .now)
+        let attributes = PersonaCreationAttributes(requestID: UUID().uuidString, personaName: String(repeating: "M", count: 40), startedAt: .now, hue: HueOption.sage.value)
         let encoder = JSONEncoder()
         let total = try encoder.encode(attributes).count + encoder.encode(state).count
         #expect(total < 4096)
         #expect(try JSONDecoder().decode(PersonaCreationAttributes.ContentState.self, from: encoder.encode(state)) == state)
+    }
+
+    @Test func chosenVibeSurvivesEncodingAndLegacyActivitiesStillDecode() throws {
+        let attributes = PersonaCreationAttributes(requestID: "request", personaName: "Mira", startedAt: .now, hue: HueOption.sky.value)
+        let encoded = try JSONEncoder().encode(attributes)
+        let decoded = try JSONDecoder().decode(PersonaCreationAttributes.self, from: encoded)
+        #expect(decoded.hue == HueOption.sky.value)
+
+        var legacy = try #require(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        legacy.removeValue(forKey: "hue")
+        let legacyData = try JSONSerialization.data(withJSONObject: legacy)
+        let legacyAttributes = try JSONDecoder().decode(PersonaCreationAttributes.self, from: legacyData)
+        #expect(legacyAttributes.hue == nil)
+        #expect(legacyAttributes.requestID == attributes.requestID)
     }
 
     @Test(arguments: [PersonaCreationAttributes.Phase.ready, .failed, .cancelled])

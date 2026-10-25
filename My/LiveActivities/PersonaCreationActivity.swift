@@ -19,7 +19,7 @@ final class PersonaCreationActivity: PersonaCreationActivityTracking {
         guard UIApplication.shared.applicationState == .active else { return false }
         do {
             let activity = try Activity.request(
-                attributes: PersonaCreationAttributes(requestID: requestID, personaName: personaName, startedAt: startedAt),
+                attributes: PersonaCreationAttributes(requestID: requestID, personaName: personaName, startedAt: startedAt, hue: Palette.savedHue),
                 content: ActivityContent(state: .init(phase: .generating), staleDate: startedAt.addingTimeInterval(660)),
                 pushType: .token
             )
