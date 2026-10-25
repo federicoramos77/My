@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Flow B — create-your-own, presented as a `fullScreenCover` over chat.
+/// Shared custom creation, presented over onboarding or chat.
 ///
 /// - `.fresh`: warning → questionnaire → generating. On success, replaces the
 ///   current persona and starts a fresh conversation.
@@ -9,17 +9,17 @@ import SwiftUI
 ///   path starts at `.generating` in attach-existing mode.
 struct CreatePersonaFlow: View {
     enum Mode: String, Identifiable, Equatable {
-        case fresh, recover
+        case fresh, recover, onboarding, onboardingRecovery
+        var isRecovery: Bool { self == .recover || self == .onboardingRecovery }
+        var isOnboarding: Bool { self == .onboarding || self == .onboardingRecovery }
         var id: String { rawValue }
     }
 
     let mode: Mode
     let onDismiss: () -> Void
+    let onComplete: (() -> Void)?
 
     @Environment(PersonaRepository.self) private var personaRepository
-    @Environment(ChatRepository.self) private var chat
-    @Environment(MemoryRepository.self) private var memories
-    @Environment(PersonaSelfFactRepository.self) private var personaSelfFacts
 
     @State private var vm: OnboardingViewModel
     @State private var path: [CreateStep]
@@ -29,16 +29,20 @@ struct CreatePersonaFlow: View {
         personaService: PersonaService,
         personaRepository: PersonaRepository,
         pendingJobStore: PendingPersonaJobStore,
-        onDismiss: @escaping () -> Void
+        onDismiss: @escaping () -> Void,
+        onComplete: (() -> Void)? = nil,
+        onCreationSuccess: @escaping @MainActor () -> Void = {}
     ) {
         self.mode = mode
         self.onDismiss = onDismiss
+        self.onComplete = onComplete
         _vm = State(initialValue: OnboardingViewModel(
             personaService: personaService,
             personaRepository: personaRepository,
-            pendingJobStore: pendingJobStore
+            pendingJobStore: pendingJobStore,
+            onCreationSuccess: onCreationSuccess
         ))
-        _path = State(initialValue: mode == .recover ? [.generating] : [])
+        _path = State(initialValue: mode.isRecovery ? [.generating] : [])
     }
 
     var body: some View {
@@ -46,6 +50,13 @@ struct CreatePersonaFlow: View {
             root
                 .navigationDestination(for: CreateStep.self) { step in
                     destination(for: step)
+                        .toolbar {
+                            if step != .generating && step != .done {
+                                ToolbarItem(placement: .topBarTrailing) {
+                                    Button("Cancel", action: onDismiss)
+                                }
+                            }
+                        }
                 }
         }
         .environment(vm)
@@ -54,12 +65,12 @@ struct CreatePersonaFlow: View {
 
     @ViewBuilder
     private var root: some View {
-        if mode == .recover {
+        if mode.isRecovery {
             Theme.Ink.surface.ignoresSafeArea()
                 .toolbar(.hidden, for: .navigationBar)
         } else {
             CreateWarningView(
-                currentPersonaName: personaRepository.persona?.displayName ?? "your current persona",
+                currentPersonaName: mode.isOnboarding ? nil : personaRepository.persona?.displayName,
                 onContinue: { path.append(.name) },
                 onCancel: { onDismiss() }
             )
@@ -87,31 +98,24 @@ struct CreatePersonaFlow: View {
             PersonaReviewView(onConfirm: { path.append(.generating) })
         case .generating:
             GeneratingView(
-                attachExistingJob: mode == .recover,
+                attachExistingJob: mode.isRecovery,
                 onComplete: { path.append(.done) },
-                onCancel: { cancel() }
+                onCancel: { Task { if await vm.cancelCreate() { onDismiss() } } },
+                cancelTitle: mode.isOnboarding ? "Choose a ready-made persona instead" : "Cancel"
             )
         case .done:
             DoneView(onSayHi: { finishSuccess() })
         }
     }
 
-    /// The VM's success path already saved + hydrated the new persona. Now make
-    /// it a fresh start: carry the consumed free-message count forward so a new
-    /// persona never grants another free batch, then wipe the old thread,
-    /// memories, and self-facts, mark the free create as consumed, and dismiss.
+    /// Replacement cleanup runs before the VM saves the new persona, so
+    /// closing the app on the reveal screen cannot retain the old conversation.
     private func finishSuccess() {
-        let userCount = chat.messages.lazy.filter { $0.role == .user }.count
-        UserDefaultsChatQuotaLedger().carry(userCount)
-        chat.deleteAllLocalMessages()
-        memories.resetForDelete()
-        personaSelfFacts.resetForDelete()
-        PersonaCreationLedger.markFreeCreateConsumed()
+        if mode.isOnboarding {
+            onComplete?()
+            return
+        }
         onDismiss()
     }
 
-    private func cancel() {
-        vm.cancelActiveCreate()
-        onDismiss()
-    }
 }

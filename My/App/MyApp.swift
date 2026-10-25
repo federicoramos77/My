@@ -28,6 +28,7 @@ struct MyApp: App {
     @State private var storeKit = StoreKitService()
     @State private var entitlementMirror = EntitlementMirror(recorder: CallableEntitlementRecorder())
     @State private var presence = PresenceService()
+    @State private var featureFlags = FeatureFlags()
 
     init() {
         // Firebase MUST be configured before AnonymousAuthManager is created —
@@ -88,7 +89,9 @@ struct MyApp: App {
     var body: some Scene {
         WindowGroup {
             #if DEBUG
-            if let shot = DebugFlags.appStoreShot {
+            if CommandLine.arguments.contains("-PersonaActivityDemo") {
+                PersonaActivityDemoView()
+            } else if let shot = DebugFlags.appStoreShot {
                 AppStoreShotScene(name: shot)
             } else {
                 rootHost
@@ -114,6 +117,7 @@ struct MyApp: App {
                 .environment(personaSelfFacts)
                 .environment(pendingJobStore)
                 .environment(presets)
+                .environment(featureFlags)
                 .environment(palette)
                 .environment(push)
                 .environment(proactive)
@@ -123,6 +127,7 @@ struct MyApp: App {
                 .modelContainer(chatContainer)
                 .preferredColorScheme(.dark)
                 .tint(palette.accent)
+                .task { await featureFlags.start() }
                 .task {
                     await push.bootstrap()
                 }

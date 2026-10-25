@@ -3,8 +3,8 @@ import Foundation
 @testable import My
 
 struct ChatRepositoryContextTests {
-    @Test func lastMessageISOIsMaxCreatedAtAcrossNonDraftMessages() {
-        let now = Date()
+    @Test func lastMessageISOIsMaxCreatedAtAcrossNonDraftMessages() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000.375)
         let older = ChatMessage(
             id: "a",
             role: .assistant,
@@ -27,9 +27,9 @@ struct ChatRepositoryContextTests {
 
         let iso = ChatRepository.lastMessageISO(in: [older, newer, draft], excludingId: draft.id)
 
-        #expect(iso != nil)
-        let parsed = iso.flatMap(ISO8601DateFormatter.chatRequestFormatter.date(from:))
-        #expect(parsed?.timeIntervalSince(newer.createdAt) ?? .infinity < 1.0)
+        let value = try #require(iso)
+        let parsed = try Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(value)
+        #expect(abs(parsed.timeIntervalSince(newer.createdAt)) < 0.001)
     }
 
     @Test func lastMessageISOIsNilWhenOnlyDraftPresent() {

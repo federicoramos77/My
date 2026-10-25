@@ -4,7 +4,7 @@ import SwiftUI
 /// persona permanently replaces the current one and clears the conversation.
 struct CreateWarningView: View {
     @Environment(Palette.self) private var palette
-    let currentPersonaName: String
+    let currentPersonaName: String?
     let onContinue: () -> Void
     let onCancel: () -> Void
 
@@ -22,17 +22,17 @@ struct CreateWarningView: View {
                         .foregroundStyle(palette.accent)
                 }
                 VStack(spacing: 14) {
-                    Text("Create someone new")
+                    Text("Create your own persona")
                         .font(Theme.Typography.serif(size: 30, weight: .medium))
                         .foregroundStyle(Theme.Ink.textPrimary)
                         .multilineTextAlignment(.center)
-                    Text("This permanently replaces \(currentPersonaName) and clears your conversation with them. It can't be undone.")
+                    Text(currentPersonaName.map { "This permanently replaces \($0) and clears your conversation with them. It can't be undone." } ?? "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead.")
                         .font(.callout)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.center)
                         .lineSpacing(2)
                         .padding(.horizontal, 24)
-                    Text("Creating takes about 2 minutes once you've answered a few questions.")
+                    Text("You can create one custom persona, free. Generation usually takes about 2 minutes after the questions, and may take longer. You can cancel while it runs.")
                         .font(.footnote)
                         .foregroundStyle(Theme.Ink.textTertiary)
                         .multilineTextAlignment(.center)
@@ -50,7 +50,7 @@ struct CreateWarningView: View {
                         HapticFeedback.tap()
                         onCancel()
                     } label: {
-                        Text("Keep \(currentPersonaName)")
+                        Text(currentPersonaName.map { "Keep \($0)" } ?? "Choose a ready-made persona")
                             .font(.system(size: 15, weight: .medium))
                             .foregroundStyle(Theme.Ink.textSecondary)
                             .padding(.vertical, 8)

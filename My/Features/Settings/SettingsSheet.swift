@@ -5,12 +5,10 @@ struct SettingsSheet: View {
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
     @Environment(StoreKitService.self) private var storeKit
-    @Environment(AuthService.self) private var auth
 
     var onCreatePersona: () -> Void = {}
 
     @State private var showPaywall = false
-    @State private var isCheckingAccess = false
 
     var body: some View {
         NavigationStack {
@@ -68,27 +66,10 @@ struct SettingsSheet: View {
                         }
                         .listRowBackground(Theme.Ink.card)
 
-                        Button {
-                            Task { await handleCreateTapped() }
-                        } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "person.crop.circle.badge.plus")
-                                    .font(.system(size: 16, weight: .medium))
-                                    .foregroundStyle(palette.accent)
-                                    .frame(width: 24)
-                                Text("Create your own")
-                                    .foregroundStyle(Theme.Ink.textPrimary)
-                                Spacer()
-                                if isCheckingAccess {
-                                    ProgressView().tint(Theme.Ink.textTertiary)
-                                } else {
-                                    Image(systemName: "chevron.right")
-                                        .font(.system(size: 13, weight: .semibold))
-                                        .foregroundStyle(Theme.Ink.textTertiary)
-                                }
-                            }
+                        CreatePersonaButton {
+                            dismiss()
+                            onCreatePersona()
                         }
-                        .disabled(isCheckingAccess)
                         .listRowBackground(Theme.Ink.card)
 
                         NavigationLink {
@@ -206,36 +187,6 @@ struct SettingsSheet: View {
         }
     }
     
-    private func handleCreateTapped() async {
-        guard !isCheckingAccess else { return }
-        isCheckingAccess = true
-        defer { isCheckingAccess = false }
-
-        let uid = auth.currentUid
-        let serverCount: Int
-        if let uid {
-            // Bounded so a stalled read can't pin this button in its checking
-            // state forever — on timeout the local fallback flag gates instead.
-            serverCount = await PersonaCreationLedger.personasCreated(uid: uid, timeout: .seconds(6)) ?? 0
-        } else {
-            serverCount = 0
-        }
-
-        let access = resolveCreatePersonaAccess(
-            personasCreated: serverCount,
-            didConsumeFreeCreateLocally: PersonaCreationLedger.didConsumeFreeCreate,
-            isSubscribed: storeKit.isSubscribed
-        )
-
-        switch access {
-        case .freeAllowed, .premiumAllowed:
-            dismiss()
-            onCreatePersona()
-        case .paywall:
-            showPaywall = true
-        }
-    }
-
     private var huePreview: AnyView {
         AnyView(
             Circle()

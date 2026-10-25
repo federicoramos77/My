@@ -27,12 +27,13 @@ struct PendingPersonaJobStoreTests {
     @Test func storesAndReadsCreateJob() throws {
         let store = Self.makeStore()
         let snapshot = Self.sampleSnapshot()
-        try store.markPending(.create, inputSnapshot: snapshot)
+        try store.markPending(.create, inputSnapshot: snapshot, requestID: "create-123")
 
         let pending = try store.current()
         #expect(pending != nil)
         #expect(pending?.kind == .create)
         #expect(pending?.inputSnapshot == snapshot)
+        #expect(pending?.requestID == "create-123")
     }
 
     @Test func storesAndReadsRegenerateJobWithoutSnapshot() throws {

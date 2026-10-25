@@ -8,17 +8,20 @@ struct GeneratingView: View {
     let attachExistingJob: Bool
     let onComplete: () -> Void
     let onCancel: (() -> Void)?
+    let cancelTitle: String
     
     @State private var isRequestingPush = false
     
     init(
         attachExistingJob: Bool = false,
         onComplete: @escaping () -> Void,
-        onCancel: (() -> Void)? = nil
+        onCancel: (() -> Void)? = nil,
+        cancelTitle: String = "Cancel"
     ) {
         self.attachExistingJob = attachExistingJob
         self.onComplete = onComplete
         self.onCancel = onCancel
+        self.cancelTitle = cancelTitle
     }
     
     var body: some View {
@@ -61,6 +64,14 @@ struct GeneratingView: View {
                         .transition(.opacity)
                 }
                 
+                if vm.hasLiveActivity, vm.generationPhase == .generating {
+                    Label("Follow along on your Lock Screen. You can leave My while we create.", systemImage: "platter.filled.bottom.iphone")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.Ink.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                }
+
                 if shouldOfferPushOptIn {
                     PrimaryButton(title: "Notify me when ready", isLoading: isRequestingPush) {
                         HapticFeedback.tap()
@@ -86,17 +97,26 @@ struct GeneratingView: View {
                         HapticFeedback.tap()
                         onCancel?()
                     } label: {
-                        Text("Cancel")
+                        Text(vm.isCancelling ? "Cancelling…" : cancelTitle)
                             .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(Theme.Ink.textSecondary)
                             .padding(.vertical, 10)
                             .padding(.horizontal, 28)
                             .background(Theme.Ink.card, in: Capsule())
                     }
+                    .disabled(vm.isCancelling)
                     .padding(.bottom, 24)
                     .transition(.opacity)
                 }
                 
+                if let error = vm.cancellationError {
+                    Text(error)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                }
+
                 if case .failed(let message) = vm.generationPhase {
                     VStack(spacing: 12) {
                         Text(message)
@@ -104,7 +124,7 @@ struct GeneratingView: View {
                             .foregroundStyle(.red)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
-                        PrimaryButton(title: "Try again") {
+                        PrimaryButton(title: "Try again", isEnabled: !vm.isCancelling) {
                             HapticFeedback.tap()
                             Task { await vm.retry(uid: auth.currentUid ?? "anonymous") }
                         }
@@ -181,8 +201,8 @@ struct GeneratingView: View {
     private var showCancelControls: Bool {
         guard onCancel != nil else { return false }
         switch vm.generationPhase {
-            case .idle, .generating: return true
-            case .complete, .failed: return false
+            case .idle, .generating, .failed: return true
+            case .complete: return false
         }
     }
     

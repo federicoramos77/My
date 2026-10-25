@@ -1,0 +1,60 @@
+# Optional custom persona onboarding
+
+The picker keeps the ready-made personas as the immediate route into chat. “Create your own” is a separate, optional choice, also available later in Settings. Both the introduction and final confirmation explain that generation usually takes about two minutes and may take longer. Users can leave the questionnaire, cancel generation, or return to presets after an error.
+
+## Disable the onboarding alternative
+
+In Firebase Console → Remote Config, add or edit the Boolean parameter `onboarding_custom_persona_enabled` and publish `false`. Use the same value for all users. The default in the app is `true`; `FeatureFlags.onboardingCustomPersonaDefault` is also a single build-time switch.
+
+The app loads the last activated value immediately, fetches without blocking onboarding, and listens for real-time changes. A device must reach Firebase to receive a new value; an offline device keeps its last activated value (or the bundled default). The flag hides the onboarding entry and adjusts the picker text. Settings and an already-started creation/recovery remain available. No production Remote Config template was changed by this implementation.
+
+## One-time allowance
+
+One successful custom creation per retained anonymous Firebase user ID, regardless of subscription. Choosing a preset does not consume it. A Firestore transaction publishes the generated persona and increments the existing lifetime counter together. Concurrent creation requests are serialized; the local consumed flag is set when success is observed, before the final screen is dismissed. The existing delete-data flow preserves the counter and local flag. This is not identity verification across different accounts/devices.
+
+Failed/cancelled attempts do not consume the allowance. Cancellation is acknowledged by the backend before exiting; a request ID fences delayed completion and survives app relaunch. Cancellation may not stop an image provider request already executing, but its result cannot replace the current persona. If completion wins the race, the app displays the completed persona and consumes the allowance.
+
+## Creation Live Activity
+
+Creation starts a Live Activity when iOS allows it, with creating, finishing photos, ready, failed, and cancelled states. The Lock Screen card and Dynamic Island use a lilac accent and portrait badge. The ready state includes the generated headshot as a tiny JPEG inside the activity state; it does not depend on the widget downloading an image. Thumbnail bytes are capped at 1,800 and the combined attributes/state stay below ActivityKit's 4 KB limit.
+
+The app registers the activity token with the backend, which sends FCM/APNs progress and completion updates while the app is suspended. Late token registration reads the current request state. Push failures never fail persona creation. Local completion also ends the activity. Ready/failed cards remain on the Lock Screen for up to 15 minutes; cancellation dismisses immediately. Stale activities prompt the user to open My. Devices with Live Activities disabled still complete the normal in-app flow.
+
+Open `PersonaActivity/PersonaActivityPreviews.swift` in Xcode for ten named previews: creating, finishing photos, ready with headshot, failed, cancelled, stale, missing headshot, and expanded/compact/minimal Dynamic Island. Each Dynamic Island preview contains all five generation phases in its timeline. The stale preview uses the same widget with a preview-only override.
+
+A Debug launch argument, `-PersonaActivityDemo`, exposes local start/update/end controls using a bundled sample portrait, without invoking paid generation. Real background FCM/APNs delivery still needs a signed physical-device check after deploying the backend functions.
+
+When replacing a persona, local conversation cleanup runs before the new persona is saved. Backend cleanup captures old files/documents before generation and checks document versions, so it cannot delete newly generated images or newer context.
+
+## Backend release dependency
+
+The iOS app requires the updated `onboardCreatePersona` and new `cancelPersonaCreation` and `registerPersonaActivity` functions. Deploy all three from `cloud-functions-my` before releasing the app:
+
+```sh
+firebase deploy --only functions:onboardCreatePersona,functions:cancelPersonaCreation,functions:registerPersonaActivity
+```
+
+The Firebase backend is a separate repository reached by the `cloud-functions-my` symlink; its changes are on its own `develop` branch. No production functions were deployed during implementation.
+
+## Suggested App Review notes
+
+“Onboarding offers ready-made personas that let users start without AI generation. Creating a custom persona is an optional alternative, also available later in Settings. Before starting, the app explains that generation usually takes about two minutes and may take longer. Users can cancel generation and choose a ready-made persona instead. Custom creation is free and limited to one successful creation per account.”
+
+Keep the feature configuration consistent for review and normal users, and describe the optional route explicitly. This addresses the reported onboarding-delay concern but cannot guarantee approval. See Apple's App Review Guidelines, sections 2.1 and 2.3: https://developer.apple.com/app-store/review/guidelines/.
+
+## Checks
+
+```sh
+# From the iOS repository
+xcodebuild -project My.xcodeproj -scheme My -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:MyTests test
+
+# From cloud-functions-my/functions; use running Firestore and Storage emulators
+npm run build
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_STORAGE_EMULATOR_HOST=127.0.0.1:9199 FUNCTIONS_EMULATOR=true node --test lib/persona/customCreation.spec.js
+npm test
+npm run lint
+```
+
+The transaction tests use isolated `demo-custom-creation` emulator users and no image-generation APIs.
+
+Validation on 2026-10-25: the app and widget build succeeded; all 133 iOS tests, 91 backend tests, seven emulator integration tests, and backend lint passed. The unrelated timestamp-format and free-chat-quota tests are fixed. All ten named Live Activity previews rendered successfully and were visually inspected, including the real sample headshot. Live Firebase Auth access had network/TLS failures, so end-to-end production generation and remote APNs delivery were not exercised. No paid image-generation request was made for validation.

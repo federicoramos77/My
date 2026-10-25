@@ -41,7 +41,7 @@ struct ChatViewModelQuotaTests {
 
     @Test func carriedCountCountsTowardFreeQuota() {
         let ledger = InMemoryChatQuotaLedger()
-        ledger.carry(8)
+        ledger.carry(ChatViewModel.freeMessageQuota - 2)
 
         let (vm, chatRepo) = Self.makeHarness(ledger: ledger)
 
@@ -56,6 +56,8 @@ struct ChatViewModelQuotaTests {
             status: .sent,
             meta: nil
         ))
+        #expect(vm.userMessageCount == ChatViewModel.freeMessageQuota - 1)
+        #expect(!vm.isOverFreeQuota)
         chatRepo.append(ChatMessage(
             id: "msg-2",
             role: .user,
@@ -66,7 +68,7 @@ struct ChatViewModelQuotaTests {
             meta: nil
         ))
 
-        #expect(vm.userMessageCount == 10)
+        #expect(vm.userMessageCount == ChatViewModel.freeMessageQuota)
         #expect(vm.isOverFreeQuota == true)
     }
 }

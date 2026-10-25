@@ -26,17 +26,14 @@ struct RootHost: View {
             case .loading:
                 LoadingView()
             case .onboarding:
-                if let seed = pendingCreateSeed {
-                    OnboardingFlow(
-                        personaService: personaService,
-                        personaRepository: persona,
-                        pendingJobStore: pendingJobStore,
-                        seedInput: seed
-                    )
+                if !didCheckPending {
+                    LoadingView()
                 } else {
                     FirstRunFlow(
                         personaService: personaService,
-                        personaRepository: persona
+                        personaRepository: persona,
+                        pendingJobStore: pendingJobStore,
+                        recoveringCreate: pendingCreateSeed != nil
                     )
                 }
             case .chat:
@@ -51,6 +48,11 @@ struct RootHost: View {
             }
         }
         .animation(.smooth(duration: 0.35), value: route)
+        .onChange(of: persona.onboardingCompleted) { _, completed in
+            // A later data deletion must start at the picker, not revive the
+            // recovery seed captured during this app launch.
+            if completed { pendingCreateSeed = nil }
+        }
         .task(id: persona.hasLoaded) {
             guard persona.hasLoaded, !didCheckPending else { return }
             didCheckPending = true
@@ -60,6 +62,7 @@ struct RootHost: View {
                let snapshot = pending.inputSnapshot {
                 pendingCreateSeed = snapshot
             }
+            await PersonaCreationActivity.shared.reconcile(pendingRequestID: (try? pendingJobStore.current())?.requestID)
         }
     }
 }

@@ -10,6 +10,9 @@ struct ChatView: View {
     @State private var scrollPosition: ScrollPosition = .init(edge: .bottom)
     @FocusState private var composerFocused: Bool
 
+    @Environment(ChatRepository.self) private var chatRepository
+    @Environment(MemoryRepository.self) private var memories
+    @Environment(PersonaSelfFactRepository.self) private var personaSelfFacts
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
     @Environment(StoreKitService.self) private var storeKit
@@ -106,9 +109,18 @@ struct ChatView: View {
                 personaService: personaService,
                 personaRepository: personaRepo,
                 pendingJobStore: pendingJobStore,
-                onDismiss: { createFlow = nil }
+                onDismiss: { createFlow = nil },
+                onCreationSuccess: prepareForPersonaReplacement
             )
         }
+    }
+
+    private func prepareForPersonaReplacement() {
+        let userCount = chatRepository.messages.lazy.filter { $0.role == .user }.count
+        UserDefaultsChatQuotaLedger().carry(userCount)
+        chatRepository.deleteAllLocalMessages()
+        memories.resetForDelete()
+        personaSelfFacts.resetForDelete()
     }
 
     private var chatContent: some View {

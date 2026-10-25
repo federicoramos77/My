@@ -16,6 +16,7 @@ final class PendingPersonaJobEntity {
     /// "create"` — used to seed the OnboardingViewModel on cold launch so
     /// `GeneratingView` can render the right name and a retry has the data.
     var inputSnapshotData: Data?
+    var requestID: String?
     var startedAt: Date
 
     init(
