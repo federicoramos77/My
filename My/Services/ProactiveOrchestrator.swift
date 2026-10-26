@@ -23,6 +23,8 @@ final class ProactiveOrchestrator {
     private let personaSelfFacts: PersonaSelfFactRepository
     private let bundler: ProactiveContextBundler
     private let personaSource: () -> Persona?
+    private var isUploadingContext = false
+    private var needsContextUpload = false
 
     init(
         chat: ChatRepository,
@@ -48,6 +50,20 @@ final class ProactiveOrchestrator {
     /// Each call overwrites the doc; misses on rapid backgrounding are
     /// harmless because only the freshest snapshot matters.
     func uploadContextSnapshot() async {
+        // Settings edits and backgrounding can overlap. Finish the current
+        // upload before sending the latest choice so an older request cannot
+        // overwrite a newer frequency on the server.
+        needsContextUpload = true
+        guard !isUploadingContext else { return }
+        isUploadingContext = true
+        defer { isUploadingContext = false }
+        while needsContextUpload {
+            needsContextUpload = false
+            await uploadCurrentContextSnapshot()
+        }
+    }
+
+    private func uploadCurrentContextSnapshot() async {
         guard let persona = personaSource() else {
             Log.proactive.info("Skip context upload: no persona loaded yet.")
             return

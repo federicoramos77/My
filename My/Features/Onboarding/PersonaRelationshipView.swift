@@ -8,13 +8,14 @@ struct PersonaRelationshipView: View {
         @Bindable var vm = vm
         OnboardingScreen(
             step: OnboardingStep.relationship.progressIndex,
-            title: "Who are they to you?",
-            subtitle: "This shapes how they talk to you."
+            title: "Who \(vm.input.gender.questionWithBe) to you?",
+            subtitle: "This shapes how \(vm.input.gender.subjectPronoun) \(vm.input.gender.verb("talk", singular: "talks")) to you."
         ) {
             VStack(spacing: 12) {
                 ForEach(Relationship.allCases) { rel in
                     RelationshipCard(
                         relationship: rel,
+                        gender: vm.input.gender,
                         isSelected: vm.input.relationship == rel
                     ) {
                         HapticFeedback.tap()
@@ -30,6 +31,7 @@ struct PersonaRelationshipView: View {
 
 private struct RelationshipCard: View {
     let relationship: Relationship
+    let gender: Gender
     let isSelected: Bool
     let action: () -> Void
     
@@ -88,7 +90,7 @@ private struct RelationshipCard: View {
         switch relationship {
             case .friend: "Casual, supportive, easy to talk to."
             case .partner: "Warmer, more personal, knows you well."
-            case .mentor: "Asks better questions than they answer."
+            case .mentor: "Asks better questions than \(gender.subjectPronoun) \(gender.verb("answer", singular: "answers"))."
             case .sibling: "Honest, teasing, in your corner."
         }
     }

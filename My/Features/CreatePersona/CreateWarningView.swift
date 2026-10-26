@@ -26,26 +26,27 @@ struct CreateWarningView: View {
                         .font(Theme.Typography.serif(size: 30, weight: .medium))
                         .foregroundStyle(Theme.Ink.textPrimary)
                         .multilineTextAlignment(.center)
-                    Text(currentPersonaName.map { "This permanently replaces \($0) and clears your conversation with them. It can't be undone." } ?? "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead.")
+                    Text(currentPersonaName.map { "This permanently replaces \($0) and clears your conversation with them. It can't be undone." } ?? "Choose their personality, interests, and appearance.")
                         .font(.callout)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.center)
                         .lineSpacing(2)
                         .padding(.horizontal, 24)
-                    Text("Create one custom persona for free, during onboarding or later. Subscribe to create more. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs.")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.Ink.textTertiary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
-                        .padding(.top, 4)
                 }
                 .padding(.top, 32)
                 Spacer()
                 VStack(spacing: 12) {
+                    Text("Generation usually takes less than 2 minutes.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.Ink.textTertiary)
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, 8)
+
                     PrimaryButton(title: "Create new") {
                         HapticFeedback.tap()
                         onContinue()
                     }
+
                     Button {
                         HapticFeedback.tap()
                         onCancel()
@@ -62,3 +63,29 @@ struct CreateWarningView: View {
         }
     }
 }
+
+#if DEBUG
+#Preview("Onboarding") {
+    NavigationStack {
+        CreateWarningView(
+            currentPersonaName: nil,
+            onContinue: {},
+            onCancel: {}
+        )
+    }
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Replace persona") {
+    NavigationStack {
+        CreateWarningView(
+            currentPersonaName: "Nina",
+            onContinue: {},
+            onCancel: {}
+        )
+    }
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif

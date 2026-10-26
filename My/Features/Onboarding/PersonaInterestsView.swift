@@ -8,7 +8,7 @@ struct PersonaInterestsView: View {
         @Bindable var input = vm.input
         OnboardingScreen(
             step: OnboardingStep.interests.progressIndex,
-            title: "What are they into?",
+            title: "What \(input.gender.questionWithBe) into?",
             subtitle: "Pick 1 to 8. They'll come up naturally in conversation."
         ) {
             StringChips(

@@ -15,7 +15,7 @@ struct PersonaNotesView: View {
         OnboardingScreen(
             step: OnboardingStep.notes.progressIndex,
             title: "Anything else?",
-            subtitle: "Optional. Add anything that makes them them — a team they support, something they love, a quirk."
+            subtitle: "Optional. Add a team \(input.gender.subjectPronoun) \(input.gender.verb("support", singular: "supports")), something \(input.gender.subjectPronoun) \(input.gender.verb("love", singular: "loves")), or a little quirk."
         ) {
             VStack(alignment: .leading, spacing: 12) {
                 TextEditor(text: $input.notes)

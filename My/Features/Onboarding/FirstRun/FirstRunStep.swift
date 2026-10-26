@@ -8,7 +8,7 @@ enum FirstRunStep: Hashable {
 }
 
 extension FirstRunStep {
-    /// Numbered steps shown in the progress header: age gate, pick, palette.
+    /// Numbered steps shown in the progress header: age gate, palette, pick.
     /// (Preview shares the pick step; notify has no header.)
     static let totalProgressSteps = 3
 }

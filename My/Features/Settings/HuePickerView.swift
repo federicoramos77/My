@@ -21,7 +21,7 @@ struct HuePickerView: View {
             }
             .softScrollEdges()
         }
-        .navigationTitle("Palette")
+        .navigationTitle("Vibe")
         .navigationBarTitleDisplayMode(.inline)
         .appNavigationBarBackground()
     }

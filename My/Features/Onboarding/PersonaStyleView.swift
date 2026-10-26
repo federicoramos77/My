@@ -9,8 +9,8 @@ struct PersonaStyleView: View {
         @Bindable var input = vm.input
         OnboardingScreen(
             step: OnboardingStep.style.progressIndex,
-            title: "How do they text?",
-            subtitle: "Their voice, and how often they reach out."
+            title: "How \(input.gender.questionAuxiliary) \(input.gender.subjectPronoun) text?",
+            subtitle: "\(input.gender.possessivePronoun.capitalized) voice, and how often \(input.gender.subjectPronoun) \(input.gender.verb("reach", singular: "reaches")) out."
         ) {
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 12) {
@@ -22,7 +22,7 @@ struct PersonaStyleView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("HOW OFTEN THEY TEXT FIRST")
+                    Text("HOW OFTEN \(input.gender.subjectPronoun.uppercased()) \(input.gender.verb("text", singular: "texts").uppercased()) FIRST")
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(Theme.Ink.textTertiary)
                         .tracking(0.8)

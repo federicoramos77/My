@@ -9,8 +9,8 @@ struct PersonaNameView: View {
         @Bindable var input = vm.input
         OnboardingScreen(
             step: OnboardingStep.name.progressIndex,
-            title: "What's their name?",
-            subtitle: "It's how their texts will appear. You can change it later."
+            title: "What's \(input.gender.possessivePronoun) name?",
+            subtitle: "It's how \(input.gender.possessivePronoun) texts will appear."
         ) {
             VStack(alignment: .leading, spacing: 20) {
                 TextField("", text: $input.displayName, prompt: Text("Name").foregroundColor(Theme.Ink.placeholder))

@@ -14,7 +14,7 @@ struct FirstRunFlow: View {
          pendingJobStore: PendingPersonaJobStore, recoveringCreate: Bool = false) {
         self.personaService = personaService
         self.pendingJobStore = pendingJobStore
-        _path = State(initialValue: recoveringCreate ? [.picker] : [])
+        _path = State(initialValue: recoveringCreate ? [.palette, .picker] : [])
         _createFlow = State(initialValue: recoveringCreate ? .onboardingRecovery : nil)
         _vm = State(initialValue: FirstRunViewModel(
             personaService: personaService,
@@ -24,7 +24,7 @@ struct FirstRunFlow: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            FirstRunAgeGateView { path.append(.picker) }
+            FirstRunAgeGateView { path.append(.palette) }
                 .navigationDestination(for: FirstRunStep.self) { step in
                     destination(for: step)
                 }
@@ -38,7 +38,7 @@ struct FirstRunFlow: View {
                 onDismiss: { createFlow = nil },
                 onComplete: {
                     createFlow = nil
-                    path.append(.palette)
+                    path.append(.notify)
                 }
             )
         }
@@ -59,10 +59,10 @@ struct FirstRunFlow: View {
                 }
             )
         case .preview(let preset):
-            PersonaPreviewView(preset: preset) { path.append(.palette) }
+            PersonaPreviewView(preset: preset) { path.append(.notify) }
         case .palette:
-            PersonaPaletteView(step: 3, totalSteps: FirstRunStep.totalProgressSteps) {
-                path.append(.notify)
+            PersonaPaletteView(step: 2, totalSteps: FirstRunStep.totalProgressSteps) {
+                path.append(.picker)
             }
         case .notify:
             NotifyView(
