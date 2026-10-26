@@ -55,12 +55,13 @@ struct GeneratingView: View {
                 
                 Spacer()
                 
-                if showCancelControls {
+                if vm.generationPhase == .generating {
                     Text("This usually takes just a few minutes...")
                         .font(.footnote)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 32)
+                        .padding(.bottom, vm.hasLiveActivity || shouldOfferPushOptIn || shouldShowPushEnabledConfirmation ? 0 : 32)
                         .transition(.opacity)
                 }
                 
@@ -197,9 +198,11 @@ struct GeneratingView: View {
     
     private var showCancelControls: Bool {
         guard onCancel != nil else { return false }
+        // Creation has already incurred generation costs. Only offer an exit
+        // after failure, when the user may need an alternative to retrying.
         switch vm.generationPhase {
-            case .idle, .generating, .failed: return true
-            case .complete: return false
+            case .failed: return true
+            case .idle, .generating, .complete: return false
         }
     }
     
