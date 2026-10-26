@@ -171,7 +171,7 @@ struct GeneratingView: View {
     private var subheadView: some View {
         switch vm.generationPhase {
             case .idle, .generating:
-                GeneratingSubhead()
+                GeneratingSubhead(gender: vm.input.gender)
             case .complete, .failed:
                 EmptyView()
         }
@@ -179,7 +179,7 @@ struct GeneratingView: View {
     
     private var name: String {
         let trimmed = vm.input.trimmedDisplayName
-        return trimmed.isEmpty ? "them" : trimmed
+        return trimmed.isEmpty ? vm.input.gender.objectPronoun : trimmed
     }
     
     private var shouldOfferPushOptIn: Bool {
@@ -219,13 +219,15 @@ struct GeneratingView: View {
 /// unrelated re-evaluations of `GeneratingView` (push status, button taps)
 /// can't reset the line or replay its transition. It simply rotates the text.
 private struct GeneratingSubhead: View {
+    let gender: Gender
+    private var steps: [String] { GeneratingCopy.steps(for: gender) }
     @State private var index = 0
     
     var body: some View {
-        Text(GeneratingCopy.steps[index])
+        Text(steps[index])
             .contentTransition(.opacity)
             .task {
-                while index < GeneratingCopy.steps.count - 1 {
+                while index < steps.count - 1 {
                     try? await Task.sleep(for: .seconds(GeneratingCopy.stepInterval))
                     if Task.isCancelled { return }
                     withAnimation(.easeInOut(duration: 0.4)) {

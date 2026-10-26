@@ -18,6 +18,37 @@ enum Gender: String, Codable, CaseIterable, Sendable, Identifiable {
     case woman, man, nonbinary
     var id: String { rawValue }
 
+    var subjectPronoun: String {
+        switch self {
+        case .woman: "she"
+        case .man: "he"
+        case .nonbinary: "they"
+        }
+    }
+
+    var objectPronoun: String {
+        switch self {
+        case .woman: "her"
+        case .man: "him"
+        case .nonbinary: "them"
+        }
+    }
+
+    var possessivePronoun: String {
+        switch self {
+        case .woman: "her"
+        case .man: "his"
+        case .nonbinary: "their"
+        }
+    }
+
+    var questionWithBe: String { "\(self == .nonbinary ? "are" : "is") \(subjectPronoun)" }
+    var questionAuxiliary: String { self == .nonbinary ? "do" : "does" }
+
+    func verb(_ base: String, singular: String) -> String {
+        self == .nonbinary ? base : singular
+    }
+
     var label: String {
         switch self {
         case .woman: "Woman"

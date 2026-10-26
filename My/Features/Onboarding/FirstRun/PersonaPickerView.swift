@@ -14,11 +14,11 @@ struct PersonaPickerView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 OnboardingHeader(
-                    step: 2,
+                    step: 3,
                     totalSteps: FirstRunStep.totalProgressSteps,
                     title: "Who do you want to talk to?",
                     subtitle: featureFlags.onboardingCustomPersonaEnabled
-                        ? "Pick a ready-made persona to start chatting right away. Or create your own, now or later in Settings."
+                        ? "Pick a ready-made persona to start chatting right away. Or create your own."
                         : "Pick someone to start chatting right away. You can create your own later in Settings."
                 )
                 LazyVGrid(columns: columns, spacing: 14) {

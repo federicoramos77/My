@@ -24,8 +24,8 @@ final class FirstRunViewModel {
 
     /// Apply the chosen preset: copy it onto `persona/main` server-side, save
     /// the returned descriptor locally, and hydrate the shared images.
-    /// Deliberately does NOT mark onboarding completed — the palette and notify
-    /// steps still follow; `markOnboardingCompleted()` is called at the end of
+    /// Deliberately does NOT mark onboarding completed — the notify
+    /// step still follows; `markOnboardingCompleted()` is called at the end of
     /// the notify step.
     func selectPreset(_ preset: PresetPersona, uid: String) async {
         guard selectionPhase != .selecting else { return }

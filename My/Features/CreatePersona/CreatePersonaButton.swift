@@ -24,7 +24,7 @@ struct CreatePersonaButton: View {
                     Text(usedCreation && !storeKit.isSubscribed ? "Subscribe to create more" : "Create your own")
                         .font(.body.weight(.medium))
                         .foregroundStyle(Theme.Ink.textPrimary)
-                    Text(storeKit.isSubscribed ? "Create more custom personas with Premium." : usedCreation ? "You've used your one-time free creation." : "Create one custom persona for free, during onboarding or later.")
+                    Text("Create a persona that’s uniquely yours.")
                         .font(.footnote)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.leading)

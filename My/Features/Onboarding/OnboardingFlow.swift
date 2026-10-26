@@ -45,7 +45,7 @@ struct OnboardingFlow: View {
     private func destinationView(for step: OnboardingStep) -> some View {
         switch step {
         case .ageGate:
-            AgeGateView { path.append(.name) }
+            AgeGateView { path.append(.palette) }
         case .name:
             PersonaNameView { path.append(.relationship) }
         case .relationship:
@@ -57,9 +57,9 @@ struct OnboardingFlow: View {
         case .notes:
             PersonaNotesView { path.append(.style) }
         case .style:
-            PersonaStyleView { path.append(.palette) }
+            PersonaStyleView { path.append(.appearance) }
         case .palette:
-            PersonaPaletteView { path.append(.appearance) }
+            PersonaPaletteView { path.append(.name) }
         case .appearance:
             PersonaAppearanceView { path.append(.review) }
         case .review:

@@ -34,7 +34,7 @@ struct FirstRunViewModelTests {
         // The point of the assertion is that the backend's returned persona was
         // saved — so we assert the exact value the mock produces.
         #expect(repo.persona?.displayName == "Mei-Lin")
-        // Selection must NOT complete onboarding — palette/notify still follow.
+        // Selection must NOT complete onboarding — notify still follows.
         #expect(repo.onboardingCompleted == false)
     }
 

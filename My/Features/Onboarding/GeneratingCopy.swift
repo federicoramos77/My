@@ -10,16 +10,18 @@ enum GeneratingCopy {
     /// personality, backstory and relationships, then the look, then the
     /// portrait — without promising exact timing. `GeneratingView` cross-fades
     /// them one at a time and holds on the last line.
-    static let steps: [String] = [
-        "Lighting the spark…",
-        "Shaping a personality…",
-        "Dreaming up a past…",
-        "Gathering the people they love…",
-        "Settling on a look…",
-        "Picking out an outfit…",
-        "Bringing their face into focus…",
-        "Almost ready to say hi…",
-    ]
+    static func steps(for gender: Gender) -> [String] {
+        [
+            "Lighting the spark…",
+            "Shaping a personality…",
+            "Dreaming up a past…",
+            "Gathering the people \(gender.subjectPronoun) \(gender.verb("love", singular: "loves"))…",
+            "Settling on a look…",
+            "Picking out an outfit…",
+            "Bringing \(gender.possessivePronoun) face into focus…",
+            "Almost ready to say hi…",
+        ]
+    }
 
     /// How long each line shows before advancing to the next.
     static let stepInterval: TimeInterval = 10

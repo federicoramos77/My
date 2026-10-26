@@ -183,6 +183,10 @@ struct MyApp: App {
                         break
                     }
                 }
+                .onChange(of: persona.persona?.textingFrequency) { oldValue, newValue in
+                    guard oldValue != nil, newValue != nil else { return }
+                    Task { await proactive.uploadContextSnapshot() }
+                }
                 .task(id: storeKit.isSubscribed) {
                     let active = storeKit.isSubscribed
                     let productId = storeKit.activeProductID

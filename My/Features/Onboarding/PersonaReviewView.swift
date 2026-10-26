@@ -48,7 +48,7 @@ struct PersonaReviewView: View {
 
     private var displayName: String {
         let trimmed = vm.input.trimmedDisplayName
-        return trimmed.isEmpty ? "them" : trimmed
+        return trimmed.isEmpty ? vm.input.gender.objectPronoun : trimmed
     }
 
     @ViewBuilder

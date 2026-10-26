@@ -8,7 +8,7 @@ struct PersonaPersonalityView: View {
         @Bindable var input = vm.input
         OnboardingScreen(
             step: OnboardingStep.personality.progressIndex,
-            title: "How would you describe them?",
+            title: "How would you describe \(input.gender.objectPronoun)?",
             subtitle: "Pick 2 to 6 traits."
         ) {
             StringChips(

@@ -32,7 +32,7 @@ struct CreateWarningView: View {
                         .multilineTextAlignment(.center)
                         .lineSpacing(2)
                         .padding(.horizontal, 24)
-                    Text("Create one custom persona for free, during onboarding or later. Subscribe to create more. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs.")
+                    Text("Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs.")
                         .font(.footnote)
                         .foregroundStyle(Theme.Ink.textTertiary)
                         .multilineTextAlignment(.center)

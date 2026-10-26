@@ -83,6 +83,20 @@ struct SettingsSheet: View {
                         }
                         .listRowBackground(Theme.Ink.card)
                         
+                        if let persona = personaRepo.persona {
+                            NavigationLink {
+                                PersonaFrequencyView()
+                            } label: {
+                                settingsRow(
+                                    icon: "bubble.left.and.bubble.right",
+                                    label: "Texting frequency",
+                                    trailing: AnyView(Text(persona.textingFrequency.label)
+                                        .foregroundStyle(Theme.Ink.textSecondary))
+                                )
+                            }
+                            .listRowBackground(Theme.Ink.card)
+                        }
+
                         NavigationLink {
                             NotificationsView()
                         } label: {
@@ -100,7 +114,7 @@ struct SettingsSheet: View {
                         NavigationLink {
                             HuePickerView()
                         } label: {
-                            settingsRow(icon: "paintpalette", label: "Palette", trailing: huePreview)
+                            settingsRow(icon: "paintpalette", label: "Vibe", trailing: huePreview)
                         }
                         .listRowBackground(Theme.Ink.card)
                         
