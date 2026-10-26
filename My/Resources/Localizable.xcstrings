@@ -9323,9 +9323,6 @@
         }
       }
     },
-    "Follow along on your Lock Screen. You can leave My while we create." : {
-
-    },
     "Forget all" : {
       "localizations" : {
         "ar" : {
@@ -11198,6 +11195,7 @@
       }
     },
     "Let %@ text you" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -11428,6 +11426,9 @@
           }
         }
       }
+    },
+    "Let %@'s messages reach you" : {
+
     },
     "Made by" : {
       "extractionState" : "stale",
@@ -26076,6 +26077,9 @@
           }
         }
       }
+    },
+    "You can leave My. Follow progress on your Lock Screen." : {
+
     },
     "Your first custom persona is free. Premium lets you create more. Creation usually takes about 2 minutes; you can cancel while it runs." : {
 

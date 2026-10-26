@@ -65,11 +65,12 @@ struct GeneratingView: View {
                 }
                 
                 if vm.hasLiveActivity, vm.generationPhase == .generating {
-                    Label("Follow along on your Lock Screen. You can leave My while we create.", systemImage: "platter.filled.bottom.iphone")
+                    Label("You can leave My. Follow progress on your Lock Screen.", systemImage: "platter.filled.bottom.iphone")
                         .font(.footnote)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 24)
+                        .padding(.bottom, showCancelControls ? 0 : 32)
                 }
 
                 if shouldOfferPushOptIn {
@@ -183,19 +184,15 @@ struct GeneratingView: View {
     }
     
     private var shouldOfferPushOptIn: Bool {
-        guard push.authStatus == .undetermined else { return false }
-        switch vm.generationPhase {
-            case .idle, .generating: return true
-            case .complete, .failed: return false
-        }
+        !vm.hasLiveActivity
+            && vm.generationPhase == .generating
+            && push.authStatus == .undetermined
     }
     
     private var shouldShowPushEnabledConfirmation: Bool {
-        guard push.authStatus == .granted || push.authStatus == .provisional else { return false }
-        switch vm.generationPhase {
-            case .idle, .generating: return true
-            case .complete, .failed: return false
-        }
+        !vm.hasLiveActivity
+            && vm.generationPhase == .generating
+            && (push.authStatus == .granted || push.authStatus == .provisional)
     }
     
     private var showCancelControls: Bool {
@@ -239,23 +236,29 @@ private struct GeneratingSubhead: View {
 }
 
 #if DEBUG
-#Preview {
-    let container = ChatStore.makeInMemoryContainer()
-    let store = PersonaStore(container: container)
-    let repo = PersonaRepository(store: store)
-    repo.setForPreview(.preview)
-    let pendingStore = PendingPersonaJobStore(container: container)
-    let vm = OnboardingViewModel(
-        personaService: PersonaService(backend: MockPersonaBackend()),
-        personaRepository: repo,
-        pendingJobStore: pendingStore
-    )
+#Preview("Live Activity") {
+    let vm = OnboardingViewModel.preview()
     vm.input.displayName = "Mira"
+    vm.generationPhase = .generating
+    vm.hasLiveActivity = true
+    return NavigationStack {
+        GeneratingView(onComplete: {}, onCancel: {})
+            .environment(vm)
+            .environment(AuthService.preview())
+            .environment(Palette())
+            .environment(PushService())
+    }
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Notification fallback") {
+    let vm = OnboardingViewModel.preview()
+    vm.input.displayName = "Mira"
+    vm.generationPhase = .generating
     return NavigationStack {
         GeneratingView(onComplete: {})
             .environment(vm)
             .environment(AuthService.preview())
-            .environment(repo)
             .environment(Palette())
             .environment(PushService())
     }
