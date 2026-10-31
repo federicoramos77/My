@@ -5,8 +5,16 @@ struct PersonaPreviewView: View {
     @Environment(FirstRunViewModel.self) private var vm
     @Environment(AuthService.self) private var auth
     @Environment(Palette.self) private var palette
+    @State private var consentRequest: AIConsentRequest
     let preset: PresetPersona
     let onStarted: () -> Void
+
+    @MainActor
+    init(preset: PresetPersona, consentRequest: AIConsentRequest? = nil, onStarted: @escaping () -> Void) {
+        self.preset = preset
+        self.onStarted = onStarted
+        _consentRequest = State(initialValue: consentRequest ?? AIConsentRequest())
+    }
 
     private var isSelecting: Bool { vm.selectionPhase == .selecting }
     private var errorText: String? {
@@ -75,14 +83,19 @@ struct PersonaPreviewView: View {
                 title: errorText == nil ? "Start chatting" : "Try again",
                 isLoading: isSelecting
             ) {
-                Task {
-                    await vm.selectPreset(preset, uid: auth.currentUid ?? "anonymous")
-                    if vm.selectionPhase == .complete { onStarted() }
-                }
+                consentRequest.perform(startChatting)
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 16)
             .background(Theme.Ink.surface)
+        }
+        .aiConsentPrompt(consentRequest)
+    }
+
+    private func startChatting() {
+        Task {
+            await vm.selectPreset(preset, uid: auth.currentUid ?? "anonymous")
+            if vm.selectionPhase == .complete { onStarted() }
         }
     }
 }
@@ -118,6 +131,25 @@ private struct FlowChips: View {
                     let store = PersonaStore(container: ChatStore.makeInMemoryContainer())
                     return PersonaRepository(store: store)
                 }()
+            ))
+            .environment(AuthService.preview())
+            .environment(Palette())
+    }
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Start chatting permission") {
+    let consent = AIConsentStore(
+        defaults: UserDefaults(suiteName: "persona.consent.preview.\(UUID().uuidString)")!,
+        sync: { _ in }
+    )
+    let request = AIConsentRequest(consent: consent)
+    request.perform {}
+    return NavigationStack {
+        PersonaPreviewView(preset: PresetPersona.bundledFallback[0], consentRequest: request, onStarted: {})
+            .environment(FirstRunViewModel(
+                personaService: PersonaService(backend: MockPersonaBackend()),
+                personaRepository: PreviewSupport.personaRepo(persona: nil)
             ))
             .environment(AuthService.preview())
             .environment(Palette())

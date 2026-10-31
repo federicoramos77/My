@@ -11,6 +11,7 @@ struct GeneratingView: View {
     let cancelTitle: String
     
     @State private var isRequestingPush = false
+    @State private var consentRequest = AIConsentRequest()
     
     init(
         attachExistingJob: Bool = false,
@@ -128,7 +129,9 @@ struct GeneratingView: View {
                             .padding(.horizontal)
                         PrimaryButton(title: "Try again", isEnabled: !vm.isCancelling) {
                             HapticFeedback.tap()
-                            Task { await vm.retry(uid: auth.currentUid ?? "anonymous") }
+                            consentRequest.perform {
+                                Task { await vm.retry(uid: auth.currentUid ?? "anonymous") }
+                            }
                         }
                         .padding(.horizontal, 24)
                     }
@@ -139,6 +142,7 @@ struct GeneratingView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
+        .aiConsentPrompt(consentRequest)
         .task {
             await push.refresh()
             guard vm.generationPhase == .idle else { return }

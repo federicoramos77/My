@@ -87,4 +87,15 @@ final class AIConsentStore {
             throw AIConsentError.permissionRequired
         }
     }
+
+    /// A context upload started before withdrawal can finish after the server
+    /// cleared its saved input. Repeat the latest refusal after that upload.
+    func synchronizeAfterContextUpload() async throws {
+        guard record != nil, !isGranted else { return }
+        // Join any pending update before invalidating its acknowledgement.
+        try? await synchronize()
+        guard !isGranted else { return }
+        syncedRecord = nil
+        try await synchronize()
+    }
 }

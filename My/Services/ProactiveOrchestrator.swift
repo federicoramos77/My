@@ -87,14 +87,17 @@ final class ProactiveOrchestrator {
         do {
             try await AIConsentStore.shared.requirePermission()
             let response = try await callable(bundle)
-            guard response.ok else {
+            if response.ok {
+                Log.proactive.info("Uploaded context snapshot (history=\(bundle.history.count, privacy: .public)).")
+            } else {
                 Log.proactive.warning("setProactiveContext returned ok=false.")
-                return
             }
-            Log.proactive.info("Uploaded context snapshot (history=\(bundle.history.count, privacy: .public)).")
         } catch {
             Log.proactive.warning("setProactiveContext failed: \(error.localizedDescription, privacy: .public)")
         }
+        // Withdrawal is enforced locally. Clear a late upload through the
+        // metadata endpoint without adding consent checks to existing functions.
+        try? await AIConsentStore.shared.synchronizeAfterContextUpload()
     }
 
     /// Fire-and-forget: ensures the server has the current device IANA time

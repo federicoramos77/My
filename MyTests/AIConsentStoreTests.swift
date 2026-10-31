@@ -100,7 +100,7 @@ struct AIConsentStoreTests {
         await withCheckedContinuation { started = $0 }
         store.choose(.withdrawn)
         release?.resume()
-        await request.value
+        _ = await request.value
         #expect(sent == [.granted, .withdrawn])
         #expect(!store.isGranted)
     }
@@ -111,6 +111,42 @@ struct AIConsentStoreTests {
         let granted = store.record!.updatedAt
         store.choose(.withdrawn, now: Date(timeIntervalSince1970: 1_000))
         #expect(store.record!.updatedAt > granted)
+    }
+
+    @Test func lateContextUploadRepeatsWithdrawalButNormalRequestsDoNotResync() async throws {
+        var sent: [AIConsentRecord.Choice] = []
+        let store = AIConsentStore(defaults: defaults(), sync: { sent.append($0.choice) })
+        store.choose(.granted)
+        try await store.requirePermission()
+        try await store.requirePermission()
+        try await store.synchronizeAfterContextUpload()
+        #expect(sent == [.granted])
+        store.choose(.withdrawn)
+        try await store.synchronize()
+        try await store.synchronizeAfterContextUpload()
+        #expect(sent == [.granted, .withdrawn, .withdrawn])
+        #expect(!store.isGranted)
+    }
+
+    @Test func lateContextUploadWaitsForPendingWithdrawalBeforeRepeatingIt() async throws {
+        var release: CheckedContinuation<Void, Never>?
+        var started: CheckedContinuation<Void, Never>?
+        var transmissions = 0
+        let store = AIConsentStore(defaults: defaults(), sync: { _ in
+            transmissions += 1
+            if transmissions == 1 {
+                started?.resume()
+                await withCheckedContinuation { release = $0 }
+            }
+        })
+        store.choose(.withdrawn)
+        let withdrawal = Task { try await store.synchronize() }
+        await withCheckedContinuation { started = $0 }
+        let cleanup = Task { try await store.synchronizeAfterContextUpload() }
+        release?.resume()
+        try await withdrawal.value
+        try await cleanup.value
+        #expect(transmissions == 2)
     }
 
     @Test func failedInFlightGrantStillSendsNewerWithdrawal() async throws {

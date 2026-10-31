@@ -2,42 +2,50 @@
 
 Issue: https://github.com/federicoramos77/My/issues/4
 
-The disclosure precedes onboarding and appears once for existing installations without current permission. A local record stores the explicit choice, disclosure version (`2026-10-31.1`) and timestamp. Onboarding completion is never treated as consent. “Not now” records a decline: users who have not completed onboarding stay on the disclosure until they grant permission. Existing users can read saved conversations and access Settings. Settings → AI data sharing offers review, withdrawal and re-consent. Chat, moderation, custom creation, image regeneration and proactive uploads are gated at their transport boundaries.
+The app opens normally, with no permission prompt at launch. New users can pass the age screen, choose a vibe, and browse personas first. The disclosure appears when they tap Start chatting or Create your own. Existing users can read saved conversations and open Settings; attempting a message or camera action requests permission if needed. Explicit retry and regeneration actions also request permission when needed. A local record stores the explicit choice, disclosure version (`2026-10-31.1`) and timestamp. Onboarding completion is never treated as consent. “Not now” records a decline and dismisses the sheet, preserving the current screen and any chat draft. Accepting resumes the requested action once the sheet has closed; cancelling or swiping it away does not run that action. Settings → AI data sharing offers review, withdrawal and re-consent. Chat, moderation, custom creation, image regeneration and proactive uploads remain gated at their transport boundaries.
 
 OpenAI receives submitted text and chat photos, conversation and enabled memories, persona context, time-zone/local-time context and a random user identifier. Replicate receives derived image prompts, generated reference images and the random user identifier. The bundled privacy policy has been corrected to describe chat-photo forwarding and proactive-context storage; the previous policy incorrectly said this content never left the device.
 
-## Server coordination
+## Enforcement and registration
 
-A cloud function is an implementation choice, not a storage mechanism prescribed by App Review Guideline 5.1.2(i). My needs a server-visible choice because the proactive scheduler runs when the app is closed. `setAIConsent` stores only the latest permission metadata at `users/{uid}/privacy/aiConsent`; it also deletes proactive context on withdrawal. The local record remains the source for the UI. No consent history or user content is included in the permission record.
+Consent is enforced in the iOS app. Existing backend functions do not read consent records or require new fields in their requests. Chat, moderation, custom creation, image generation, proactive-context upload, scheduled processing, and cleanup match backend commit `9847786` (the Sol/image-evaluation branch). Older App Store versions continue using the same backend contract. OpenAI and Replicate clients have no consent wrappers; the existing content-moderation checks remain intact.
 
-Persona replacement and Settings → Delete all data preserve the account-level permission record while removing old persona context. This keeps an existing choice intact, including a decline or withdrawal, and avoids deleting a granted permission behind the app's cached server acknowledgement.
+The only new production endpoint is authenticated `setAIConsent`. It records the latest choice, disclosure version, client timestamp, and server receipt timestamp at `aiConsentRecords/{uid}`. It derives the UID from authentication and discards extra payload fields. It records the supplied disclosure version without deciding whether that version authorizes AI. The app owns that decision. Existing Firestore rules deny direct client access to this collection.
 
-The app serializes permission updates, waits for acknowledgement before sending content, and checks that the choice has not changed while awaiting acknowledgement. Timestamps are monotonically increasing to reject delayed older updates. Withdrawal immediately blocks new local requests even offline. The metadata update is retried at startup, on foregrounding, or using the review screen's Retry connection button. Server-side scheduled activity cannot be stopped while the device is disconnected; the review screen explains pending synchronization. Requests already in progress may finish.
+The record lives outside the persona tree so persona replacement and Delete all data preserve it without modifications to either existing cleanup function. The superseded implementation used `users/{uid}/privacy/aiConsent`; those records are no longer consulted. The app sends its current local choice at the next authenticated launch, creating the new account-level record.
 
-Backend provider transports recheck permission before each OpenAI/Replicate request, including SDK retries and later image-generation stages. Context uploads check permission inside the same Firestore transaction that stores the context, preventing a concurrent withdrawal from leaving old context behind. Missing or outdated permission fails closed, including for old app versions. Catalog seeding is an admin-only operation using curated content and does not require an individual user's consent.
+On decline or withdrawal, the registration transaction also removes saved proactive context. This is a one-time cleanup when recording the choice, not a check in the scheduler or AI request path. Work already submitted can finish. If a context upload started before withdrawal finishes afterward, the new app repeats the refusal after the upload returns to clear that late snapshot. An ambiguous network failure or app termination can leave server work in progress; the next launch retries the recorded choice. Older clients remain compatible even if a record exists.
 
-## Coordinated release
+The app serializes metadata updates and checks permission locally at each transport boundary. It waits for the first successful registration of a changed choice before sending content, then reuses that acknowledgement during the session; normal chat turns do not re-register or query consent. Timestamps increase monotonically so delayed updates cannot overwrite a later choice. Withdrawal immediately blocks new local requests even offline. Pending registration is retried at authenticated startup, on foregrounding, or from Settings. The review screen reports synchronization failures.
 
-The backend changes are committed as `1b69b40` in a separate worktree at `/private/tmp/my-ai-consent-backend`, on `feat/ai-data-sharing-consent`, based on backend commit `9847786`. The existing backend checkout and its branch are preserved. Neither repository's task branch has been pushed.
+## Release
 
-Deploy the backend changes together before distributing the new app: `setAIConsent`, `moderate`, `chat`, `onboardCreatePersona`, `regeneratePersonaImages`, `setProactiveContext`, `tickProactiveLifeClock`, and `deleteUserData`. Older app versions without recorded permission will be unable to use AI after that deployment; plan the release accordingly. Both bundled legal pages (`My/Resources/Legal/privacy-policy.html` and `terms-of-service.html`) describe the permission flow, decline and withdrawal behavior, and data deletion. Federico will copy these updates to the separately maintained website before release. No website update, production deployment, or paid generation was performed during development.
+The emergency deployment was performed by Federico from `chore/gpt-6-1-sol-image-evaluation` (`9847786`). The correction is committed as `df1b95b` and merged into local backend `main`. Compared with `9847786`, its only additions are `setAIConsent`, its export, and tests. The backend checkout is on `main`; this correction has not been pushed or deployed by the agent.
 
-Keep the disclosure version in `AIConsentRecord.swift` and `privacy/aiConsent.ts` aligned. Bump it for material changes to providers, shared data, or processing purposes. Do not bump it for cosmetic wording changes or translations.
+After the emergency rollback, deploy only the new registration endpoint before distributing the new app:
+
+```sh
+firebase deploy --only functions:setAIConsent --project my-da130
+```
+
+Existing functions need no further change from `9847786`. The bundled privacy policy and terms describe app-level permission, registration, withdrawal, and the limits of stopping already-submitted work. Federico will copy these documents to the separately maintained website before release.
+
+Bump `AIConsentRecord.currentVersion` when providers, shared data, or processing purposes materially change. The backend records this version as metadata and does not need a matching release. Do not bump it for cosmetic wording or translations.
 
 ## Verification
 
-Automated coverage includes fresh/legacy local state, persisted grant/decline/withdrawal/re-consent, outdated/corrupt records, offline synchronization, delayed grant versus withdrawal, clock rollback, provider transport blocking, endpoint rejection, and transactional proactive-context deletion. `AIConsentStoreTests` uses isolated defaults and a fake metadata transport; backend tests do not invoke paid AI services.
+Verified on 2026-10-31: 94 existing backend files match `9847786` byte for byte, with only the registration export added to `index.ts`. Backend build, lint, all 111 unit tests, and all 7 Firestore/Storage emulator tests passed. The app and test targets built successfully; all 27 focused consent/onboarding tests passed. No diagnostics were emitted for the consent, proactive-upload, or preview files in that build.
 
-The disclosure is previewed in Xcode at standard and accessibility text sizes. Full production callable delivery, paid generation and background push delivery require a signed-device check after coordinated deployment. The existing three generic UI tests did not run in the full Xcode test invocation; unit tests completed successfully.
+The review compares every existing backend file with `9847786`, checks all app AI transport boundaries, and checks disclosure/legal wording against the implementation. Backend tests cover metadata validation, authentication, field filtering, stale/conflicting updates, legacy moderation with mocked provider responses, and existing persona-creation payloads. Emulator tests cover legacy context uploads without consent, one-time context removal, retrying a withdrawal after a late upload, and consent-record retention through unchanged cleanup functions. Tests do not invoke paid AI providers.
 
-Verified on 2026-10-31: final app/test build passed; the full iOS run passed 182 unit-test cases (three generic UI tests had no result), and the final focused run passed all 18 cases, including the additional failed-grant/withdrawal race. Backend unit tests passed 113/113, ESLint passed, and the Firestore emulator transaction test passed. Standard and AX 3 disclosure previews were rendered and visually inspected.
+App tests cover fresh and upgraded state, persisted choices, invalid/outdated records, offline registration, withdrawal races, avoiding repeated registration on normal actions, action-triggered prompts, cancellation, Not now, draft preservation, and resuming a requested action once after dismissal.
 
-The legal-document follow-up checked both HTML documents for balanced markup and resolving local links. Reviewing cleanup against the retention wording uncovered that persona replacement and Delete all data would remove the new permission record. Both cleanup paths now preserve it. The backend build and ESLint passed; all 7 Firestore/Storage emulator tests passed, including preservation of grants, declines and withdrawals through both cleanup paths. The app was not rebuilt for the HTML-only follow-up.
-
-Before committing, a reported Swift concurrency warning in `AIConsentView` was fixed by resolving the shared consent store inside the main-actor initializer instead of in its default argument. The app and test targets rebuilt successfully, and Xcode reported no diagnostics in that file.
-
-To repeat the backend integration check after installing dependencies and building, run from the backend repository:
+To repeat the backend checks after installing dependencies:
 
 ```sh
+npm --prefix functions test
+npm --prefix functions run lint
 firebase emulators:exec --only firestore,storage --project demo-ai-consent 'node --test functions/lib/privacy/aiConsent.spec.js'
 ```
+
+The original disclosure was rendered and inspected at standard and accessibility sizes. The later first-launch preview attempt timed out; the revised action-triggered presentation has automated coverage but no successful rendered preview yet. Production message delivery and background push delivery still need a signed-device check after deployment.

@@ -226,8 +226,8 @@ final class ChatViewModel {
     func cancelForConsentWithdrawal() {
         currentTask?.cancel()
         currentTask = nil
-        // The composer shows the paused state; don't leave a stale error
-        // bubble visible after the user grants permission again.
+        // Don't leave a stale error bubble visible after the user grants
+        // permission again through the composer action.
         streamingState = ChatReducer.reset()
     }
 

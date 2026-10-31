@@ -21,7 +21,7 @@ struct ChatView: View {
 
     @State private var createFlow: CreatePersonaFlow.Mode?
     @State private var consent = AIConsentStore.shared
-    @State private var showAIConsent = false
+    @State private var consentRequest = AIConsentRequest()
 
     init(
         chat: ChatRepository,
@@ -50,6 +50,7 @@ struct ChatView: View {
         )
         previewConsent.choose(.granted)
         _consent = State(initialValue: previewConsent)
+        _consentRequest = State(initialValue: AIConsentRequest(consent: previewConsent))
     }
     #endif
 
@@ -121,16 +122,7 @@ struct ChatView: View {
                 onCreationSuccess: prepareForPersonaReplacement
             )
         }
-        .sheet(isPresented: $showAIConsent) {
-            NavigationStack {
-                AIConsentView(onDecision: { showAIConsent = false })
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button("Done") { showAIConsent = false }
-                        }
-                    }
-            }
-        }
+        .aiConsentPrompt(consentRequest)
         .onChange(of: consent.isGranted) { _, granted in
             if !granted { vm.cancelForConsentWithdrawal() }
         }
@@ -147,34 +139,22 @@ struct ChatView: View {
     private var chatContent: some View {
         VStack(spacing: 0) {
             messageList
-            if consent.isGranted {
-                ComposerView(
-                    text: Binding(
-                        get: { vm.composerText },
-                        set: { vm.composerText = $0 }
-                    ),
-                    isStreaming: vm.streamingState.isStreamInFlight,
-                    focused: $composerFocused,
-                    onSend: {
-                        if !storeKit.isSubscribed && vm.isOverFreeQuota {
-                            vm.showPaywall = true
-                        } else {
-                            vm.send()
-                        }
-                    },
-                    onCameraTap: {
+            ComposerView(
+                text: Binding(
+                    get: { vm.composerText },
+                    set: { vm.composerText = $0 }
+                ),
+                isStreaming: vm.streamingState.isStreamInFlight,
+                focused: $composerFocused,
+                onSend: sendMessage,
+                onCameraTap: {
+                    composerFocused = false
+                    consentRequest.perform {
                         HapticFeedback.tap(.medium)
                         presentingCamera = true
                     }
-                )
-            } else {
-                VStack(spacing: 8) {
-                    Text("AI features are paused").font(.headline)
-                    Button("Review AI data sharing") { showAIConsent = true }
-                        .frame(minHeight: 44)
                 }
-                .padding()
-            }
+            )
         }
         .background(Theme.Ink.surface)
         .fullScreenCover(isPresented: $presentingCamera) {
@@ -188,6 +168,16 @@ struct ChatView: View {
         }
         .onChange(of: presentingCamera, initial: false) { _, isPresented in
             vm.isComposingPhoto = isPresented
+        }
+    }
+
+    private func sendMessage() {
+        guard vm.canSend else { return }
+        if !storeKit.isSubscribed && vm.isOverFreeQuota {
+            vm.showPaywall = true
+        } else {
+            composerFocused = false
+            consentRequest.perform { vm.send() }
         }
     }
 

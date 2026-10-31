@@ -10,6 +10,7 @@ struct DoneView: View {
     @State private var headshotAppeared = false
     @State private var textAppeared = false
     @State private var showLastRegenerateConfirm = false
+    @State private var consentRequest = AIConsentRequest()
 
     private var isRegenerating: Bool {
         vm.regenerationPhase == .regenerating
@@ -75,11 +76,18 @@ struct DoneView: View {
         ) {
             Button("Continue") {
                 HapticFeedback.tap()
-                Task { await vm.regenerateImages(uid: auth.currentUid ?? "anonymous") }
+                regenerateImages()
             }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("After this, the photos are locked.")
+        }
+        .aiConsentPrompt(consentRequest)
+    }
+
+    private func regenerateImages() {
+        consentRequest.perform {
+            Task { await vm.regenerateImages(uid: auth.currentUid ?? "anonymous") }
         }
     }
 
@@ -156,7 +164,7 @@ struct DoneView: View {
                 if count == 2 {
                     showLastRegenerateConfirm = true
                 } else {
-                    Task { await vm.regenerateImages(uid: auth.currentUid ?? "anonymous") }
+                    regenerateImages()
                 }
             } label: {
                 HStack(spacing: 6) {

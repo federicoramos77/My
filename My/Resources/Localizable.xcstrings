@@ -18901,9 +18901,6 @@
     "Retry connection" : {
 
     },
-    "Review AI data sharing" : {
-
-    },
     "Save" : {
       "localizations" : {
         "ar" : {
@@ -25891,7 +25888,7 @@
     "Withdraw permission" : {
 
     },
-    "Withdrawal stops new AI requests. Processing already sent to a provider cannot be recalled. If you're offline, scheduled messages stop when your choice reaches the server." : {
+    "Withdrawal stops new AI requests from this device. Work already submitted may still finish. Your choice also clears saved context for future scheduled messages when it reaches the server." : {
 
     },
     "yeah, just got back. how was your day?" : {

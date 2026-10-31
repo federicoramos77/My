@@ -3,11 +3,14 @@ import SwiftUI
 struct AIConsentView: View {
     @State private var consent: AIConsentStore
     @Environment(Palette.self) private var palette
+    let allowsDeferral: Bool
     var onDecision: () -> Void = {}
 
     @MainActor
-    init(consent: AIConsentStore? = nil, onDecision: @escaping () -> Void = {}) {
+    init(consent: AIConsentStore? = nil, allowsDeferral: Bool = false,
+         onDecision: @escaping () -> Void = {}) {
         _consent = State(initialValue: consent ?? .shared)
+        self.allowsDeferral = allowsDeferral
         self.onDecision = onDecision
     }
 
@@ -64,7 +67,7 @@ struct AIConsentView: View {
                     Button("Withdraw permission", role: .destructive) { choose(.withdrawn) }
                         .buttonStyle(.bordered)
                         .frame(minHeight: 44)
-                    Text("Withdrawal stops new AI requests. Processing already sent to a provider cannot be recalled. If you're offline, scheduled messages stop when your choice reaches the server.")
+                    Text("Withdrawal stops new AI requests from this device. Work already submitted may still finish. Your choice also clears saved context for future scheduled messages when it reaches the server.")
                         .font(.footnote)
                         .foregroundStyle(Theme.Ink.textSecondary)
                 } else {
@@ -73,7 +76,7 @@ struct AIConsentView: View {
                         .foregroundStyle(palette.onAccent)
                         .frame(maxWidth: .infinity, minHeight: 52)
                         .background(palette.accent, in: .rect(cornerRadius: 18))
-                    if consent.needsDecision {
+                    if consent.needsDecision || allowsDeferral {
                         Button("Not now") { choose(.declined) }
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
