@@ -60,7 +60,7 @@
     "Permission granted": "已授權",
     "Withdraw permission": "撤回授權",
     "AI features are paused": "AI 功能已暫停",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "隱私政策",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -106,7 +106,7 @@
     "Permission granted": "Status label: the user has given consent. Use 已授權 as a short status, not a verb phrase.",
     "Withdraw permission": "Verb phrase for the button that revokes consent. Reversible, so use 撤回 (withdraw), not 刪除 (delete).",
     "AI features are paused": "Status line after consent is withdrawn; AI chat and generation stay off until permission is given again. Keep \"AI\" in Latin letters, with a space before 功能.",
-    "Privacy Policy": "Kept in English (doNotTranslate). Conflict to review: the existing catalog string \"By continuing you agree to the Terms and Privacy Policy.\" is translated as 繼續即表示您同意條款與隱私政策。 and Apple Taiwan uses 隱私權政策 for the document title. Decide whether to localize this term; until then, keep English in new copy.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name (Google). Keep in Latin letters.",
     "OpenAI": "Company name. Keep in Latin letters.",
     "Replicate": "Company name. Keep in Latin letters."

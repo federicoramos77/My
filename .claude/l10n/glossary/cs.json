@@ -61,7 +61,7 @@
     "OpenAI": "OpenAI",
     "Permission": "Souhlas",
     "Permission granted": "Souhlas udělen",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Zásady ochrany soukromí",
     "Replicate": "Replicate",
     "Withdraw permission": "Odvolat souhlas"
   },
@@ -124,7 +124,7 @@
     "OpenAI": "Company name. doNotTranslate: keep in Latin letters, no declension in the catalog copy.",
     "Permission": "Consent to AI data sharing, not a system permission. Use \"Souhlas\" (consent). Apple's Czech system permission sheets use \"Povolení\" for system permissions, so do not use \"Povolení\" for this app term.",
     "Permission granted": "Status label, past participle \"udělen\" agreeing with masculine \"souhlas\". Means the user has given AI data sharing consent, not access rights.",
-    "Privacy Policy": "doNotTranslate in terms.json, so kept in English. Note: the existing catalog string \"By continuing you agree to the Terms and Privacy Policy.\" localizes it as \"Zásadami ochrany soukromí\", which conflicts with this entry. Reconcile with the team and the Czech legal pages title before shipping either form.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Replicate": "Company name. doNotTranslate: keep in Latin letters, no declension in the catalog copy.",
     "Withdraw permission": "Button label, infinitive \"Odvolat\" as in the other button labels of the catalog. Revokes AI data sharing consent; reversible, not a withdrawal of money."
   }

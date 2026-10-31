@@ -60,7 +60,7 @@
     "Permission granted": "İzin verildi",
     "Withdraw permission": "İzni geri al",
     "AI features are paused": "Yapay zeka özellikleri duraklatıldı",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Gizlilik Politikası",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label (past participle). Turkish needs no gender or number agreement here.",
     "Withdraw permission": "Button label. Singular imperative, the same form as the other button labels in this glossary (\"Gönder\", \"Yeniden oluştur\"). Revokes consent; the user can grant it again.",
     "AI features are paused": "Status line shown after consent is withdrawn. Passive past participle \"duraklatıldı\" (paused). Not a bug report.",
-    "Privacy Policy": "Doc title is kept in English per the terms list (doNotTranslate). The shipped catalog currently renders this inside the consent sentence as \"Gizlilik Politikası\" (Apple's iOS Turkish term); that is a conflict to resolve before the next catalog sync. Do not mix the two forms in one screen.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name. Keep in Latin letters, no Turkish suffix attached in the same word; add a separate word or apostrophe form only if the grammar needs it (\"Firebase'e\").",
     "OpenAI": "Company name. Keep in Latin letters. Turkish suffix after it uses an apostrophe (\"OpenAI'a\").",
     "Replicate": "Company name. Keep in Latin letters. Turkish suffix after it uses an apostrophe (\"Replicate'e\")."

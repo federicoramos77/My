@@ -60,7 +60,7 @@
     "Permission": "Autorisation",
     "Permission granted": "Autorisation accordée",
     "Withdraw permission": "Retirer l'autorisation",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Politique de confidentialité",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission": "Noun for the user's consent to AI data sharing, not a system permission sheet. Feminine noun (une autorisation). Apple's French UI uses 'Autorisation' for permissions, so the system wording matches.",
     "Permission granted": "Status label: the user has given AI data sharing consent. Feminine agreement with 'Autorisation' (accordée). Not a grant of money or rights.",
     "Withdraw permission": "Button label (infinitive, as with 'Régénérer' and 'Envoyer'). Revokes AI data sharing consent. In vous imperative form, use 'Retirez l'autorisation'.",
-    "Privacy Policy": "Doc title, kept in English because terms.json marks it doNotTranslate. Conflict: the shipped consent line ('En continuant, vous acceptez les Conditions et la Politique de confidentialité.') translates it to 'Politique de confidentialité'. Decide one form and align the catalog and the French legal page title.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, kept in Latin letters. doNotTranslate.",
     "OpenAI": "Company name, kept in Latin letters. doNotTranslate.",
     "Replicate": "Company name, kept in Latin letters. doNotTranslate."

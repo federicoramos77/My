@@ -60,7 +60,7 @@
     "Permission granted": "Lupa annettu",
     "Withdraw permission": "Peruuta lupa",
     "AI features are paused": "Tekoälyominaisuudet ovat tauolla",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Tietosuojakäytäntö",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label: consent is given. Use 'Lupa annettu', not a grant of money or access rights.",
     "Withdraw permission": "Imperative informal button that revokes consent. 'Peruuta' is 'cancel or revoke', reversible, not a cash withdrawal.",
     "AI features are paused": "Status line shown after consent is withdrawn. AI chat and generation stay off until permission is given again. Not a bug report.",
-    "Privacy Policy": "Doc title, kept in English per the do-not-translate list. Note: the shipped consent copy translates it inline as 'tietosuojakäytännön' ('the privacy policy', genitive). If the legal page title is ever localized, update this entry and the inline copy together.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name. Keep in Latin letters, do not inflect in the UI copy.",
     "OpenAI": "Company name. Keep in Latin letters. Inflect only with the Finnish case ending where needed, with a colon ('OpenAI:lle'), as in 'Sano hei %@:lle'.",
     "Replicate": "Company name. Keep in Latin letters. Inflect only with a colon ending where needed ('Replicate:lle')."

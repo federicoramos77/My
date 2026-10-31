@@ -62,7 +62,7 @@
     "Permission": "Tillstånd",
     "Permission granted": "Tillstånd givet",
     "Withdraw permission": "Återkalla tillstånd",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Sekretesspolicy",
     "Replicate": "Replicate"
   },
   "notes": {
@@ -124,7 +124,7 @@
     "Permission": "Consent for AI data sharing, not the system permission sheet. Neuter noun: ett tillstånd (plural tillstånd).",
     "Permission granted": "Status label. Neuter past participle \"givet\" agrees with tillstånd. Means consent has been given, not an access right.",
     "Withdraw permission": "Button verb phrase in imperative form. Revokes consent; the action is reversible.",
-    "Privacy Policy": "Doc title, kept in English per terms.json (doNotTranslate). Note: the shipped sentence \"Genom att fortsätta godkänner du villkoren och sekretesspolicyn.\" translates it as sekretesspolicyn; that conflicts with this entry and should be reviewed once the Swedish legal page title is confirmed.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Replicate": "Company name, kept in Latin letters. Third-party hosting service for image models."
   }
 }

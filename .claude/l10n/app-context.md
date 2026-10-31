@@ -75,7 +75,8 @@ Apple system terms the app relies on (use the platform's own translation of thes
 
 - "My" (the app name) is a brand. Keep it as "My" in Latin letters in every language, as the existing catalog does ("My هو تطبيق تجربة مرافق", "My és una aplicació de company experimental").
 - "my." (welcome wordmark) is a logo lockup. The existing catalog localizes it to a short word plus period (de "meine.", fr "moi.", ja "私の。"). Follow the existing value for that locale; if none exists, keep "my." as the wordmark.
-- "Apple ID", "Lock Screen", "Dynamic Island", "Live Activity", "Premium Weekly", "Premium Yearly", "Terms of Service", "Privacy Policy" (legal document titles should match the terms and privacy pages in that locale).
+- "Apple ID", "Lock Screen", "Dynamic Island", "Live Activity", "Premium Weekly", "Premium Yearly".
+- "Terms" and "Privacy Policy" are the exception to keeping names in English: always translate them, with the wording the catalog's consent sentence already uses.
 - "Premium" as a product tier name: keep the English word unless the locale already uses a localized form in the catalog (fr, de, and ja currently keep or localize; check the existing value).
 - "AI" in the store copy and legal text.
 - Persona names are user data, never translated. Format strings with %@ are filled with the user's persona name.

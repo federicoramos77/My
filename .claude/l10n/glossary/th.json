@@ -60,7 +60,7 @@
     "Permission granted": "ได้รับการอนุญาตแล้ว",
     "Withdraw permission": "ถอนการอนุญาต",
     "AI features are paused": "ฟีเจอร์ AI ถูกหยุดชั่วคราว",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "นโยบายความเป็นส่วนตัว",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label: the user has given AI data sharing consent. Adjective phrase ได้รับการอนุญาตแล้ว, not a grant of money or rights.",
     "Withdraw permission": "Button that revokes AI data sharing consent. Verb phrase ถอนการอนุญาต (revoke the permission), reversible.",
     "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation stay off until permission is given again. Use หยุดชั่วคราว (paused), not ยกเลิก (cancelled).",
-    "Privacy Policy": "Legal document title. Kept in English per the glossary rule (doNotTranslate). The existing catalog's consent sentence uses the descriptive translation นโยบายความเป็นส่วนตัว in running text; that is a different usage and is flagged for review, so match the title of the Thai privacy page if one is published.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google backend brand. Keep Latin letters. Do not transliterate.",
     "OpenAI": "AI company brand. Keep Latin letters. Do not transliterate.",
     "Replicate": "Hosting service brand. Keep Latin letters. Do not transliterate."

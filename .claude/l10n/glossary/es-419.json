@@ -123,7 +123,7 @@
     "Permission granted": "Status label. \"otorgado\" is masculine to agree with \"permiso\". Says the user has consented, not that they were given money or rights.",
     "Withdraw permission": "Infinitive button label, no period. Revokes the AI data sharing consent (reversible). Do not use \"retirar dinero\" or other financial senses.",
     "AI features are paused": "Status line shown after consent is withdrawn. \"funciones\" is feminine plural, so \"en pausa\" stays unchanged. \"IA\" is the standard Spanish abbreviation for AI. Not a bug report.",
-    "Privacy Policy": "Legal document title, capitalized as a proper title. Matches the shipped consent copy \"Política de Privacidad\". Keep the same wording in the legal pages.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, kept in Latin letters. Do not translate or inflect. doNotTranslate.",
     "OpenAI": "Company name, kept in Latin letters. Do not translate or inflect. doNotTranslate.",
     "Replicate": "Company name, kept in Latin letters. Do not translate or inflect. doNotTranslate."

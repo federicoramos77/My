@@ -62,7 +62,7 @@
     "Permission granted": "Согласие предоставлено",
     "Withdraw permission": "Отозвать согласие",
     "AI features are paused": "Функции ИИ приостановлены",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Политика конфиденциальности",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -127,7 +127,7 @@
     "Permission granted": "Status label: the user has given consent. «предоставлено» is neuter to agree with «Согласие».",
     "Withdraw permission": "Button that revokes AI data sharing consent. Infinitive, like other button labels. Use «Отозвать согласие», not «Снять» or «Вывести».",
     "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation stay off until consent is given again. «приостановлены» is plural to agree with «функции».",
-    "Privacy Policy": "Kept in English because the terms flag says doNotTranslate. The shipped catalog renders it as «Политика конфиденциальности» in the consent sentence. If the flag changes, use that form and match the Russian legal page title. Reconcile the two before release.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand. Keep it in Latin letters and do not decline it.",
     "OpenAI": "Company brand. Keep it in Latin letters and do not decline it.",
     "Replicate": "Company brand. Keep it in Latin letters and do not decline it."

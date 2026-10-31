@@ -121,7 +121,7 @@
     "Permission granted": "Status label with a feminine subject: \"Συγκατάθεση δόθηκε\". Short, sentence case. No Greek catalog example exists yet.",
     "Withdraw permission": "Button, imperative as a noun phrase: \"Ανάκληση συγκατάθεσης\". Matches the Greek GDPR phrase \"ανάκληση της συγκατάθεσης\". No Greek catalog example exists yet.",
     "AI features are paused": "Status line. The subject \"λειτουργίες\" is feminine plural, so \"σε παύση\" stays unchanged. No Greek catalog example exists yet.",
-    "Privacy Policy": "Legal document title in capitals as used by the existing catalog (\"Πολιτική Απορρήτου\", \"Όρους\" in the consent sentence). Match the title in the Greek legal pages.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, kept in Latin letters.",
     "OpenAI": "Company name, kept in Latin letters.",
     "Replicate": "Company name, kept in Latin letters."

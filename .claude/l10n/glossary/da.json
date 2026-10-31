@@ -69,7 +69,7 @@
     "Permission granted": "Tilladelse givet",
     "Withdraw permission": "Træk tilladelse tilbage",
     "AI features are paused": "AI-funktioner er sat på pause",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Privatlivspolitik",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -140,7 +140,7 @@
     "Permission granted": "Status label: the user has given AI data sharing consent. \"Givet\" is the participle used as a label.",
     "Withdraw permission": "Button that revokes AI data sharing consent. Imperative form \"Træk ... tilbage\" is correct for a button.",
     "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation stay off until permission is given again. Not a bug report.",
-    "Privacy Policy": "doNotTranslate in terms.json, so it stays in English. Conflict to resolve: the existing da catalog translates it inside the consent line as \"Privatlivspolitik\" (\"Ved at fortsætte accepterer du Vilkår og Privatlivspolitik.\"). Pick one and make the catalog and this glossary agree before the next translation run.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google backend brand name, doNotTranslate. Keep in Latin letters.",
     "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
     "Replicate": "Company name, doNotTranslate. Keep in Latin letters."

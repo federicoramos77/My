@@ -60,7 +60,7 @@
     "Permission granted": "Дозвіл надано",
     "Withdraw permission": "Відкликати дозвіл",
     "AI features are paused": "Функції ШІ призупинені",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Політика конфіденційності",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label: consent to AI data sharing is given. Дозвіл надано (past participle, neuter agreement with дозвіл).",
     "Withdraw permission": "Button that revokes AI data sharing consent; reversible. Infinitive button label Відкликати дозвіл, not a cash withdrawal (знімання).",
     "AI features are paused": "Status line shown after consent is withdrawn. Функції is plural, so the participle is призупинені. Not a bug report.",
-    "Privacy Policy": "Flagged doNotTranslate in terms.json, so kept in English. Note: the existing catalog string \"Продовжуючи, ви погоджуєтесь із Умовами та Політикою конфіденційності.\" localizes it as Політика конфіденційності; decide whether to align that string with this entry or to amend this flag.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand, doNotTranslate. Keep in Latin letters.",
     "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
     "Replicate": "Company name, doNotTranslate. Keep in Latin letters."

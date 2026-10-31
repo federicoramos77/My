@@ -60,7 +60,7 @@
     "Permission granted": "Permissão concedida",
     "Withdraw permission": "Retirar a permissão",
     "AI features are paused": "As funcionalidades de IA estão em pausa",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Política de Privacidade",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label. The feminine participle 'concedida' agrees with 'permissão'. Used as a status line, not a verb phrase.",
     "Withdraw permission": "Infinitive button label, 'Retirar a permissão'. 'Retirar' is the pt-PT verb for withdrawing consent. Do not use 'anular' (to cancel a transaction).",
     "AI features are paused": "Status line shown after consent is withdrawn. 'Em pausa' is used instead of 'suspensas', because a suspension sounds like an account penalty. 'Funcionalidades' is the pt-PT plural (not 'recursos', the pt-BR word).",
-    "Privacy Policy": "Kept in English per terms.json (doNotTranslate). Conflict to review: the live pt-PT catalog translates it as 'Política de Privacidade' inside the consent line ('Ao continuar, concorda com os Termos e a Política de Privacidade.'). If the Portuguese legal page title is localized, align this term and that line to it.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name. Keep English (doNotTranslate).",
     "OpenAI": "Company name. Keep English (doNotTranslate).",
     "Replicate": "Company name. Keep English (doNotTranslate)."

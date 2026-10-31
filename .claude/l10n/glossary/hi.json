@@ -60,7 +60,7 @@
     "Permission granted": "अनुमति दी गई",
     "Withdraw permission": "अनुमति वापस लें",
     "AI features are paused": "AI सुविधाएं रोकी गई हैं",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "गोपनीयता नीति",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label: consent to AI data sharing has been given. दी गई agrees with अनुमति (feminine).",
     "Withdraw permission": "Button that revokes AI data sharing consent. Imperative आप form (वापस लें). Reversible, so not a destructive wording.",
     "AI features are paused": "Status line shown after consent is withdrawn. सुविधाएं is feminine plural, so the participle रोकी गई हैं agrees with it. Not a bug report.",
-    "Privacy Policy": "doNotTranslate: keep English per the flag. The existing consent line translates it as गोपनीयता नीति; review that value if the team switches to the Hindi legal title.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, doNotTranslate. Keep in Latin letters.",
     "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
     "Replicate": "Company name, doNotTranslate. Keep in Latin letters."

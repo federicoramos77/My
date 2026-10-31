@@ -60,7 +60,7 @@
     "Permission granted": "تم منح الإذن",
     "Withdraw permission": "سحب الإذن",
     "AI features are paused": "ميزات الذكاء الاصطناعي متوقفة مؤقتاً",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "سياسة الخصوصية",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -122,7 +122,7 @@
     "Permission granted": "Status label. The participle 'منح' is the masculine dictionary form used with the feminine noun 'الإذن' as a verb object; keep the phrase as a status, not a sentence.",
     "Withdraw permission": "Verb phrase for the button that revokes consent. 'سحب' here means revoke, not cash withdrawal; keep the object 'الإذن' so the sense is unambiguous.",
     "AI features are paused": "Status line. 'متوقفة' agrees with the feminine plural 'ميزات' (broken-plural agreement takes the feminine singular adjective). It means off until permission is given again, not a bug.",
-    "Privacy Policy": "Kept in English per terms.json (doNotTranslate). The existing consent line 'بمواصلة الاستخدام، فإنك توافق على الشروط وسياسة الخصوصية.' translates it as 'سياسة الخصوصية', which conflicts with this rule. Decide once and align the catalog and the Arabic legal page title.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, kept in Latin letters. Do not transliterate.",
     "OpenAI": "Company name, kept in Latin letters.",
     "Replicate": "Company name, kept in Latin letters. Do not translate the English verb sense 'replicate' when it appears as the provider name."

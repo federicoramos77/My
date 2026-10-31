@@ -23090,31 +23090,31 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اقرأ Privacy Policy"
+            "value" : "اقرأ سياسة الخصوصية"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Llegeix la Privacy Policy"
+            "value" : "Llegeix la Política de Privacitat"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přečíst Privacy Policy"
+            "value" : "Přečíst Zásady ochrany soukromí"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Læs Privacy Policy"
+            "value" : "Læs privatlivspolitikken"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privacy Policy lesen"
+            "value" : "Datenschutzrichtlinie lesen"
           }
         },
         "el" : {
@@ -23144,7 +23144,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leer la Privacy Policy"
+            "value" : "Leer la Política de Privacidad"
           }
         },
         "es-419" : {
@@ -23162,25 +23162,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lire la Privacy Policy"
+            "value" : "Lire la Politique de confidentialité"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lire la Privacy Policy"
+            "value" : "Lire la Politique de confidentialité"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "קרא את Privacy Policy"
+            "value" : "קרא את מדיניות הפרטיות"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privacy Policy पढ़ें"
+            "value" : "गोपनीयता नीति पढ़ें"
           }
         },
         "hr" : {
@@ -23192,55 +23192,55 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Olvasd el a Privacy Policy-t"
+            "value" : "Olvasd el az Adatvédelmi szabályzatot"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baca Privacy Policy"
+            "value" : "Baca Kebijakan Privasi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leggi la Privacy Policy"
+            "value" : "Leggi l'Informativa sulla privacy"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privacy Policyを読む"
+            "value" : "プライバシーポリシーを読む"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privacy Policy 읽기"
+            "value" : "개인정보처리방침 읽기"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baca Privacy Policy"
+            "value" : "Baca Dasar Privasi"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les Privacy Policy"
+            "value" : "Les personvernerklæringen"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lees de Privacy Policy"
+            "value" : "Lees het Privacybeleid"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przeczytaj Privacy Policy"
+            "value" : "Przeczytaj Politykę Prywatności"
           }
         },
         "pt-BR" : {
@@ -23252,49 +23252,49 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leia a Privacy Policy"
+            "value" : "Leia a Política de Privacidade"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Citește Privacy Policy"
+            "value" : "Citește Politica de confidențialitate"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Прочитать Privacy Policy"
+            "value" : "Прочитать Политику конфиденциальности"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Läs Privacy Policy"
+            "value" : "Läs sekretesspolicyn"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "อ่าน Privacy Policy"
+            "value" : "อ่านนโยบายความเป็นส่วนตัว"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privacy Policy'yi okuyun"
+            "value" : "Gizlilik Politikası'nı okuyun"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Прочитайте Privacy Policy"
+            "value" : "Прочитайте Політику конфіденційності"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đọc Privacy Policy"
+            "value" : "Đọc Chính sách Quyền riêng tư"
           }
         },
         "zh-Hans" : {
@@ -23306,7 +23306,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "閱讀 Privacy Policy"
+            "value" : "閱讀隱私政策"
           }
         }
       }

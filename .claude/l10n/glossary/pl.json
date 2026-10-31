@@ -60,7 +60,7 @@
     "Permission granted": "Zgoda udzielona",
     "Withdraw permission": "Cofnij zgodę",
     "AI features are paused": "Funkcje AI są wstrzymane",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Polityka Prywatności",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label, feminine past participle agreeing with 'zgoda': 'Zgoda udzielona'. Not money or access rights.",
     "Withdraw permission": "Imperative, informal (ty), button: 'Cofnij zgodę'. Destructive but reversible. Not a withdrawal of cash.",
     "AI features are paused": "Status line shown after consent is withdrawn. Feminine plural subject 'funkcje' with 'są wstrzymane'. Status, not a bug report.",
-    "Privacy Policy": "Kept in English per terms.json doNotTranslate. CONFLICT TO RESOLVE: the shipped catalog translates it as 'Politykę Prywatności' in the line 'By continuing you agree to the Terms and Privacy Policy.' ('Regulamin i Polityka Prywatności' style). Decide one form and make the legal pages and catalog match; until then this entry follows the doNotTranslate rule.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name, kept in Latin letters. Do not decline or translate.",
     "OpenAI": "Company name, kept in Latin letters. Do not decline or translate.",
     "Replicate": "Company name, kept in Latin letters. Do not decline or translate."

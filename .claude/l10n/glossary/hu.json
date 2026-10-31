@@ -60,7 +60,7 @@
     "Permission granted": "Hozzájárulás megadva",
     "Withdraw permission": "Hozzájárulás visszavonása",
     "AI features are paused": "Az AI-funkciók szünetelnek",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Adatvédelmi szabályzat",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label: the user has given consent. Invariant in a label.",
     "Withdraw permission": "Button that revokes consent. Noun-phrase form, matching the other button labels in this glossary (\"Saját persona létrehozása\"). Not an imperative.",
     "AI features are paused": "Status line shown after consent is withdrawn. \"Szünetelnek\" (3rd person plural, agreeing with \"AI-funkciók\") means are paused. No final period, like the English.",
-    "Privacy Policy": "Legal document title, kept in English per terms.json (doNotTranslate). Conflict to resolve before release: the shipped catalog uses \"Adatvédelmi szabályzat\" in \"A folytatással elfogadod a Feltételeket és az Adatvédelmi szabályzatot.\", and Resources/Legal has only English privacy-policy.html and terms-of-service.html. Decide with the owner which one wins.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google backend brand. Keep in Latin letters. Hungarian suffixes after a brand name go after a hyphen (\"Firebase-en\"); avoid suffixing where possible.",
     "OpenAI": "Company name. Keep in Latin letters and do not translate. Hungarian suffixes go after a hyphen (\"OpenAI-nak\") if needed.",
     "Replicate": "Company name. Keep in Latin letters and do not translate. Hungarian suffixes go after a hyphen (\"Replicate-nek\") if needed."

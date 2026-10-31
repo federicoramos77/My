@@ -60,7 +60,7 @@
     "Permission": "Permiso",
     "Permission granted": "Permiso concedido",
     "Withdraw permission": "Retirar permiso",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Política de Privacidad",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission": "Masculine noun: \"el permiso\". Here it means the user's consent to AI data sharing, granted or withdrawn. Apple's Spanish UI also uses \"permiso\" for system permissions, so the word matches the platform.",
     "Permission granted": "Status label. The participle agrees with masculine \"permiso\". Describes the consent state only.",
     "Withdraw permission": "Button label, infinitive form. The action revokes AI data sharing consent and can be reversed, so do not use \"eliminar\" (delete).",
-    "Privacy Policy": "Legal document title, kept in English because terms.json marks it doNotTranslate. Open conflict: the shipped Spanish catalog already translates it as \"Política de Privacidad\" in the sentence \"Al continuar, aceptas los Términos y la Política de Privacidad.\". Confirm the Spanish legal page title before changing this entry.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name in Latin letters. Do not translate or inflect it (doNotTranslate).",
     "OpenAI": "Company name in Latin letters. Do not translate it (doNotTranslate).",
     "Replicate": "Company name in Latin letters. Do not translate it or add an article in a sentence (doNotTranslate)."

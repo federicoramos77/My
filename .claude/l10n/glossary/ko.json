@@ -60,7 +60,7 @@
     "Permission granted": "동의됨",
     "Withdraw permission": "동의 철회",
     "AI features are paused": "AI 기능 일시 중지됨",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "개인정보처리방침",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label: the user has given AI data sharing consent. Use the adjective form 동의됨, not 권한 허용.",
     "Withdraw permission": "Button that revokes AI data sharing consent. Verb phrase. 철회 means withdraw or revoke, reversible.",
     "AI features are paused": "Status line shown after consent is withdrawn; AI chat and generation stay off until consent is given again. Status label, no period, not an error report.",
-    "Privacy Policy": "Legal document title, marked doNotTranslate, so it stays in English as the rule requires. Conflict to decide: the shipped consent sentence (\"계속 진행하면 이용 약관 및 개인정보처리방침에 동의하는 것으로 간주됩니다.\") translates it as 개인정보처리방침. If the team keeps that, revise doNotTranslate and match the Korean legal page title.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google backend brand name. Keep it in Latin letters.",
     "OpenAI": "Third-party AI provider name. Keep it in Latin letters.",
     "Replicate": "Third-party hosting service name. Keep it in Latin letters."

@@ -60,7 +60,7 @@
     "Permission granted": "Autorisation accordée",
     "Withdraw permission": "Retirer l'autorisation",
     "AI features are paused": "Fonctions d'IA suspendues",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Politique de confidentialité",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Libellé de statut. Participe passé féminin, accordé avec « autorisation ».",
     "Withdraw permission": "Infinitif, bouton. Action réversible: l'utilisateur peut donner à nouveau son autorisation. Ne pas utiliser « Révoquer », trop juridique.",
     "AI features are paused": "Statut affiché après le retrait de l'autorisation. Participe passé féminin pluriel, accordé avec « fonctions ». Ce n'est pas un signalement de bogue.",
-    "Privacy Policy": "Doit rester en anglais (doNotTranslate). Attention: la ligne existante « En continuant, vous acceptez les Conditions et la Politique de confidentialité. » traduit ce titre. À harmoniser avant publication, en gardant une seule forme.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Nom de marque Google; garder en lettres latines.",
     "OpenAI": "Nom d'entreprise; garder en lettres latines.",
     "Replicate": "Nom d'entreprise; garder en lettres latines. Le service héberge les modèles d'images d'OpenAI."

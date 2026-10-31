@@ -60,7 +60,7 @@
     "Permission granted": "ניתנה הסכמה",
     "Withdraw permission": "בטל הסכמה",
     "AI features are paused": "תכונות AI מושהות",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "מדיניות הפרטיות",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label. 'ניתנה' is the feminine passive agreeing with 'הסכמה'.",
     "Withdraw permission": "Button label, imperative masculine singular 'בטל', matching other buttons such as 'שלח' and 'מחק'.",
     "AI features are paused": "Status line shown after consent is withdrawn. 'מושהות' is feminine plural agreeing with 'תכונות'. Not a bug report.",
-    "Privacy Policy": "Legal document title, kept in English per terms.json (doNotTranslate). The existing catalog value 'בהמשך אתה מסכים לתנאים ולמדיניות הפרטיות.' translates it in running text. New strings should keep 'Privacy Policy', and that catalog value should be reviewed to match.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, Latin letters. Google's backend that receives data for AI features.",
     "OpenAI": "Company name, Latin letters. Third-party AI provider.",
     "Replicate": "Company name, Latin letters. Third-party hosting service for image models."

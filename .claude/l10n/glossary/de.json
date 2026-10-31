@@ -60,7 +60,7 @@
     "Permission granted": "Einwilligung erteilt",
     "Withdraw permission": "Einwilligung widerrufen",
     "AI features are paused": "KI-Funktionen sind pausiert",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Datenschutzrichtlinie",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -111,7 +111,7 @@
     "Permission granted": "Status label: the user has given consent. Einwilligung erteilt. Not Berechtigung.",
     "Withdraw permission": "Button that revokes AI data sharing consent. Infinitive for a button label, no period. Widerrufen is the legal verb for withdrawing consent.",
     "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation stay off until permission is given again. Pausiert for paused, Funktionen for features. Not a bug report.",
-    "Privacy Policy": "Kept in English because terms.json marks it doNotTranslate. Conflict to resolve: the existing consent copy translates it as Datenschutzrichtlinie, and terms.json asks for the German legal page title. Team decision needed before translators pick one form.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name, doNotTranslate. Keep in Latin letters.",
     "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
     "Replicate": "Company name, doNotTranslate. Keep in Latin letters."

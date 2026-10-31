@@ -60,7 +60,7 @@
     "Permission granted": "Toestemming gegeven",
     "Withdraw permission": "Trek toestemming in",
     "AI features are paused": "AI-functies zijn gepauzeerd",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Privacybeleid",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label, past participle used as an adjective ('toestemming gegeven'). Says the user has agreed to AI data sharing. Not a grant of money or rights.",
     "Withdraw permission": "Button label that revokes AI data sharing consent, in the informal imperative ('Trek toestemming in'), matching the style rule for buttons. Reversible, not a cash withdrawal.",
     "AI features are paused": "Status line shown after consent is withdrawn. Participle 'gepauzeerd' is the state, so use the passive form 'zijn gepauzeerd'. Not a bug report. 'AI' stays in Latin letters.",
-    "Privacy Policy": "Legal document title, doNotTranslate per the project terms, so keep 'Privacy Policy' in English. The shipped Dutch catalog string 'Door door te gaan ga je akkoord met de Gebruiksvoorwaarden en het Privacybeleid.' translates it as 'Privacybeleid'. This conflicts with the project rule; confirm with the owner before changing either side. No Dutch privacy page exists in My/Resources/Legal.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, doNotTranslate. Keep 'Firebase' in Latin letters in every string.",
     "OpenAI": "Company name, doNotTranslate. Keep 'OpenAI' in Latin letters. Do not inflect it or add Dutch articles to the name itself.",
     "Replicate": "Company name, doNotTranslate. Keep 'Replicate' in Latin letters. It is a hosting service, so do not translate it as the verb 'repliceren'."

@@ -123,7 +123,7 @@
     "Permission granted": "Status label. Neuter participle 'odobreno' agrees with 'dopuštenje'. Not a grant of money or rights.",
     "Withdraw permission": "Formal Vi imperative 'Povucite' (matches the Vi register). Button label. Revokes consent, which is reversible.",
     "AI features are paused": "Status line. Plural 'su pauzirane' agrees with the feminine plural 'značajke'. Short form 'AI značajke' is used, not 'značajke umjetne inteligencije'.",
-    "Privacy Policy": "Legal document title. Use 'Pravila privatnosti', matching the shipped sentence 'Nastavljanjem prihvaćate Uvjete i Pravila privatnosti.' Capitalize the title as the shipped value does, and match the legal pages in Croatian.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name. Keep 'Firebase' in Latin letters. Do not decline it. Rephrase the sentence rather than inflecting ('servisa Firebase' is avoided; use 'pomoću Firebasea' only if the grammar forces it, with the -a ending).",
     "OpenAI": "Company brand name. Keep 'OpenAI' in Latin letters and do not decline it. Rephrase the sentence rather than inflecting.",
     "Replicate": "Company brand name. Keep 'Replicate' in Latin letters and do not decline it. Rephrase the sentence rather than inflecting."

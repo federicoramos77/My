@@ -60,7 +60,7 @@
     "Permission granted": "Izin diberikan",
     "Withdraw permission": "Cabut izin",
     "AI features are paused": "Fitur AI dijeda",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "Kebijakan Privasi",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label shown once the user has given AI data sharing consent. Use the participle \"diberikan\" (given). Not a grant of money or access rights.",
     "Withdraw permission": "Button that revokes AI data sharing consent. \"Cabut\" (revoke) is the verb. Do not use \"Tarik\", which means to withdraw cash.",
     "AI features are paused": "Status line shown after consent is withdrawn. \"Dijeda\" is the form Apple uses for paused. It is a status, not an error, so do not use \"gagal\" (failed).",
-    "Privacy Policy": "Legal document title, which terms.json marks doNotTranslate, so the glossary keeps it in English. Conflict: the shipped sentence \"Dengan melanjutkan, Anda setuju dengan Syarat dan Kebijakan Privasi.\" translates it as \"Kebijakan Privasi\". Reconcile with the Indonesian privacy and terms pages before the next translation pass.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google's backend service, a brand name kept in Latin letters (doNotTranslate). It appears in the consent copy as a provider name.",
     "OpenAI": "Third-party AI provider, a company name kept in Latin letters (doNotTranslate). It appears in the consent copy as a provider name.",
     "Replicate": "Third-party hosting service, a company name kept in Latin letters (doNotTranslate). It runs the image models for persona and chat images."

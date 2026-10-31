@@ -125,7 +125,7 @@
     "Permission": "Noun for the user's consent to AI data sharing. Feminine (\"a permissão\"). Not the iOS system permission sheet, which uses Apple's own pt-BR wording.",
     "Permission granted": "Status label. \"Concedida\" is feminine to agree with \"permissão\". Not money or access rights.",
     "Withdraw permission": "Button label in the infinitive, like \"Enviar\" and the other button labels in the catalog. Revokes AI data sharing consent, which is reversible.",
-    "Privacy Policy": "Legal document title, linked from the consent screen and Settings. Matches the catalog example \"Política de Privacidade\". Keep the same wording as the Terms and Privacy pages.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Replicate": "Company brand, kept in Latin letters and not translated. doNotTranslate."
   }
 }

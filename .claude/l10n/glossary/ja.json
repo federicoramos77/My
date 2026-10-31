@@ -60,7 +60,7 @@
     "Permission granted": "許可済み",
     "Withdraw permission": "許可を取り消す",
     "AI features are paused": "AI機能は一時停止中",
-    "Privacy Policy": "Privacy Policy",
+    "Privacy Policy": "プライバシーポリシー",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
     "Replicate": "Replicate"
@@ -123,7 +123,7 @@
     "Permission granted": "Status label after consent is given. Adjective-like 許可済み, no particle.",
     "Withdraw permission": "Button that revokes AI data sharing consent. Verb phrase 許可を取り消す, reversible.",
     "AI features are paused": "Status line shown after consent is withdrawn. Use the 一時停止中 form, as in iOS status labels.",
-    "Privacy Policy": "Legal document title, doNotTranslate in terms.json, so keep it in English. Conflict: the shipped catalog string for the consent line uses プライバシーポリシー. Decide the rule before changing that string, and keep the title the same everywhere.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name. Keep in Latin letters.",
     "OpenAI": "Company name. Keep in Latin letters.",
     "Replicate": "Company name. Keep in Latin letters."
