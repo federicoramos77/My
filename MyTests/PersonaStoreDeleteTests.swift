@@ -83,7 +83,7 @@ struct PersonaStoreDeleteTests {
 
     @Test func resetForDeleteWipesRepositoryAndStore() async throws {
         let (store, container) = Self.makeStore()
-        let repo = PersonaRepository(store: store)
+        let repo = PersonaRepository(store: store, downloadImage: { _ in throw URLError(.notConnectedToInternet) })
         try store.upsert(Self.samplePersona())
         try store.setImage(personaId: "main", kind: .headshot, data: Data([0xFF]))
         await repo.bootstrap(uid: "uid")

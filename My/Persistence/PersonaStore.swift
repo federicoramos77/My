@@ -24,6 +24,16 @@ final class PersonaStore {
     func upsert(_ persona: Persona) throws -> PersonaEntity {
         let entity: PersonaEntity
         if let existing = try fetch(id: persona.id) {
+            // Descriptor and cache invalidation must persist together. Otherwise
+            // a relaunch can mistake the previous persona's photos for the new ones.
+            let previousURLs: [(PersonaImageKind, URL?)] = [
+                (.headshot, existing.headshotURL), (.fullbody, existing.fullBodyURL),
+            ]
+            for (kind, url) in previousURLs where url != persona.imageURL(for: kind) {
+                if let image = try fetchImage(id: kind.storageId(personaId: persona.id)) {
+                    context.delete(image)
+                }
+            }
             existing.update(from: persona)
             entity = existing
         } else {

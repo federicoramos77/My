@@ -172,6 +172,10 @@ struct MyApp: App {
                     case .active:
                         Task { await proactive.syncTimeZoneIfNeeded() }
                         Task { await push.clearDeliveredNotifications() }
+                        Task {
+                            guard persona.hasLoaded else { return }
+                            await persona.hydrateImages()
+                        }
                     case .background:
                         // Last reliable hook before iOS may suspend us: snap
                         // the latest chat tail + memories to the server so
@@ -218,7 +222,7 @@ struct MyApp: App {
                 }
                 current.apply(regenerate: payload)
                 persona.save(current)
-                await PersonaImageHydrator(repository: persona).hydrate(persona: current, force: true)
+                await persona.hydrateImages(force: true)
                 try? pendingJobStore.clear()
                 return
             case .failed:
