@@ -38,13 +38,17 @@ struct PersonaReviewView: View {
                     .stroke(Theme.Ink.separator, lineWidth: 0.6)
             )
         } footer: {
+            Text("Your first custom persona is free. Premium lets you create more. Creation usually takes about 2 minutes; you can cancel while it runs.")
+                .font(.footnote)
+                .foregroundStyle(Theme.Ink.textSecondary)
+                .multilineTextAlignment(.center)
             PrimaryButton(title: "Bring \(displayName) to life", isEnabled: vm.input.isValid, action: onConfirm)
         }
     }
 
     private var displayName: String {
         let trimmed = vm.input.trimmedDisplayName
-        return trimmed.isEmpty ? "them" : trimmed
+        return trimmed.isEmpty ? vm.input.gender.objectPronoun : trimmed
     }
 
     @ViewBuilder

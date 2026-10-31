@@ -97,7 +97,7 @@ final class ChatViewModel {
         memories: MemoryRepository,
         personaSelfFacts: PersonaSelfFactRepository,
         moderation: ModerationService,
-        quotaLedger: ChatQuotaLedger = UserDefaultsChatQuotaLedger()
+        quotaLedger: ChatQuotaLedger? = nil
     ) {
         self.chat = chat
         self.persona = persona
@@ -105,7 +105,7 @@ final class ChatViewModel {
         self.memories = memories
         self.personaSelfFacts = personaSelfFacts
         self.moderation = moderation
-        self.quotaLedger = quotaLedger
+        self.quotaLedger = quotaLedger ?? UserDefaultsChatQuotaLedger()
     }
 
     var messages: [ChatMessage] { chat.messages }
@@ -116,7 +116,7 @@ final class ChatViewModel {
             && !streamingState.isStreamInFlight
     }
 
-    static let freeMessageQuota = 10
+    static let freeMessageQuota = 20
 
     var userMessageCount: Int {
         quotaLedger.carriedUserMessageCount

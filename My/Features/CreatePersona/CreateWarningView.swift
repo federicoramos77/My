@@ -4,7 +4,7 @@ import SwiftUI
 /// persona permanently replaces the current one and clears the conversation.
 struct CreateWarningView: View {
     @Environment(Palette.self) private var palette
-    let currentPersonaName: String
+    let currentPersonaName: String?
     let onContinue: () -> Void
     let onCancel: () -> Void
 
@@ -22,35 +22,36 @@ struct CreateWarningView: View {
                         .foregroundStyle(palette.accent)
                 }
                 VStack(spacing: 14) {
-                    Text("Create someone new")
+                    Text("Create your own persona")
                         .font(Theme.Typography.serif(size: 30, weight: .medium))
                         .foregroundStyle(Theme.Ink.textPrimary)
                         .multilineTextAlignment(.center)
-                    Text("This permanently replaces \(currentPersonaName) and clears your conversation with them. It can't be undone.")
+                    Text(currentPersonaName.map { "This permanently replaces \($0) and clears your conversation with them. It can't be undone." } ?? "Choose their personality, interests, and appearance.")
                         .font(.callout)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.center)
                         .lineSpacing(2)
                         .padding(.horizontal, 24)
-                    Text("Creating takes about 2 minutes once you've answered a few questions.")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.Ink.textTertiary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
-                        .padding(.top, 4)
                 }
                 .padding(.top, 32)
                 Spacer()
                 VStack(spacing: 12) {
+                    Text("Generation usually takes less than 2 minutes.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.Ink.textTertiary)
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, 8)
+
                     PrimaryButton(title: "Create new") {
                         HapticFeedback.tap()
                         onContinue()
                     }
+
                     Button {
                         HapticFeedback.tap()
                         onCancel()
                     } label: {
-                        Text("Keep \(currentPersonaName)")
+                        Text(currentPersonaName.map { "Keep \($0)" } ?? "Choose a ready-made persona")
                             .font(.system(size: 15, weight: .medium))
                             .foregroundStyle(Theme.Ink.textSecondary)
                             .padding(.vertical, 8)
@@ -62,3 +63,29 @@ struct CreateWarningView: View {
         }
     }
 }
+
+#if DEBUG
+#Preview("Onboarding") {
+    NavigationStack {
+        CreateWarningView(
+            currentPersonaName: nil,
+            onContinue: {},
+            onCancel: {}
+        )
+    }
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Replace persona") {
+    NavigationStack {
+        CreateWarningView(
+            currentPersonaName: "Nina",
+            onContinue: {},
+            onCancel: {}
+        )
+    }
+    .environment(Palette())
+    .preferredColorScheme(.dark)
+}
+#endif

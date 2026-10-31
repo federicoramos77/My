@@ -13,8 +13,7 @@ struct PrivacyView: View {
         }
         .navigationTitle("Privacy")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .appNavigationBarBackground()
     }
 }
 

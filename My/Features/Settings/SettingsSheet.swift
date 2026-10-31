@@ -1,16 +1,16 @@
 import SwiftUI
+import PersonalPackage
 
 struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
     @Environment(StoreKitService.self) private var storeKit
-    @Environment(AuthService.self) private var auth
 
     var onCreatePersona: () -> Void = {}
 
     @State private var showPaywall = false
-    @State private var isCheckingAccess = false
+    @State private var showDiagnostics = false
 
     var body: some View {
         NavigationStack {
@@ -50,8 +50,10 @@ struct SettingsSheet: View {
                                     .font(.system(size: 16, weight: .medium))
                                     .foregroundStyle(palette.accent)
                                     .frame(width: 24)
-                                Text("Premium")
-                                    .foregroundStyle(Theme.Ink.textPrimary)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Premium")
+                                        .foregroundStyle(Theme.Ink.textPrimary)
+                                }
                                 Spacer()
                                 if storeKit.isSubscribed {
                                     Text("Active")
@@ -68,27 +70,10 @@ struct SettingsSheet: View {
                         }
                         .listRowBackground(Theme.Ink.card)
 
-                        Button {
-                            Task { await handleCreateTapped() }
-                        } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "person.crop.circle.badge.plus")
-                                    .font(.system(size: 16, weight: .medium))
-                                    .foregroundStyle(palette.accent)
-                                    .frame(width: 24)
-                                Text("Create your own")
-                                    .foregroundStyle(Theme.Ink.textPrimary)
-                                Spacer()
-                                if isCheckingAccess {
-                                    ProgressView().tint(Theme.Ink.textTertiary)
-                                } else {
-                                    Image(systemName: "chevron.right")
-                                        .font(.system(size: 13, weight: .semibold))
-                                        .foregroundStyle(Theme.Ink.textTertiary)
-                                }
-                            }
+                        CreatePersonaButton {
+                            dismiss()
+                            onCreatePersona()
                         }
-                        .disabled(isCheckingAccess)
                         .listRowBackground(Theme.Ink.card)
 
                         NavigationLink {
@@ -98,6 +83,20 @@ struct SettingsSheet: View {
                         }
                         .listRowBackground(Theme.Ink.card)
                         
+                        if let persona = personaRepo.persona {
+                            NavigationLink {
+                                PersonaFrequencyView()
+                            } label: {
+                                settingsRow(
+                                    icon: "bubble.left.and.bubble.right",
+                                    label: "Texting frequency",
+                                    trailing: AnyView(Text(persona.textingFrequency.label)
+                                        .foregroundStyle(Theme.Ink.textSecondary))
+                                )
+                            }
+                            .listRowBackground(Theme.Ink.card)
+                        }
+
                         NavigationLink {
                             NotificationsView()
                         } label: {
@@ -115,7 +114,7 @@ struct SettingsSheet: View {
                         NavigationLink {
                             HuePickerView()
                         } label: {
-                            settingsRow(icon: "paintpalette", label: "Palette", trailing: huePreview)
+                            settingsRow(icon: "paintpalette", label: "Vibe", trailing: huePreview)
                         }
                         .listRowBackground(Theme.Ink.card)
                         
@@ -151,6 +150,28 @@ struct SettingsSheet: View {
 #endif
                     }
                     
+                    Section("Support") {
+                        Button {
+                            showDiagnostics = true
+                        } label: {
+                            settingsRow(icon: "stethoscope", label: "Support & Diagnostics")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+
+                        NavigationLink {
+                            MoreAppsView(
+                                backgroundColor: Theme.Ink.surface,
+                                tileBackgroundColor: Theme.Ink.card,
+                                tileFontColor: Theme.Ink.textPrimary,
+                                subtitleFontColor: Theme.Ink.textSecondary
+                            )
+                            .softScrollEdges()
+                        } label: {
+                            settingsRow(icon: "square.grid.2x2", label: "More Apps")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+                    }
+
                     Section {
                         NavigationLink {
                             DeleteDataView()
@@ -171,12 +192,12 @@ struct SettingsSheet: View {
                             .foregroundStyle(Theme.Ink.textSecondary)
                     }
                 }
+                .softScrollEdges()
                 .scrollContentBackground(.hidden)
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .appNavigationBarBackground()
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -187,6 +208,12 @@ struct SettingsSheet: View {
             }
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
+                    .preferredColorScheme(.dark)
+            }
+            .sheet(isPresented: $showDiagnostics) {
+                PersonalPackage().contactSupportView()
+                    .softScrollEdges()
+                    .tint(palette.accent)
                     .preferredColorScheme(.dark)
             }
         }
@@ -206,36 +233,6 @@ struct SettingsSheet: View {
         }
     }
     
-    private func handleCreateTapped() async {
-        guard !isCheckingAccess else { return }
-        isCheckingAccess = true
-        defer { isCheckingAccess = false }
-
-        let uid = auth.currentUid
-        let serverCount: Int
-        if let uid {
-            // Bounded so a stalled read can't pin this button in its checking
-            // state forever — on timeout the local fallback flag gates instead.
-            serverCount = await PersonaCreationLedger.personasCreated(uid: uid, timeout: .seconds(6)) ?? 0
-        } else {
-            serverCount = 0
-        }
-
-        let access = resolveCreatePersonaAccess(
-            personasCreated: serverCount,
-            didConsumeFreeCreateLocally: PersonaCreationLedger.didConsumeFreeCreate,
-            isSubscribed: storeKit.isSubscribed
-        )
-
-        switch access {
-        case .freeAllowed, .premiumAllowed:
-            dismiss()
-            onCreatePersona()
-        case .paywall:
-            showPaywall = true
-        }
-    }
-
     private var huePreview: AnyView {
         AnyView(
             Circle()
@@ -247,6 +244,27 @@ struct SettingsSheet: View {
 }
 
 #if DEBUG
+#Preview("Support & Diagnostics") {
+    PersonalPackage().contactSupportView()
+        .softScrollEdges()
+        .tint(Palette().accent)
+        .preferredColorScheme(.dark)
+}
+
+#Preview("More Apps") {
+    NavigationStack {
+        MoreAppsView(
+            backgroundColor: Theme.Ink.surface,
+            tileBackgroundColor: Theme.Ink.card,
+            tileFontColor: Theme.Ink.textPrimary,
+            subtitleFontColor: Theme.Ink.textSecondary
+        )
+        .softScrollEdges()
+    }
+    .tint(Palette().accent)
+    .preferredColorScheme(.dark)
+}
+
 #Preview("With backstory") {
     SettingsSheet()
         .environment(PreviewSupport.personaRepo())

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct PersonaPaletteView: View {
     /// Defaults match Flow A's progress header; the first-run flow passes its
-    /// own (`step: 3, totalSteps: FirstRunStep.totalProgressSteps`). The view
+    /// own (`step: 2, totalSteps: FirstRunStep.totalProgressSteps`). The view
     /// itself is VM-agnostic — it only touches the `Palette` environment — so
     /// both flows share this one screen.
     var step: Int = OnboardingStep.palette.progressIndex

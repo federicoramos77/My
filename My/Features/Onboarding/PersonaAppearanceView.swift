@@ -14,11 +14,12 @@ struct PersonaAppearanceView: View {
         @Bindable var input = vm.input
         OnboardingScreen(
             step: OnboardingStep.appearance.progressIndex,
-            title: "What do they look like?",
-            subtitle: "Describe them. We'll generate their portrait."
+            title: "What \(input.gender.questionAuxiliary) \(input.gender.subjectPronoun) look like?",
+            subtitle: "Describe \(input.gender.objectPronoun). We'll generate \(input.gender.possessivePronoun) portrait."
         ) {
             VStack(alignment: .leading, spacing: 12) {
                 TextEditor(text: $input.appearancePrompt)
+                    .softScrollEdges()
                     .focused($focused)
                     .font(.system(size: 16))
                     .foregroundStyle(Theme.Ink.textPrimary)

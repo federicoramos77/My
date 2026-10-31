@@ -35,7 +35,7 @@ struct NotifyView: View {
                 .opacity(iconAppeared ? 1 : 0)
 
                 VStack(spacing: 12) {
-                    Text("Let \(name) text you")
+                    Text("Let \(name)'s messages reach you")
                         .font(Theme.Typography.serif(size: 30, weight: .medium))
                         .foregroundStyle(Theme.Ink.textPrimary)
                         .multilineTextAlignment(.center)

@@ -1,15 +1,18 @@
 import SwiftUI
 import SwiftData
 import PersonalFirebase
+import PersonalPackage
+import PersonalDiagnostics
 
 @main
 struct MyApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let chatContainer: ModelContainer
 
-    @State private var authManager: AnonymousAuthManager
+    @State private var authManager: IdentityManager
     @State private var auth: AuthService
     @State private var persona: PersonaRepository
     @State private var router = AppRouter()
@@ -24,18 +27,22 @@ struct MyApp: App {
     @State private var chatRecovery: ChatResponseRecoveryRepository
     @State private var pendingJobStore: PendingPersonaJobStore
     @State private var presets: PresetPersonaRepository
-    @State private var moderation = ModerationService()
+    @State private var moderation: ModerationService
     @State private var storeKit = StoreKitService()
-    @State private var entitlementMirror = EntitlementMirror(recorder: CallableEntitlementRecorder())
+    @State private var entitlementMirror: EntitlementMirror
     @State private var presence = PresenceService()
+    @State private var featureFlags = FeatureFlags()
 
     init() {
-        // Firebase MUST be configured before AnonymousAuthManager is created —
-        // its init touches Auth.auth() / Firestore.firestore() immediately.
+        PersonalDiagnostics.start()
+        AppDiagnostics.lifecycle.info("App services initializing")
+        // Configure Firebase before wiring services that use its SDKs.
         FirebaseBootstrap.configure()
-        let manager = AnonymousAuthManager()
+        let manager = IdentityManager()
         _authManager = State(initialValue: manager)
         _auth = State(initialValue: AuthService(manager: manager))
+        _moderation = State(initialValue: ModerationService(identity: manager))
+        _entitlementMirror = State(initialValue: EntitlementMirror(recorder: CallableEntitlementRecorder(identity: manager)))
 
         let container = ChatStore.makeContainer()
         self.chatContainer = container
@@ -64,13 +71,14 @@ struct MyApp: App {
         // Wired in init so the AppDelegate has the PushService before FCM can
         // emit its first token — assigning later in a uid-keyed task races
         // against early `messaging(_:didReceiveRegistrationToken:)` callbacks.
-        let pushService = PushService()
+        let pushService = PushService(identity: manager)
         _push = State(initialValue: pushService)
 
         let orchestrator = ProactiveOrchestrator(
             chat: repo,
             memories: memoryRepo,
             personaSelfFacts: selfFactRepo,
+            identity: manager,
             personaSource: { personaRepo.persona }
         )
         _proactive = State(initialValue: orchestrator)
@@ -87,15 +95,22 @@ struct MyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            #if DEBUG
-            if let shot = DebugFlags.appStoreShot {
-                AppStoreShotScene(name: shot)
-            } else {
+            Group {
+                #if DEBUG
+                if CommandLine.arguments.contains("-PersonaActivityDemo") {
+                    PersonaActivityDemoView()
+                } else if let shot = DebugFlags.appStoreShot {
+                    AppStoreShotScene(name: shot)
+                } else {
+                    rootHost
+                }
+                #else
                 rootHost
+                #endif
             }
-            #else
-            rootHost
-            #endif
+            .onOpenURL { url in
+                Task { await PersonaCreationActivity.shared.handleOpenURL(url) }
+            }
         }
     }
 
@@ -114,6 +129,7 @@ struct MyApp: App {
                 .environment(personaSelfFacts)
                 .environment(pendingJobStore)
                 .environment(presets)
+                .environment(featureFlags)
                 .environment(palette)
                 .environment(push)
                 .environment(proactive)
@@ -123,6 +139,14 @@ struct MyApp: App {
                 .modelContainer(chatContainer)
                 .preferredColorScheme(.dark)
                 .tint(palette.accent)
+                .softScrollEdges()
+                .showSplashScreen(
+                    background: Theme.Ink.surface,
+                    imageName: "paywall-icon-\(HueOption.all.first { $0.value == palette.hue }?.id ?? HueOption.rose.id)",
+                    for: reduceMotion ? .milliseconds(300) : .milliseconds(1200)
+                )
+                .task { await auth.signIn() }
+                .task { await featureFlags.start() }
                 .task {
                     await push.bootstrap()
                 }
@@ -158,6 +182,10 @@ struct MyApp: App {
                     @unknown default:
                         break
                     }
+                }
+                .onChange(of: persona.persona?.textingFrequency) { oldValue, newValue in
+                    guard oldValue != nil, newValue != nil else { return }
+                    Task { await proactive.uploadContextSnapshot() }
                 }
                 .task(id: storeKit.isSubscribed) {
                     let active = storeKit.isSubscribed
@@ -202,3 +230,15 @@ struct MyApp: App {
         }
     }
 }
+
+#if DEBUG
+#Preview("Vibe splash") {
+    Theme.Ink.surface
+        .showSplashScreen(
+            background: Theme.Ink.surface,
+            imageName: "paywall-icon-sage",
+            for: .seconds(30)
+        )
+        .preferredColorScheme(.dark)
+}
+#endif

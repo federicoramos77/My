@@ -34,7 +34,7 @@ struct FirstRunViewModelTests {
         // The point of the assertion is that the backend's returned persona was
         // saved — so we assert the exact value the mock produces.
         #expect(repo.persona?.displayName == "Mei-Lin")
-        // Selection must NOT complete onboarding — palette/notify still follow.
+        // Selection must NOT complete onboarding — notify still follows.
         #expect(repo.onboardingCompleted == false)
     }
 
@@ -51,12 +51,13 @@ struct FirstRunViewModelTests {
 }
 
 struct ThrowingPresetBackend: PersonaBackend {
-    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String) async throws -> Persona {
+    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String, requestID: String) async throws -> Persona {
         throw URLError(.badServerResponse)
     }
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {
         throw URLError(.badServerResponse)
     }
+    func cancelPersonaCreation(uid: String, requestID: String) async throws -> Bool { false }
     func deleteUserData(uid: String) async throws {}
     func selectPresetPersona(presetId: String, uid: String) async throws -> Persona {
         throw URLError(.badServerResponse)

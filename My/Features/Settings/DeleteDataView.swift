@@ -1,4 +1,5 @@
 import SwiftUI
+import PersonalDiagnostics
 
 struct DeleteDataView: View {
     @Environment(PersonaRepository.self) private var personaRepo
@@ -45,12 +46,12 @@ struct DeleteDataView: View {
                     .listRowBackground(Theme.Ink.card)
                 }
             }
+            .softScrollEdges()
             .scrollContentBackground(.hidden)
         }
         .navigationTitle("Delete data")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .appNavigationBarBackground()
         .confirmationDialog(
             "Delete persona, portrait, and history?",
             isPresented: $showFirstConfirm,
@@ -72,7 +73,7 @@ struct DeleteDataView: View {
             Text("Tap Delete everything to confirm.")
         }
         .alert(
-            "Couldn't delete server data",
+            "Couldn't delete all data",
             isPresented: Binding(
                 get: { deleteError != nil },
                 set: { if !$0 { deleteError = nil } }
@@ -98,6 +99,7 @@ struct DeleteDataView: View {
             // as the "newly created" persona.
             do {
                 try await personaService.deleteUserData(uid: uid)
+                try await PersonalDiagnostics.removeStoredDiagnostics()
             } catch {
                 deleteError = error.localizedDescription
                 isDeleting = false

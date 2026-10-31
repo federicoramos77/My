@@ -5,7 +5,9 @@ protocol PersonaBackend: Sendable {
     /// reference sheet via `openai/gpt-image-2`, derives headshot + full
     /// body from it, uploads all three to Storage, writes the persona doc,
     /// and returns a Persona ready to render.
-    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String) async throws -> Persona
+    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String, requestID: String) async throws -> Persona
+
+    func cancelPersonaCreation(uid: String, requestID: String) async throws -> Bool
 
     /// Regenerates the user-visible images (headshot + full body) using
     /// the existing reference as the identity anchor. The reference itself
@@ -28,10 +30,12 @@ protocol PersonaBackend: Sendable {
 struct MockPersonaBackend: PersonaBackend {
     nonisolated init() {}
 
-    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String) async throws -> Persona {
+    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String, requestID: String) async throws -> Persona {
         try await Task.sleep(for: .seconds(2.5))
         return mockPersona(from: snapshot)
     }
+
+    func cancelPersonaCreation(uid: String, requestID: String) async throws -> Bool { false }
 
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {
         try await Task.sleep(for: .seconds(1.5))
@@ -84,8 +88,13 @@ final class PersonaService {
         self.backend = backend
     }
 
-    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String) async throws -> Persona {
-        try await backend.onboardCreatePersona(snapshot, uid: uid)
+    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String, requestID: String) async throws -> Persona {
+        try await backend.onboardCreatePersona(snapshot, uid: uid, requestID: requestID)
+    }
+
+    /// Returns true if generation committed before cancellation reached the server.
+    func cancelPersonaCreation(uid: String, requestID: String) async throws -> Bool {
+        try await backend.cancelPersonaCreation(uid: uid, requestID: requestID)
     }
 
     func regeneratePersonaImages(uid: String, snapshot: PersonaInput.Snapshot) async throws -> Persona {

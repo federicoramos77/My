@@ -10,6 +10,12 @@ struct LegalDocumentWebView: UIViewRepresentable {
         webView.isOpaque = false
         webView.backgroundColor = .clear
         webView.scrollView.backgroundColor = .clear
+        if #available(iOS 26, *) {
+            webView.scrollView.topEdgeEffect.style = .soft
+            webView.scrollView.bottomEdgeEffect.style = .soft
+            webView.scrollView.leftEdgeEffect.style = .soft
+            webView.scrollView.rightEdgeEffect.style = .soft
+        }
         webView.overrideUserInterfaceStyle = .dark
         load(into: webView)
         return webView

@@ -69,6 +69,14 @@ final class PersonaRepository {
         }
     }
 
+    /// Persist before publishing so Settings never shows an unsaved choice.
+    func updateTextingFrequency(_ frequency: TextingFrequency) throws {
+        guard var updated = persona, updated.textingFrequency != frequency else { return }
+        updated.textingFrequency = frequency
+        try store.upsert(updated)
+        persona = updated
+    }
+
     func image(kind: PersonaImageKind) -> UIImage? {
         imagesByKind[kind]
     }

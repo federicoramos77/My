@@ -1,13 +1,21 @@
 import SwiftUI
 
 struct FirstRunFlow: View {
-    @Environment(AuthService.self) private var auth
+    @Environment(FeatureFlags.self) private var featureFlags
     @Environment(PersonaRepository.self) private var personaRepository
     @Environment(PresetPersonaRepository.self) private var presets
     @State private var vm: FirstRunViewModel
-    @State private var path: [FirstRunStep] = []
+    @State private var path: [FirstRunStep]
+    @State private var createFlow: CreatePersonaFlow.Mode?
+    let personaService: PersonaService
+    let pendingJobStore: PendingPersonaJobStore
 
-    init(personaService: PersonaService, personaRepository: PersonaRepository) {
+    init(personaService: PersonaService, personaRepository: PersonaRepository,
+         pendingJobStore: PendingPersonaJobStore, recoveringCreate: Bool = false) {
+        self.personaService = personaService
+        self.pendingJobStore = pendingJobStore
+        _path = State(initialValue: recoveringCreate ? [.palette, .picker] : [])
+        _createFlow = State(initialValue: recoveringCreate ? .onboardingRecovery : nil)
         _vm = State(initialValue: FirstRunViewModel(
             personaService: personaService,
             personaRepository: personaRepository
@@ -16,10 +24,23 @@ struct FirstRunFlow: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            FirstRunAgeGateView { path.append(.picker) }
+            FirstRunAgeGateView { path.append(.palette) }
                 .navigationDestination(for: FirstRunStep.self) { step in
                     destination(for: step)
                 }
+        }
+        .fullScreenCover(item: $createFlow) { mode in
+            CreatePersonaFlow(
+                mode: mode,
+                personaService: personaService,
+                personaRepository: personaRepository,
+                pendingJobStore: pendingJobStore,
+                onDismiss: { createFlow = nil },
+                onComplete: {
+                    createFlow = nil
+                    path.append(.notify)
+                }
+            )
         }
         .environment(vm)
         // Kick the roster fetch + image prefetch off at the age gate so the
@@ -31,12 +52,17 @@ struct FirstRunFlow: View {
     private func destination(for step: FirstRunStep) -> some View {
         switch step {
         case .picker:
-            PersonaPickerView { preset in path.append(.preview(preset)) }
+            PersonaPickerView(
+                onPick: { preset in path.append(.preview(preset)) },
+                onCreate: {
+                    if featureFlags.onboardingCustomPersonaEnabled { createFlow = .onboarding }
+                }
+            )
         case .preview(let preset):
-            PersonaPreviewView(preset: preset) { path.append(.palette) }
+            PersonaPreviewView(preset: preset) { path.append(.notify) }
         case .palette:
-            PersonaPaletteView(step: 3, totalSteps: FirstRunStep.totalProgressSteps) {
-                path.append(.notify)
+            PersonaPaletteView(step: 2, totalSteps: FirstRunStep.totalProgressSteps) {
+                path.append(.picker)
             }
         case .notify:
             NotifyView(

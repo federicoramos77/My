@@ -10,6 +10,9 @@ struct ChatView: View {
     @State private var scrollPosition: ScrollPosition = .init(edge: .bottom)
     @FocusState private var composerFocused: Bool
 
+    @Environment(ChatRepository.self) private var chatRepository
+    @Environment(MemoryRepository.self) private var memories
+    @Environment(PersonaSelfFactRepository.self) private var personaSelfFacts
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(Palette.self) private var palette
     @Environment(StoreKitService.self) private var storeKit
@@ -106,9 +109,18 @@ struct ChatView: View {
                 personaService: personaService,
                 personaRepository: personaRepo,
                 pendingJobStore: pendingJobStore,
-                onDismiss: { createFlow = nil }
+                onDismiss: { createFlow = nil },
+                onCreationSuccess: prepareForPersonaReplacement
             )
         }
+    }
+
+    private func prepareForPersonaReplacement() {
+        let userCount = chatRepository.messages.lazy.filter { $0.role == .user }.count
+        UserDefaultsChatQuotaLedger().carry(userCount)
+        chatRepository.deleteAllLocalMessages()
+        memories.resetForDelete()
+        personaSelfFacts.resetForDelete()
     }
 
     private var chatContent: some View {
@@ -152,6 +164,11 @@ struct ChatView: View {
     private var messageList: some View {
         ScrollView {
             LazyVStack(spacing: 4) {
+                if vm.hasLoaded && vm.messages.isEmpty {
+                    ChatWelcomeBanner(personaName: personaRepo.persona?.displayName ?? "your persona")
+                        .padding(.horizontal, 24)
+                        .padding(.top, 12)
+                }
                 ForEach(rows) { row in
                     switch row {
                     case .timestamp(let date):
@@ -170,7 +187,10 @@ struct ChatView: View {
             .padding(.top, 12)
             .padding(.bottom, 12)
         }
+        .softScrollEdges()
+        .scrollBounceBehavior(.basedOnSize)
         .defaultScrollAnchor(.bottom)
+        .defaultScrollAnchor(vm.messages.isEmpty ? .top : .bottom, for: .alignment)
         .scrollPosition($scrollPosition, anchor: .bottom)
         .scrollDismissesKeyboard(.interactively)
         .onScrollGeometryChange(for: Bool.self) { geometry in
@@ -197,15 +217,15 @@ struct ChatView: View {
             if loaded { scrollToBottom(animated: false) }
         }
         .onChange(of: vm.messages.count) { oldCount, _ in
-            // Skip the 0→N bootstrap edge; the hasLoaded handler owns
-            // the initial snap and would be cancelled by an animated
-            // scroll firing on the same tick.
-            if oldCount > 0 { scrollToBottom() }
+            // Include the first send in a new conversation. Initial history
+            // loads snap without animation, just like the hasLoaded handler.
+            if vm.hasLoaded { scrollToBottom(animated: oldCount > 0) }
         }
         .onChange(of: vm.streamingState.phase) { _, _ in scrollToBottom() }
         .onChange(of: composerFocused) { _, isFocused in
             if isFocused { scrollToBottom() }
         }
+        .onDisappear { scrollTask?.cancel() }
     }
 
     @ViewBuilder
@@ -341,6 +361,7 @@ struct ChatView: View {
         // for the unanimated initial snap after bootstrap so both paths
         // share the same cancellation slot.
         scrollTask?.cancel()
+        guard !vm.messages.isEmpty else { return }
         scrollTask = Task { @MainActor in
             // LazyVStack hasn't realized a freshly-appended row at the instant
             // .onChange fires; one frame of slack lets layout catch up.

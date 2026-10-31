@@ -11,7 +11,8 @@ final class FakeJobObserver: PersonaJobObserving, @unchecked Sendable {
     func observe(
         uid: String,
         expectedKind: PersonaJobKind,
-        mode: PersonaJobAttachMode
+        mode: PersonaJobAttachMode,
+        requestID: String? = nil
     ) -> AsyncStream<PersonaJobOutcome> {
         observedKinds.append(expectedKind)
         observedModes.append(mode)
@@ -39,7 +40,8 @@ final class FakeJobObserver: PersonaJobObserving, @unchecked Sendable {
 struct OnboardingViewModelGenerateTests {
     private static func makeViewModel(
         observer: PersonaJobObserving,
-        backend: PersonaBackend = MockPersonaBackend()
+        backend: PersonaBackend = MockPersonaBackend(),
+        markCreationConsumed: @escaping @MainActor () -> Void = {}
     ) -> (OnboardingViewModel, PersonaRepository, PendingPersonaJobStore) {
         let container = ChatStore.makeInMemoryContainer()
         let store = PersonaStore(container: container)
@@ -49,7 +51,9 @@ struct OnboardingViewModelGenerateTests {
             personaService: PersonaService(backend: backend),
             personaRepository: repo,
             pendingJobStore: pendingStore,
-            observerFactory: { observer }
+            observerFactory: { observer },
+            markCreationConsumed: markCreationConsumed,
+            activityTracker: NoopPersonaCreationActivity()
         )
         vm.input.displayName = "Mira"
         vm.input.relationship = .friend
@@ -141,4 +145,32 @@ struct OnboardingViewModelGenerateTests {
         observer.emit(.readyAfterCreate(.preview))
         await task.value
     }
+    @Test func successConsumesAllowanceBeforeDoneScreenAndOnRecovery() async throws {
+        for recover in [false, true] {
+            let observer = FakeJobObserver()
+            var consumed = false
+            let (vm, _, _) = Self.makeViewModel(observer: observer, markCreationConsumed: { consumed = true })
+            let task = Task {
+                if recover { await vm.attachExistingCreateJob(uid: "u1") }
+                else { await vm.generate(uid: "u1") }
+            }
+            try await Task.sleep(for: .milliseconds(50))
+            #expect(!consumed)
+            observer.emit(.readyAfterCreate(.preview))
+            await task.value
+            #expect(consumed)
+        }
+    }
+
+    @Test func failureLeavesAllowanceAvailable() async throws {
+        let observer = FakeJobObserver()
+        var consumed = false
+        let (vm, _, _) = Self.makeViewModel(observer: observer, markCreationConsumed: { consumed = true })
+        let task = Task { await vm.generate(uid: "u1") }
+        try await Task.sleep(for: .milliseconds(50))
+        observer.emit(.failed(reason: "Could not generate"))
+        await task.value
+        #expect(!consumed)
+    }
+
 }

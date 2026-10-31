@@ -43,12 +43,12 @@ struct NotificationsView: View {
                         .foregroundStyle(Theme.Ink.textSecondary)
                 }
             }
+            .softScrollEdges()
             .scrollContentBackground(.hidden)
         }
         .navigationTitle("Notifications")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .appNavigationBarBackground()
         .task { await push.refresh() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {

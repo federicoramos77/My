@@ -2,6 +2,7 @@ import UIKit
 import OSLog
 import UserNotifications
 import PersonalFirebase
+import PersonalDiagnostics
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
     /// Weak to avoid a retain cycle; `MyApp` keeps the strong reference.
@@ -22,6 +23,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
     ) {
         Messaging.messaging().apnsToken = deviceToken
+        AppDiagnostics.push.info("APNs registration completed")
     }
 
     func application(
@@ -29,6 +31,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         didFailToRegisterForRemoteNotificationsWithError error: Error
     ) {
         Log.push.error("APNs registration failed: \(error.localizedDescription, privacy: .public)")
+        AppDiagnostics.push.error("APNs registration failed: \(error)")
     }
 }
 
@@ -70,6 +73,7 @@ extension AppDelegate: MessagingDelegate {
     nonisolated func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
         guard let token = fcmToken else { return }
         Task { @MainActor in
+            PersonaCreationActivity.shared.updateMessagingToken(token)
             await self.pushService?.handleNewToken(token)
         }
     }

@@ -8,17 +8,20 @@ struct GeneratingView: View {
     let attachExistingJob: Bool
     let onComplete: () -> Void
     let onCancel: (() -> Void)?
+    let cancelTitle: String
     
     @State private var isRequestingPush = false
     
     init(
         attachExistingJob: Bool = false,
         onComplete: @escaping () -> Void,
-        onCancel: (() -> Void)? = nil
+        onCancel: (() -> Void)? = nil,
+        cancelTitle: String = "Cancel"
     ) {
         self.attachExistingJob = attachExistingJob
         self.onComplete = onComplete
         self.onCancel = onCancel
+        self.cancelTitle = cancelTitle
     }
     
     var body: some View {
@@ -52,15 +55,25 @@ struct GeneratingView: View {
                 
                 Spacer()
                 
-                if showCancelControls {
+                if vm.generationPhase == .generating {
                     Text("This usually takes just a few minutes...")
                         .font(.footnote)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 32)
+                        .padding(.bottom, vm.hasLiveActivity || shouldOfferPushOptIn || shouldShowPushEnabledConfirmation ? 0 : 32)
                         .transition(.opacity)
                 }
                 
+                if vm.hasLiveActivity, vm.generationPhase == .generating {
+                    Label("You can leave My. Follow progress on your Lock Screen.", systemImage: "platter.filled.bottom.iphone")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.Ink.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                        .padding(.bottom, showCancelControls ? 0 : 32)
+                }
+
                 if shouldOfferPushOptIn {
                     PrimaryButton(title: "Notify me when ready", isLoading: isRequestingPush) {
                         HapticFeedback.tap()
@@ -86,17 +99,26 @@ struct GeneratingView: View {
                         HapticFeedback.tap()
                         onCancel?()
                     } label: {
-                        Text("Cancel")
+                        Text(vm.isCancelling ? "Cancelling…" : cancelTitle)
                             .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(Theme.Ink.textSecondary)
                             .padding(.vertical, 10)
                             .padding(.horizontal, 28)
                             .background(Theme.Ink.card, in: Capsule())
                     }
+                    .disabled(vm.isCancelling)
                     .padding(.bottom, 24)
                     .transition(.opacity)
                 }
                 
+                if let error = vm.cancellationError {
+                    Text(error)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                }
+
                 if case .failed(let message) = vm.generationPhase {
                     VStack(spacing: 12) {
                         Text(message)
@@ -104,7 +126,7 @@ struct GeneratingView: View {
                             .foregroundStyle(.red)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
-                        PrimaryButton(title: "Try again") {
+                        PrimaryButton(title: "Try again", isEnabled: !vm.isCancelling) {
                             HapticFeedback.tap()
                             Task { await vm.retry(uid: auth.currentUid ?? "anonymous") }
                         }
@@ -151,7 +173,7 @@ struct GeneratingView: View {
     private var subheadView: some View {
         switch vm.generationPhase {
             case .idle, .generating:
-                GeneratingSubhead()
+                GeneratingSubhead(gender: vm.input.gender)
             case .complete, .failed:
                 EmptyView()
         }
@@ -159,30 +181,28 @@ struct GeneratingView: View {
     
     private var name: String {
         let trimmed = vm.input.trimmedDisplayName
-        return trimmed.isEmpty ? "them" : trimmed
+        return trimmed.isEmpty ? vm.input.gender.objectPronoun : trimmed
     }
     
     private var shouldOfferPushOptIn: Bool {
-        guard push.authStatus == .undetermined else { return false }
-        switch vm.generationPhase {
-            case .idle, .generating: return true
-            case .complete, .failed: return false
-        }
+        !vm.hasLiveActivity
+            && vm.generationPhase == .generating
+            && push.authStatus == .undetermined
     }
     
     private var shouldShowPushEnabledConfirmation: Bool {
-        guard push.authStatus == .granted || push.authStatus == .provisional else { return false }
-        switch vm.generationPhase {
-            case .idle, .generating: return true
-            case .complete, .failed: return false
-        }
+        !vm.hasLiveActivity
+            && vm.generationPhase == .generating
+            && (push.authStatus == .granted || push.authStatus == .provisional)
     }
     
     private var showCancelControls: Bool {
         guard onCancel != nil else { return false }
+        // Creation has already incurred generation costs. Only offer an exit
+        // after failure, when the user may need an alternative to retrying.
         switch vm.generationPhase {
-            case .idle, .generating: return true
-            case .complete, .failed: return false
+            case .failed: return true
+            case .idle, .generating, .complete: return false
         }
     }
     
@@ -199,13 +219,15 @@ struct GeneratingView: View {
 /// unrelated re-evaluations of `GeneratingView` (push status, button taps)
 /// can't reset the line or replay its transition. It simply rotates the text.
 private struct GeneratingSubhead: View {
+    let gender: Gender
+    private var steps: [String] { GeneratingCopy.steps(for: gender) }
     @State private var index = 0
     
     var body: some View {
-        Text(GeneratingCopy.steps[index])
+        Text(steps[index])
             .contentTransition(.opacity)
             .task {
-                while index < GeneratingCopy.steps.count - 1 {
+                while index < steps.count - 1 {
                     try? await Task.sleep(for: .seconds(GeneratingCopy.stepInterval))
                     if Task.isCancelled { return }
                     withAnimation(.easeInOut(duration: 0.4)) {
@@ -217,23 +239,29 @@ private struct GeneratingSubhead: View {
 }
 
 #if DEBUG
-#Preview {
-    let container = ChatStore.makeInMemoryContainer()
-    let store = PersonaStore(container: container)
-    let repo = PersonaRepository(store: store)
-    repo.setForPreview(.preview)
-    let pendingStore = PendingPersonaJobStore(container: container)
-    let vm = OnboardingViewModel(
-        personaService: PersonaService(backend: MockPersonaBackend()),
-        personaRepository: repo,
-        pendingJobStore: pendingStore
-    )
+#Preview("Live Activity") {
+    let vm = OnboardingViewModel.preview()
     vm.input.displayName = "Mira"
+    vm.generationPhase = .generating
+    vm.hasLiveActivity = true
+    return NavigationStack {
+        GeneratingView(onComplete: {}, onCancel: {})
+            .environment(vm)
+            .environment(AuthService.preview())
+            .environment(Palette())
+            .environment(PushService())
+    }
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Notification fallback") {
+    let vm = OnboardingViewModel.preview()
+    vm.input.displayName = "Mira"
+    vm.generationPhase = .generating
     return NavigationStack {
         GeneratingView(onComplete: {})
             .environment(vm)
             .environment(AuthService.preview())
-            .environment(repo)
             .environment(Palette())
             .environment(PushService())
     }

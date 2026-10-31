@@ -1,32 +1,22 @@
 import Foundation
 
-/// Outcome of the "Create your own" gating decision.
 enum CreatePersonaAccess: Equatable {
-    /// First custom create — always free, even for non-subscribers.
-    case freeAllowed
-    /// Free create already consumed, but the user is subscribed.
-    case premiumAllowed
-    /// Free create already consumed and not subscribed — show the paywall.
-    case paywall
+    case allowed
+    case alreadyCreated
+    case unavailable
 }
 
-/// Pure gating policy for Flow B (create-your-own).
-///
-/// - `personasCreated`: the authoritative lifetime counter at
-///   `users/{uid}.personasCreated` (bumped by `onboardCreatePersona`, *not* by
-///   `selectPresetPersona`; survives data-delete). Read from Firestore.
-/// - `didConsumeFreeCreateLocally`: a device-local fallback flag, set after a
-///   successful create. Covers the offline / pre-read window and a server-read
-///   failure without granting an extra free create.
-/// - `isSubscribed`: current StoreKit entitlement.
-///
-/// The free create is granted only when *neither* signal says it's been used.
+/// Free users get one successful creation across onboarding and Settings.
+/// Subscribers can create more; the backend enforces their monthly allowance.
 func resolveCreatePersonaAccess(
-    personasCreated: Int,
+    personasCreated: Int?,
     didConsumeFreeCreateLocally: Bool,
-    isSubscribed: Bool
+    isSubscribed: Bool = false
 ) -> CreatePersonaAccess {
-    let hasConsumedFree = personasCreated >= 1 || didConsumeFreeCreateLocally
-    if !hasConsumedFree { return .freeAllowed }
-    return isSubscribed ? .premiumAllowed : .paywall
+    if isSubscribed { return .allowed }
+    if didConsumeFreeCreateLocally || (personasCreated ?? 0) >= 1 {
+        return .alreadyCreated
+    }
+    guard personasCreated != nil else { return .unavailable }
+    return .allowed
 }

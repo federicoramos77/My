@@ -2,9 +2,9 @@ import Foundation
 import OSLog
 import PersonalFirebase
 
-/// Thin reactive facade over `PersonalFirebase.AnonymousAuthManager`. Exposes
+/// Thin reactive facade over `PersonalFirebase.IdentityManager`. Exposes
 /// the routing-friendly `state` enum and a `currentUid` accessor. The manager
-/// itself does the real signing-in (asynchronously on init).
+/// itself signs in when `signIn()` is called by the app's startup task.
 ///
 /// In DEBUG previews / unit tests, use `AuthService.preview(uid:)` to bypass
 /// Firebase entirely.
@@ -16,11 +16,11 @@ final class AuthService {
         case signedIn(uid: String)
     }
 
-    private let manager: AnonymousAuthManager?
+    private let manager: IdentityManager?
     private let previewUid: String?
 
     /// Real wiring — driven by the package's anonymous auth manager.
-    init(manager: AnonymousAuthManager) {
+    init(manager: IdentityManager) {
         self.manager = manager
         self.previewUid = nil
     }
@@ -35,13 +35,20 @@ final class AuthService {
         AuthService(previewUid: uid)
     }
 
-    /// Computed so that observers re-evaluate when `manager.firebaseUser`
-    /// flips from nil → User after the async sign-in completes.
+    func signIn() async {
+        do {
+            try await manager?.ensureSignedIn()
+        } catch {
+            Log.app.error("Sign-in failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    /// Computed so observers re-evaluate when the shared identity resolves.
     var state: State {
         if let previewUid {
             return .signedIn(uid: previewUid)
         }
-        if let uid = manager?.firebaseUser?.uid {
+        if let uid = manager?.uid {
             return .signedIn(uid: uid)
         }
         return .signingIn

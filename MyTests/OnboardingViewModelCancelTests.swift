@@ -15,7 +15,9 @@ struct OnboardingViewModelCancelTests {
             personaService: PersonaService(backend: MockPersonaBackend()),
             personaRepository: repo,
             pendingJobStore: pendingStore,
-            observerFactory: { observer }
+            observerFactory: { observer },
+            markCreationConsumed: {},
+            activityTracker: NoopPersonaCreationActivity()
         )
         vm.input.displayName = "Mira"
         vm.input.relationship = .friend
@@ -40,7 +42,8 @@ struct OnboardingViewModelCancelTests {
         #expect(vm.generationPhase == .generating)
         #expect(try pendingStore.current() != nil)
 
-        vm.cancelActiveCreate()
+        let cancelled = await vm.cancelCreate()
+        #expect(cancelled)
         await task.value
 
         #expect(vm.generationPhase == .idle)

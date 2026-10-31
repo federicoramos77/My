@@ -1,5 +1,6 @@
 import Foundation
 import PersonalFirebase
+import PersonalDiagnostics
 
 /// Real `PersonaBackend` — calls the persona cloud functions.
 ///
@@ -15,14 +16,38 @@ struct FirebasePersonaBackend: PersonaBackend {
     /// (`deleteUserData` server-side `timeoutSeconds: 60`).
     private static let lightCallTimeout: TimeInterval = 70
 
-    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String) async throws -> Persona {
-        let context = OnboardCreatePersonaContext(snapshot: snapshot)
-        let response: OnboardCreatePersonaResponse = try await Self.callOnMain(
-            functionName: "onboardCreatePersona",
-            context: context,
-            timeoutSeconds: Self.imageGenTimeout
+    func onboardCreatePersona(_ snapshot: PersonaInput.Snapshot, uid: String, requestID: String) async throws -> Persona {
+        AppDiagnostics.creation.info("Custom persona creation requested")
+        let context = OnboardCreatePersonaContext(snapshot: snapshot, requestID: requestID)
+        do {
+            let response: OnboardCreatePersonaResponse = try await Self.callOnMain(
+                functionName: "onboardCreatePersona",
+                context: context,
+                timeoutSeconds: Self.imageGenTimeout
+            )
+            AppDiagnostics.creation.info("Custom persona creation completed")
+            return persona(from: response, snapshot: snapshot)
+        } catch {
+            AppDiagnostics.creation.error("Custom persona callable failed: \(error)")
+            let nsError = error as NSError
+            if nsError.domain == FunctionsErrorDomain,
+               let code = FunctionsErrorCode(rawValue: nsError.code),
+               [.invalidArgument, .failedPrecondition, .resourceExhausted, .alreadyExists, .permissionDenied, .unauthenticated].contains(code) {
+                throw PersonaBackendError.creationRejected(error.localizedDescription)
+            }
+            // A transport error does not mean the server stopped generation.
+            // The durable observer remains responsible for resolving the job.
+            throw error
+        }
+    }
+
+    func cancelPersonaCreation(uid: String, requestID: String) async throws -> Bool {
+        let response: CancelPersonaCreationResponse = try await Self.callOnMain(
+            functionName: "cancelPersonaCreation",
+            context: CancelPersonaCreationContext(requestID: requestID),
+            timeoutSeconds: 15
         )
-        return persona(from: response, snapshot: snapshot)
+        return response.completed
     }
 
     func deleteUserData(uid: String) async throws {
@@ -139,9 +164,11 @@ struct FirebasePersonaBackend: PersonaBackend {
 enum PersonaBackendError: Error, LocalizedError {
     case callFailed
     case invalidResponse
+    case creationRejected(String)
 
     var errorDescription: String? {
         switch self {
+        case .creationRejected(let message): message
         case .callFailed: "We couldn't reach the server. Try again."
         case .invalidResponse: "The server replied with an unexpected payload."
         }
@@ -150,9 +177,11 @@ enum PersonaBackendError: Error, LocalizedError {
 
 struct OnboardCreatePersonaContext: RequestContext {
     let snapshot: PersonaInput.Snapshot
+    let requestID: String
 
     var dictionary: [String: any Sendable] {
         [
+            "requestID": requestID,
             "displayName": snapshot.displayName,
             "relationship": snapshot.relationship.rawValue,
             "age": snapshot.age,

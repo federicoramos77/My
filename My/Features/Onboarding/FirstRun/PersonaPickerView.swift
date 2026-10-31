@@ -3,8 +3,10 @@ import PersonalNetworking
 
 struct PersonaPickerView: View {
     @Environment(PresetPersonaRepository.self) private var presets
+    @Environment(FeatureFlags.self) private var featureFlags
     @Environment(Palette.self) private var palette
     let onPick: (PresetPersona) -> Void
+    var onCreate: () -> Void = {}
 
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
@@ -12,21 +14,29 @@ struct PersonaPickerView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 OnboardingHeader(
-                    step: 2,
+                    step: 3,
                     totalSteps: FirstRunStep.totalProgressSteps,
                     title: "Who do you want to talk to?",
-                    subtitle: "Pick someone to start. You can create your own later in Settings."
+                    subtitle: featureFlags.onboardingCustomPersonaEnabled
+                        ? "Pick a ready-made persona to start chatting right away. Or create your own."
+                        : "Pick someone to start chatting right away. You can create your own later in Settings."
                 )
                 LazyVGrid(columns: columns, spacing: 14) {
                     ForEach(presets.presets) { preset in
                         card(preset)
                     }
                 }
+                if featureFlags.onboardingCustomPersonaEnabled {
+                    CreatePersonaButton(onCreate: onCreate)
+                        .padding(16)
+                        .background(Theme.Ink.card, in: .rect(cornerRadius: 20))
+                }
             }
             .padding(.horizontal, 24)
             .padding(.top, 12)
             .padding(.bottom, 24)
         }
+        .softScrollEdges()
         .scrollContentBackground(.hidden)
         .background(Theme.Ink.surface)
         .toolbarBackground(.hidden, for: .navigationBar)
@@ -66,10 +76,14 @@ struct PersonaPickerView: View {
 
 #if DEBUG
 #Preview {
+    let presets = PresetPersona.bundledFallback
     NavigationStack {
         PersonaPickerView(onPick: { _ in })
-            .environment(PresetPersonaRepository { PresetPersona.bundledFallback })
+            .environment(PresetPersonaRepository { presets })
             .environment(Palette())
+            .environment(AuthService.preview())
+            .environment(StoreKitService())
+            .environment(FeatureFlags())
     }
     .preferredColorScheme(.dark)
 }

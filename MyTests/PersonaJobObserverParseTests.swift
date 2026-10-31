@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import My
 
+@MainActor
 struct PersonaJobObserverParseTests {
     private static func runningCreateDoc() -> [String: Any] {
         [
@@ -137,7 +138,7 @@ struct PersonaJobObserverParseTests {
         }
     }
 
-    private static let sampleRegeneratePayload = PersonaJobOutcome.RegeneratePayload(
+    private nonisolated static let sampleRegeneratePayload = PersonaJobOutcome.RegeneratePayload(
         headshotURL: URL(string: "https://example.com/h.png")!,
         headshotStoragePath: "p/h.png",
         fullBodyURL: URL(string: "https://example.com/f.png")!,
@@ -171,4 +172,33 @@ struct PersonaJobObserverParseTests {
             ) == expected
         )
     }
+    @Test func recoveryRejectsOldPersonaAfterCancellation() {
+        let outcome = PersonaJobObserver.parse(data: Self.readyDoc(), expectedKind: .create, requestID: "new-create")
+        guard case .failed = outcome else {
+            Issue.record("An old preset must not be treated as the newly created persona")
+            return
+        }
+    }
+
+    @Test func recoveryAcceptsOnlyMatchingCompletedRequest() {
+        var doc = Self.readyDoc()
+        doc["creationRequestID"] = "new-create"
+        let outcome = PersonaJobObserver.parse(data: doc, expectedKind: .create, requestID: "new-create")
+        guard case .readyAfterCreate = outcome else {
+            Issue.record("Expected matching completed creation")
+            return
+        }
+    }
+
+    @Test func matchingRequestCanFinishEvenIfRunningSnapshotWasMissed() {
+        #expect(PersonaJobObserver.shouldEmit(
+            outcome: .readyAfterCreate(.preview), hasSeenMatchingRunning: false,
+            mode: .freshStart, matchesRequestID: true
+        ))
+        #expect(PersonaJobObserver.shouldEmit(
+            outcome: .failed(reason: "Failed"), hasSeenMatchingRunning: false,
+            mode: .freshStart, matchesRequestID: true
+        ))
+    }
+
 }

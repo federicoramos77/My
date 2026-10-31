@@ -17,19 +17,24 @@ import PersonalFirebase
 @Observable
 @MainActor
 final class ProactiveOrchestrator {
+    private let identity: IdentityManager
     private let chat: ChatRepository
     private let memories: MemoryRepository
     private let personaSelfFacts: PersonaSelfFactRepository
     private let bundler: ProactiveContextBundler
     private let personaSource: () -> Persona?
+    private var isUploadingContext = false
+    private var needsContextUpload = false
 
     init(
         chat: ChatRepository,
         memories: MemoryRepository,
         personaSelfFacts: PersonaSelfFactRepository,
         bundler: ProactiveContextBundler = .init(),
+        identity: IdentityManager? = nil,
         personaSource: @escaping () -> Persona?
     ) {
+        self.identity = identity ?? IdentityManager()
         self.chat = chat
         self.memories = memories
         self.personaSelfFacts = personaSelfFacts
@@ -45,6 +50,20 @@ final class ProactiveOrchestrator {
     /// Each call overwrites the doc; misses on rapid backgrounding are
     /// harmless because only the freshest snapshot matters.
     func uploadContextSnapshot() async {
+        // Settings edits and backgrounding can overlap. Finish the current
+        // upload before sending the latest choice so an older request cannot
+        // overwrite a newer frequency on the server.
+        needsContextUpload = true
+        guard !isUploadingContext else { return }
+        isUploadingContext = true
+        defer { isUploadingContext = false }
+        while needsContextUpload {
+            needsContextUpload = false
+            await uploadCurrentContextSnapshot()
+        }
+    }
+
+    private func uploadCurrentContextSnapshot() async {
         guard let persona = personaSource() else {
             Log.proactive.info("Skip context upload: no persona loaded yet.")
             return
@@ -88,8 +107,13 @@ final class ProactiveOrchestrator {
 
         let api = OpenAI<SetUserTimeZoneResponse>(functionName: "setUserTimeZone")
         let context = SetUserTimeZoneContext(timeZone: current)
-        guard let response = await api.request(context: context, maxRetries: 1),
-              response.ok else {
+        do {
+            let response = try await api.request(context: context, identity: identity, maxRetries: 1)
+            guard response.ok else {
+                Log.proactive.warning("setUserTimeZone returned ok=false.")
+                return
+            }
+        } catch {
             Log.proactive.warning("setUserTimeZone failed (tz=\(current, privacy: .public)).")
             return
         }
