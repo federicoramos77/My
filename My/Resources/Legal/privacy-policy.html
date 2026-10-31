@@ -101,7 +101,7 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="meta"><strong>App:</strong> My &nbsp;·&nbsp; <strong>Last updated:</strong> 12 May 2026 &nbsp;·&nbsp; <strong>Effective:</strong> 12 May 2026</p>
+        <p class="meta"><strong>App:</strong> My &nbsp;·&nbsp; <strong>Last updated:</strong> 31 October 2026 &nbsp;·&nbsp; <strong>Effective:</strong> 31 October 2026</p>
 
         <p>This Privacy Policy explains how Federico G. Ramos (“we”, “us”, “our”) processes personal data in connection with the iOS application <strong>My</strong> (the “App”). We are committed to protecting your privacy and to complying with the Argentine Personal Data Protection Law (<em>Ley 25.326</em>) and, where applicable to users located in the European Economic Area, the EU General Data Protection Regulation (Regulation (EU) 2016/679, “GDPR”).</p>
 
@@ -116,48 +116,52 @@
         </div>
 
         <h2>2. Scope and Principles</h2>
-        <p>My is an AI companion app that lets you create a single AI persona (such as a friend, partner, or mentor) that exchanges text messages with you. The App is designed with privacy by default: it does not require an email, name, phone number, or any other identifying account credential, and your conversations are stored only on your device. We process the minimum personal data necessary to operate the App, and we do not sell, rent, or trade personal data to any third party.</p>
+        <p>My is an AI companion app that lets you create a single AI persona (such as a friend, partner, or mentor) that exchanges text messages with you. The App is designed with privacy by default: it does not require an email, name, phone number, or any other identifying account credential, and your full conversation history is kept on your device. With your AI data-sharing permission, relevant context and photos you send are processed through our backend as described below. We process the minimum personal data necessary to operate the App, and we do not sell, rent, or trade personal data to any third party.</p>
 
         <h2>3. What Data We Process</h2>
 
         <h3>3.1 Data stored on your device</h3>
-        <p>The following information is stored locally on your iPhone or iPad using Apple's SwiftData and UserDefaults frameworks, and is not uploaded to any server we operate:</p>
+        <p>The following information is stored locally on your iPhone or iPad using Apple's SwiftData and UserDefaults frameworks:</p>
         <ul>
             <li>Your chat messages with the persona (both your messages and the assistant's replies).</li>
             <li>Images generated during chat conversations.</li>
             <li>The persona's keyword-indexed memory used to personalise replies.</li>
-            <li>A local copy of the persona descriptor (name, traits, voice selection, etc.).</li>
+            <li>A local copy of the persona descriptor (name, traits, appearance, etc.).</li>
             <li>App preferences such as theme accent and notification settings.</li>
         </ul>
-        <p>This data never leaves your device unless you explicitly choose to share it (for example, by sending a screenshot or by emailing us a transcript with a support request).</p>
+        <p>With your AI data-sharing permission, relevant conversation, photos you send, memories and persona details are sent through our backend to provide AI features. Sections 3.2 and 3.4 describe this processing.</p>
 
         <h3>3.2 Data stored on our backend</h3>
         <p>To operate the persona-creation, persona-image, push-notification, and subscription features, the App stores a limited amount of data on a backend hosted on Google Firebase, scoped to an anonymous identifier described in §3.3:</p>
         <ul>
-            <li><strong>Persona descriptor</strong> — the persona's name, traits, age group, voice ID, and similar configuration values you enter during onboarding. We need a server copy because some derived assets (for example a cloned voice) are produced and managed server-side.</li>
+            <li><strong>Persona descriptor</strong> — the persona's name, age, gender, relationship, traits, interests, texting preferences, appearance description, notes, generated backstory and wardrobe. These support consistent conversations and images.</li>
             <li><strong>Persona reference, portrait, and full-body images</strong> — used as a visual blueprint to keep the persona consistent across future image generations. These are images of a fictional persona that you co-design; they do not depict you.</li>
             <li><strong>A credit balance</strong> — a single integer used to meter premium features.</li>
             <li><strong>An Apple Push Notification (APNs) / Firebase Cloud Messaging token</strong>, paired with your anonymous identifier, used solely to send proactive in-app notifications when enabled.</li>
             <li><strong>A subscription entitlement record</strong> indicating whether your StoreKit subscription is currently active and, where available, when it expires.</li>
             <li><strong>Your device's IANA time-zone identifier</strong> (for example, <code>America/New_York</code> or <code>Europe/Madrid</code>) — read from iOS using the standard <code>TimeZone.current.identifier</code> API, with no use of GPS, Wi-Fi positioning, or the iOS location-services permission. We use it server-side to (a) decide whether the persona's "today" has rolled over for daily-image and daily-outfit budgets, and (b) include the local time of day in the prompt sent to the AI provider so the persona's tone matches your part of the day. The IANA identifier embeds the name of a nearby major city; this name is included in the model context. We treat this as approximate, city-level location information. We do not store finer-grained coordinates and do not derive your precise location from this value.</li>
         </ul>
-        <p>Your chat messages, your local persona memory, and any chat-time images are <em>not</em> uploaded to this backend.</p>
+        <p>With permission, the backend receives recent chat context, enabled memories and photos you send. It temporarily stores proactive context (with an approximately 30-hour expiry), response documents and generated chat images for delivery to your device. It also stores your versioned AI permission record to enforce your choice when the App is closed.</p>
 
         <h3>3.3 Anonymous authentication</h3>
-        <p>The App signs you in to the backend using <strong>Firebase Anonymous Authentication</strong>. This produces a random user identifier (a “UID”) that is generated on the device and bound to your install. We do not collect your email, name, phone number, Apple ID, or any social identity in connection with this UID. If you uninstall the App or invoke “Delete my data” from in-app Settings, the UID and all server-side data associated with it are removed.</p>
+        <p>The App signs you in to the backend using <strong>Firebase Anonymous Authentication</strong>. Firebase assigns a random user identifier (a “UID”) to the anonymous account used by your install. We do not collect your email, name, phone number, Apple ID, or any social identity in connection with this UID. Deleting persona data in Settings removes persona-related backend content and local conversation data; the anonymous UID and certain account records, such as subscription entitlements and AI permission, are retained. Uninstalling the App does not itself send a deletion request to our backend.</p>
 
         <h3>3.4 Data sent to AI service providers via our cloud functions</h3>
-        <p>To produce the persona's replies, generate persona and chat images, and run safety checks on text you send, our cloud functions forward certain data, on your behalf, to third-party AI providers as our processors:</p>
+        <p>Before sharing your content with third-party AI providers, My asks for your explicit permission. Choosing “Agree &amp; Continue” authorizes the processing described below. Declining leaves AI features unavailable; it does not authorize sharing through use of the App or acceptance of this policy.</p>
+        <p>If you choose “Not now” before completing onboarding, you remain on the permission screen and cannot continue setup or start a conversation until you grant permission. If you already have a persona, you can still read saved conversations and access Settings without granting permission, but cannot use AI features.</p>
         <ul>
-            <li>Your chat input and a short, on-device-built context window (recent messages, persona traits, and your device's IANA time-zone identifier as described in §3.2) are sent to <strong>OpenAI</strong> to generate the assistant's reply, and to OpenAI's moderation endpoint to screen text for prohibited content. Because the IANA identifier embeds the name of a nearby major city, the persona may occasionally reference your general area in conversation. The persona is never given your street address, GPS coordinates, IP address, or any finer-grained location signal.</li>
-            <li>Image-generation prompts (and, for persona images, the persona reference sheet stored on our backend) are sent to <strong>Replicate</strong> and/or <strong>OpenAI</strong> to produce the resulting image.</li>
+            <li><strong>OpenAI</strong> receives messages and photos you choose to send in chat, recent conversation, enabled memories, persona self-facts, persona details and notes, time-zone and local-time context, and a random user identifier. It uses these to generate replies and proactive messages, create persona backstories and wardrobe details, prepare or revise image prompts, and moderate submitted text.</li>
+            <li><strong>Replicate</strong> receives image prompts derived from your conversation and persona details, generated persona reference images (including outfit references), and a random user identifier to generate persona and chat images. The current image models are OpenAI models accessed through Replicate.</li>
+            <li><strong>Firebase</strong> hosts the backend that forwards these requests. For proactive messages, the App uploads a recent conversation and memory snapshot to Firebase so it can generate messages while the App is closed. Consent is required for this upload and for subsequent AI processing.</li>
         </ul>
-        <p>These providers process data only to perform the requested operation. Generated outputs are returned to our cloud functions, then to your device. Where supported, we configure these providers to <strong>not</strong> use your data to train their models.</p>
+        <p>Your choice, disclosure version, and timestamp are saved locally. We also keep a permission record linked to your anonymous UID on Firebase to enforce your choice for server-side requests and scheduled messages. We ask again if the disclosed providers, data, or purposes materially change.</p>
+        <p>You can review or withdraw permission in <strong>Settings → AI data sharing</strong>. Withdrawal immediately blocks new AI requests from this device and, once delivered to our backend, blocks new provider requests and removes the saved proactive context. If offline, the App retains the withdrawal and retries when reopened or brought to the foreground; the screen reports when server synchronization is pending. Requests already sent to a provider cannot be recalled. Your saved conversations remain available, and you can grant permission again later.</p>
+        <p>AI providers return generated outputs through our backend. Their retention and use of submitted data are governed by the applicable service terms and privacy policies linked in Section 6.</p>
 
         <h3>3.5 Device permissions</h3>
         <ul>
-            <li><strong>Camera</strong> (optional): if you choose to send a photo to your persona from within a chat, iOS will prompt for camera permission. Photos taken this way are used to compose the chat message; they are stored locally with the rest of your conversation and are not uploaded to our servers.</li>
-            <li><strong>Notifications</strong> (optional): if you allow notifications, the App registers a push token with our backend so the persona can send proactive messages. You can revoke this permission at any time in iOS Settings.</li>
+            <li><strong>Camera</strong> (optional): iOS requests camera permission if you choose to take a photo in chat. Photos you send are stored locally with your conversation and transmitted through Firebase to OpenAI as part of the pending conversation context so your persona can respond to them. Older photos are represented by text descriptions in subsequent context rather than repeatedly sending their bytes.</li>
+            <li><strong>Notifications</strong> (optional): if you allow notifications, the App registers a push token with our backend so the persona can send proactive messages. You can revoke notification permission at any time in iOS Settings. AI data-sharing permission is a separate control.</li>
         </ul>
 
         <h3>3.6 Data we do <em>not</em> collect</h3>
@@ -168,14 +172,15 @@
             <li>We do not collect the IDFA, do not show the App Tracking Transparency prompt, and do not perform cross-app or cross-site tracking.</li>
             <li>We do not request the iOS location-services permission (no GPS, no Wi-Fi positioning, no Significant Location Change). The only location-adjacent signal we read is your device's IANA time-zone identifier, which is treated as approximate, city-level information and is described in §3.2 and §3.4.</li>
             <li>We do not access your contacts, calendar, microphone, photo library, or files outside the App's sandbox.</li>
-            <li>We do not synchronise your conversations through iCloud or any other cloud service operated by us. (If you have enabled iCloud Backup on your device, iOS itself may include the App's local data in your personal device backup; that backup is governed by Apple's privacy practices, not ours.)</li>
+            <li>We do not provide cloud synchronization of your full conversation history across devices. Relevant context is sent and temporarily stored for AI features as described in Sections 3.2 and 3.4. If you have enabled iCloud Backup on your device, iOS itself may include the App's local data in your personal device backup; that backup is governed by Apple's privacy practices, not ours.</li>
         </ul>
 
         <h2>4. Legal Basis for Processing</h2>
+        <p>Sharing content with third-party AI providers, including moderation and proactive generation, is subject to the separate, affirmative permission described in Section 3.4. Permission can be withdrawn through the App.</p>
         <p>Under Article 5 of the Argentine Personal Data Protection Law (<em>Ley 25.326</em>) and, where applicable to users in the EU/EEA, Article 6(1) GDPR, we rely on the following legal bases:</p>
         <ul>
             <li><strong>Performance of a contract (Art. 6(1)(b) GDPR / consent to use the App under <em>Ley 25.326</em>)</strong>: processing necessary to provide the core persona-creation, conversational, image-generation, push-notification, and subscription features that you have chosen to install and use.</li>
-            <li><strong>Legitimate interests (Art. 6(1)(f) GDPR)</strong>: maintaining minimal server-side state (anonymous UID, credit counter, subscription entitlement) needed to meter usage, prevent abuse, and run safety / content moderation checks on text submitted to the App.</li>
+            <li><strong>Legitimate interests (Art. 6(1)(f) GDPR)</strong>: maintaining minimal server-side state (anonymous UID, credit counter, subscription entitlement) needed to meter usage and prevent abuse. Sharing submitted text with AI moderation providers remains subject to your explicit permission.</li>
             <li><strong>Legal obligations (Art. 6(1)(c) GDPR / Art. 5 <em>Ley 25.326</em>)</strong>: where applicable, to comply with our obligations under Argentine and, where relevant, EU law.</li>
         </ul>
 
@@ -192,7 +197,7 @@
         <ul>
             <li><strong>Apple Inc. / Apple Distribution International Ltd.</strong> — operator of the App Store, the iOS platform on which the App runs, the Apple Push Notification service, and StoreKit in-app purchase processing. Apple acts as an independent controller for the services it provides to you. Its handling of this data is governed by the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>.</li>
             <li><strong>Google LLC / Google Cloud EMEA Ltd. (Firebase)</strong> — provides Anonymous Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, and Firebase Cloud Messaging used to host the limited backend described in §3.2 and §3.3. Acts as our processor. Governed by the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy and Security</a> documentation.</li>
-            <li><strong>OpenAI, L.L.C.</strong> — invoked from our cloud functions to generate the persona's text replies and to perform content-moderation safety checks; also used for image generation in some flows. Acts as our processor. Governed by the <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI Privacy Policy</a>.</li>
+            <li><strong>OpenAI, L.L.C.</strong> — processes the text, chat photos, and context described in Section 3.4 to generate replies and persona details, prepare image prompts, and perform content-moderation safety checks. Its image models are accessed through Replicate. Acts as our processor. Governed by the <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI Privacy Policy</a>.</li>
             <li><strong>Replicate, Inc.</strong> — invoked from our cloud functions to generate persona and in-chat images. Acts as our processor. Governed by the <a href="https://replicate.com/privacy" target="_blank" rel="noopener">Replicate Privacy Policy</a>.</li>
         </ul>
         <p>We do not engage any other processor, analytics provider, advertising network, or attribution service.</p>
@@ -203,8 +208,8 @@
         <h2>8. Data Retention</h2>
         <ul>
             <li>Data stored locally on your device (chat messages, generated chat images, persona memory, persona descriptor, preferences) is retained for as long as you keep the App installed or choose to keep that data. You can delete it from within the App at any time, or remove all of it by uninstalling the App.</li>
-            <li>Server-side data (anonymous UID, persona descriptor, persona images, credit counter, push token, subscription entitlement) is retained for as long as your install is active. When you invoke “Delete my data” from in-app Settings, all server-side data scoped to your UID is removed and the App's local store is wiped.</li>
-            <li>Data sent to OpenAI and Replicate to fulfil a single request is processed transiently to produce the response. Where these providers retain short-term operational logs (for example for abuse prevention), retention is governed by their own policies.</li>
+            <li>Server-side data (anonymous UID, persona descriptor, persona images, credit counter, push token, subscription entitlement) is retained for as long as your install is active. When you invoke “Delete all data” from in-app Settings, persona-related server content and the App's local conversation store are removed. Account-level records such as the anonymous UID, subscription entitlement, push token, usage counters and AI permission are retained.</li>
+            <li>Data sent to OpenAI and Replicate is processed to produce the requested response. Where these providers retain short-term operational logs (for example for abuse prevention), retention is governed by their own policies.</li>
             <li>Correspondence you send to us (for example, support emails) is retained only for as long as necessary to handle your request, and typically no longer than 24 months.</li>
         </ul>
 
@@ -221,7 +226,7 @@
             <li>Data portability, where applicable (Art. 20 GDPR).</li>
             <li>Withdraw consent at any time, where processing is based on consent, without affecting the lawfulness of prior processing.</li>
         </ul>
-        <p>Because most of the data processed by My is stored on your device, exercising these rights in practice often means using the App's own controls (clear individual messages, clear all conversations, regenerate persona images, or invoke “Delete my data” from Settings) or simply uninstalling the App. For any request concerning data we may hold directly (for example, your support correspondence or any residual server-side records), please contact us using the details in Section 13.</p>
+        <p>You can withdraw AI data-sharing permission in <strong>Settings → AI data sharing</strong> and remove persona-related content using <strong>Delete all data</strong> in Settings. Section 8 explains which account records remain after deletion. Uninstalling the App does not request deletion of backend data. For access, correction, erasure, or other requests concerning data we hold (including support correspondence or remaining server-side records), please contact us using the details in Section 13.</p>
 
         <h2>11. Supervisory Authority</h2>
         <p>If you believe that our processing of your personal data infringes applicable data protection law, you have the right to lodge a complaint with a supervisory authority. The competent authority in Argentina is:</p>

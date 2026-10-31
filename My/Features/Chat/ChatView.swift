@@ -20,6 +20,8 @@ struct ChatView: View {
     @Environment(PendingPersonaJobStore.self) private var pendingJobStore
 
     @State private var createFlow: CreatePersonaFlow.Mode?
+    @State private var consent = AIConsentStore.shared
+    @State private var showAIConsent = false
 
     init(
         chat: ChatRepository,
@@ -42,6 +44,12 @@ struct ChatView: View {
     #if DEBUG
     init(previewViewModel: ChatViewModel) {
         _vm = State(initialValue: previewViewModel)
+        let previewConsent = AIConsentStore(
+            defaults: UserDefaults(suiteName: "chat.preview.\(UUID().uuidString)")!,
+            sync: { _ in }
+        )
+        previewConsent.choose(.granted)
+        _consent = State(initialValue: previewConsent)
     }
     #endif
 
@@ -113,6 +121,19 @@ struct ChatView: View {
                 onCreationSuccess: prepareForPersonaReplacement
             )
         }
+        .sheet(isPresented: $showAIConsent) {
+            NavigationStack {
+                AIConsentView(onDecision: { showAIConsent = false })
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Done") { showAIConsent = false }
+                        }
+                    }
+            }
+        }
+        .onChange(of: consent.isGranted) { _, granted in
+            if !granted { vm.cancelForConsentWithdrawal() }
+        }
     }
 
     private func prepareForPersonaReplacement() {
@@ -126,25 +147,34 @@ struct ChatView: View {
     private var chatContent: some View {
         VStack(spacing: 0) {
             messageList
-            ComposerView(
-                text: Binding(
-                    get: { vm.composerText },
-                    set: { vm.composerText = $0 }
-                ),
-                isStreaming: vm.streamingState.isStreamInFlight,
-                focused: $composerFocused,
-                onSend: {
-                    if !storeKit.isSubscribed && vm.isOverFreeQuota {
-                        vm.showPaywall = true
-                    } else {
-                        vm.send()
+            if consent.isGranted {
+                ComposerView(
+                    text: Binding(
+                        get: { vm.composerText },
+                        set: { vm.composerText = $0 }
+                    ),
+                    isStreaming: vm.streamingState.isStreamInFlight,
+                    focused: $composerFocused,
+                    onSend: {
+                        if !storeKit.isSubscribed && vm.isOverFreeQuota {
+                            vm.showPaywall = true
+                        } else {
+                            vm.send()
+                        }
+                    },
+                    onCameraTap: {
+                        HapticFeedback.tap(.medium)
+                        presentingCamera = true
                     }
-                },
-                onCameraTap: {
-                    HapticFeedback.tap(.medium)
-                    presentingCamera = true
+                )
+            } else {
+                VStack(spacing: 8) {
+                    Text("AI features are paused").font(.headline)
+                    Button("Review AI data sharing") { showAIConsent = true }
+                        .frame(minHeight: 44)
                 }
-            )
+                .padding()
+            }
         }
         .background(Theme.Ink.surface)
         .fullScreenCover(isPresented: $presentingCamera) {

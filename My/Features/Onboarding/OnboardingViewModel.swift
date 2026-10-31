@@ -254,7 +254,16 @@ final class OnboardingViewModel {
 
         let snapshot = input.snapshot
         let callableTask = Task<Void, Error> { [personaService] in
-            _ = try await personaService.regeneratePersonaImages(uid: uid, snapshot: snapshot)
+            do {
+                _ = try await personaService.regeneratePersonaImages(uid: uid, snapshot: snapshot)
+            } catch {
+                if case PersonaBackendError.creationRejected = error {
+                    self.regenerationPhase = .failed(error.localizedDescription)
+                    self.clearPendingSafely()
+                    observer.detach()
+                }
+                throw error
+            }
         }
 
         var resolved = false

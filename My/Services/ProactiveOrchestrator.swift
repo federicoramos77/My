@@ -64,6 +64,7 @@ final class ProactiveOrchestrator {
     }
 
     private func uploadCurrentContextSnapshot() async {
+        guard AIConsentStore.shared.isGranted else { return }
         guard let persona = personaSource() else {
             Log.proactive.info("Skip context upload: no persona loaded yet.")
             return
@@ -84,6 +85,7 @@ final class ProactiveOrchestrator {
             )
 
         do {
+            try await AIConsentStore.shared.requirePermission()
             let response = try await callable(bundle)
             guard response.ok else {
                 Log.proactive.warning("setProactiveContext returned ok=false.")

@@ -2557,6 +2557,15 @@
         }
       }
     },
+    "Agree & Continue" : {
+
+    },
+    "AI data sharing" : {
+
+    },
+    "AI features are paused" : {
+
+    },
     "Are you absolutely sure?" : {
       "localizations" : {
         "ar" : {
@@ -5841,6 +5850,9 @@
       }
     },
     "Custom persona" : {
+
+    },
+    "Data is sent through our Firebase backend. AI chat, moderation, image creation and proactive messages require your permission. You can decline or withdraw it at any time in Settings → AI data sharing." : {
 
     },
     "Delete" : {
@@ -13985,6 +13997,9 @@
         }
       }
     },
+    "My uses third-party AI services to bring your persona to life. Please review what is shared before you continue." : {
+
+    },
     "my." : {
       "localizations" : {
         "ar" : {
@@ -16538,6 +16553,9 @@
         }
       }
     },
+    "OpenAI" : {
+
+    },
     "Palette" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -16770,6 +16788,9 @@
           }
         }
       }
+    },
+    "Permission granted" : {
+
     },
     "Persona self-fact saved (DEBUG): %@" : {
       "extractionState" : "stale",
@@ -17936,6 +17957,15 @@
         }
       }
     },
+    "Read the Privacy Policy" : {
+
+    },
+    "Receives image prompts based on your conversation and persona details, generated reference images, and a random user ID to create persona and chat images. These requests use OpenAI image models hosted through Replicate." : {
+
+    },
+    "Receives your messages and photos you send in chat, recent conversation, enabled memories, persona details and notes, time zone, and a random user ID. It creates replies, proactive messages and persona details, prepares image prompts, and checks submitted text for safety." : {
+
+    },
     "Regenerate limit reached." : {
       "localizations" : {
         "ar" : {
@@ -18633,6 +18663,9 @@
         }
       }
     },
+    "Replicate" : {
+
+    },
     "Retake" : {
       "localizations" : {
         "ar" : {
@@ -18864,6 +18897,12 @@
           }
         }
       }
+    },
+    "Retry connection" : {
+
+    },
+    "Review AI data sharing" : {
+
     },
     "Save" : {
       "localizations" : {
@@ -25146,6 +25185,9 @@
         }
       }
     },
+    "Updating permission…" : {
+
+    },
     "Version" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -25846,6 +25888,12 @@
         }
       }
     },
+    "Withdraw permission" : {
+
+    },
+    "Withdrawal stops new AI requests. Processing already sent to a provider cannot be recalled. If you're offline, scheduled messages stop when your choice reaches the server." : {
+
+    },
     "yeah, just got back. how was your day?" : {
       "localizations" : {
         "ar" : {
@@ -26079,6 +26127,9 @@
       }
     },
     "You can leave My. Follow progress on your Lock Screen." : {
+
+    },
+    "Your choice about AI" : {
 
     },
     "Your first custom persona is free. Premium lets you create more. Creation usually takes about 2 minutes; you can cancel while it runs." : {
@@ -26547,6 +26598,9 @@
           }
         }
       }
+    },
+    "Your saved conversations remain available. Give permission below whenever you want to use AI again." : {
+
     }
   },
   "version" : "1.1"

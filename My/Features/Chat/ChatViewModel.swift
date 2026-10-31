@@ -142,6 +142,7 @@ final class ChatViewModel {
     }
 
     func send() {
+        guard AIConsentStore.shared.isGranted else { return }
         let trimmed = composerText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !streamingState.isStreamInFlight else { return }
         guard let uid = auth.currentUid else { return }
@@ -152,6 +153,7 @@ final class ChatViewModel {
     }
 
     func sendPhoto(jpegData: Data, mimeType: String) {
+        guard AIConsentStore.shared.isGranted else { return }
         guard !streamingState.isStreamInFlight else { return }
         guard let uid = auth.currentUid else { return }
 
@@ -212,12 +214,21 @@ final class ChatViewModel {
 
                 await self.consumeAssistantStream(userMessageId: userMessage.id)
             } catch {
-                HapticFeedback.error()
                 self.chat.updateStatus(id: userMessage.id, status: .failed)
+                guard !Task.isCancelled else { return }
+                HapticFeedback.error()
                 self.streamingState.phase = .error(message: error.localizedDescription)
                 Log.chat.error("\(errorLabel, privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
             }
         }
+    }
+
+    func cancelForConsentWithdrawal() {
+        currentTask?.cancel()
+        currentTask = nil
+        // The composer shows the paused state; don't leave a stale error
+        // bubble visible after the user grants permission again.
+        streamingState = ChatReducer.reset()
     }
 
     /// Acknowledge a moderation flag from the alert's OK button: drop the
@@ -355,6 +366,7 @@ final class ChatViewModel {
                 }
             }
         } catch {
+            guard !Task.isCancelled else { return }
             HapticFeedback.error()
             streamingState.phase = .error(message: error.localizedDescription)
             Log.chat.error("Stream threw: \(error.localizedDescription, privacy: .public)")

@@ -45,6 +45,11 @@ struct CreatePersonaButton: View {
 
     private func checkAccess() async {
         guard !isChecking else { return }
+        guard AIConsentStore.shared.isGranted else {
+            accessMessage = AIConsentError.permissionRequired.localizedDescription
+            showAccessMessage = true
+            return
+        }
         if usedCreation && !storeKit.isSubscribed {
             showPaywall = true
             return

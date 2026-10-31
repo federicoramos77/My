@@ -14,6 +14,7 @@ struct RootHost: View {
 
     @State private var pendingCreateSeed: PersonaInput.Snapshot?
     @State private var didCheckPending = false
+    @State private var consent = AIConsentStore.shared
 
     var body: some View {
         let route = AppRouter.resolve(
@@ -22,29 +23,33 @@ struct RootHost: View {
             onboardingCompleted: persona.onboardingCompleted
         )
         Group {
-            switch route {
-            case .loading:
-                LoadingView()
-            case .onboarding:
-                if !didCheckPending {
+            if consent.needsDecision || (!consent.isGranted && !persona.onboardingCompleted) {
+                NavigationStack { AIConsentView() }
+            } else {
+                switch route {
+                case .loading:
                     LoadingView()
-                } else {
-                    FirstRunFlow(
-                        personaService: personaService,
-                        personaRepository: persona,
-                        pendingJobStore: pendingJobStore,
-                        recoveringCreate: pendingCreateSeed != nil
+                case .onboarding:
+                    if !didCheckPending {
+                        LoadingView()
+                    } else {
+                        FirstRunFlow(
+                            personaService: personaService,
+                            personaRepository: persona,
+                            pendingJobStore: pendingJobStore,
+                            recoveringCreate: pendingCreateSeed != nil
+                        )
+                    }
+                case .chat:
+                    ChatView(
+                        chat: chat,
+                        persona: persona,
+                        auth: auth,
+                        memories: memories,
+                        personaSelfFacts: personaSelfFacts,
+                        moderation: moderation
                     )
                 }
-            case .chat:
-                ChatView(
-                    chat: chat,
-                    persona: persona,
-                    auth: auth,
-                    memories: memories,
-                    personaSelfFacts: personaSelfFacts,
-                    moderation: moderation
-                )
             }
         }
         .animation(.smooth(duration: 0.35), value: route)
