@@ -1,5 +1,6 @@
 import Foundation
 import OSLog
+import PersonalDiagnostics
 import UIKit
 
 /// Source of truth for the persona descriptor and its images.
@@ -21,9 +22,14 @@ final class PersonaRepository {
     private(set) var imagesByKind: [PersonaImageKind: UIImage] = [:]
 
     private let store: PersonaStore
+    private let downloadImage: PersonaImageHydrator.Download
 
-    init(store: PersonaStore) {
+    init(
+        store: PersonaStore,
+        downloadImage: @escaping PersonaImageHydrator.Download = { try await URLSession.shared.data(from: $0) }
+    ) {
         self.store = store
+        self.downloadImage = downloadImage
     }
 
     func bootstrap(uid: String) async {
@@ -48,24 +54,40 @@ final class PersonaRepository {
         Log.persona.info(
             "Persona bootstrap: \(self.persona?.displayName ?? "nil", privacy: .public) (committed=\(self.onboardingCompleted, privacy: .public))"
         )
+        await hydrateImages()
+    }
+
+    /// Also called when the app returns to the foreground, so an interrupted
+    /// download never leaves a successfully created persona permanently blank.
+    func hydrateImages(force: Bool = false) async {
+        guard let persona else { return }
+        await PersonaImageHydrator(repository: self, download: downloadImage)
+            .hydrate(persona: persona, force: force)
     }
 
     func save(_ persona: Persona) {
         do {
             try store.upsert(persona)
+            for kind in PersonaImageKind.allCases
+            where self.persona?.id != persona.id || self.persona?.imageURL(for: kind) != persona.imageURL(for: kind) {
+                imagesByKind[kind] = nil
+            }
             self.persona = persona
         } catch {
             Log.persona.error("Persona save failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
-    func setImage(kind: PersonaImageKind, data: Data) {
-        guard let personaId = persona?.id else { return }
+    @discardableResult
+    func setImage(kind: PersonaImageKind, data: Data) -> Bool {
+        guard let personaId = persona?.id, let image = UIImage(data: data) else { return false }
         do {
             try store.setImage(personaId: personaId, kind: kind, data: data)
-            imagesByKind[kind] = UIImage(data: data)
+            imagesByKind[kind] = image
+            return true
         } catch {
-            Log.persona.error("Persona image save failed (kind=\(kind.rawValue, privacy: .public)): \(error.localizedDescription, privacy: .public)")
+            AppDiagnostics.personaImages.error("Image save failed kind=\(kind.rawValue, privacy: .public): \(error)")
+            return false
         }
     }
 

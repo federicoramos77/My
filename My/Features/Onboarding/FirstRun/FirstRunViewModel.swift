@@ -35,7 +35,7 @@ final class FirstRunViewModel {
                 presetId: preset.presetId, uid: uid
             )
             personaRepository.save(persona)
-            await PersonaImageHydrator(repository: personaRepository).hydrate(persona: persona)
+            await personaRepository.hydrateImages()
             selectionPhase = .complete
         } catch {
             Log.onboarding.error("Preset selection failed: \(error.localizedDescription, privacy: .public)")

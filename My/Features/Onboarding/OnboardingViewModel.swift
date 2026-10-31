@@ -303,18 +303,17 @@ final class OnboardingViewModel {
                 markCreationConsumed()
                 onCreationSuccess()
                 personaRepository.save(persona)
-                // `force` so a *replacement* persona re-downloads its images.
-                // Without it, the previous persona's cached headshot/full-body
-                // satisfy `hasImage` and hydration is skipped, leaving the new
-                // persona wearing the old one's face. (Matches the regenerate
-                // path, which already forces.)
                 generatedPersona = persona
                 clearPendingSafely()
-                generationPhase = .complete
-                await PersonaImageHydrator(repository: personaRepository).hydrate(persona: persona, force: true)
+                // Hydrate before leaving this screen. If interrupted, the saved
+                // descriptor lets launch/foreground recovery retry the downloads.
+                await personaRepository.hydrateImages(force: true)
                 if let requestID = activeRequestID {
                     await activityTracker.finish(requestID: requestID, phase: .ready, headshot: personaRepository.image(kind: .headshot))
                 }
+                // Publish completion last: navigation removes GeneratingView
+                // and cancels its task, including any unfinished downloads.
+                generationPhase = .complete
                 callableTask.cancel()
                 resolved = true
             case .failed(let reason):
@@ -348,7 +347,7 @@ final class OnboardingViewModel {
         current.apply(regenerate: payload)
         personaRepository.save(current)
         Task { @MainActor in
-            await PersonaImageHydrator(repository: personaRepository).hydrate(persona: current, force: true)
+            await personaRepository.hydrateImages(force: true)
         }
         generatedPersona = current
         clearPendingSafely()
