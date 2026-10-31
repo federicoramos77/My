@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Genererer"
+    "Generating": "Genererer",
+    "AI data sharing": "KI-datadeling",
+    "Permission": "Tillatelse",
+    "Permission granted": "Tillatelse gitt",
+    "Withdraw permission": "Trekk tilbake tillatelse",
+    "AI features are paused": "KI-funksjonene er satt på pause",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters. Do not translate or inflect it.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, doNotTranslate. Keep \"Lock Screen\" in English per the project rule.",
     "Dynamic Island": "Apple product name, doNotTranslate. Keep unchanged.",
     "Apple ID": "Apple account name, doNotTranslate. Keep \"Apple ID\" unchanged.",
-    "Generating": "Participle used as a state label (persona is being created on the server). \"Genererer\" is the present participle for state labels."
+    "Generating": "Participle used as a state label (persona is being created on the server). \"Genererer\" is the present participle for state labels.",
+    "AI data sharing": "Feature name for the consent (Settings row and first-run screen). \"KI-datadeling\" uses \"KI\" (kunstig intelligens), the Norwegian UI term for AI. Keep the same wording in the Settings row and the consent copy. Store and legal copy keep \"AI\" per the project rule.",
+    "Permission": "Noun for the user's consent to AI data sharing (en tillatelse), not the system permission prompt, which uses Apple's Norwegian wording.",
+    "Permission granted": "Status label: consent has been given. \"Tillatelse gitt\" is the status form, not a verb phrase.",
+    "Withdraw permission": "Imperative button label that revokes AI data sharing consent. \"Trekk tilbake\" is the standard Norwegian phrase for withdrawing consent. Reversible, so no extra warning wording.",
+    "AI features are paused": "Status line shown after consent is withdrawn. \"KI-funksjonene er satt på pause\" (the AI features are paused). Not a bug or error report.",
+    "Privacy Policy": "Kept in English because terms.json marks it doNotTranslate. Note: the shipped consent string currently renders it as \"Personvern\" (\"Ved å fortsette godtar du Vilkår og Personvern.\"). Reconcile the two once the nb legal page title is confirmed; until then keep \"Privacy Policy\" in the glossary.",
+    "Firebase": "Google brand name. Keep in Latin letters, do not inflect. Used in the AI data sharing copy, which names the providers.",
+    "OpenAI": "Company name for the AI provider. Keep in Latin letters, do not inflect.",
+    "Replicate": "Company name for the hosting service (not the English verb). Keep in Latin letters, do not inflect."
   }
 }

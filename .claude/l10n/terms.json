@@ -51,6 +51,15 @@
     {"term": "Lock Screen", "meaning": "The iOS Lock Screen where the Live Activity appears.", "note": "Apple system term.", "doNotTranslate": true},
     {"term": "Dynamic Island", "meaning": "The iPhone top-of-screen Live Activity area.", "note": "Apple product name. Keep.", "doNotTranslate": true},
     {"term": "Apple ID", "meaning": "The user's Apple account, used for subscriptions.", "note": "Apple term. Do not translate the brand name.", "doNotTranslate": true},
-    {"term": "Generating", "meaning": "The persona is being created on the server (about 2 minutes); can be cancelled.", "note": "Participle used as a state label, not 'producing' or 'electricity'.", "doNotTranslate": false}
+    {"term": "Generating", "meaning": "The persona is being created on the server (about 2 minutes); can be cancelled.", "note": "Participle used as a state label, not 'producing' or 'electricity'.", "doNotTranslate": false},
+    {"term": "AI data sharing", "meaning": "The consent feature (Settings row and first-run screen) that controls whether the app may send data to AI services.", "note": "Feature name. Keep it consistent with the Settings row, which is referenced in the consent copy.", "doNotTranslate": false},
+    {"term": "Permission", "meaning": "The user's consent to AI data sharing, granted or withdrawn.", "note": "Noun for consent, not a system permission prompt. Apple's own permission sheets use the platform's translation.", "doNotTranslate": false},
+    {"term": "Permission granted", "meaning": "Status label: the user has given AI data sharing consent.", "note": "Status label, not a grant of money or access rights.", "doNotTranslate": false},
+    {"term": "Withdraw permission", "meaning": "Button that revokes AI data sharing consent.", "note": "Destructive-but-reversible action. Verb phrase, not a withdrawal of cash.", "doNotTranslate": false},
+    {"term": "AI features are paused", "meaning": "Status shown after consent is withdrawn: AI chat and generation are off until permission is given again.", "note": "Status line, not a bug report.", "doNotTranslate": false},
+    {"term": "Privacy Policy", "meaning": "The legal document about data handling, linked from the consent screen and Settings.", "note": "Legal document title. Match the Privacy Policy title in the target locale's legal pages.", "doNotTranslate": true},
+    {"term": "Firebase", "meaning": "Google's backend service through which app data is sent for AI features.", "note": "Brand name. Keep it in Latin letters.", "doNotTranslate": true},
+    {"term": "OpenAI", "meaning": "Third-party AI provider that generates chat replies and image prompts.", "note": "Company name. Keep it in Latin letters.", "doNotTranslate": true},
+    {"term": "Replicate", "meaning": "Third-party hosting service that runs OpenAI image models for persona and chat images.", "note": "Company name. Keep it in Latin letters.", "doNotTranslate": true}
   ]
 }

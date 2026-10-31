@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Generování"
+    "Generating": "Generování",
+    "AI data sharing": "Sdílení dat s AI",
+    "AI features are paused": "Funkce AI jsou pozastaveny",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Permission": "Souhlas",
+    "Permission granted": "Souhlas udělen",
+    "Privacy Policy": "Privacy Policy",
+    "Replicate": "Replicate",
+    "Withdraw permission": "Odvolat souhlas"
   },
   "notes": {
     "My": "Brand name, keep \"My\" in Latin letters. Do not decline it or translate it. Catalog and store copy use it as-is.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple term, glossary keeps English per doNotTranslate. Note: the Czech iOS system uses \"Zamykací obrazovka\" in its own UI, so use that only if the team decides to localize this term.",
     "Dynamic Island": "Apple product name. Keep English.",
     "Apple ID": "Apple brand term, keep English.",
-    "Generating": "Participle used as a state label (\"Generování\" as a noun for the process). Means the persona is being created on the server, about 2 minutes; can be cancelled."
+    "Generating": "Participle used as a state label (\"Generování\" as a noun for the process). Means the persona is being created on the server, about 2 minutes; can be cancelled.",
+    "AI data sharing": "Feature name, feminine noun phrase (\"sdílení\" is neuter, so \"Sdílení dat s AI\" stays neuter). Keep it identical to the Settings row and the consent screen title. \"AI\" stays in Latin letters.",
+    "AI features are paused": "Status line shown after consent is withdrawn. Feminine plural subject \"funkce\" with the copula \"jsou\" and past participle \"pozastaveny\". Not a bug report.",
+    "Firebase": "Google brand name. doNotTranslate: keep in Latin letters, no declension in the catalog copy.",
+    "OpenAI": "Company name. doNotTranslate: keep in Latin letters, no declension in the catalog copy.",
+    "Permission": "Consent to AI data sharing, not a system permission. Use \"Souhlas\" (consent). Apple's Czech system permission sheets use \"Povolení\" for system permissions, so do not use \"Povolení\" for this app term.",
+    "Permission granted": "Status label, past participle \"udělen\" agreeing with masculine \"souhlas\". Means the user has given AI data sharing consent, not access rights.",
+    "Privacy Policy": "doNotTranslate in terms.json, so kept in English. Note: the existing catalog string \"By continuing you agree to the Terms and Privacy Policy.\" localizes it as \"Zásadami ochrany soukromí\", which conflicts with this entry. Reconcile with the team and the Czech legal pages title before shipping either form.",
+    "Replicate": "Company name. doNotTranslate: keep in Latin letters, no declension in the catalog copy.",
+    "Withdraw permission": "Button label, infinitive \"Odvolat\" as in the other button labels of the catalog. Revokes AI data sharing consent; reversible, not a withdrawal of money."
   }
 }

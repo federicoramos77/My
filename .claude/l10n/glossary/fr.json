@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Création en cours"
+    "Generating": "Création en cours",
+    "AI data sharing": "Partage de données avec l'IA",
+    "AI features are paused": "Fonctions IA suspendues",
+    "Permission": "Autorisation",
+    "Permission granted": "Autorisation accordée",
+    "Withdraw permission": "Retirer l'autorisation",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "Brand name. Keep as Latin 'My' in every sentence. Do not translate or transliterate. doNotTranslate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, kept in English. doNotTranslate.",
     "Dynamic Island": "Apple product name, kept in English. doNotTranslate.",
     "Apple ID": "Apple account name, kept in English. doNotTranslate.",
-    "Generating": "State label while the persona is being created on the server (about 2 minutes). Feminine noun 'création'. Participle 'en cours' keeps it as a state."
+    "Generating": "State label while the persona is being created on the server (about 2 minutes). Feminine noun 'création'. Participle 'en cours' keeps it as a state.",
+    "AI data sharing": "Feature name, used in the Settings row and the first-run consent screen. Keep identical in both places. Feminine noun phrase. 'IA' is the French form of AI.",
+    "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation stay off until permission is given again. Feminine plural agreement with 'Fonctions'. Status line, not an error.",
+    "Permission": "Noun for the user's consent to AI data sharing, not a system permission sheet. Feminine noun (une autorisation). Apple's French UI uses 'Autorisation' for permissions, so the system wording matches.",
+    "Permission granted": "Status label: the user has given AI data sharing consent. Feminine agreement with 'Autorisation' (accordée). Not a grant of money or rights.",
+    "Withdraw permission": "Button label (infinitive, as with 'Régénérer' and 'Envoyer'). Revokes AI data sharing consent. In vous imperative form, use 'Retirez l'autorisation'.",
+    "Privacy Policy": "Doc title, kept in English because terms.json marks it doNotTranslate. Conflict: the shipped consent line ('En continuant, vous acceptez les Conditions et la Politique de confidentialité.') translates it to 'Politique de confidentialité'. Decide one form and align the catalog and the French legal page title.",
+    "Firebase": "Brand name, kept in Latin letters. doNotTranslate.",
+    "OpenAI": "Company name, kept in Latin letters. doNotTranslate.",
+    "Replicate": "Company name, kept in Latin letters. doNotTranslate."
   }
 }

@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Generowanie"
+    "Generating": "Generowanie",
+    "AI data sharing": "Udostępnianie danych AI",
+    "Permission": "Zgoda",
+    "Permission granted": "Zgoda udzielona",
+    "Withdraw permission": "Cofnij zgodę",
+    "AI features are paused": "Funkcje AI są wstrzymane",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name. Brand, keep Latin letters. Do not inflect. doNotTranslate per terms.json. Do not use the wordmark value 'moja.' here.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, kept in English per terms.json doNotTranslate. iOS Polish UI uses 'Ekran blokady'.",
     "Dynamic Island": "Apple product name, kept in English per terms.json doNotTranslate.",
     "Apple ID": "Apple account name, kept in English per terms.json doNotTranslate. Do not decline or translate the brand name.",
-    "Generating": "Noun for the server-side creation state (about 2 minutes, cancellable). Use 'Tworzenie' only for the user action 'Create'."
+    "Generating": "Noun for the server-side creation state (about 2 minutes, cancellable). Use 'Tworzenie' only for the user action 'Create'.",
+    "AI data sharing": "Feature name for the consent screen and the Settings row. Feminine-neuter noun phrase; keep the same wording in the Settings row and the consent copy. Not a system permission prompt.",
+    "Permission": "Noun for the user consent to AI data sharing, feminine: 'zgoda'. Use 'zgoda' for consent, never 'uprawnienie' (system permission). Apple system permission sheets use iOS Polish wording, not this term.",
+    "Permission granted": "Status label, feminine past participle agreeing with 'zgoda': 'Zgoda udzielona'. Not money or access rights.",
+    "Withdraw permission": "Imperative, informal (ty), button: 'Cofnij zgodę'. Destructive but reversible. Not a withdrawal of cash.",
+    "AI features are paused": "Status line shown after consent is withdrawn. Feminine plural subject 'funkcje' with 'są wstrzymane'. Status, not a bug report.",
+    "Privacy Policy": "Kept in English per terms.json doNotTranslate. CONFLICT TO RESOLVE: the shipped catalog translates it as 'Politykę Prywatności' in the line 'By continuing you agree to the Terms and Privacy Policy.' ('Regulamin i Polityka Prywatności' style). Decide one form and make the legal pages and catalog match; until then this entry follows the doNotTranslate rule.",
+    "Firebase": "Google brand name, kept in Latin letters. Do not decline or translate.",
+    "OpenAI": "Company name, kept in Latin letters. Do not decline or translate.",
+    "Replicate": "Company name, kept in Latin letters. Do not decline or translate."
   }
 }

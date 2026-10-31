@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Se generează"
+    "Generating": "Se generează",
+    "AI data sharing": "Partajarea datelor cu IA",
+    "Permission": "Permisiune",
+    "Permission granted": "Permisiune acordată",
+    "Withdraw permission": "Retrage permisiunea",
+    "AI features are paused": "Funcțiile IA sunt suspendate",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "Brand name. Keep \"My\" in Latin letters, do not translate or inflect it.",
@@ -107,6 +116,15 @@
     "Lock Screen": "Kept in English per the do-not-translate list. If a translation is ever required, Apple's Romanian iOS term is \"Ecran de blocare\".",
     "Dynamic Island": "Apple product name, kept in English.",
     "Apple ID": "Apple account name, kept in English.",
-    "Generating": "Participle used as a state label (\"Se generează\"), not a noun."
+    "Generating": "Participle used as a state label (\"Se generează\"), not a noun.",
+    "AI data sharing": "Feature name for the consent screen and the Settings row. \"IA\" is the Romanian abbreviation of inteligență artificială. Keep the same wording in the Settings row and the consent copy.",
+    "Permission": "Noun for the user consent to AI data sharing, not a system permission prompt. Feminine (\"permisiunea\"). Use \"Permisiune\" with the definite article only when grammar requires it.",
+    "Permission granted": "Status label, feminine noun phrase. Means the user has consented, not a grant of money or access rights.",
+    "Withdraw permission": "Verb phrase, imperative form is \"Retrage\" (informal). Feminine object \"permisiunea\". Destructive but reversible.",
+    "AI features are paused": "Status line, feminine plural subject \"Funcțiile\" agrees with \"suspendate\". Means AI chat and generation are off until permission is given again.",
+    "Privacy Policy": "Legal document title, kept in English per the do-not-translate list. The existing catalog line \"Continuând, ești de acord cu Termenii și Politica de confidențialitate.\" translates it, which conflicts with this entry. Review that string and match the Romanian privacy page title if one is published.",
+    "Firebase": "Google brand name. Keep it in Latin letters, do not inflect it.",
+    "OpenAI": "Company name. Keep it in Latin letters, do not inflect it.",
+    "Replicate": "Company name. Keep it in Latin letters, do not inflect it."
   }
 }

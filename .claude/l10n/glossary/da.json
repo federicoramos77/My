@@ -63,7 +63,16 @@
     "widget": "widget",
     "Siri": "Siri",
     "Shortcuts": "Genveje",
-    "iCloud": "iCloud"
+    "iCloud": "iCloud",
+    "AI data sharing": "AI-datadeling",
+    "Permission": "Tilladelse",
+    "Permission granted": "Tilladelse givet",
+    "Withdraw permission": "Træk tilladelse tilbage",
+    "AI features are paused": "AI-funktioner er sat på pause",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never translate. doNotTranslate.",
@@ -125,6 +134,15 @@
     "widget": "Apple system term. Common gender \"en widget\", plural \"widgets\". Lowercase in running text.",
     "Siri": "Apple name, unchanged in Danish.",
     "Shortcuts": "Apple app name. Danish iOS uses \"Genveje\".",
-    "iCloud": "Apple service name, unchanged."
+    "iCloud": "Apple service name, unchanged.",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). Keep it identical wherever it appears. Common gender: \"en AI-datadeling\". The hyphen keeps the AI acronym in Latin letters.",
+    "Permission": "The user's consent to AI data sharing, not a system permission prompt. Common gender: \"en tilladelse\". Apple's own permission sheets use the same word.",
+    "Permission granted": "Status label: the user has given AI data sharing consent. \"Givet\" is the participle used as a label.",
+    "Withdraw permission": "Button that revokes AI data sharing consent. Imperative form \"Træk ... tilbage\" is correct for a button.",
+    "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation stay off until permission is given again. Not a bug report.",
+    "Privacy Policy": "doNotTranslate in terms.json, so it stays in English. Conflict to resolve: the existing da catalog translates it inside the consent line as \"Privatlivspolitik\" (\"Ved at fortsætte accepterer du Vilkår og Privatlivspolitik.\"). Pick one and make the catalog and this glossary agree before the next translation run.",
+    "Firebase": "Google backend brand name, doNotTranslate. Keep in Latin letters.",
+    "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
   }
 }

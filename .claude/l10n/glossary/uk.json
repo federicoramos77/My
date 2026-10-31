@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Генерується"
+    "Generating": "Генерується",
+    "AI data sharing": "Обмін даними зі ШІ",
+    "Permission": "Дозвіл",
+    "Permission granted": "Дозвіл надано",
+    "Withdraw permission": "Відкликати дозвіл",
+    "AI features are paused": "Функції ШІ призупинені",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never transliterate. doNotTranslate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term; doNotTranslate, keep in English per the flag. Ukrainian iOS shows Екран блокування; review if the team wants the platform form.",
     "Dynamic Island": "Apple product name; doNotTranslate, keep in English.",
     "Apple ID": "Apple account name; doNotTranslate, keep in English.",
-    "Generating": "The persona is being created on the server (about 2 minutes) and can be cancelled. Генерується as a state label, not the noun генерація."
+    "Generating": "The persona is being created on the server (about 2 minutes) and can be cancelled. Генерується as a state label, not the noun генерація.",
+    "AI data sharing": "Consent feature name (Settings row and first-run screen). Обмін даними зі ШІ; ШІ is the Ukrainian iOS abbreviation for AI, and зі is used before Ш. Keep it identical in the consent copy and the Settings row.",
+    "Permission": "Noun for the user's consent to AI data sharing, not a system permission prompt. Дозвіл (masculine). Apple's system permission sheets use the platform's own wording.",
+    "Permission granted": "Status label: consent to AI data sharing is given. Дозвіл надано (past participle, neuter agreement with дозвіл).",
+    "Withdraw permission": "Button that revokes AI data sharing consent; reversible. Infinitive button label Відкликати дозвіл, not a cash withdrawal (знімання).",
+    "AI features are paused": "Status line shown after consent is withdrawn. Функції is plural, so the participle is призупинені. Not a bug report.",
+    "Privacy Policy": "Flagged doNotTranslate in terms.json, so kept in English. Note: the existing catalog string \"Продовжуючи, ви погоджуєтесь із Умовами та Політикою конфіденційності.\" localizes it as Політика конфіденційності; decide whether to align that string with this entry or to amend this flag.",
+    "Firebase": "Google brand, doNotTranslate. Keep in Latin letters.",
+    "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
   }
 }

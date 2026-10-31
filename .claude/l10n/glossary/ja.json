@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "生成中"
+    "Generating": "生成中",
+    "AI data sharing": "AIデータ共有",
+    "Permission": "許可",
+    "Permission granted": "許可済み",
+    "Withdraw permission": "許可を取り消す",
+    "AI features are paused": "AI機能は一時停止中",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "my.": "Logo lockup on the welcome screen. Follow the shipped value 私の。 and keep the 。.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, doNotTranslate. In iOS Japanese Apple shows ロック画面.",
     "Dynamic Island": "Apple product name, doNotTranslate.",
     "Apple ID": "Apple term, doNotTranslate.",
-    "Generating": "State label for the persona being created on the server. Can be cancelled. Not electricity or producing goods."
+    "Generating": "State label for the persona being created on the server. Can be cancelled. Not electricity or producing goods.",
+    "AI data sharing": "Feature name for the consent setting in Settings and on the first-run screen. Keep the same wording in both places. AI stays in Latin letters, and the noun phrase takes no particle.",
+    "Permission": "Noun for the user consent to share data with AI services. Use 許可, as Apple does for system permissions (通知の許可), so the word matches what users see in iOS.",
+    "Permission granted": "Status label after consent is given. Adjective-like 許可済み, no particle.",
+    "Withdraw permission": "Button that revokes AI data sharing consent. Verb phrase 許可を取り消す, reversible.",
+    "AI features are paused": "Status line shown after consent is withdrawn. Use the 一時停止中 form, as in iOS status labels.",
+    "Privacy Policy": "Legal document title, doNotTranslate in terms.json, so keep it in English. Conflict: the shipped catalog string for the consent line uses プライバシーポリシー. Decide the rule before changing that string, and keep the title the same everywhere.",
+    "Firebase": "Google brand name. Keep in Latin letters.",
+    "OpenAI": "Company name. Keep in Latin letters.",
+    "Replicate": "Company name. Keep in Latin letters."
   }
 }

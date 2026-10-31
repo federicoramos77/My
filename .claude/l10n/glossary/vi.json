@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Đang tạo"
+    "Generating": "Đang tạo",
+    "AI data sharing": "Chia sẻ dữ liệu với AI",
+    "Permission": "Sự cho phép",
+    "Permission granted": "Đã cho phép",
+    "Withdraw permission": "Thu hồi sự cho phép",
+    "AI features are paused": "Tính năng AI đang tạm dừng",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name, brand. Keep \"My\" in Latin letters. Do not translate or transliterate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term. Marked doNotTranslate in terms.json, so stays in English. Apple's Vietnamese iOS uses \"Màn hình khóa\", but this glossary keeps the English term per the app rule.",
     "Dynamic Island": "Apple product name. Keep in English.",
     "Apple ID": "Apple account name. Keep \"Apple ID\" in Latin letters.",
-    "Generating": "Participle used as a state label: the persona is being created on the server (about 2 minutes) and can be cancelled. \"Đang tạo\" (being created). Not \"tạo ra\" in the sense of producing electricity."
+    "Generating": "Participle used as a state label: the persona is being created on the server (about 2 minutes) and can be cancelled. \"Đang tạo\" (being created). Not \"tạo ra\" in the sense of producing electricity.",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). Keep it consistent with the Settings row the consent copy refers to. \"Chia sẻ dữ liệu\" is Apple's data-sharing wording.",
+    "Permission": "Noun for the user's consent to AI data sharing, not the system permission prompt. Use \"Sự cho phép\" here. Apple's own permission sheets use \"Quyền\" and are translated by the platform.",
+    "Permission granted": "Status label: the user has given AI data sharing consent. \"Đã cho phép\" (already allowed). Not a grant of money or rights.",
+    "Withdraw permission": "Button that revokes AI data sharing consent. Verb phrase \"Thu hồi\" (revoke). Reversible, so it is not phrased as a warning.",
+    "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation stay off until permission is given again. \"Tạm dừng\" (paused). Status, not a bug report.",
+    "Privacy Policy": "Legal document title. doNotTranslate in terms.json, so it stays in English. The shipped consent line renders it as \"Chính sách Quyền riêng tư\". If the Vietnamese legal page uses that title, align the in-app title with it, but the glossary value stays in English per the app rule.",
+    "Firebase": "Google brand name. Keep in Latin letters, do not translate.",
+    "OpenAI": "Company name. Keep in Latin letters, do not translate.",
+    "Replicate": "Company name. Keep in Latin letters, do not translate."
   }
 }

@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "A gerar"
+    "Generating": "A gerar",
+    "AI data sharing": "Partilha de dados com IA",
+    "Permission": "Permissão",
+    "Permission granted": "Permissão concedida",
+    "Withdraw permission": "Retirar a permissão",
+    "AI features are paused": "As funcionalidades de IA estão em pausa",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "Brand name. Keep 'My' in Latin letters, unchanged.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Keep English (doNotTranslate). Apple's pt-PT iOS name is 'Ecrã de bloqueio', but terms.json requires the English form.",
     "Dynamic Island": "Apple product name. Keep English (doNotTranslate).",
     "Apple ID": "Apple brand term. Keep English (doNotTranslate).",
-    "Generating": "Participle used as a state label, 'A gerar'. Not 'a produzir' or 'a eletricidade'."
+    "Generating": "Participle used as a state label, 'A gerar'. Not 'a produzir' or 'a eletricidade'.",
+    "AI data sharing": "Feature name for the consent setting, shown in the Settings row and the first-run screen. Use 'IA' (the pt-PT abbreviation of Inteligência Artificial) and keep the same wording in every place, so it matches the Settings row. 'Partilha' is the pt-PT form, not 'Compartilhamento' (pt-BR).",
+    "Permission": "Consent to AI data sharing, not the system permission prompt. Feminine noun 'a permissão'. Apple's own system dialogs use their own wording for system permissions, so do not reuse this term for them.",
+    "Permission granted": "Status label. The feminine participle 'concedida' agrees with 'permissão'. Used as a status line, not a verb phrase.",
+    "Withdraw permission": "Infinitive button label, 'Retirar a permissão'. 'Retirar' is the pt-PT verb for withdrawing consent. Do not use 'anular' (to cancel a transaction).",
+    "AI features are paused": "Status line shown after consent is withdrawn. 'Em pausa' is used instead of 'suspensas', because a suspension sounds like an account penalty. 'Funcionalidades' is the pt-PT plural (not 'recursos', the pt-BR word).",
+    "Privacy Policy": "Kept in English per terms.json (doNotTranslate). Conflict to review: the live pt-PT catalog translates it as 'Política de Privacidade' inside the consent line ('Ao continuar, concorda com os Termos e a Política de Privacidade.'). If the Portuguese legal page title is localized, align this term and that line to it.",
+    "Firebase": "Brand name. Keep English (doNotTranslate).",
+    "OpenAI": "Company name. Keep English (doNotTranslate).",
+    "Replicate": "Company name. Keep English (doNotTranslate)."
   }
 }

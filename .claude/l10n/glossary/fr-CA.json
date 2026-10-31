@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Génération en cours"
+    "Generating": "Génération en cours",
+    "AI data sharing": "Partage des données avec l'IA",
+    "Permission": "Autorisation",
+    "Permission granted": "Autorisation accordée",
+    "Withdraw permission": "Retirer l'autorisation",
+    "AI features are paused": "Fonctions d'IA suspendues",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "Marque. Garder « My » en lettres latines, ne pas traduire ni translittérer. Doit rester tel quel (doNotTranslate).",
@@ -108,6 +117,15 @@
     "Lock Screen": "Terme Apple; garder en anglais (doNotTranslate).",
     "Dynamic Island": "Nom de produit Apple; garder en anglais.",
     "Apple ID": "Nom de marque; garder en anglais (doNotTranslate).",
-    "Generating": "Libellé d'état en cours (participe présent utilisé comme titre). Sens: la persona est en cours de création."
+    "Generating": "Libellé d'état en cours (participe présent utilisé comme titre). Sens: la persona est en cours de création.",
+    "AI data sharing": "Nom de la fonction et de la ligne des réglages (Réglages → Partage des données avec l'IA). Garder la même formulation dans le consentement et dans les réglages. « IA » reste en majuscules.",
+    "Permission": "Nom féminin. Désigne le consentement donné à l'app pour envoyer des données aux services d'IA, pas une demande système d'Apple. Ne pas écrire « permission » en anglais.",
+    "Permission granted": "Libellé de statut. Participe passé féminin, accordé avec « autorisation ».",
+    "Withdraw permission": "Infinitif, bouton. Action réversible: l'utilisateur peut donner à nouveau son autorisation. Ne pas utiliser « Révoquer », trop juridique.",
+    "AI features are paused": "Statut affiché après le retrait de l'autorisation. Participe passé féminin pluriel, accordé avec « fonctions ». Ce n'est pas un signalement de bogue.",
+    "Privacy Policy": "Doit rester en anglais (doNotTranslate). Attention: la ligne existante « En continuant, vous acceptez les Conditions et la Politique de confidentialité. » traduit ce titre. À harmoniser avant publication, en gardant une seule forme.",
+    "Firebase": "Nom de marque Google; garder en lettres latines.",
+    "OpenAI": "Nom d'entreprise; garder en lettres latines.",
+    "Replicate": "Nom d'entreprise; garder en lettres latines. Le service héberge les modèles d'images d'OpenAI."
   }
 }

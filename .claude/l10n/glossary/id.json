@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Sedang dibuat"
+    "Generating": "Sedang dibuat",
+    "AI data sharing": "Berbagi data AI",
+    "Permission": "Izin",
+    "Permission granted": "Izin diberikan",
+    "Withdraw permission": "Cabut izin",
+    "AI features are paused": "Fitur AI dijeda",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, do not translate it (doNotTranslate).",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, kept in English (doNotTranslate) per terms.json, even though Apple's Indonesian UI uses \"Layar Kunci\".",
     "Dynamic Island": "Apple product name. Keep in English (doNotTranslate).",
     "Apple ID": "Apple account name. Keep in English (doNotTranslate).",
-    "Generating": "State label. Indonesian has no progressive tense, so use the passive \"Sedang dibuat\" (being created). The persona is created on the server, which takes about 2 minutes and can be cancelled."
+    "Generating": "State label. Indonesian has no progressive tense, so use the passive \"Sedang dibuat\" (being created). The persona is created on the server, which takes about 2 minutes and can be cancelled.",
+    "AI data sharing": "Feature name, matching the Settings row and the first-run consent screen. Keep \"AI\" in Latin letters. No shipped Indonesian value exists, so this uses \"Berbagi data\" (sharing data), the wording Apple uses for data sharing in iOS.",
+    "Permission": "Consent noun for AI data sharing, not a system permission prompt. \"Izin\" is the term Apple uses for permission in Indonesian iOS.",
+    "Permission granted": "Status label shown once the user has given AI data sharing consent. Use the participle \"diberikan\" (given). Not a grant of money or access rights.",
+    "Withdraw permission": "Button that revokes AI data sharing consent. \"Cabut\" (revoke) is the verb. Do not use \"Tarik\", which means to withdraw cash.",
+    "AI features are paused": "Status line shown after consent is withdrawn. \"Dijeda\" is the form Apple uses for paused. It is a status, not an error, so do not use \"gagal\" (failed).",
+    "Privacy Policy": "Legal document title, which terms.json marks doNotTranslate, so the glossary keeps it in English. Conflict: the shipped sentence \"Dengan melanjutkan, Anda setuju dengan Syarat dan Kebijakan Privasi.\" translates it as \"Kebijakan Privasi\". Reconcile with the Indonesian privacy and terms pages before the next translation pass.",
+    "Firebase": "Google's backend service, a brand name kept in Latin letters (doNotTranslate). It appears in the consent copy as a provider name.",
+    "OpenAI": "Third-party AI provider, a company name kept in Latin letters (doNotTranslate). It appears in the consent copy as a provider name.",
+    "Replicate": "Third-party hosting service, a company name kept in Latin letters (doNotTranslate). It runs the image models for persona and chat images."
   }
 }

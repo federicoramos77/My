@@ -61,7 +61,16 @@
     "Photos": "Fotos",
     "Done": "OK",
     "Cancel": "Cancel·la",
-    "Delete": "Eliminar"
+    "Delete": "Eliminar",
+    "AI data sharing": "Compartició de dades amb IA",
+    "AI features are paused": "Les funcions d'IA estan en pausa",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Permission": "Permís",
+    "Permission granted": "Permís concedit",
+    "Withdraw permission": "Retira el permís",
+    "Privacy Policy": "Privacy Policy",
+    "Replicate": "Replicate"
   },
   "notes": {
     "my.": "Welcome wordmark. The shipped Catalan value is 'meu.'; keep it for consistency.",
@@ -117,6 +126,15 @@
     "Photos": "Apple system term for the Photos app. Use 'Fotos'.",
     "Done": "Button label. Use 'OK' as Apple does in Catalan iOS.",
     "Cancel": "Button label. Use 'Cancel·la' as Apple does in Catalan iOS.",
-    "Delete": "Destructive button label. Use the infinitive 'Eliminar', as the shipped catalog does ('Eliminar totes les dades', 'Eliminar tots els records')."
+    "Delete": "Destructive button label. Use the infinitive 'Eliminar', as the shipped catalog does ('Eliminar totes les dades', 'Eliminar tots els records').",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). Feminine noun 'la compartició'. Keep the same wording in both places. 'IA' is the Catalan form of AI, as in the shipped catalog ('l'IA'). Not the verb 'compartir'.",
+    "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation are off until permission is given again. Plural 'funcions' agrees with 'estan'. Describes a state, not a bug.",
+    "Firebase": "Brand name. Keep in Latin letters (doNotTranslate).",
+    "OpenAI": "Company name. Keep in Latin letters (doNotTranslate).",
+    "Permission": "Noun for the user's consent to AI data sharing, not a system permission prompt. Masculine ('el permís'). Apple's own permission sheets use the platform's Catalan translation.",
+    "Permission granted": "Status label: the user has given AI data sharing consent. Masculine past participle 'concedit' agrees with 'permís'.",
+    "Withdraw permission": "Button that revokes AI data sharing consent. Imperative tu form, matching the rest of the catalog. Reversible, so not a destructive delete.",
+    "Privacy Policy": "Legal document title, linked from the consent screen and Settings. Kept in English per terms.json (doNotTranslate). The shipped consent line ('En continuar, acceptes els Termes i la Política de Privacitat.') translates it, so that string should be reviewed to match this entry.",
+    "Replicate": "Company name. Keep in Latin letters (doNotTranslate)."
   }
 }

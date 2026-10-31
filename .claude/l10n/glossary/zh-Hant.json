@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "生成中"
+    "Generating": "生成中",
+    "AI data sharing": "AI 資料分享",
+    "Permission": "授權",
+    "Permission granted": "已授權",
+    "Withdraw permission": "撤回授權",
+    "AI features are paused": "AI 功能已暫停",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "my.": "Lowercase wordmark on the welcome screen. Follows the existing catalog value 我的。; do not change it per screen.",
@@ -91,6 +100,15 @@
     "Lock Screen": "Kept in English (doNotTranslate). Apple's Taiwan UI uses 鎖定畫面; review this flag if the team wants the system term translated.",
     "Dynamic Island": "Apple product name; keep in English.",
     "Apple ID": "Apple brand term; keep in English.",
-    "Generating": "The persona is being created on the server (about 2 minutes). Participle used as a state label."
+    "Generating": "The persona is being created on the server (about 2 minutes). Participle used as a state label.",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). Keep the same wording in both places. 資料 is the Taiwan term, not 數據.",
+    "Permission": "Noun for the user consent to AI data sharing, not a system permission prompt. Apple system permission sheets use 權限; this app-level consent uses 授權.",
+    "Permission granted": "Status label: the user has given consent. Use 已授權 as a short status, not a verb phrase.",
+    "Withdraw permission": "Verb phrase for the button that revokes consent. Reversible, so use 撤回 (withdraw), not 刪除 (delete).",
+    "AI features are paused": "Status line after consent is withdrawn; AI chat and generation stay off until permission is given again. Keep \"AI\" in Latin letters, with a space before 功能.",
+    "Privacy Policy": "Kept in English (doNotTranslate). Conflict to review: the existing catalog string \"By continuing you agree to the Terms and Privacy Policy.\" is translated as 繼續即表示您同意條款與隱私政策。 and Apple Taiwan uses 隱私權政策 for the document title. Decide whether to localize this term; until then, keep English in new copy.",
+    "Firebase": "Brand name (Google). Keep in Latin letters.",
+    "OpenAI": "Company name. Keep in Latin letters.",
+    "Replicate": "Company name. Keep in Latin letters."
   }
 }

@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "생성 중"
+    "Generating": "생성 중",
+    "AI data sharing": "AI 데이터 공유",
+    "Permission": "동의",
+    "Permission granted": "동의됨",
+    "Withdraw permission": "동의 철회",
+    "AI features are paused": "AI 기능 일시 중지됨",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name, a brand. Keep Latin letters in every string. Do not transliterate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, marked doNotTranslate. Keep English as written in terms.json. Apple's Korean UI uses 잠금 화면; use it only if the team decides to revise doNotTranslate.",
     "Dynamic Island": "Apple product name. Keep English.",
     "Apple ID": "Apple account used for subscriptions. Apple term, marked doNotTranslate. Keep English.",
-    "Generating": "The persona is being created on the server (about 2 minutes), and this can be cancelled. Participle used as a state label, shipped form \"생성 중\"."
+    "Generating": "The persona is being created on the server (about 2 minutes), and this can be cancelled. Participle used as a state label, shipped form \"생성 중\".",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). Keep it identical wherever it appears, including the Settings row it references. 데이터 공유 is the shared term for sending data; the AI part stays Latin-letter.",
+    "Permission": "The user's consent to AI data sharing, not an Apple system permission prompt. Apple's Korean system sheets use 권한; do not use 권한 here, so the in-app consent does not read as an OS permission. The shipped catalog has no example.",
+    "Permission granted": "Status label: the user has given AI data sharing consent. Use the adjective form 동의됨, not 권한 허용.",
+    "Withdraw permission": "Button that revokes AI data sharing consent. Verb phrase. 철회 means withdraw or revoke, reversible.",
+    "AI features are paused": "Status line shown after consent is withdrawn; AI chat and generation stay off until consent is given again. Status label, no period, not an error report.",
+    "Privacy Policy": "Legal document title, marked doNotTranslate, so it stays in English as the rule requires. Conflict to decide: the shipped consent sentence (\"계속 진행하면 이용 약관 및 개인정보처리방침에 동의하는 것으로 간주됩니다.\") translates it as 개인정보처리방침. If the team keeps that, revise doNotTranslate and match the Korean legal page title.",
+    "Firebase": "Google backend brand name. Keep it in Latin letters.",
+    "OpenAI": "Third-party AI provider name. Keep it in Latin letters.",
+    "Replicate": "Third-party hosting service name. Keep it in Latin letters."
   }
 }

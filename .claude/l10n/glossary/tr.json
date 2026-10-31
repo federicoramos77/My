@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Oluşturuluyor"
+    "Generating": "Oluşturuluyor",
+    "AI data sharing": "Yapay zeka veri paylaşımı",
+    "Permission": "İzin",
+    "Permission granted": "İzin verildi",
+    "Withdraw permission": "İzni geri al",
+    "AI features are paused": "Yapay zeka özellikleri duraklatıldı",
+    "Privacy Policy": "Privacy Policy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "Brand name. Keep \"My\" in Latin letters. Do not inflect it or add Turkish suffixes.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Kept in English per the terms list. Apple's Turkish iOS UI uses \"Kilit Ekranı\". Do not mix the two in one string.",
     "Dynamic Island": "Apple product name. Keep in English.",
     "Apple ID": "Apple account name. Keep in English.",
-    "Generating": "Progress label for the state while the persona is created. Use the present progressive \"Oluşturuluyor\"."
+    "Generating": "Progress label for the state while the persona is created. Use the present progressive \"Oluşturuluyor\".",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). Use the same wording in both places. \"Yapay zeka\" is the Turkish term for AI in UI labels; the store and legal text keep \"AI\" as written there.",
+    "Permission": "Noun for the user's consent to AI data sharing, not the system permission prompt. Apple's own permission sheets use the platform's translation. Use the same word in all three permission terms.",
+    "Permission granted": "Status label (past participle). Turkish needs no gender or number agreement here.",
+    "Withdraw permission": "Button label. Singular imperative, the same form as the other button labels in this glossary (\"Gönder\", \"Yeniden oluştur\"). Revokes consent; the user can grant it again.",
+    "AI features are paused": "Status line shown after consent is withdrawn. Passive past participle \"duraklatıldı\" (paused). Not a bug report.",
+    "Privacy Policy": "Doc title is kept in English per the terms list (doNotTranslate). The shipped catalog currently renders this inside the consent sentence as \"Gizlilik Politikası\" (Apple's iOS Turkish term); that is a conflict to resolve before the next catalog sync. Do not mix the two forms in one screen.",
+    "Firebase": "Brand name. Keep in Latin letters, no Turkish suffix attached in the same word; add a separate word or apostrophe form only if the grammar needs it (\"Firebase'e\").",
+    "OpenAI": "Company name. Keep in Latin letters. Turkish suffix after it uses an apostrophe (\"OpenAI'a\").",
+    "Replicate": "Company name. Keep in Latin letters. Turkish suffix after it uses an apostrophe (\"Replicate'e\")."
   }
 }

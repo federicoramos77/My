@@ -11,6 +11,7 @@ Main features and screens:
 - Settings: Premium row, Vibe (accent palette), persona details, Texting frequency, Notifications status, Memories, Backstory, Persona photos, Privacy, Terms, Delete all data, Version.
 - Premium paywall: messaging, more photos, more custom personas, auto-renewing subscriptions (Weekly and Yearly).
 - Live Activity for persona creation (Lock Screen / Dynamic Island): "You can leave My. Follow progress on your Lock Screen."
+- AI data sharing consent: a first-run screen ("Your choice about AI", "Agree & Continue") and a Settings row ("AI data sharing") that grants or withdraws permission for third-party AI services (Firebase, OpenAI, Replicate). Withdrawing shows "AI features are paused"; the copy names the providers, so keep them as Latin brand names.
 
 ## Voice and tone
 
