@@ -119,6 +119,13 @@ struct SettingsSheet: View {
                         .listRowBackground(Theme.Ink.card)
                         
                         NavigationLink {
+                            AIConsentView()
+                        } label: {
+                            settingsRow(icon: "hand.raised", label: "AI data sharing")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+
+                        NavigationLink {
                             PrivacyView()
                         } label: {
                             settingsRow(icon: "lock.shield", label: "Privacy")

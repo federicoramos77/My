@@ -20,6 +20,8 @@ struct ChatView: View {
     @Environment(PendingPersonaJobStore.self) private var pendingJobStore
 
     @State private var createFlow: CreatePersonaFlow.Mode?
+    @State private var consent = AIConsentStore.shared
+    @State private var consentRequest = AIConsentRequest()
 
     init(
         chat: ChatRepository,
@@ -42,6 +44,13 @@ struct ChatView: View {
     #if DEBUG
     init(previewViewModel: ChatViewModel) {
         _vm = State(initialValue: previewViewModel)
+        let previewConsent = AIConsentStore(
+            defaults: UserDefaults(suiteName: "chat.preview.\(UUID().uuidString)")!,
+            sync: { _ in }
+        )
+        previewConsent.choose(.granted)
+        _consent = State(initialValue: previewConsent)
+        _consentRequest = State(initialValue: AIConsentRequest(consent: previewConsent))
     }
     #endif
 
@@ -113,6 +122,10 @@ struct ChatView: View {
                 onCreationSuccess: prepareForPersonaReplacement
             )
         }
+        .aiConsentPrompt(consentRequest)
+        .onChange(of: consent.isGranted) { _, granted in
+            if !granted { vm.cancelForConsentWithdrawal() }
+        }
     }
 
     private func prepareForPersonaReplacement() {
@@ -133,16 +146,13 @@ struct ChatView: View {
                 ),
                 isStreaming: vm.streamingState.isStreamInFlight,
                 focused: $composerFocused,
-                onSend: {
-                    if !storeKit.isSubscribed && vm.isOverFreeQuota {
-                        vm.showPaywall = true
-                    } else {
-                        vm.send()
-                    }
-                },
+                onSend: sendMessage,
                 onCameraTap: {
-                    HapticFeedback.tap(.medium)
-                    presentingCamera = true
+                    composerFocused = false
+                    consentRequest.perform {
+                        HapticFeedback.tap(.medium)
+                        presentingCamera = true
+                    }
                 }
             )
         }
@@ -158,6 +168,16 @@ struct ChatView: View {
         }
         .onChange(of: presentingCamera, initial: false) { _, isPresented in
             vm.isComposingPhoto = isPresented
+        }
+    }
+
+    private func sendMessage() {
+        guard vm.canSend else { return }
+        if !storeKit.isSubscribed && vm.isOverFreeQuota {
+            vm.showPaywall = true
+        } else {
+            composerFocused = false
+            consentRequest.perform { vm.send() }
         }
     }
 

@@ -148,6 +148,15 @@ struct FirebasePersonaBackend: PersonaBackend {
             _ = try await Auth.auth().signInAnonymously()
         }
 
+        if ["onboardCreatePersona", "regeneratePersonaImages", "selectPresetPersona"].contains(functionName) {
+            do {
+                try await AIConsentStore.shared.requirePermission()
+            } catch {
+                // No generation was started: don't wait for a job that cannot exist.
+                throw PersonaBackendError.creationRejected(error.localizedDescription)
+            }
+        }
+
         let callable = Functions.functions().httpsCallable(functionName)
         callable.timeoutInterval = timeoutSeconds
 

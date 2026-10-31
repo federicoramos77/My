@@ -41,7 +41,7 @@ struct MyApp: App {
         let manager = IdentityManager()
         _authManager = State(initialValue: manager)
         _auth = State(initialValue: AuthService(manager: manager))
-        _moderation = State(initialValue: ModerationService(identity: manager))
+        _moderation = State(initialValue: ModerationService())
         _entitlementMirror = State(initialValue: EntitlementMirror(recorder: CallableEntitlementRecorder(identity: manager)))
 
         let container = ChatStore.makeContainer()
@@ -154,6 +154,7 @@ struct MyApp: App {
                     proactiveResponses.detach()
                     chatRecovery.detach()
                     guard let uid = auth.currentUid else { return }
+                    Task { try? await AIConsentStore.shared.synchronize() }
                     async let p: () = persona.bootstrap(uid: uid)
                     async let c: () = chat.bootstrap(uid: uid)
                     async let m: () = memories.bootstrap()
@@ -170,6 +171,7 @@ struct MyApp: App {
                     presence.wireToScenePhase(phase)
                     switch phase {
                     case .active:
+                        Task { try? await AIConsentStore.shared.synchronize() }
                         Task { await proactive.syncTimeZoneIfNeeded() }
                         Task { await push.clearDeliveredNotifications() }
                         Task {

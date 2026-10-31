@@ -10,11 +10,14 @@ struct CreatePersonaButton: View {
     @State private var showAccessMessage = false
     @State private var accessMessage = ""
     @State private var showPaywall = false
+    @State private var consentRequest = AIConsentRequest()
     let onCreate: () -> Void
 
     var body: some View {
         Button {
-            Task { await checkAccess() }
+            consentRequest.perform {
+                Task { await checkAccess() }
+            }
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: "person.crop.circle.badge.plus")
@@ -41,6 +44,7 @@ struct CreatePersonaButton: View {
             Text(accessMessage)
         }
         .sheet(isPresented: $showPaywall) { PaywallView() }
+        .aiConsentPrompt(consentRequest)
     }
 
     private func checkAccess() async {

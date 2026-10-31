@@ -103,6 +103,8 @@ struct PersonaNotesView: View {
                 moderationError = "This note can't be used"
                     + (categories.isEmpty ? "." : " (\(categories.joined(separator: ", "))).")
                     + " Please revise it and try again."
+            } catch let error as AIConsentError {
+                moderationError = error.localizedDescription
             } catch {
                 // Fail open: don't block onboarding on a flaky moderation
                 // round-trip — the server does its own filtering downstream.

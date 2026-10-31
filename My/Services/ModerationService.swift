@@ -9,24 +9,20 @@ enum ModerationError: Error {
 @Observable
 @MainActor
 final class ModerationService {
-    private let identity: IdentityManager
-
-    init(identity: IdentityManager? = nil) {
-        self.identity = identity ?? IdentityManager()
-    }
-
     func check(_ text: String) async throws {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
+        try await AIConsentStore.shared.requirePermission()
 
-        let api = OpenAI<ModerateResponse>(functionName: "moderate")
         let response: ModerateResponse
         do {
-            response = try await api.request(
-                context: ModerateContext(text: trimmed),
-                identity: identity,
-                maxRetries: 2
-            )
+            // No identity lookup or retry can intervene between permission
+            // checking and sending the text. Auth is established at app startup.
+            let callable = Functions.functions().httpsCallable("moderate")
+            callable.timeoutInterval = 30
+            let result = try await callable.call(["text": trimmed])
+            let data = try JSONSerialization.data(withJSONObject: result.data)
+            response = try JSONDecoder().decode(ModerateResponse.self, from: data)
         } catch is CancellationError {
             throw CancellationError()
         } catch {
@@ -38,12 +34,7 @@ final class ModerationService {
     }
 }
 
-private struct ModerateContext: RequestContext {
-    let text: String
-    var dictionary: [String: any Sendable] { ["text": text] }
-}
-
-private struct ModerateResponse: DecodableResponse {
+private struct ModerateResponse: Decodable {
     let flagged: Bool
     let categories: [String]
 }

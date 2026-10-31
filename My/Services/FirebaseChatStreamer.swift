@@ -257,6 +257,7 @@ struct FirebaseChatStreamer: ChatStreamer {
     @MainActor
     private func callChat(request: [String: any Sendable]) async throws -> ChatKickoffDTO {
         try await Self.ensureSignedIn()
+        try await AIConsentStore.shared.requirePermission()
         let callable = Functions.functions().httpsCallable("chat")
         callable.timeoutInterval = Self.chatTimeout
         let result = try await callable.call(request)

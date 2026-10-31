@@ -2780,6 +2780,15 @@
         }
       }
     },
+    "Agree & Continue" : {
+
+    },
+    "AI data sharing" : {
+
+    },
+    "AI features are paused" : {
+
+    },
     "Are you absolutely sure?" : {
       "localizations" : {
         "ar" : {
@@ -3240,232 +3249,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自動"
-          }
-        }
-      }
-    },
-    "Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أحيِ شخصيتك المثالية، من الطباع إلى المظهر. يستغرق التوليد عادةً نحو دقيقتين، وقد يطول أكثر. يمكنك الإلغاء أثناء التشغيل."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dona vida a la persona ideal, des de la personalitat fins a l'aspecte. La creació sol trigar uns 2 minuts i pot trigar més. Pots cancel·lar-la mentre es fa."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vdechni život ideální personě od povahy po vzhled. Generování obvykle trvá asi 2 minuty a může trvat i déle. Dokud běží, můžeš to zrušit."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giv din ideelle persona liv, fra personlighed til udseende. Genereringen tager typisk omkring 2 minutter og kan tage længere. Du kan annullere, mens den kører."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erwecken Sie Ihre ideale Persönlichkeit zum Leben, von ihrem Wesen bis zu ihrem Aussehen. Die Erstellung dauert meist etwa 2 Minuten, manchmal länger. Sie können sie während des Vorgangs abbrechen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Δώστε ζωή στην ιδανική σας περσόνα, από την προσωπικότητα μέχρι την εμφάνιση. Η δημιουργία συνήθως διαρκεί περίπου 2 λεπτά και μπορεί να πάρει περισσότερο χρόνο. Μπορείτε να την ακυρώσετε όσο εκτελείται."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Da vida a tu persona ideal, desde su personalidad hasta su aspecto. La creación suele tardar unos 2 minutos, pero puede tardar más. Puedes cancelarla mientras se realiza."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Da vida a la persona que imaginas, desde su personalidad hasta su apariencia. Generarla suele tardar unos 2 minutos y puede tardar más. Puedes cancelar mientras se genera."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tuo ihanteellinen persona eloon, persoonallisuudesta ulkonäköön asti. Luominen kestää yleensä noin 2 minuuttia, mutta voi kestää pidempäänkin. Voit perua luomisen sen ollessa käynnissä."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Donnez vie à votre persona idéale, de sa personnalité à son apparence. La création prend généralement environ 2 minutes, parfois davantage. Vous pouvez l'annuler pendant la création."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Donnez vie à votre persona idéale, de sa personnalité à son apparence. La génération prend habituellement environ 2 minutes, parfois plus. Vous pouvez l'annuler pendant qu'elle est en cours."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "תן חיים לדמות האידיאלית שלך, מהאישיות ועד המראה. היצירה לוקחת בדרך כלל כשתי דקות, ועשויה להימשך זמן רב יותר. אפשר לבטל בזמן שהיא פועלת."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपने मनपसंद सहायक को उसके स्वभाव से लेकर रूप-रंग तक, सब कुछ तय करके जीवंत करें। बनने में आमतौर पर लगभग 2 मिनट लगते हैं, और इसमें ज़्यादा समय भी लग सकता है। यह चलते समय आप इसे रद्द कर सकते हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oživite svog idealnog suputnika, od osobnosti do izgleda. Generiranje obično traje oko 2 minute, a može potrajati i dulje. Možete otkazati dok traje."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elevenítsd meg az álmaid társát, a személyiségtől a megjelenésig. A generálás általában körülbelül 2 percet vesz igénybe, de tovább is tarthat. Futás közben megszakíthatod."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wujudkan persona impian Anda, dari kepribadian hingga penampilan. Pembuatannya biasanya memakan waktu sekitar 2 menit dan bisa lebih lama. Anda dapat membatalkannya selama proses berjalan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dai vita al personaggio ideale, dalla personalità all’aspetto. La creazione di solito richiede circa 2 minuti e può richiedere di più. Puoi annullarla mentre è in corso."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "理想のペルソナを、性格から外見まで形にしましょう。生成には通常約2分かかりますが、もっと長くかかることもあります。実行中はキャンセルできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "성격부터 외모까지, 이상적인 퍼소나를 만들 수 있습니다. 생성에는 보통 2분 정도 걸리며, 더 오래 걸릴 수도 있습니다. 생성 중에는 취소할 수 있습니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hidupkan persona ideal anda, daripada personaliti hingga rupa. Penjanaan biasanya mengambil masa kira-kira 2 minit dan mungkin lebih lama. Anda boleh batalkan semasa ia sedang berjalan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gi liv til den perfekte personaen din, fra personlighet til utseende. Generering tar vanligvis rundt 2 minutter, og kan ta lengre tid. Du kan avbryte mens den pågår."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Breng je ideale persona tot leven, van persoonlijkheid tot uiterlijk. Het genereren duurt meestal ongeveer 2 minuten en kan langer duren. Je kunt annuleren terwijl het bezig is."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ożyw wymarzoną personę, od osobowości po wygląd. Generowanie zwykle trwa około 2 minut, a czasem dłużej. Możesz je anulować w trakcie."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dê vida à persona ideal, da personalidade à aparência. A geração costuma levar cerca de 2 minutos e pode demorar mais. Você pode cancelar enquanto ela estiver em andamento."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dê vida à sua persona ideal, da personalidade à aparência. A criação demora normalmente cerca de 2 minutos, mas pode demorar mais. Pode cancelar enquanto decorre."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dă viață personei ideale, de la personalitate până la aspect. Generarea durează de obicei aproximativ 2 minute și poate dura mai mult. Poți anula cât timp rulează."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Создайте идеального персонажа — от характера до внешности. Создание обычно занимает около 2 минут, иногда дольше. Пока оно идёт, его можно отменить."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ge liv åt din drömpersona, från personlighet till utseende. Skapandet tar oftast cirka 2 minuter men kan ta längre tid. Du kan avbryta medan det pågår."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "สร้างบุคคลในฝันของคุณขึ้นมา ตั้งแต่นิสัยไปจนถึงรูปลักษณ์ การสร้างมักใช้เวลาประมาณ 2 นาที และอาจนานกว่านั้น คุณยกเลิกได้ระหว่างที่กำลังสร้าง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İdeal kişiliğinizi, kişilik özelliklerinden görünümüne kadar hayata geçirin. Oluşturma genellikle yaklaşık 2 dakika sürer, daha uzun da sürebilir. Çalışırken iptal edebilirsiniz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Оживіть ідеальну персону, від характеру до зовнішності. Створення зазвичай триває близько 2 хвилин, а іноді й довше. Ви можете скасувати його, поки воно триває."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hãy đưa nhân vật lý tưởng của bạn vào đời, từ tính cách đến ngoại hình. Việc tạo thường mất khoảng 2 phút, đôi khi lâu hơn. Bạn có thể hủy trong lúc đang chạy."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从性格到外貌，打造您理想中的角色。生成通常需要约 2 分钟，也可能更久。生成过程中您可以随时取消。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "從個性到外表，打造您理想中的個性。生成通常需要約 2 分鐘，也可能更久。生成過程中可以取消。"
           }
         }
       }
@@ -5076,231 +4859,8 @@
         }
       }
     },
-    "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر طباعها واهتماماتها ومظهرها. هل تفضّل بدء المحادثة فوراً؟ اختر شخصية جاهزة بدلاً من ذلك."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tria la seva personalitat, els seus interessos i el seu aspecte. Prefereixes començar a xatejar ara mateix? Tria una persona predefinida."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vyber její povahu, zájmy a vzhled. Chceš psát hned? Vyber si raději připravenou personu."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vælg personlighed, interesser og udseende. Vil du hellere begynde at chatte med det samme? Vælg en færdiglavet persona i stedet."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Legen Sie Persönlichkeit, Interessen und Aussehen fest. Möchten Sie sofort chatten? Wählen Sie stattdessen eine fertige Persönlichkeit."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιλέξτε την προσωπικότητα, τα ενδιαφέροντα και την εμφάνισή της. Προτιμάτε να αρχίσετε αμέσως τη συζήτηση; Επιλέξτε αντ' αυτού μια έτοιμη περσόνα."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige su personalidad, sus intereses y su aspecto. ¿Prefieres empezar a chatear ya? Mejor elige una persona predefinida."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige su personalidad, sus intereses y su apariencia. ¿Prefieres empezar a chatear de inmediato? Mejor elige una persona predefinida."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valitse persoonallisuus, kiinnostuksen kohteet ja ulkonäkö. Haluatko aloittaa keskustelun heti? Valitse sen sijaan valmis persona."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez sa personnalité, ses centres d'intérêt et son apparence. Vous préférez discuter tout de suite ? Choisissez plutôt une persona prête à l'emploi."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez sa personnalité, ses intérêts et son apparence. Vous préférez discuter tout de suite ? Choisissez plutôt une persona prête à l'emploi."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "בחר את האישיות, תחומי העניין והמראה של הדמות. מעדיף להתחיל לשוחח מיד? בחר במקום דמות מוכנה מראש."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "उनका स्वभाव, दिलचस्पियां और रूप-रंग चुनें। तुरंत बातचीत शुरू करना चाहते हैं? तो इसकी बजाय बना-बनाया सहायक चुनें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odaberite osobnost, interese i izgled. Želite odmah početi razgovor? Odaberite gotovu personu."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Válaszd ki a személyiségét, érdeklődési körét és megjelenését. Inkább rögtön csevegnél? Válassz helyette kész personát."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih kepribadian, minat, dan penampilannya. Ingin langsung mengobrol? Pilih persona siap pakai saja."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Definisci la sua personalità, i suoi interessi e il suo aspetto. Preferisci iniziare subito a chattare? Scegli invece un personaggio pronto."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "性格、興味、外見を選んでください。すぐにチャットを始めたいですか？その場合は既製のペルソナを選んでください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "성격, 관심사, 외모를 직접 고를 수 있습니다. 바로 대화를 시작하고 싶으신가요? 대신 기본 제공 퍼소나를 선택할 수 있습니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih personaliti, minat dan rupa mereka. Mahu terus berbual? Pilih persona sedia ada sebagai gantinya."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Velg personlighet, interesser og utseende. Vil du heller begynne å chatte med en gang? Velg en ferdiglaget persona i stedet."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kies hun persoonlijkheid, interesses en uiterlijk. Wil je meteen beginnen met chatten? Kies dan een kant-en-klare persona."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wybierz osobowość, zainteresowania i wygląd. Wolisz od razu zacząć rozmawiać? Wybierz zamiast tego gotową personę."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha a personalidade, os interesses e a aparência dela. Prefere começar a conversar logo? Escolha uma persona pronta."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha a personalidade, os interesses e a aparência da sua persona. Prefere começar a conversar já? Escolha antes uma persona pronta a usar."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alege personalitatea, interesele și aspectul. Preferi să începi conversația imediat? Alege în schimb o persona gata făcută."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Задайте характер, интересы и внешность. Хотите сразу начать общение? Выберите готового персонажа."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Välj personlighet, intressen och utseende. Vill du hellre börja chatta direkt? Välj en färdig persona istället."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "กำหนดนิสัย ความสนใจ และรูปลักษณ์ของบุคคลนี้ อยากเริ่มคุยทันทีไหม เลือกบุคคลสำเร็จรูปแทนได้เลย"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kişiliğini, ilgi alanlarını ve görünümünü seçin. Hemen sohbete başlamak mı istiyorsunuz? Bunun yerine hazır bir kişilik seçin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Задайте характер, інтереси та зовнішність. Хочете почати спілкування одразу? Оберіть готову персону натомість."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chọn tính cách, sở thích và ngoại hình của nhân vật. Muốn trò chuyện ngay? Hãy chọn một nhân vật có sẵn."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设定角色的性格、兴趣和外貌。想马上开始聊天？请改选现成角色。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定其個性、興趣和外表。想馬上開始聊天？改選現成個性即可。"
-          }
-        }
-      }
+    "Choose their personality, interests, and appearance." : {
+
     },
     "Clear" : {
       "extractionState" : "stale",
@@ -8518,6 +8078,9 @@
           }
         }
       }
+    },
+    "Data is sent through our Firebase backend. AI chat, moderation, image creation and proactive messages require your permission. You can decline or withdraw it at any time in Settings → AI data sharing." : {
+
     },
     "Delete" : {
       "localizations" : {
@@ -12462,6 +12025,9 @@
           }
         }
       }
+    },
+    "Generation usually takes less than 2 minutes." : {
+
     },
     "Hey, you up?" : {
       "localizations" : {
@@ -17329,6 +16895,9 @@
         }
       }
     },
+    "My uses third-party AI services to bring your persona to life. Please review what is shared before you continue." : {
+
+    },
     "my." : {
       "localizations" : {
         "ar" : {
@@ -19882,6 +19451,9 @@
         }
       }
     },
+    "OpenAI" : {
+
+    },
     "Palette" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -20114,6 +19686,9 @@
           }
         }
       }
+    },
+    "Permission granted" : {
+
     },
     "Persona self-fact saved (DEBUG): %@" : {
       "extractionState" : "stale",
@@ -21503,6 +21078,15 @@
         }
       }
     },
+    "Read the Privacy Policy" : {
+
+    },
+    "Receives image prompts based on your conversation and persona details, generated reference images, and a random user ID to create persona and chat images. These requests use OpenAI image models hosted through Replicate." : {
+
+    },
+    "Receives your messages and photos you send in chat, recent conversation, enabled memories, persona details and notes, time zone, and a random user ID. It creates replies, proactive messages and persona details, prepares image prompts, and checks submitted text for safety." : {
+
+    },
     "Regenerate limit reached." : {
       "localizations" : {
         "ar" : {
@@ -22200,6 +21784,9 @@
         }
       }
     },
+    "Replicate" : {
+
+    },
     "Retake" : {
       "localizations" : {
         "ar" : {
@@ -22431,6 +22018,9 @@
           }
         }
       }
+    },
+    "Retry connection" : {
+
     },
     "Save" : {
       "localizations" : {
@@ -29605,6 +29195,9 @@
         }
       }
     },
+    "Updating permission…" : {
+
+    },
     "Version" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -30528,6 +30121,12 @@
         }
       }
     },
+    "Withdraw permission" : {
+
+    },
+    "Withdrawal stops new AI requests from this device. Work already submitted may still finish. Your choice also clears saved context for future scheduled messages when it reaches the server." : {
+
+    },
     "yeah, just got back. how was your day?" : {
       "localizations" : {
         "ar" : {
@@ -30985,6 +30584,9 @@
           }
         }
       }
+    },
+    "Your choice about AI" : {
+
     },
     "Your first custom persona is free. Premium lets you create more. Creation usually takes about 2 minutes; you can cancel while it runs." : {
       "localizations" : {
@@ -31675,6 +31277,9 @@
           }
         }
       }
+    },
+    "Your saved conversations remain available. Give permission below whenever you want to use AI again." : {
+
     }
   },
   "version" : "1.1"

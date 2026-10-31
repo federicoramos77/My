@@ -76,3 +76,26 @@ private struct LoadingView: View {
         }
     }
 }
+
+#if DEBUG
+#Preview("First launch") {
+    let container = PreviewSupport.makeContainer()
+    let persona = PreviewSupport.personaRepo(container: container, persona: nil)
+    let memories = PreviewSupport.memoryRepo(container: container)
+    let selfFacts = PreviewSupport.personaSelfFactRepo(container: container)
+    let chat = PreviewSupport.chatRepo(container: container, memories: memories, personaSelfFacts: selfFacts)
+    let pending = PendingPersonaJobStore(container: container)
+    return RootHost(personaService: PersonaService(backend: MockPersonaBackend()), pendingJobStore: pending)
+        .environment(AuthService.preview())
+        .environment(persona)
+        .environment(chat)
+        .environment(memories)
+        .environment(selfFacts)
+        .environment(ModerationService())
+        .environment(Palette())
+        .environment(FeatureFlags())
+        .environment(PresetPersonaRepository { PresetPersona.bundledFallback })
+        .environment(StoreKitService())
+        .preferredColorScheme(.dark)
+}
+#endif
