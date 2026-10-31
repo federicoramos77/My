@@ -3030,9 +3030,6 @@
         }
       }
     },
-    "Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs." : {
-
-    },
     "Brown hair, soft smile, freckles…" : {
       "localizations" : {
         "ar" : {
@@ -3970,7 +3967,7 @@
     "Choose the pace that feels right for you. You can always start a conversation yourself." : {
 
     },
-    "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead." : {
+    "Choose their personality, interests, and appearance." : {
 
     },
     "Clear" : {
@@ -9798,6 +9795,9 @@
           }
         }
       }
+    },
+    "Generation usually takes less than 2 minutes." : {
+
     },
     "Hey, you up?" : {
       "localizations" : {
