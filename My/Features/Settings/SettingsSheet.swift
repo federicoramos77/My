@@ -170,7 +170,8 @@ struct SettingsSheet: View {
                                 backgroundColor: Theme.Ink.surface,
                                 tileBackgroundColor: Theme.Ink.card,
                                 tileFontColor: Theme.Ink.textPrimary,
-                                subtitleFontColor: Theme.Ink.textSecondary
+                                subtitleFontColor: Theme.Ink.textSecondary,
+                                excludeApp: .myAICompanion
                             )
                             .softScrollEdges()
                         } label: {
@@ -264,7 +265,8 @@ struct SettingsSheet: View {
             backgroundColor: Theme.Ink.surface,
             tileBackgroundColor: Theme.Ink.card,
             tileFontColor: Theme.Ink.textPrimary,
-            subtitleFontColor: Theme.Ink.textSecondary
+            subtitleFontColor: Theme.Ink.textSecondary,
+            excludeApp: .myAICompanion
         )
         .softScrollEdges()
     }
