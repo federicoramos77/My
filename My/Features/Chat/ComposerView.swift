@@ -15,6 +15,10 @@ struct ComposerView: View {
 
     private var canSend: Bool { !trimmedIsEmpty && !isStreaming }
 
+    private var fieldShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Theme.Composer.cornerRadius, style: .continuous)
+    }
+
     var body: some View {
         HStack(alignment: .bottom, spacing: 8) {
             Button(action: onCameraTap) {
@@ -55,10 +59,10 @@ struct ComposerView: View {
                 }
             }
             .background(
-                Capsule().fill(Theme.Ink.card)
+                fieldShape.fill(Theme.Ink.card)
             )
             .overlay(
-                Capsule().stroke(Theme.Ink.separator, lineWidth: 0.6)
+                fieldShape.stroke(Theme.Ink.separator, lineWidth: 0.6)
             )
         }
         .padding(.horizontal, 12)
