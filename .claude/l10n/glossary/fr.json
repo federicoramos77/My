@@ -63,7 +63,12 @@
     "Privacy Policy": "Politique de confidentialité",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Réessayer",
+    "Couldn't reply": "n'a pas pu répondre",
+    "Taking a break": "fait une pause",
+    "Daily cap": "limite quotidienne",
+    "Content policy": "politique de contenu"
   },
   "notes": {
     "My": "Brand name. Keep as Latin 'My' in every sentence. Do not translate or transliterate. doNotTranslate.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, kept in Latin letters. doNotTranslate.",
     "OpenAI": "Company name, kept in Latin letters. doNotTranslate.",
-    "Replicate": "Company name, kept in Latin letters. doNotTranslate."
+    "Replicate": "Company name, kept in Latin letters. doNotTranslate.",
+    "Retry": "Verb button label in the infinitive, like 'Envoyer' and 'Régénérer'. Matches the shipped 'Réessayer la connexion' (Retry connection). Use 'Réessayer' for 'Try again' too. Not a count of attempts.",
+    "Couldn't reply": "Status fragment on the persona's reply row: '%@ n'a pas pu répondre'. %@ is the persona name (user data, unchanged). 'pu' is invariant with 'avoir', so no gender agreement is needed. Contrast with 'Non livré', which is about the user's own message.",
+    "Taking a break": "Status for a persona that reached its daily limit: '%@ fait une pause. Réessayez demain.' Gentle, not an error tone. Use vous imperative 'Réessayez' for 'Try again tomorrow.'",
+    "Daily cap": "Internal concept name. Users see 'fait une pause' instead, so keep 'limite quotidienne' out of user copy.",
+    "Content policy": "Lower case in running text: 'enfreindre notre politique de contenu'. Mirrors 'Politique de confidentialité' in form. The parenthesised %@ reason stays as a placeholder."
   }
 }

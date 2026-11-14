@@ -60,6 +60,11 @@
     {"term": "Privacy Policy", "meaning": "The legal document about data handling, linked from the consent screen and Settings.", "note": "Legal document title. Always translate it, with the same wording as the consent sentence.", "doNotTranslate": false},
     {"term": "Firebase", "meaning": "Google's backend service through which app data is sent for AI features.", "note": "Brand name. Keep it in Latin letters.", "doNotTranslate": true},
     {"term": "OpenAI", "meaning": "Third-party AI provider that generates chat replies and image prompts.", "note": "Company name. Keep it in Latin letters.", "doNotTranslate": true},
-    {"term": "Replicate", "meaning": "Third-party hosting service that runs OpenAI image models for persona and chat images.", "note": "Company name. Keep it in Latin letters.", "doNotTranslate": true}
+    {"term": "Replicate", "meaning": "Third-party hosting service that runs OpenAI image models for persona and chat images.", "note": "Company name. Keep it in Latin letters.", "doNotTranslate": true},
+    {"term": "Retry", "meaning": "Button that sends an undelivered message again or asks for a failed reply again.", "note": "Verb button label. Not a count of attempts or a setting.", "doNotTranslate": false},
+    {"term": "Couldn't reply", "meaning": "Status on a persona reply row when the reply could not be generated; %@ is the persona name.", "note": "Status line for the persona's side of the chat. Contrast with 'Not delivered', which is about the user's message.", "doNotTranslate": false},
+    {"term": "Taking a break", "meaning": "Status when the persona has reached its daily message limit and will reply again tomorrow.", "note": "Used as '%@ is taking a break. Try again tomorrow.' Gentle, not an error.", "doNotTranslate": false},
+    {"term": "Daily cap", "meaning": "The per-day limit on how many messages the persona will reply to.", "note": "Internal concept name. Users see 'Taking a break' instead; avoid the term in user copy.", "doNotTranslate": false},
+    {"term": "Content policy", "meaning": "The rules that block a message the app judges unsafe; the error quotes the reason in parentheses.", "note": "Used in the blocked-message error. Keep the sentence's parenthesized %@ as a placeholder.", "doNotTranslate": false}
   ]
 }

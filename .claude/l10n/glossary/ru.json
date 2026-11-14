@@ -65,7 +65,12 @@
     "Privacy Policy": "Политика конфиденциальности",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Повторить",
+    "Couldn't reply": "Не удалось ответить",
+    "Taking a break": "Перерыв",
+    "Daily cap": "Дневной лимит",
+    "Content policy": "Правила контента"
   },
   "notes": {
     "My": "Brand name, always Latin letters, never transliterated or declined. Doubles as the app name in alerts and legal text. Do not inflect it.",
@@ -130,6 +135,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand. Keep it in Latin letters and do not decline it.",
     "OpenAI": "Company brand. Keep it in Latin letters and do not decline it.",
-    "Replicate": "Company brand. Keep it in Latin letters and do not decline it."
+    "Replicate": "Company brand. Keep it in Latin letters and do not decline it.",
+    "Retry": "Verb button label, infinitive «Повторить», as in Apple's Russian UI. Use it alone on the button. The shipped catalog's «Повторить подключение» is the longer form for \"Retry connection\". Do not use «Попробовать снова» for this button.",
+    "Couldn't reply": "Status on the persona's reply row (\"%@ couldn't reply\"). Keep «Не удалось ответить» as the status label. In a sentence with the persona name, write «%@ не может ответить» instead of a past-tense verb, because the persona's gender is user-chosen and the past tense would need a gender. Contrast with «Не доставлено», which is about the user's own message.",
+    "Taking a break": "Noun status used for the daily limit. In the sentence \"%@ is taking a break. Try again tomorrow.\", write «%@ сейчас на перерыве. Попробуйте снова завтра.» so the name needs no declension and the verb has no gender. Gentle wording, not an error, so do not use «Ошибка» or «Превышен лимит».",
+    "Daily cap": "Internal concept name for the per-day reply limit. Users see «Перерыв» instead, so avoid «Дневной лимит» in user copy. Use it only in code comments or developer-facing text.",
+    "Content policy": "Name of the rules that block a message as unsafe. The blocked-message error quotes the reason in parentheses, so keep the parenthesized %@ as a placeholder, as in «(%@)». Do not use «Политика», which is reserved for «Политика конфиденциальности» (Privacy Policy)."
   }
 }

@@ -63,7 +63,12 @@
     "Privacy Policy": "プライバシーポリシー",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "再試行",
+    "Couldn't reply": "返信できませんでした",
+    "Taking a break": "休憩中",
+    "Daily cap": "1日の上限",
+    "Content policy": "コンテンツポリシー"
   },
   "notes": {
     "my.": "Logo lockup on the welcome screen. Follow the shipped value 私の。 and keep the 。.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name. Keep in Latin letters.",
     "OpenAI": "Company name. Keep in Latin letters.",
-    "Replicate": "Company name. Keep in Latin letters."
+    "Replicate": "Company name. Keep in Latin letters.",
+    "Retry": "Button label, verb. Apple iOS Japanese uses 再試行 for Retry. Use the same word on the failed-message and failed-reply rows.",
+    "Couldn't reply": "Status on the persona reply row, placed after the persona name with the topic particle (%@は返信できませんでした). Contrast with 未配信 (Not delivered), which is about the user message.",
+    "Taking a break": "Status for the daily message limit, used as 「%@は休憩中です。また明日お試しください。」. Gentle wording, not an error, so do not use 失敗 or エラー.",
+    "Daily cap": "Internal concept. Users see 休憩中 instead, so avoid 1日の上限 in user copy.",
+    "Content policy": "Used in the blocked-message error. Keep the parenthesized reason placeholder %@ as it is in the source."
   }
 }

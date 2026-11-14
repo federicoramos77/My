@@ -63,7 +63,12 @@
     "Privacy Policy": "Datenschutzrichtlinie",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Erneut versuchen",
+    "Couldn't reply": "%@ konnte nicht antworten",
+    "Taking a break": "Macht eine Pause",
+    "Daily cap": "Tageslimit",
+    "Content policy": "Inhaltsrichtlinien"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never translate. doNotTranslate.",
@@ -114,6 +119,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name, doNotTranslate. Keep in Latin letters.",
     "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
-    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Retry": "Verb button label, infinitive as on iOS buttons, no period. Matches the existing \"Retry connection\" value (\"Verbindung erneut versuchen\"). Used for undelivered messages and failed replies.",
+    "Couldn't reply": "Status line on the persona reply row; %@ is the persona name, so the verb stays in the third-person singular (konnte) for any name. Contrast with \"Nicht zugestellt\", which is about the user's own message.",
+    "Taking a break": "Third-person verb for the persona, used as \"%@ macht eine Pause. Versuchen Sie es morgen erneut.\" for the daily limit. Gentle, not an error. Keep Sie in the follow-up sentence.",
+    "Daily cap": "Internal concept name for the per-day reply limit. Users see \"Taking a break\" instead, so use Tageslimit only in internal or developer copy.",
+    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses. Inhaltsrichtlinien is the usual German term for platform content rules. Keep the parenthesised %@ placeholder."
   }
 }

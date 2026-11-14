@@ -63,7 +63,12 @@
     "Privacy Policy": "Tietosuojakäytäntö",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Yritä uudelleen",
+    "Couldn't reply": "ei voinut vastata",
+    "Taking a break": "pitää taukoa",
+    "Daily cap": "päivittäisraja",
+    "Content policy": "sisältökäytäntö"
   },
   "notes": {
     "My": "App name, brand. Keep 'My' in Latin letters. Do not translate or inflect it.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name. Keep in Latin letters, do not inflect in the UI copy.",
     "OpenAI": "Company name. Keep in Latin letters. Inflect only with the Finnish case ending where needed, with a colon ('OpenAI:lle'), as in 'Sano hei %@:lle'.",
-    "Replicate": "Company name. Keep in Latin letters. Inflect only with a colon ending where needed ('Replicate:lle')."
+    "Replicate": "Company name. Keep in Latin letters. Inflect only with a colon ending where needed ('Replicate:lle').",
+    "Retry": "Verb button label, imperative informal, same form as the shipped \"Yritä uudelleen\" (Retry connection, Please try again). Resends an undelivered message or asks for a failed reply again. Not a count or a setting.",
+    "Couldn't reply": "Status on the persona reply row, always after the persona name: \"%@ ei voinut vastata\" (lowercase, since the name leads). Contrast with \"Ei toimitettu\" (Not delivered), which is about the user message.",
+    "Taking a break": "Verb phrase used after the persona name: \"%@ pitää taukoa. Yritä uudelleen huomenna.\" (persona is taking a break, try again tomorrow). Gentle, not an error tone. Do not use \"keskeytys\" or \"virhe\".",
+    "Daily cap": "Internal concept name for the daily message limit. Users see \"Taking a break\" instead, so avoid this term in user copy. Use \"päivittäisraja\" only if it has to appear.",
+    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses as a %@ placeholder. Keep the parentheses and placeholder unchanged. \"Sisältökäytäntö\" is the Finnish term for the rules, as in the shipped \"tietosuojakäytäntö\"."
   }
 }

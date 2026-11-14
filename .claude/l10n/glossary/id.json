@@ -63,7 +63,12 @@
     "Privacy Policy": "Kebijakan Privasi",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Coba lagi",
+    "Couldn't reply": "Tidak bisa membalas",
+    "Taking a break": "Sedang istirahat",
+    "Daily cap": "Batas harian",
+    "Content policy": "Kebijakan konten"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, do not translate it (doNotTranslate).",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google's backend service, a brand name kept in Latin letters (doNotTranslate). It appears in the consent copy as a provider name.",
     "OpenAI": "Third-party AI provider, a company name kept in Latin letters (doNotTranslate). It appears in the consent copy as a provider name.",
-    "Replicate": "Third-party hosting service, a company name kept in Latin letters (doNotTranslate). It runs the image models for persona and chat images."
+    "Replicate": "Third-party hosting service, a company name kept in Latin letters (doNotTranslate). It runs the image models for persona and chat images.",
+    "Retry": "Verb button label, \"Coba lagi\" (try again), the standard iOS wording. Sends an undelivered message again or asks for a failed reply again. Not a count of attempts or a setting.",
+    "Couldn't reply": "Status on a persona reply row when the reply could not be generated. The persona's name (%@) is added in front, as in \"%@ tidak bisa membalas\". Contrast with \"Tidak terkirim\", which is about the user's own message.",
+    "Taking a break": "Used as \"%@ sedang istirahat. Coba lagi besok.\" (try again tomorrow). Gentle, not an error. Keep the persona name as the subject.",
+    "Daily cap": "Internal concept name for the daily message limit. Users see \"Sedang istirahat\" instead, so avoid \"Batas harian\" in user copy.",
+    "Content policy": "Used in the blocked-message error. \"Kebijakan konten\" (content policy). Keep the parenthesized %@ as a placeholder for the reason."
   }
 }

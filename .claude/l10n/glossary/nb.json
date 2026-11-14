@@ -63,7 +63,12 @@
     "Privacy Policy": "Personvernerklæring",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Prøv igjen",
+    "Couldn't reply": "Kunne ikke svare",
+    "Taking a break": "Tar en pause",
+    "Daily cap": "Daglig grense",
+    "Content policy": "Retningslinjer for innhold"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters. Do not translate or inflect it.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name. Keep in Latin letters, do not inflect. Used in the AI data sharing copy, which names the providers.",
     "OpenAI": "Company name for the AI provider. Keep in Latin letters, do not inflect.",
-    "Replicate": "Company name for the hosting service (not the English verb). Keep in Latin letters, do not inflect."
+    "Replicate": "Company name for the hosting service (not the English verb). Keep in Latin letters, do not inflect.",
+    "Retry": "Verb button label. \"Prøv igjen\" is the existing catalog value (\"Retry connection\" → \"Prøv igjen\"). Use the same wording for the message retry and the failed-reply retry.",
+    "Couldn't reply": "Status on the persona reply row, with %@ as the persona name as subject: \"%@ kunne ikke svare\" (lowercase after the name). Standalone label uses \"Kunne ikke svare\". Past tense, common form for all genders.",
+    "Taking a break": "Used as \"%@ tar en pause. Prøv igjen i morgen.\" The verb agrees with the persona name as subject (singular, present). Gentle wording, not an error. Do not use \"stengt\" (closed) or \"nedetid\" (downtime).",
+    "Daily cap": "Internal concept, the per-day reply limit. Users see \"Tar en pause\" instead, so avoid this term in user copy. If it must appear, use \"Daglig grense\" (a daily limit, not \"døgngrense\").",
+    "Content policy": "Used in the blocked-message error, with the reason in parentheses as a %@ placeholder. \"Retningslinjer for innhold\" is the standard Norwegian term for content rules (Apple uses \"retningslinjer\" for guidelines). Do not use the English \"policy\" or \"innholdspolicy\"."
   }
 }

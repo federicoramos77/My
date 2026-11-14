@@ -63,7 +63,12 @@
     "Privacy Policy": "Privacybeleid",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Opnieuw proberen",
+    "Couldn't reply": "Kon niet antwoorden",
+    "Taking a break": "Neemt even pauze",
+    "Daily cap": "Dagelijkse limiet",
+    "Content policy": "Inhoudsbeleid"
   },
   "notes": {
     "My": "Brand name, doNotTranslate. Keep 'My' in Latin letters everywhere, including the store text. The app name is never 'Mijn'.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, doNotTranslate. Keep 'Firebase' in Latin letters in every string.",
     "OpenAI": "Company name, doNotTranslate. Keep 'OpenAI' in Latin letters. Do not inflect it or add Dutch articles to the name itself.",
-    "Replicate": "Company name, doNotTranslate. Keep 'Replicate' in Latin letters. It is a hosting service, so do not translate it as the verb 'repliceren'."
+    "Replicate": "Company name, doNotTranslate. Keep 'Replicate' in Latin letters. It is a hosting service, so do not translate it as the verb 'repliceren'.",
+    "Retry": "Verb button label that sends an undelivered message again or asks for a failed reply again, so use the infinitive-led imperative 'Opnieuw proberen' (informal 'je' style, as in 'Probeer het opnieuw'). Do not use 'Opnieuw' alone: the catalog already uses it for 'Retake'. The existing 'Retry connection' value 'Opnieuw verbinden' stays as it is.",
+    "Couldn't reply": "Status on the persona's reply row, used as '%@ kon niet antwoorden' with %@ as the persona name, so no article is needed. Past tense of 'kunnen' with 'niet antwoorden'. Contrast with 'Niet bezorgd', which is about the user's own message.",
+    "Taking a break": "Gentle status for the daily limit, used as '%@ neemt even pauze. Probeer het morgen opnieuw.' Present tense of 'nemen' with 'even pauze' (a short break). Not an error, so no 'fout' or 'mislukt'. %@ is the persona name.",
+    "Daily cap": "Internal concept name. Common gender noun ('de limiet') with 'dagelijkse' as an adjective. Users see 'Taking a break' instead, so avoid this term in user copy. Matches the catalog's use of 'Limiet' ('Limiet regenereren bereikt.').",
+    "Content policy": "Common gender noun ('het inhoudsbeleid', neuter article 'het'). Used in the blocked-message error, where the parenthesized reason stays as a %@ placeholder. Do not translate it as 'contentbeleid' (the spelling 'inhoudsbeleid' is the common Dutch form)."
   }
 }

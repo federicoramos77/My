@@ -63,7 +63,12 @@
     "Permission granted": "Souhlas udělen",
     "Privacy Policy": "Zásady ochrany soukromí",
     "Replicate": "Replicate",
-    "Withdraw permission": "Odvolat souhlas"
+    "Withdraw permission": "Odvolat souhlas",
+    "Retry": "Zkusit znovu",
+    "Couldn't reply": "Nepodařilo se odpovědět",
+    "Taking a break": "Pauza",
+    "Daily cap": "Denní limit",
+    "Content policy": "Zásady obsahu"
   },
   "notes": {
     "My": "Brand name, keep \"My\" in Latin letters. Do not decline it or translate it. Catalog and store copy use it as-is.",
@@ -126,6 +131,11 @@
     "Permission granted": "Status label, past participle \"udělen\" agreeing with masculine \"souhlas\". Means the user has given AI data sharing consent, not access rights.",
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Replicate": "Company name. doNotTranslate: keep in Latin letters, no declension in the catalog copy.",
-    "Withdraw permission": "Button label, infinitive \"Odvolat\" as in the other button labels of the catalog. Revokes AI data sharing consent; reversible, not a withdrawal of money."
+    "Withdraw permission": "Button label, infinitive \"Odvolat\" as in the other button labels of the catalog. Revokes AI data sharing consent; reversible, not a withdrawal of money.",
+    "Retry": "Verb button label in the infinitive, as in the catalog's \"Zkusit znovu\" (Retry connection). Resends an undelivered message or asks for a failed reply again. Not a count of attempts.",
+    "Couldn't reply": "Status on the persona's reply row. Use the impersonal \"Nepodařilo se odpovědět\" so no gender agreement is needed with the persona name in \"%@ couldn't reply\"; if the name must lead, put it before a colon. Contrast with \"Nedoručeno\" (Not delivered), which is about the user's message.",
+    "Taking a break": "Status label as a noun, \"Pauza\". In the sentence \"%@ is taking a break. Try again tomorrow.\" use \"%@ si dělá pauzu. Zkus to zítra znovu.\": the reflexive \"si dělá\" works for any persona name without gender agreement, and \"Zkus to\" keeps the informal ty register. Gentle, not an error.",
+    "Daily cap": "Masculine noun \"denní limit\". Internal concept name; users see \"Taking a break\" instead, so avoid this term in user copy.",
+    "Content policy": "Feminine plural noun phrase \"Zásady obsahu\" (the content rules). Used in the blocked-message error, where the reason is quoted in parentheses; keep the parenthesized %@ as the placeholder and do not decline it."
   }
 }

@@ -72,7 +72,12 @@
     "Privacy Policy": "Privatlivspolitik",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Prøv igen",
+    "Couldn't reply": "Kunne ikke svare",
+    "Taking a break": "Holder pause",
+    "Daily cap": "Daglig grænse",
+    "Content policy": "Indholdspolitik"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never translate. doNotTranslate.",
@@ -143,6 +148,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google backend brand name, doNotTranslate. Keep in Latin letters.",
     "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
-    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Retry": "Verb button label that sends an undelivered message again or asks for a failed reply again. Matches the catalog's \"Retry connection\" → \"Prøv igen\" and \"Please try again.\" → \"Prøv igen.\" Not a count or setting.",
+    "Couldn't reply": "Status on the persona's reply row, with %@ as the persona name. Follows the catalog's \"Kunne ikke …\" pattern for \"Couldn't\" (\"Kunne ikke gemme din præference\"). Use \"%@ kunne ikke svare\". Contrast with \"Ikke leveret\" (Not delivered), which is about the user's own message.",
+    "Taking a break": "Gentle status, not an error. Used as \"%@ holder pause. Prøv igen i morgen.\" with the persona name as subject, so keep the present tense \"holder\" for any name. Avoid \"fejl\" or error tone.",
+    "Daily cap": "Internal concept name for the per-day reply limit. Users see \"Holder pause\" instead, so avoid this term in user copy. Use \"grænse\" (limit) as in \"Regenereringsgrænse nået.\"",
+    "Content policy": "Used in the blocked-message error, where the parenthesised reason is a %@ placeholder that must be kept. \"Indholdspolitik\" is the Danish term for content rules, common gender \"en indholdspolitik\"."
   }
 }
