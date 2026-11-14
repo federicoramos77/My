@@ -1,0 +1,115 @@
+import Foundation
+import SwiftData
+import Testing
+@testable import My
+
+@MainActor
+struct ChatMessageDeliveryStateTests {
+    @MainActor
+    private struct Harness {
+        let store: ChatStore
+        let chatRepo: ChatRepository
+
+        init() {
+            let container = ChatStore.makeInMemoryContainer()
+            store = ChatStore(container: container)
+            chatRepo = ChatRepository(
+                store: store,
+                streamer: MockChatStreamer(),
+                memories: MemoryRepository(store: MemoryStore(container: container)),
+                personaSelfFacts: PersonaSelfFactRepository(store: PersonaSelfFactStore(container: container))
+            )
+        }
+    }
+
+    private func message(
+        _ id: String,
+        at offset: TimeInterval,
+        role: ChatMessage.Role = .user,
+        status: ChatMessage.Status = .checking
+    ) -> ChatMessage {
+        let date = Date(timeIntervalSince1970: 1_000_000 + offset)
+        return ChatMessage(
+            id: id,
+            role: role,
+            text: id,
+            createdAt: date,
+            clientCreatedAt: date,
+            status: status,
+            meta: nil
+        )
+    }
+
+    @Test func failureRawValueRoundTrips() {
+        #expect(ChatMessage.Failure(.handoff, code: "offline").rawValue == "handoff:offline")
+        #expect(ChatMessage.Failure(.reply).rawValue == "reply")
+        #expect(ChatMessage.Failure(rawValue: "handoff:offline") == ChatMessage.Failure(.handoff, code: "offline"))
+        #expect(ChatMessage.Failure(rawValue: "reply")?.code == nil)
+        #expect(ChatMessage.Failure(rawValue: "bogus") == nil)
+    }
+
+    @Test func legacySendingDecodesAsChecking() {
+        let entity = ChatMessageEntity(
+            id: "x", roleRaw: "user", text: "hi",
+            createdAt: .now, clientCreatedAt: .now, statusRaw: "sending"
+        )
+        #expect(entity.toMessage().status == .checking)
+        #expect(entity.toMessage().failure == nil)
+    }
+
+    @Test func legacyFailedWithoutReasonDecodesAsModerationUnavailable() {
+        let entity = ChatMessageEntity(
+            id: "x", roleRaw: "user", text: "hi",
+            createdAt: .now, clientCreatedAt: .now, statusRaw: "failed"
+        )
+        let decoded = entity.toMessage()
+        #expect(decoded.status == .failed)
+        #expect(decoded.failure == ChatMessage.Failure(.moderationUnavailable))
+    }
+
+    @Test func setDeliveryPersistsStatusFailureAndTurnId() throws {
+        let h = Harness()
+        h.chatRepo.append(message("a", at: 0))
+        h.chatRepo.append(message("b", at: 1))
+
+        let failure = ChatMessage.Failure(.reply, code: "model_error")
+        h.chatRepo.setDelivery(ids: ["a", "b"], status: .failed, failure: failure, responseId: "b")
+
+        let fresh = ChatStore(container: h.store.container)
+        let loaded = try fresh.loadAll()
+        #expect(loaded.map(\.status) == [.failed, .failed])
+        #expect(loaded.map(\.failure) == [failure, failure])
+        #expect(loaded.map { $0.meta?.responseId } == ["b", "b"])
+        #expect(h.chatRepo.messages.map(\.status) == [.failed, .failed])
+        #expect(h.chatRepo.messages.map { $0.meta?.responseId } == ["b", "b"])
+    }
+
+    @Test func setDeliveryWithNilResponseIdKeepsExistingTurnId() throws {
+        let h = Harness()
+        var m = message("a", at: 0)
+        m.meta = .init(kind: nil, responseId: "turn-1")
+        h.chatRepo.append(m)
+
+        h.chatRepo.setDelivery(ids: ["a"], status: .queued)
+
+        #expect(h.chatRepo.messages[0].status == .queued)
+        #expect(h.chatRepo.messages[0].failure == nil)
+        #expect(h.chatRepo.messages[0].meta?.responseId == "turn-1")
+        #expect(try h.store.loadAll()[0].meta?.responseId == "turn-1")
+    }
+
+    @Test func moveToBottomReordersAfterNewerMessages() throws {
+        let h = Harness()
+        h.chatRepo.append(message("a", at: 0))
+        h.chatRepo.append(message("b", at: 10, role: .assistant, status: .sent))
+        h.chatRepo.append(message("c", at: 20, role: .assistant, status: .sent))
+
+        let now = Date(timeIntervalSince1970: 1_000_100)
+        h.chatRepo.moveToBottom(id: "a", now: now)
+
+        #expect(h.chatRepo.messages.map(\.id) == ["b", "c", "a"])
+        #expect(h.chatRepo.messages.last?.createdAt == now)
+        #expect(h.chatRepo.messages.last?.clientCreatedAt == now)
+        #expect(try h.store.loadAll().map(\.id) == ["b", "c", "a"])
+    }
+}

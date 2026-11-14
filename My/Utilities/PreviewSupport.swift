@@ -263,14 +263,15 @@ extension ChatMessage {
                 text: "trying to send this",
                 createdAt: now.addingTimeInterval(-30),
                 clientCreatedAt: now.addingTimeInterval(-30),
-                status: .sending, meta: nil
+                status: .checking, meta: nil
             ),
             ChatMessage(
                 id: "f2", role: .user,
                 text: "this one didn't go through",
                 createdAt: now.addingTimeInterval(-10),
                 clientCreatedAt: now.addingTimeInterval(-10),
-                status: .failed, meta: nil
+                status: .failed, meta: nil,
+                failure: ChatMessage.Failure(.moderationUnavailable)
             ),
         ]
     }()

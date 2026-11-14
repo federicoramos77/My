@@ -89,6 +89,41 @@ final class ChatRepository {
         }
     }
 
+    func setDelivery(
+        ids: [String],
+        status: ChatMessage.Status,
+        failure: ChatMessage.Failure? = nil,
+        responseId: String? = nil
+    ) {
+        for id in ids {
+            guard let idx = messages.firstIndex(where: { $0.id == id }) else { continue }
+            messages[idx].status = status
+            messages[idx].failure = failure
+            if let responseId {
+                var meta = messages[idx].meta ?? ChatMessage.Meta()
+                meta.responseId = responseId
+                messages[idx].meta = meta
+            }
+        }
+        do {
+            try store.updateDelivery(ids: ids, status: status, failure: failure, responseId: responseId)
+        } catch {
+            Log.chat.error("setDelivery failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    func moveToBottom(id: String, now: Date = .init()) {
+        guard let idx = messages.firstIndex(where: { $0.id == id }) else { return }
+        messages[idx].createdAt = now
+        messages[idx].clientCreatedAt = now
+        messages.sort { $0.createdAt < $1.createdAt }
+        do {
+            try store.updateCreatedAt(id: id, date: now)
+        } catch {
+            Log.chat.error("moveToBottom failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
     /// Persist a user message locally. Privacy-first: nothing leaves the device.
     /// `uid` is retained on the API for symmetry with future server-bound flows.
     func sendUserMessage(_ message: ChatMessage, uid: String) async throws {

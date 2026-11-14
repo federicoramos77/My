@@ -17,6 +17,7 @@ final class ChatMessageEntity {
     /// Raw `PhotoFraming` value ("selfie" / "pov") since SwiftData doesn't
     /// store custom enums directly. Decoded back at the boundary.
     var imageFramingRaw: String?
+    var failureRaw: String? = nil
 
     init(
         id: String,
@@ -30,7 +31,8 @@ final class ChatMessageEntity {
         imageData: Data? = nil,
         imageMimeType: String? = nil,
         imageScene: String? = nil,
-        imageFramingRaw: String? = nil
+        imageFramingRaw: String? = nil,
+        failureRaw: String? = nil
     ) {
         self.id = id
         self.roleRaw = roleRaw
@@ -44,6 +46,7 @@ final class ChatMessageEntity {
         self.imageMimeType = imageMimeType
         self.imageScene = imageScene
         self.imageFramingRaw = imageFramingRaw
+        self.failureRaw = failureRaw
     }
 }
 
@@ -61,7 +64,8 @@ extension ChatMessageEntity {
             imageData: message.imageData,
             imageMimeType: message.imageMimeType,
             imageScene: message.imageScene,
-            imageFramingRaw: message.imageFraming?.rawValue
+            imageFramingRaw: message.imageFraming?.rawValue,
+            failureRaw: message.failure?.rawValue
         )
     }
 
@@ -70,6 +74,9 @@ extension ChatMessageEntity {
         let status = ChatMessage.Status(rawValue: statusRaw) ?? .sent
         let meta: ChatMessage.Meta? = (metaKind != nil || metaResponseId != nil)
             ? ChatMessage.Meta(kind: metaKind, responseId: metaResponseId)
+            : nil
+        let failure: ChatMessage.Failure? = status == .failed
+            ? failureRaw.flatMap(ChatMessage.Failure.init(rawValue:)) ?? ChatMessage.Failure(.moderationUnavailable)
             : nil
         return ChatMessage(
             id: id,
@@ -82,7 +89,8 @@ extension ChatMessageEntity {
             imageData: imageData,
             imageMimeType: imageMimeType,
             imageScene: imageScene,
-            imageFraming: imageFramingRaw.flatMap(PhotoFraming.init(rawValue:))
+            imageFraming: imageFramingRaw.flatMap(PhotoFraming.init(rawValue:)),
+            failure: failure
         )
     }
 }

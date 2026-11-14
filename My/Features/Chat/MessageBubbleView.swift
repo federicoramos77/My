@@ -70,7 +70,7 @@ struct MessageBubbleView: View {
                 RoundedRectangle(cornerRadius: Theme.Bubble.cornerRadius, style: .continuous)
                     .fill(isOutgoing ? palette.accent : Theme.Ink.card)
             )
-            .opacity(message.status == .sending ? 0.85 : 1.0)
+            .opacity(message.status == .checking ? 0.85 : 1.0)
             .frame(maxWidth: Theme.Bubble.maxWidth, alignment: isOutgoing ? .trailing : .leading)
             .textSelection(.enabled)
     }
