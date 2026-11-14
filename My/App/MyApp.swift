@@ -152,7 +152,6 @@ struct MyApp: App {
                 }
                 .task(id: auth.currentUid) {
                     proactiveResponses.detach()
-                    chatRecovery.detach()
                     guard let uid = auth.currentUid else { return }
                     Task { try? await AIConsentStore.shared.synchronize() }
                     async let p: () = persona.bootstrap(uid: uid)
@@ -164,7 +163,7 @@ struct MyApp: App {
                     // Run after chat.bootstrap so recovered bubbles upsert
                     // into a populated in-memory list rather than a hollow
                     // pre-load array.
-                    chatRecovery.attach(uid: uid)
+                    await chatRecovery.recover(uid: uid)
                     await self.runBackgroundRegenerateRecoveryIfNeeded(uid: uid)
                 }
                 .onChange(of: scenePhase, initial: true) { _, phase in

@@ -139,6 +139,48 @@ struct ChatBubbleIdDedupTests {
         #expect(photoRows.count == 1)
     }
 
+    @Test func recoveryAfterLivePartialAddsPhotoOnce() async {
+        let bubbleId = "5e2a3a4b-c6d7-4e89-9012-3456789abcde"
+        let intentId = "11111111-2222-3333-4444-555555555555"
+        let jpeg = Data([0xFF, 0xD8, 0xFF, 0xD9])
+        let date = Date(timeIntervalSinceNow: -60)
+        let user = ChatMessage(
+            id: "u1",
+            role: .user,
+            text: "hello",
+            createdAt: date,
+            clientCreatedAt: date,
+            status: .sent,
+            meta: ChatMessage.Meta(kind: nil, responseId: "r")
+        )
+        let h = makeTurnHarness(seed: [user])
+        h.chat.append(
+            ChatMessage(
+                id: bubbleId,
+                role: .assistant,
+                text: "hey",
+                createdAt: date.addingTimeInterval(1),
+                clientCreatedAt: date.addingTimeInterval(1),
+                status: .sent,
+                meta: nil
+            )
+        )
+
+        h.chat.receiveChatRecovery(
+            responseId: "r",
+            bubbles: [ProactiveBubble(id: bubbleId, text: "hey", displayDelayMs: 0)],
+            image: ProactiveImage(data: jpeg, mimeType: "image/jpeg", caption: nil),
+            imageIntentId: intentId,
+            imageScene: nil,
+            imageFraming: nil
+        )
+
+        #expect(h.chat.messages.filter { $0.id == bubbleId }.count == 1)
+        #expect(h.chat.messages.filter { $0.hasImage }.count == 1)
+        #expect(h.chat.messages.first { $0.id == "u1" }?.status == .sent)
+        #expect(h.coordinator.replyFailure == nil)
+    }
+
     /// Back-compat: if a legacy recovery doc has no `intentId` field on
     /// its image (older cloud-function payloads), the recovery code falls
     /// back to the legacy `"chat-recovery-photo-{responseId}"` derivation
