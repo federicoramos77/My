@@ -1,15 +1,22 @@
 #if DEBUG
 import SwiftUI
 
-#Preview("AppStore – Interests") {
-    let vm = OnboardingViewModel.preview()
-    vm.input.displayName = "Mira"
-    vm.input.interests = Set(PersonaCatalog.interests.shuffled().prefix(5))
-    return NavigationStack {
-        PersonaInterestsView(onNext: {})
-            .environment(vm)
-            .environment(Palette())
+extension AppStorePreviewHost {
+    @MainActor
+    static var interests: some View {
+        let vm = OnboardingViewModel.preview()
+        vm.input.displayName = "Mira"
+        vm.input.interests = ["photography", "reading", "hiking", "cooking", "sports"]
+        return NavigationStack {
+            PersonaInterestsView(onNext: {})
+                .environment(vm)
+                .environment(Palette())
+        }
+        .preferredColorScheme(.dark)
     }
-    .preferredColorScheme(.dark)
+}
+
+#Preview("AppStore – Interests") {
+    AppStorePreviewHost.interests
 }
 #endif

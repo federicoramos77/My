@@ -1,13 +1,20 @@
 #if DEBUG
 import SwiftUI
 
-#Preview("AppStore – Memories") {
-    NavigationStack {
-        MemoriesListView()
+extension AppStorePreviewHost {
+    @MainActor
+    static var memories: some View {
+        return NavigationStack {
+            MemoriesListView()
+        }
+        .environment(AppStorePreviewHost.makePersonaRepo())
+        .environment(PreviewSupport.memoryRepo(seed: Memory.previewSet))
+        .environment(Palette())
+        .preferredColorScheme(.dark)
     }
-    .environment(AppStorePreviewHost.makePersonaRepo())
-    .environment(PreviewSupport.memoryRepo(seed: Memory.previewSet))
-    .environment(Palette())
-    .preferredColorScheme(.dark)
+}
+
+#Preview("AppStore – Memories") {
+    AppStorePreviewHost.memories
 }
 #endif

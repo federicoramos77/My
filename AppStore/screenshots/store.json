@@ -1,0 +1,14 @@
+{
+  "locale": "en-US",
+  "width": 1320,
+  "height": 2868,
+  "screens": [
+    {"source": "04-chat.png", "headline": ["Your AI companion,", "a text away."], "background": "#F5D9E6", "glow": "#FCEDF2", "ink": "#371A2B"},
+    {"source": "01-personality.png", "headline": ["Give them", "a personality."], "background": "#EED5EC", "glow": "#FBECF8", "ink": "#381C37"},
+    {"source": "02-interests.png", "headline": ["Pick what", "they’re into."], "background": "#F1D9D2", "glow": "#FCF0E8", "ink": "#392226"},
+    {"source": "03-persona-ready.png", "headline": ["Meet who", "you imagined."], "background": "#E8CEE0", "glow": "#FBEDF4", "ink": "#3B1D33"},
+    {"source": "05-chat-selfie.png", "headline": ["Get selfies", "in your chat."], "background": "#E9D9EA", "glow": "#F8EDF9", "ink": "#352139"},
+    {"source": "06-memories.png", "headline": ["They remember", "the little things."], "background": "#F0D9DC", "glow": "#FDEFF0", "ink": "#3A1E2B"},
+    {"source": "07-chat-sol.png", "headline": ["Share a moment", "from their day."], "background": "#E8D5EA", "glow": "#F8EDF9", "ink": "#362039"}
+  ]
+}
