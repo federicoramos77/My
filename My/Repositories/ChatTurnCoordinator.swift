@@ -148,11 +148,13 @@ final class ChatTurnCoordinator {
     func flushForBackground() async {
         guard isConsentGranted() else { return }
         await moderationRunner.awaitAll()
-        debounceTask?.cancel()
-        debounceTask = nil
-        submitPending()
-        while turnTask != nil, !Task.isCancelled,
-              chat.messages.contains(where: { $0.role == .user && $0.status == .queued }) {
+        while !Task.isCancelled, chat.messages.contains(where: { $0.role == .user && $0.status == .queued }) {
+            if turnTask == nil {
+                debounceTask?.cancel()
+                debounceTask = nil
+                submitPending()
+                guard turnTask != nil else { return }
+            }
             try? await Task.sleep(for: Self.handoffPoll)
         }
     }
@@ -262,6 +264,7 @@ final class ChatTurnCoordinator {
         }
         let ids = turn.messageIds.filter { message($0) != nil }
         guard !ids.isEmpty else { return }
+        moveBelowNewerReplies(ids)
         chat.setDelivery(ids: ids, status: .queued, responseId: turn.id)
         await follow(TurnProgress(turnId: turn.id, messageIds: ids, claimed: false), kickoff: turn)
     }
@@ -508,14 +511,31 @@ final class ChatTurnCoordinator {
         !message.hasImage && !message.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
-    /// Handoff and reply failures already passed moderation; anything else
-    /// is checked again.
+    /// Handoff and reply failures already passed moderation, except a consent
+    /// handoff: that one can land before the check ever ran.
     private func requeue(_ message: ChatMessage) {
-        let passedModeration = message.failure?.category == .handoff || message.failure?.category == .reply
+        let failure = message.failure
+        let passedModeration = failure?.category == .reply
+            || (failure?.category == .handoff && failure?.code != "consent")
         let recheck = !passedModeration && needsModeration(message)
         chat.setDelivery(ids: [message.id], status: recheck ? .checking : .queued)
         if recheck {
             moderationRunner.moderate(message.id)
+        }
+    }
+
+    /// A turn queued while an earlier reply was still arriving sorts above
+    /// that reply's later bubbles, which would cut them from its history.
+    private func moveBelowNewerReplies(_ ids: [String]) {
+        let turnMessages = ids.compactMap { self.message($0) }.sorted { $0.createdAt < $1.createdAt }
+        guard let turnStart = turnMessages.first?.createdAt,
+              chat.messages.contains(where: { $0.role == .assistant && $0.createdAt > turnStart }),
+              let latest = chat.messages.map(\.createdAt).max()
+        else { return }
+        let step: TimeInterval = 0.001
+        let base = max(Date(), latest.addingTimeInterval(step))
+        for (offset, message) in turnMessages.enumerated() {
+            chat.moveToBottom(id: message.id, now: base.addingTimeInterval(Double(offset) * step))
         }
     }
 

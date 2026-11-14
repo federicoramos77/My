@@ -37,6 +37,20 @@ struct ChatTurnCoordinatorTests {
         chat.messages.first { $0.id == id }?.failure
     }
 
+    /// Fails if a kickoff lands while `id` is still being moderated.
+    private func kicksOffOnlyAfterModeration(
+        of id: String,
+        chat: ChatRepository,
+        streamer: TurnScriptStreamer
+    ) async -> Bool {
+        let deadline = ContinuousClock.now + .seconds(2)
+        while status(id, in: chat) == .checking, ContinuousClock.now < deadline {
+            guard streamer.kickoffs.isEmpty else { return false }
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        return await eventually { streamer.kickoffs.count == 1 }
+    }
+
     // MARK: - Turn formation
 
     @Test func burstOfTwoBubblesIsOneTurn() async {
@@ -298,6 +312,44 @@ struct ChatTurnCoordinatorTests {
         #expect(await eventually { status("A", in: h.chat) == .sent && status(b.id, in: h.chat) == .sent })
     }
 
+    @Test func consentFailureIsModeratedAgainOnRetry() async {
+        let h = makeTurnHarness()
+        h.moderation.delay = 0.2
+        let a = ChatMessage.userDraft(text: "A")
+        h.coordinator.send(a)
+        #expect(await eventually { h.moderation.checkCount == 1 })
+
+        h.coordinator.consentChanged(granted: false)
+        h.coordinator.consentChanged(granted: true)
+        #expect(failure(a.id, in: h.chat) == ChatMessage.Failure(.handoff, code: "consent"))
+
+        h.coordinator.retry(messageId: a.id)
+
+        #expect(status(a.id, in: h.chat) == .checking)
+        #expect(await kicksOffOnlyAfterModeration(of: a.id, chat: h.chat, streamer: h.streamer))
+        #expect(h.moderation.checkCount == 2)
+        #expect(h.streamer.kickoffs.first?.turnId == a.id)
+    }
+
+    @Test func consentFailureIsModeratedAgainWhenRevivedBySend() async throws {
+        let h = makeTurnHarness()
+        h.moderation.delay = 0.2
+        let a = ChatMessage.userDraft(text: "A")
+        h.coordinator.send(a)
+        #expect(await eventually { h.moderation.checkCount == 1 })
+
+        h.coordinator.consentChanged(granted: false)
+        h.coordinator.consentChanged(granted: true)
+        let b = ChatMessage.userDraft(text: "B", now: a.createdAt.addingTimeInterval(0.01))
+        h.coordinator.send(b)
+
+        #expect(status(a.id, in: h.chat) == .checking)
+        #expect(await kicksOffOnlyAfterModeration(of: a.id, chat: h.chat, streamer: h.streamer))
+        #expect(h.moderation.checkCount == 3)
+        let history = try #require(h.streamer.kickoffs.first?.history.map(\.id))
+        #expect(Array(history.suffix(2)) == [a.id, b.id])
+    }
+
     @Test func retryMovesOldFailureBelowNewerReplies() async throws {
         let a = seeded("A", .failed, at: 0, failure: .init(.handoff, code: "offline"), responseId: "A")
         let r = seeded("R", role: .assistant, .sent, at: 10)
@@ -413,7 +465,7 @@ struct ChatTurnCoordinatorTests {
         #expect(h.streamer.kickoffs.isEmpty)
     }
 
-    @Test func retryDuringActiveTurnFormsNextTurn() async {
+    @Test func retryDuringActiveTurnFormsNextTurn() async throws {
         let c = seeded("C", .failed, at: 0, failure: .init(.handoff, code: "offline"), responseId: "C")
         let h = makeTurnHarness(seed: [c, seeded("A", .queued, at: 10)])
         h.streamer.kickoffScripts = [.hang([.claimed]), .reply(["second"])]
@@ -431,6 +483,31 @@ struct ChatTurnCoordinatorTests {
         #expect(h.streamer.kickoffs.last?.turnId == "C")
         #expect(await eventually { status("C", in: h.chat) == .sent })
         #expect(status("A", in: h.chat) == .sent)
+        let history = try #require(h.streamer.kickoffs.last?.history.map(\.id))
+        #expect(history.last == "C")
+        #expect(history.contains("b1"))
+        let movedC = try #require(h.chat.messages.first { $0.id == "C" })
+        let b1 = try #require(h.chat.messages.first { $0.id == "b1" })
+        #expect(movedC.createdAt > b1.createdAt)
+    }
+
+    @Test func sendDuringStreamingReplyFollowsItsLaterBubbles() async throws {
+        let h = makeTurnHarness()
+        h.streamer.kickoffScripts = [.hang([.claimed, .bubble(id: "b1", text: "first")]), .reply(["second"])]
+        let a = ChatMessage.userDraft(text: "A")
+        h.coordinator.send(a)
+        #expect(await eventually { status(a.id, in: h.chat) == .sent })
+
+        let b = ChatMessage.userDraft(text: "B")
+        h.coordinator.send(b)
+        #expect(await eventually { status(b.id, in: h.chat) == .queued })
+        h.streamer.releaseHang(with: [.bubble(id: "b2", text: "more"), .done(responseId: a.id)])
+
+        #expect(await eventually { h.streamer.kickoffs.count == 2 })
+        let history = try #require(h.streamer.kickoffs.last?.history.map(\.id))
+        #expect(history.last == b.id)
+        #expect(history.contains("b1"))
+        #expect(history.contains("b2"))
     }
 
     // MARK: - Lifecycle
@@ -447,6 +524,32 @@ struct ChatTurnCoordinatorTests {
         #expect(h.streamer.kickoffs.count == 1)
         let handedOff: Set<ChatMessage.Status> = [.submitted, .sent]
         #expect(status(a.id, in: h.chat).map(handedOff.contains) == true)
+    }
+
+    @Test func flushWaitsPastActiveTurnAndSubmitsTheNext() async {
+        var timing = ChatTurnTiming.immediate
+        timing.preReplyDelay = 100...100
+        let h = makeTurnHarness(timing: timing)
+        h.streamer.kickoffScripts = [.hang([.claimed]), .reply(["second"])]
+        let a = ChatMessage.userDraft(text: "A")
+        h.coordinator.send(a)
+        await h.coordinator.flushForBackground()
+        #expect(status(a.id, in: h.chat) == .submitted)
+
+        let b = ChatMessage.userDraft(text: "B")
+        h.coordinator.send(b)
+        #expect(await eventually { status(b.id, in: h.chat) == .queued })
+
+        let flush = Task { await h.coordinator.flushForBackground() }
+        // Lets the flush reach its wait loop before the active turn settles.
+        try? await Task.sleep(for: .milliseconds(100))
+        h.streamer.releaseHang(with: [.bubble(id: "b1", text: "first"), .done(responseId: a.id)])
+        await flush.value
+
+        #expect(h.streamer.kickoffs.count == 2)
+        #expect(h.streamer.kickoffs.last?.turnId == b.id)
+        let handedOff: Set<ChatMessage.Status> = [.submitted, .sent]
+        #expect(status(b.id, in: h.chat).map(handedOff.contains) == true)
     }
 
     @Test func consentWithdrawalFailsPendingAndNothingAutoSends() async {
