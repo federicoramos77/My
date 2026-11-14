@@ -98,6 +98,16 @@ struct ChatMessageDeliveryStateTests {
         #expect(try h.store.loadAll()[0].meta?.responseId == "turn-1")
     }
 
+    @Test func setDeliveryStoresFailureOnlyWhenFailed() throws {
+        let h = Harness()
+        h.chatRepo.append(message("a", at: 0))
+
+        h.chatRepo.setDelivery(ids: ["a"], status: .queued, failure: ChatMessage.Failure(.handoff, code: "offline"))
+
+        #expect(h.chatRepo.messages[0].failure == nil)
+        #expect(try ChatStore(container: h.store.container).loadAll()[0].failure == nil)
+    }
+
     @Test func moveToBottomReordersAfterNewerMessages() throws {
         let h = Harness()
         h.chatRepo.append(message("a", at: 0))

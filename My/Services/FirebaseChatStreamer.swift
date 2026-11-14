@@ -69,6 +69,10 @@ struct FirebaseChatStreamer: ChatStreamer {
         return ReplyDocState(data: snapshot.data(), now: Date())
     }
 
+    func clearReply(turnId: String) async throws {
+        try await Self.responseDoc(turnId: turnId).delete()
+    }
+
     func deleteReply(turnId: String) {
         Task {
             do {

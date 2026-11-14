@@ -47,19 +47,6 @@ final class ChatViewModel {
     @ObservationIgnored
     private var lastComposerActivityAt: Date = Date()
 
-    struct ModerationAlert: Identifiable, Equatable {
-        let id = UUID()
-        let messageId: String
-        let originalText: String
-        let categories: [String]
-
-        var displayMessage: String {
-            "This message can't be sent because it appears to violate our content policy."
-                + (categories.isEmpty ? "" : " (\(categories.joined(separator: ", ")))")
-                + " Please edit it and try again."
-        }
-    }
-
     /// Pills for the most recent turn that produced saved memories. Attached
     /// to the last assistant bubble's id so `ChatView` can render "✦ Memory
     /// saved" below it. Transient — not persisted, cleared on the next turn
@@ -74,11 +61,6 @@ final class ChatViewModel {
     /// real time. Never rendered in release builds.
     private(set) var lastTurnSelfFactPills: TurnPills?
     #endif
-
-    struct TurnPills: Equatable {
-        let messageId: String
-        let texts: [String]
-    }
 
     private let chat: ChatRepository
     private let persona: PersonaRepository

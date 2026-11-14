@@ -55,6 +55,8 @@ private struct ScriptedChatStreamer: ChatStreamer {
         return .live
     }
 
+    func clearReply(turnId: String) async throws {}
+
     func deleteReply(turnId: String) {
         observed.deletes.append(turnId)
     }

@@ -36,9 +36,9 @@ struct ReplyDocStateTests {
         #expect(ReplyDocState(data: ["status": "generating", "claimedAt": now - 120], now: now) == .live)
     }
 
-    @Test func errorDocIsReclaimable() {
+    @Test func errorDocIsErrored() {
         let state = ReplyDocState(data: ["status": "error", "claimedAt": Timestamp(date: now - 5)], now: now)
-        #expect(state == .reclaimable)
+        #expect(state == .errored)
     }
 
     @Test func doneDocIsDone() {

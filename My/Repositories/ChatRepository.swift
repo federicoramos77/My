@@ -14,6 +14,9 @@ import OSLog
 /// The response doc is authoritative and the streamer never deletes it:
 /// `deleteReply` runs only once the turn is settled, so a turn whose reply
 /// is still unread can always be re-attached instead of resubmitted.
+/// `clearReply` is the awaited exception: it removes an errored doc before
+/// the same turn is kicked off again, so the new listener can't read the
+/// old error before the server re-claims.
 protocol ChatStreamer: Sendable {
     func streamAssistantReply(
         userMessageId: String,
@@ -26,6 +29,7 @@ protocol ChatStreamer: Sendable {
 
     func attachToReply(turnId: String) -> AsyncThrowingStream<StreamEvent, Error>
     func replyState(turnId: String) async throws -> ReplyDocState
+    func clearReply(turnId: String) async throws
     func deleteReply(turnId: String)
 }
 
@@ -103,6 +107,7 @@ final class ChatRepository {
         failure: ChatMessage.Failure? = nil,
         responseId: String? = nil
     ) {
+        let failure = status == .failed ? failure : nil
         for id in ids {
             guard let idx = messages.firstIndex(where: { $0.id == id }) else { continue }
             messages[idx].status = status
@@ -156,6 +161,10 @@ final class ChatRepository {
 
     func replyState(turnId: String) async throws -> ReplyDocState {
         try await streamer.replyState(turnId: turnId)
+    }
+
+    func clearReply(turnId: String) async throws {
+        try await streamer.clearReply(turnId: turnId)
     }
 
     func deleteReply(turnId: String) {

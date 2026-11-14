@@ -3,11 +3,14 @@ import PersonalFirebase
 
 /// What `users/{uid}/chatResponses/{turnId}` says about a turn, mirroring the
 /// server's claim decision in `claimResponse.ts`: a `live` doc is still being
-/// answered, a `reclaimable` one will be taken over by the next kickoff.
+/// answered; an `errored` one is re-claimed by the next kickoff; a
+/// `reclaimable` one looks stale by the device clock, but only the server's
+/// clock decides whether it is re-claimed.
 nonisolated enum ReplyDocState: Equatable, Sendable {
     case missing
     case live
     case done
+    case errored
     case reclaimable
 
     /// Function timeout (600 s) plus margin; matches `CLAIM_STALE_MS`.
@@ -21,6 +24,8 @@ nonisolated enum ReplyDocState: Equatable, Sendable {
         switch data["status"] as? String {
         case "done":
             self = .done
+        case "error":
+            self = .errored
         case "generating", "delivering":
             guard let claimedAt = Self.date(data["claimedAt"]) ?? Self.date(data["createdAt"]),
                   now.timeIntervalSince(claimedAt) < Self.claimStaleAfter

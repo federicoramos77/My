@@ -48,6 +48,8 @@ struct MockChatStreamer: ChatStreamer {
         .missing
     }
 
+    func clearReply(turnId: String) async throws {}
+
     func deleteReply(turnId: String) {}
 }
 
