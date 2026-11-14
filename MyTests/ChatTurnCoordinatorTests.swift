@@ -510,6 +510,27 @@ struct ChatTurnCoordinatorTests {
         #expect(h.streamer.kickoffs.isEmpty)
     }
 
+    @Test func reconcileOfflineStillAttachesSubmittedTurn() async {
+        let h = makeTurnHarness(seed: [seeded("A", .submitted, at: 0, responseId: "A")])
+        h.streamer.replyStateError = NSError(domain: FirestoreErrorDomain, code: 14)
+        h.streamer.attachScripts = [.hang([])]
+
+        await h.coordinator.reconcile()
+        #expect(await eventually { h.streamer.attaches == ["A"] })
+
+        let b = ChatMessage.userDraft(text: "B")
+        h.coordinator.send(b)
+        try? await Task.sleep(for: .milliseconds(200))
+        #expect(status(b.id, in: h.chat) == .queued)
+        #expect(h.streamer.kickoffs.isEmpty)
+
+        h.streamer.releaseHang(with: [.bubble(id: "r1", text: "hi"), .done(responseId: "A")])
+
+        #expect(await eventually { h.streamer.kickoffs.count == 1 })
+        #expect(h.streamer.kickoffs.first?.turnId == b.id)
+        #expect(status("A", in: h.chat) == .sent)
+    }
+
     @Test func offlineAtRelaunchFailsHandoffNotForever() async {
         let h = makeTurnHarness(seed: [seeded("A", .queued, at: 0, responseId: "X")])
         h.streamer.replyStateError = URLError(.notConnectedToInternet)

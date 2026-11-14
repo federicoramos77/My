@@ -131,16 +131,18 @@ final class ChatTurnCoordinator {
             moderationRunner.moderate(message.id)
         }
         for (turnId, ids) in submittedTurns() {
-            let docState: ReplyDocState
+            let docState: ReplyDocState?
             do {
                 docState = try await chat.replyState(turnId: turnId)
             } catch {
-                Log.chat.notice("chat turn=\(turnId, privacy: .public) reconcile skipped code=\(ChatErrorClassifier.classify(error).code, privacy: .public)")
-                continue
+                // Attaching blind keeps the turn holding newer ones back;
+                // the listener or the stall guard settles it.
+                Log.chat.notice("chat turn=\(turnId, privacy: .public) reconcile attaching unchecked code=\(ChatErrorClassifier.classify(error).code, privacy: .public)")
+                docState = nil
             }
             guard startEpoch == epoch, turnTask == nil else { return }
             switch docState {
-            case .live, .done:
+            case .live, .done, nil:
                 startTurn { await $0.follow(TurnProgress(turnId: turnId, messageIds: ids, claimed: true), kickoff: nil) }
                 return
             case .missing, .errored, .reclaimable:
