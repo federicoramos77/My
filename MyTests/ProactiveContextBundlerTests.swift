@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import My
 
-/// Asserts that the bundler clamps to the last 40 chat messages, projects
+/// Asserts that the bundler clamps to the last 60 chat messages, projects
 /// the persona faithfully, and stamps `localNow` in the supplied time zone
 /// — these are the wire contracts the cron and Firestore TTL doc rely on.
 struct ProactiveContextBundlerTests {
@@ -58,10 +58,10 @@ struct ProactiveContextBundlerTests {
         #expect(bundle.persona.textingFrequency == "medium")
     }
 
-    @Test func clampsHistoryToLast40Messages() {
+    @Test func bundleKeepsLast60Messages() {
         let bundler = ProactiveContextBundler()
-        let history = (0..<60).map { i in
-            Self.msg("m\(i)", i % 2 == 0 ? .user : .assistant, "turn \(i)")
+        let history = (0..<75).map { i in
+            Self.msg("m\(i)", i % 2 == 0 ? .user : .assistant, "m\(i)")
         }
         let bundle = bundler.buildBundle(
             persona: Self.samplePersona(),
@@ -69,9 +69,9 @@ struct ProactiveContextBundlerTests {
             memoryTexts: [],
             personaSelfFactTexts: []
         )
-        #expect(bundle.history.count == 40)
-        #expect(bundle.history.first?.text == "turn 20")
-        #expect(bundle.history.last?.text == "turn 59")
+        #expect(bundle.history.count == 60)
+        #expect(bundle.history.first?.text == "m15")
+        #expect(bundle.history.last?.text == "m74")
     }
 
     @Test func passesMemoriesAndSelfFactsThrough() {

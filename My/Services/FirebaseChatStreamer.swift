@@ -41,7 +41,6 @@ import OSLog
 ///    failures (`{ ok: false, errorCode }`) are surfaced from the kickoff
 ///    return value — no doc is created in that case.
 struct FirebaseChatStreamer: ChatStreamer {
-    private static let maxHistory = 40
     /// Matches the chat function's server-side `timeoutSeconds: 600`.
     /// Server-side bubble pacing means the callable can stay open for the
     /// full pacing window if delivery is slow.
@@ -68,7 +67,7 @@ struct FirebaseChatStreamer: ChatStreamer {
                     let request = chatRequestDictionary(
                         userMessageId: userMessageId,
                         persona: persona,
-                        history: history.suffix(Self.maxHistory),
+                        history: Self.trimmedHistory(history),
                         memories: memories,
                         personaSelfFacts: personaSelfFacts,
                         lastMessageISO: lastMessageISO
@@ -313,7 +312,7 @@ struct FirebaseChatStreamer: ChatStreamer {
     private func chatRequestDictionary(
         userMessageId: String,
         persona: Persona,
-        history: ArraySlice<ChatMessage>,
+        history: [ChatMessage],
         memories: [String],
         personaSelfFacts: [String],
         lastMessageISO: String?
@@ -321,7 +320,7 @@ struct FirebaseChatStreamer: ChatStreamer {
         var dict: [String: any Sendable] = [
             "userMessageId": userMessageId,
             "persona": personaContextDictionary(persona),
-            "history": Self.buildHistoryEntries(Array(history)),
+            "history": Self.buildHistoryEntries(history),
             "memories": memories,
             "personaSelfFacts": personaSelfFacts,
             "userTimezone": TimeZone.current.identifier,
@@ -331,6 +330,10 @@ struct FirebaseChatStreamer: ChatStreamer {
             dict["lastMessageISO"] = last
         }
         return dict
+    }
+
+    static func trimmedHistory(_ history: [ChatMessage]) -> [ChatMessage] {
+        Array(history.suffix(ChatHistoryWindow.maxTurns))
     }
 
     /// Past photos collapse to a text tag so the persona retains memory of

@@ -124,6 +124,18 @@ struct FirebaseChatStreamerHistoryTests {
         #expect(entries[0]["imageBase64"] == nil)
     }
 
+    @Test func historyWindowIs60() {
+        let now = Date()
+        let seventyFive = (0..<75).map { userText(id: "m\($0)", text: "m\($0)", now: now) }
+
+        let trimmed = FirebaseChatStreamer.trimmedHistory(seventyFive)
+
+        #expect(ChatHistoryWindow.maxTurns == 60)
+        #expect(trimmed.count == 60)
+        #expect(trimmed.first?.id == "m15")
+        #expect(trimmed.last?.id == "m74")
+    }
+
     // MARK: - Helpers
 
     private func userPhoto(id: String, now: Date) -> ChatMessage {

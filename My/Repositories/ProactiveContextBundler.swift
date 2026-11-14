@@ -3,13 +3,9 @@ import Foundation
 /// Builds the `ProactiveContextBundle` for `setProactiveContext`, snapped
 /// on app background so the cron has fresh context when it next fires.
 ///
-/// ### Why a 40-message tail
-/// Same cap as the chat callable (`MAX_HISTORY = 40`). Going wider buys
-/// little signal — the persona's recent conversational thread is what
-/// matters for follow-ups. Older context is captured by long-term memory.
+/// Same cap as the chat callable (`MAX_HISTORY = 60`). Older context is
+/// captured by long-term memory.
 nonisolated struct ProactiveContextBundler: Sendable {
-    static let maxHistory = 40
-
     private static let isoFormatter: ISO8601DateFormatter = {
         let fmt = ISO8601DateFormatter()
         fmt.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
@@ -25,7 +21,7 @@ nonisolated struct ProactiveContextBundler: Sendable {
         timeZone: TimeZone = .current
     ) -> ProactiveContextBundle {
         let trimmed = history
-            .suffix(Self.maxHistory)
+            .suffix(ChatHistoryWindow.maxTurns)
             .map { msg in
                 ProactiveContextBundle.ChatHistoryItem(
                     role: msg.role.rawValue,
