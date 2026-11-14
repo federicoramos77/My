@@ -170,6 +170,12 @@ struct MyApp: App {
                     async let s: () = personaSelfFacts.bootstrap()
                     _ = await (p, c, m, s)
                     proactiveResponses.attach(uid: uid)
+                    // Consent can be off without the change handler ever
+                    // firing (withdrawn mid-send, or a new consent version);
+                    // rows left pending would send by themselves on grant.
+                    if !AIConsentStore.shared.isGranted {
+                        chatTurns.consentChanged(granted: false)
+                    }
                     // Run after chat.bootstrap so recovered bubbles upsert
                     // into a populated in-memory list rather than a hollow
                     // pre-load array, and before reconcile so a turn whose
