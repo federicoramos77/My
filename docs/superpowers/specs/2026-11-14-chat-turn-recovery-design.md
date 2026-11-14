@@ -102,11 +102,14 @@ The lifecycle moves out of `ChatViewModel` into a new app-lifetime `@Observable 
 
 Map at the coordinator boundary into localized strings (Localizable.xcstrings); keep codes in `Log.chat` with turnId, never message text:
 
-- Offline (`URLError.notConnectedToInternet` etc.) → "You're offline. Messages will send when you try again."
-- `unavailable` / `deadlineExceeded` / other network → "Couldn't reach <Name> right now."
-- `unauthenticated` → "Couldn't sign you in. Try again in a moment."
-- `daily_message_limit` → server's message.
-- `model_error` / `empty_reply` / stall → "<Name> couldn't reply."
+Handoff reasons appear on the turn's last bubble caption; reply failures appear in the row under the turn:
+
+- Offline (`URLError.notConnectedToInternet` etc.) → "Not delivered: you're offline · Retry"
+- `unavailable` / `deadlineExceeded` / other network → "Not delivered: couldn't reach <Name> · Retry"
+- `unauthenticated` → "Not delivered: couldn't sign you in · Retry"
+- Consent withdrawn → "Not delivered: AI sharing is off · Retry"
+- `daily_message_limit` → "<Name> is taking a break. Try again tomorrow." (client copy; the server's message is never shown)
+- `model_error` / `empty_reply` / stall / lost → "<Name> couldn't reply · Try again"
 - Moderation unavailable → bubble caption only ("Not delivered · Retry").
 
 The ephemeral `ChatStreamingState.phase = .error(String)` row is replaced by the persisted reply-failure row; `ChatStreamingState` keeps `.idle/.thinking/.sendingPhoto`.
