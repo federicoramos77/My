@@ -7,9 +7,11 @@ struct ModerationAlert: Identifiable, Equatable {
     let categories: [String]
 
     var displayMessage: String {
-        "This message can't be sent because it appears to violate our content policy."
-            + (categories.isEmpty ? "" : " (\(categories.joined(separator: ", ")))")
-            + " Please edit it and try again."
+        guard !categories.isEmpty else {
+            return String(localized: "This message can't be sent because it appears to violate our content policy. Please edit it and try again.")
+        }
+        let list = categories.joined(separator: ", ")
+        return String(localized: "This message can't be sent because it appears to violate our content policy. (\(list)) Please edit it and try again.")
     }
 }
 

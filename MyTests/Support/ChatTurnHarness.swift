@@ -154,18 +154,21 @@ final class StubComposer: ComposerActivity {
     var isComposingPhoto = false
 }
 
+typealias TurnHarness = (
+    coordinator: ChatTurnCoordinator,
+    chat: ChatRepository,
+    persona: PersonaRepository,
+    streamer: TurnScriptStreamer,
+    moderation: StubModeration,
+    composer: StubComposer
+)
+
 @MainActor
 func makeTurnHarness(
     timing: ChatTurnTiming = .immediate,
     seed: [ChatMessage] = [],
     consent: Bool = true
-) -> (
-    coordinator: ChatTurnCoordinator,
-    chat: ChatRepository,
-    streamer: TurnScriptStreamer,
-    moderation: StubModeration,
-    composer: StubComposer
-) {
+) -> TurnHarness {
     let container = ChatStore.makeInMemoryContainer()
     let store = ChatStore(container: container)
     let memories = MemoryRepository(store: MemoryStore(container: container))
@@ -197,7 +200,7 @@ func makeTurnHarness(
         isConsentGranted: { consent }
     )
     coordinator.composer = composer
-    return (coordinator, chat, streamer, moderation, composer)
+    return (coordinator, chat, persona, streamer, moderation, composer)
 }
 
 @MainActor

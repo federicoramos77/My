@@ -180,6 +180,12 @@ final class ChatTurnCoordinator {
         streamingState = ChatStreamingState()
     }
 
+    #if DEBUG
+    func setForPreview(streamingPhase: ChatStreamingState.Phase) {
+        streamingState = ChatStreamingState(phase: streamingPhase)
+    }
+    #endif
+
     // MARK: - Debounce
 
     private func restartDebounce() {

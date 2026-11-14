@@ -62,7 +62,7 @@ struct ChatBubbleIdDedupTests {
         let now = Date()
 
         // What the streamer yields after the fix — the same value
-        // `ChatViewModel.consumeAssistantStream` would hand to
+        // `ChatTurnCoordinator` would hand to
         // `chat.append(ChatMessage(id:...))` on the live path.
         let liveId = FirebaseChatStreamer.canonicalBubbleId(serverBubbleId)
         harness.chatRepo.append(

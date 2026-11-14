@@ -4,9 +4,9 @@ import SwiftData
 import UIKit
 
 /// Marketing wrapper around `ChatView` that recreates the production wiring
-/// `ChatView.init(chat:persona:auth:memories:personaSelfFacts:moderation:)`
-/// expects, then drops in the bundled hero portrait so the chat header reads
-/// as a real face — not the `PersonaMark` glyph the in-source previews show.
+/// `ChatView.init(chat:persona:auth:turns:)` expects, then drops in the
+/// bundled hero portrait so the chat header reads as a real face — not the
+/// `PersonaMark` glyph the in-source previews show.
 private struct AppStoreChatHost: View {
     let messages: [ChatMessage]
     let memories: [Memory]
@@ -27,20 +27,22 @@ private struct AppStoreChatHost: View {
             personaSelfFacts: selfFactRepo,
             seed: messages
         )
-        let vm = ChatViewModel(
+        let chatTurns = PreviewSupport.chatTurns(
             chat: chatRepo,
             persona: personaRepo,
-            auth: auth,
             memories: memoryRepo,
-            personaSelfFacts: selfFactRepo,
-            moderation: ModerationService()
+            personaSelfFacts: selfFactRepo
         )
+        let vm = ChatViewModel(chat: chatRepo, persona: personaRepo, auth: auth, turns: chatTurns)
         return ChatView(previewViewModel: vm)
             .environment(personaRepo)
             .environment(chatRepo)
+            .environment(chatTurns)
             .environment(memoryRepo)
             .environment(selfFactRepo)
             .environment(auth)
+            .environment(PersonaService(backend: MockPersonaBackend()))
+            .environment(PendingPersonaJobStore(container: container))
             .environment(palette)
             .environment(StoreKitService())
             .preferredColorScheme(.dark)

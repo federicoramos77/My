@@ -137,12 +137,6 @@ final class ChatRepository {
         }
     }
 
-    /// Persist a user message locally. Privacy-first: nothing leaves the device.
-    /// `uid` is retained on the API for symmetry with future server-bound flows.
-    func sendUserMessage(_ message: ChatMessage, uid: String) async throws {
-        persist(message)
-    }
-
     func streamReply(for turn: ChatTurn, persona: Persona?) -> AsyncThrowingStream<StreamEvent, Error> {
         let personaId = persona?.id ?? "main"
         return streamer.streamAssistantReply(

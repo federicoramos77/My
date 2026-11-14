@@ -93,6 +93,26 @@ enum PreviewSupport {
         repo.setForPreview(seed)
         return repo
     }
+
+    static func chatTurns(
+        chat: ChatRepository,
+        persona: PersonaRepository,
+        memories: MemoryRepository,
+        personaSelfFacts: PersonaSelfFactRepository
+    ) -> ChatTurnCoordinator {
+        ChatTurnCoordinator(
+            chat: chat,
+            persona: persona,
+            memories: memories,
+            personaSelfFacts: personaSelfFacts,
+            moderation: PreviewModeration()
+        )
+    }
+}
+
+/// Passes every message so previews never reach the `moderate` callable.
+final class PreviewModeration: ModerationChecking {
+    func check(_ text: String) async throws {}
 }
 
 // MARK: - Preview seed factories

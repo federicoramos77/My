@@ -11,6 +11,7 @@ struct ChatView: View {
     @FocusState private var composerFocused: Bool
 
     @Environment(ChatRepository.self) private var chatRepository
+    @Environment(ChatTurnCoordinator.self) private var chatTurns
     @Environment(MemoryRepository.self) private var memories
     @Environment(PersonaSelfFactRepository.self) private var personaSelfFacts
     @Environment(PersonaRepository.self) private var personaRepo
@@ -20,24 +21,19 @@ struct ChatView: View {
     @Environment(PendingPersonaJobStore.self) private var pendingJobStore
 
     @State private var createFlow: CreatePersonaFlow.Mode?
-    @State private var consent = AIConsentStore.shared
     @State private var consentRequest = AIConsentRequest()
 
     init(
         chat: ChatRepository,
         persona: PersonaRepository,
         auth: AuthService,
-        memories: MemoryRepository,
-        personaSelfFacts: PersonaSelfFactRepository,
-        moderation: ModerationService
+        turns: ChatTurnCoordinator
     ) {
         _vm = State(initialValue: ChatViewModel(
             chat: chat,
             persona: persona,
             auth: auth,
-            memories: memories,
-            personaSelfFacts: personaSelfFacts,
-            moderation: moderation
+            turns: turns
         ))
     }
 
@@ -49,7 +45,6 @@ struct ChatView: View {
             sync: { _ in }
         )
         previewConsent.choose(.granted)
-        _consent = State(initialValue: previewConsent)
         _consentRequest = State(initialValue: AIConsentRequest(consent: previewConsent))
     }
     #endif
@@ -123,14 +118,12 @@ struct ChatView: View {
             )
         }
         .aiConsentPrompt(consentRequest)
-        .onChange(of: consent.isGranted) { _, granted in
-            if !granted { vm.cancelForConsentWithdrawal() }
-        }
     }
 
     private func prepareForPersonaReplacement() {
         let userCount = chatRepository.messages.lazy.filter { $0.role == .user }.count
         UserDefaultsChatQuotaLedger().carry(userCount)
+        chatTurns.cancelAll()
         chatRepository.deleteAllLocalMessages()
         memories.resetForDelete()
         personaSelfFacts.resetForDelete()
@@ -321,15 +314,6 @@ struct ChatView: View {
             SendingPhotoIndicatorRow()
                 .padding(.top, 6)
                 .transition(.opacity)
-        case .error(let message):
-            HStack {
-                Text(message)
-                    .font(.footnote)
-                    .foregroundStyle(.red)
-                Spacer()
-            }
-            .padding(.horizontal, 16)
-            .padding(.top, 6)
         }
     }
 
@@ -544,18 +528,18 @@ private struct ChatPreviewHost: View {
             personaSelfFacts: selfFactRepo,
             seed: messages
         )
-        let vm = ChatViewModel(
+        let chatTurns = PreviewSupport.chatTurns(
             chat: chatRepo,
             persona: personaRepo,
-            auth: auth,
             memories: memoryRepo,
-            personaSelfFacts: selfFactRepo,
-            moderation: ModerationService()
+            personaSelfFacts: selfFactRepo
         )
+        let vm = ChatViewModel(chat: chatRepo, persona: personaRepo, auth: auth, turns: chatTurns)
         vm.setForPreview(streamingPhase: streamingPhase)
         return ChatView(previewViewModel: vm)
             .environment(personaRepo)
             .environment(chatRepo)
+            .environment(chatTurns)
             .environment(memoryRepo)
             .environment(selfFactRepo)
             .environment(auth)
