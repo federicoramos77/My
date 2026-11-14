@@ -20,7 +20,7 @@ nonisolated struct ProactiveContextBundler: Sendable {
         now: Date = .init(),
         timeZone: TimeZone = .current
     ) -> ProactiveContextBundle {
-        let trimmed = history
+        let trimmed = ChatTurn.settledHistory(history)
             .suffix(ChatHistoryWindow.maxTurns)
             .map { msg in
                 ProactiveContextBundle.ChatHistoryItem(

@@ -74,6 +74,36 @@ struct ProactiveContextBundlerTests {
         #expect(bundle.history.last?.text == "m74")
     }
 
+    @Test func bundleExcludesPendingAndFailedMessages() {
+        let bundler = ProactiveContextBundler()
+        func user(_ id: String, _ status: ChatMessage.Status) -> ChatMessage {
+            ChatMessage(
+                id: id,
+                role: .user,
+                text: id,
+                createdAt: .now,
+                clientCreatedAt: .now,
+                status: status,
+                meta: nil
+            )
+        }
+        let history = [
+            Self.msg("sent", .user, "sent"),
+            user("queued", .queued),
+            user("checking", .checking),
+            user("failed", .failed),
+            user("submitted", .submitted),
+            Self.msg("reply", .assistant, "reply"),
+        ]
+        let bundle = bundler.buildBundle(
+            persona: Self.samplePersona(),
+            history: history,
+            memoryTexts: [],
+            personaSelfFactTexts: []
+        )
+        #expect(bundle.history.map(\.text) == ["sent", "submitted", "reply"])
+    }
+
     @Test func passesMemoriesAndSelfFactsThrough() {
         let bundler = ProactiveContextBundler()
         let bundle = bundler.buildBundle(
