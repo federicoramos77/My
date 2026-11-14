@@ -85,12 +85,6 @@ final class ChatStore {
         try context.save()
     }
 
-    func updateStatus(id: String, status: ChatMessage.Status) throws {
-        guard let row = try fetch(id: id) else { return }
-        row.statusRaw = status.rawValue
-        try context.save()
-    }
-
     func updateDelivery(
         ids: [String],
         status: ChatMessage.Status,

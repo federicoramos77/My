@@ -167,7 +167,7 @@ struct ChatStoreTests {
         let draft = ChatMessage.userDraft(text: "hi")
         try store.upsert(draft)
         try store.updateText(id: draft.id, text: "hello!")
-        try store.updateStatus(id: draft.id, status: .sent)
+        try store.updateDelivery(ids: [draft.id], status: .sent, failure: nil, responseId: nil)
         let loaded = try store.loadAll()
         #expect(loaded.count == 1)
         let m = try #require(loaded.first)

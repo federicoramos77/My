@@ -91,16 +91,6 @@ final class ChatRepository {
         }
     }
 
-    func updateStatus(id: String, status: ChatMessage.Status) {
-        guard let idx = messages.firstIndex(where: { $0.id == id }) else { return }
-        messages[idx].status = status
-        do {
-            try store.updateStatus(id: id, status: status)
-        } catch {
-            Log.chat.error("updateStatus failed: \(error.localizedDescription, privacy: .public)")
-        }
-    }
-
     func setDelivery(
         ids: [String],
         status: ChatMessage.Status,
