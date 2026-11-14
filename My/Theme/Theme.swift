@@ -24,9 +24,9 @@ enum Theme {
     }
 
     enum Composer {
-        static let cornerRadius: CGFloat = 18
-        static let height: CGFloat = 36
-        static let buttonSize: CGFloat = 28
+        static let cornerRadius: CGFloat = 22
+        static let buttonHitSize: CGFloat = 44
+        static let sendButtonSize: CGFloat = 28
     }
 
     enum Spacing {
