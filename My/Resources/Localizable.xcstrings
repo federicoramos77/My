@@ -465,6 +465,12 @@
         }
       }
     },
+    "%@ couldn't reply" : {
+
+    },
+    "%@ is taking a break. Try again tomorrow." : {
+
+    },
     "%@ · %@" : {
       "localizations" : {
         "ar" : {
@@ -20084,6 +20090,18 @@
         }
       }
     },
+    "Not delivered: AI sharing is off" : {
+
+    },
+    "Not delivered: couldn't reach %@" : {
+
+    },
+    "Not delivered: couldn't sign you in" : {
+
+    },
+    "Not delivered: you're offline" : {
+
+    },
     "Not now" : {
       "localizations" : {
         "ar" : {
@@ -24917,6 +24935,9 @@
           }
         }
       }
+    },
+    "Retry" : {
+
     },
     "Retry connection" : {
       "localizations" : {
@@ -31386,6 +31407,9 @@
           }
         }
       }
+    },
+    "Try again" : {
+
     },
     "turn %@" : {
       "extractionState" : "stale",

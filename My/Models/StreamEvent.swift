@@ -17,8 +17,12 @@ import Foundation
 /// invented anecdote, a stated preference, an in-progress life detail.
 /// The client persists these into `PersonaSelfFactRepository` so future
 /// chats stay consistent. There is **no pill** for these (hidden by design).
+///
+/// `.claimed` fires once, on the first server snapshot of the response doc:
+/// from then on the server owns the turn and callable errors no longer matter.
 enum StreamEvent: Sendable, Equatable {
     case status(Status)
+    case claimed
     case bubble(id: String, text: String)
     case photoIntent(id: String, framing: PhotoFraming)
     case photo(id: String, base64: String, mimeType: String, scene: String?, framing: PhotoFraming)

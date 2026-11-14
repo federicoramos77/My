@@ -9,15 +9,19 @@ import Testing
 /// touching Firebase or the real callable.
 private struct ScriptedChatStreamer: ChatStreamer {
     let events: [StreamEvent]
-    /// Captures what `ChatRepository.streamAssistantReply` forwarded.
-    /// Filled at call time on the calling actor.
+    /// Captures what `ChatRepository` forwarded. Filled at call time on the
+    /// calling actor.
     let observed: Observed
 
     final class Observed: @unchecked Sendable {
+        var userMessageId: String?
         var memories: [String] = []
         var personaSelfFacts: [String] = []
-        var historyCount: Int = 0
+        var historyIds: [String] = []
         var lastMessageISO: String?
+        var attaches: [String] = []
+        var stateQueries: [String] = []
+        var deletes: [String] = []
     }
 
     init(events: [StreamEvent]) {
@@ -33,10 +37,29 @@ private struct ScriptedChatStreamer: ChatStreamer {
         personaSelfFacts: [String],
         lastMessageISO: String?
     ) -> AsyncThrowingStream<StreamEvent, Error> {
+        observed.userMessageId = userMessageId
         observed.memories = memories
         observed.personaSelfFacts = personaSelfFacts
-        observed.historyCount = history.count
+        observed.historyIds = history.map(\.id)
         observed.lastMessageISO = lastMessageISO
+        return scripted()
+    }
+
+    func attachToReply(turnId: String) -> AsyncThrowingStream<StreamEvent, Error> {
+        observed.attaches.append(turnId)
+        return scripted()
+    }
+
+    func replyState(turnId: String) async throws -> ReplyDocState {
+        observed.stateQueries.append(turnId)
+        return .live
+    }
+
+    func deleteReply(turnId: String) {
+        observed.deletes.append(turnId)
+    }
+
+    private func scripted() -> AsyncThrowingStream<StreamEvent, Error> {
         let captured = events
         return AsyncThrowingStream { continuation in
             for event in captured {
@@ -49,6 +72,8 @@ private struct ScriptedChatStreamer: ChatStreamer {
 
 @MainActor
 struct ChatStreamerSelfFactWiringTests {
+    private static let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+
     @MainActor
     private struct Harness {
         let container: ModelContainer
@@ -72,11 +97,34 @@ struct ChatStreamerSelfFactWiringTests {
                 personaSelfFacts: selfFactRepo
             )
         }
+
+        func seed(
+            _ id: String,
+            _ role: ChatMessage.Role = .user,
+            _ status: ChatMessage.Status = .queued,
+            at offset: TimeInterval
+        ) {
+            let date = ChatStreamerSelfFactWiringTests.t0.addingTimeInterval(offset)
+            chatRepo.append(ChatMessage(
+                id: id,
+                role: role,
+                text: id,
+                createdAt: date,
+                clientCreatedAt: date,
+                status: status,
+                meta: nil
+            ))
+        }
+
+        func pendingTurn() throws -> ChatTurn {
+            try #require(ChatTurn.pending(in: chatRepo.messages))
+        }
     }
 
     @Test func selfFactCandidatesPersistedInRepository() async throws {
         let events: [StreamEvent] = [
             .status(.thinking),
+            .claimed,
             .bubble(id: "b1", text: "hey"),
             .selfFactCandidate(
                 text: "My mom's name is Inês.",
@@ -91,12 +139,11 @@ struct ChatStreamerSelfFactWiringTests {
             .done(responseId: "r1"),
         ]
         let harness = Harness(events: events)
+        harness.seed("u1", at: 0)
+        let turn = try harness.pendingTurn()
 
         var collected: [StreamEvent] = []
-        for try await ev in harness.chatRepo.streamAssistantReply(
-            userMessageId: "u1",
-            persona: Persona.preview
-        ) {
+        for try await ev in harness.chatRepo.streamReply(for: turn, persona: Persona.preview) {
             collected.append(ev)
             switch ev {
             case .selfFactCandidate(let text, let kind, let importance):
@@ -105,7 +152,7 @@ struct ChatStreamerSelfFactWiringTests {
                     kind: kind,
                     importance: importance,
                     personaId: Persona.preview.id,
-                    turnId: "u1"
+                    turnId: turn.id
                 )
             default: break
             }
@@ -127,11 +174,9 @@ struct ChatStreamerSelfFactWiringTests {
             .done(responseId: "r2"),
         ]
         let harness = Harness(events: events)
+        harness.seed("u2", at: 0)
 
-        for try await ev in harness.chatRepo.streamAssistantReply(
-            userMessageId: "u2",
-            persona: Persona.preview
-        ) {
+        for try await ev in harness.chatRepo.streamReply(for: try harness.pendingTurn(), persona: Persona.preview) {
             if case .userFactCandidate(let text, let importance) = ev {
                 harness.memoryRepo.addAutoCandidate(
                     text: text,
@@ -146,6 +191,7 @@ struct ChatStreamerSelfFactWiringTests {
 
     @Test func personaSelfFactsPropagatedToStreamer() async throws {
         let harness = Harness(events: [.done(responseId: "r3")])
+        harness.seed("u3", at: 0)
         _ = harness.selfFactRepo.add(
             text: "Lives near the Alfama in Lisbon.",
             kind: .identity,
@@ -159,12 +205,45 @@ struct ChatStreamerSelfFactWiringTests {
             personaId: Persona.preview.id
         )
 
-        for try await _ in harness.chatRepo.streamAssistantReply(
-            userMessageId: "u3",
-            persona: Persona.preview
-        ) {}
+        for try await _ in harness.chatRepo.streamReply(for: try harness.pendingTurn(), persona: Persona.preview) {}
 
         #expect(harness.streamer.observed.personaSelfFacts.count == 2)
         #expect(harness.streamer.observed.personaSelfFacts.contains("Lives near the Alfama in Lisbon."))
+    }
+
+    @Test func streamReplySendsTheTurnHistoryAndLastReply() async throws {
+        let harness = Harness(events: [.done(responseId: "r4")])
+        harness.seed("old", .user, .sent, at: 0)
+        harness.seed("reply", .assistant, .sent, at: 10)
+        harness.seed("A", .user, .queued, at: 20)
+        harness.seed("stuck", .user, .checking, at: 25)
+        harness.seed("B", .user, .queued, at: 30)
+        harness.seed("proactive", .assistant, .sent, at: 40)
+        let turn = try harness.pendingTurn()
+
+        for try await _ in harness.chatRepo.streamReply(for: turn, persona: Persona.preview) {}
+
+        let observed = harness.streamer.observed
+        #expect(observed.userMessageId == "B")
+        #expect(observed.historyIds == ["old", "reply", "A", "B"])
+        #expect(observed.lastMessageISO != nil)
+        #expect(observed.lastMessageISO == ChatTurn.lastReplyISO(before: turn, in: harness.chatRepo.messages))
+    }
+
+    @Test func transportForwardsAttachStateAndDelete() async throws {
+        let harness = Harness(events: [.claimed, .done(responseId: "t9")])
+
+        var attached: [StreamEvent] = []
+        for try await event in harness.chatRepo.attachReply(turnId: "t9") {
+            attached.append(event)
+        }
+        let state = try await harness.chatRepo.replyState(turnId: "t9")
+        harness.chatRepo.deleteReply(turnId: "t9")
+
+        #expect(attached == [.claimed, .done(responseId: "t9")])
+        #expect(state == .live)
+        #expect(harness.streamer.observed.attaches == ["t9"])
+        #expect(harness.streamer.observed.stateQueries == ["t9"])
+        #expect(harness.streamer.observed.deletes == ["t9"])
     }
 }

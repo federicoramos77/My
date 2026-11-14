@@ -10,6 +10,10 @@ import OSLog
 /// inverted: `memories` is what the persona knows about the *user*,
 /// `personaSelfFacts` is what the persona has committed to about *itself*.
 /// Both ride on the call as wire-only payload — never persisted server-side.
+///
+/// The response doc is authoritative and the streamer never deletes it:
+/// `deleteReply` runs only once the turn is settled, so a turn whose reply
+/// is still unread can always be re-attached instead of resubmitted.
 protocol ChatStreamer: Sendable {
     func streamAssistantReply(
         userMessageId: String,
@@ -19,6 +23,10 @@ protocol ChatStreamer: Sendable {
         personaSelfFacts: [String],
         lastMessageISO: String?
     ) -> AsyncThrowingStream<StreamEvent, Error>
+
+    func attachToReply(turnId: String) -> AsyncThrowingStream<StreamEvent, Error>
+    func replyState(turnId: String) async throws -> ReplyDocState
+    func deleteReply(turnId: String)
 }
 
 @Observable
@@ -130,22 +138,28 @@ final class ChatRepository {
         persist(message)
     }
 
-    func streamAssistantReply(
-        userMessageId: String,
-        persona: Persona?
-    ) -> AsyncThrowingStream<StreamEvent, Error> {
+    func streamReply(for turn: ChatTurn, persona: Persona?) -> AsyncThrowingStream<StreamEvent, Error> {
         let personaId = persona?.id ?? "main"
-        let enabled = memories.enabledTexts(for: personaId)
-        let selfFacts = personaSelfFacts.enabledTexts(for: personaId)
-        let lastMessageISO = Self.lastMessageISO(in: messages, excludingId: userMessageId)
         return streamer.streamAssistantReply(
-            userMessageId: userMessageId,
+            userMessageId: turn.id,
             personaSnapshot: persona,
-            history: messages,
-            memories: enabled,
-            personaSelfFacts: selfFacts,
-            lastMessageISO: lastMessageISO
+            history: ChatTurn.history(for: turn, in: messages),
+            memories: memories.enabledTexts(for: personaId),
+            personaSelfFacts: personaSelfFacts.enabledTexts(for: personaId),
+            lastMessageISO: ChatTurn.lastReplyISO(before: turn, in: messages)
         )
+    }
+
+    func attachReply(turnId: String) -> AsyncThrowingStream<StreamEvent, Error> {
+        streamer.attachToReply(turnId: turnId)
+    }
+
+    func replyState(turnId: String) async throws -> ReplyDocState {
+        try await streamer.replyState(turnId: turnId)
+    }
+
+    func deleteReply(turnId: String) {
+        streamer.deleteReply(turnId: turnId)
     }
 
     #if DEBUG
@@ -312,20 +326,5 @@ final class ChatRepository {
         } catch {
             Log.chat.error("persist failed: \(error.localizedDescription, privacy: .public)")
         }
-    }
-
-    /// Newest non-draft message timestamp formatted for the chat callable's
-    /// `lastMessageISO` field. Excludes the user's just-sent draft so the
-    /// server can compute "time since the last reply" rather than zero.
-    nonisolated static func lastMessageISO(in messages: [ChatMessage], excludingId: String) -> String? {
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        formatter.timeZone = TimeZone(secondsFromGMT: 0)
-        return messages
-            .lazy
-            .filter { $0.id != excludingId }
-            .map(\.createdAt)
-            .max()
-            .map { formatter.string(from: $0) }
     }
 }

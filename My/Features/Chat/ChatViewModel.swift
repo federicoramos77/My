@@ -267,8 +267,8 @@ final class ChatViewModel {
         var lastBubbleId: String?
         var responseId: String?
 
-        let stream = chat.streamAssistantReply(
-            userMessageId: userMessageId,
+        let stream = chat.streamReply(
+            for: ChatTurn(id: userMessageId, messageIds: [userMessageId]),
             persona: persona.persona
         )
 
@@ -278,6 +278,9 @@ final class ChatViewModel {
                 switch event {
                 case .status(.thinking):
                     streamingState.phase = .thinking
+
+                case .claimed:
+                    break
 
                 case .bubble(let id, let text):
                     if Task.isCancelled { return }
@@ -357,8 +360,10 @@ final class ChatViewModel {
 
                 case .done(let rid):
                     responseId = rid
+                    chat.deleteReply(turnId: userMessageId)
 
                 case .error(_, let message):
+                    chat.deleteReply(turnId: userMessageId)
                     HapticFeedback.error()
                     streamingState.phase = .error(message: message)
                     Log.chat.error("Stream error: \(message, privacy: .public)")

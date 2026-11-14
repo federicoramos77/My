@@ -40,6 +40,8 @@ enum ChatReducer {
         switch event {
         case .status(.thinking):
             next.phase = .thinking
+        case .claimed:
+            break
         case .bubble, .photoIntent, .photo, .photoFailed:
             // Bubble and photo phase transitions are paced by the view model
             // around typing delays; the reducer stays out of it.
