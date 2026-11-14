@@ -192,9 +192,12 @@ struct ChatView: View {
                         VStack(spacing: 0) {
                             messageRow(message: message, isLastInRun: isLastInRun)
                             if let failure = vm.replyFailureRow, failure.afterMessageId == message.id {
-                                ReplyFailureRow(text: failure.text) {
-                                    consentRequest.perform { vm.retryReply() }
-                                }
+                                ReplyFailureRow(
+                                    text: failure.text,
+                                    onTryAgain: failure.canRetry ? {
+                                        consentRequest.perform { vm.retryReply() }
+                                    } : nil
+                                )
                             }
                         }
                         .padding(.top, message.role == previousRole(beforeId: message.id) ? 2 : 8)
@@ -635,6 +638,21 @@ private struct ChatPreviewHost: View {
 #Preview("Delivery failures") {
     ChatPreviewHost(
         messages: ChatMessage.previewConversation + ChatMessage.previewDeliveryFailures,
+        persona: .preview,
+        memories: []
+    )
+}
+
+#Preview("Daily cap") {
+    let date = Date().addingTimeInterval(-20)
+    let capped = ChatMessage(
+        id: "cap1", role: .user, text: "good morning!",
+        createdAt: date, clientCreatedAt: date,
+        status: .failed, meta: ChatMessage.Meta(kind: nil, responseId: "cap1"),
+        failure: ChatMessage.Failure(.reply, code: "daily_message_limit")
+    )
+    return ChatPreviewHost(
+        messages: ChatMessage.previewConversation + [capped],
         persona: .preview,
         memories: []
     )

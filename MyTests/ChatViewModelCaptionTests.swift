@@ -60,6 +60,15 @@ struct ChatViewModelCaptionTests {
         #expect(vm.deliveryCaption(for: failed) == nil)
         #expect(vm.replyFailureRow?.afterMessageId == "a")
         #expect(vm.replyFailureRow?.text == "Mira couldn't reply")
+        #expect(vm.replyFailureRow?.canRetry == true)
+    }
+
+    @Test func dailyCapReplyRowOffersNoRetry() {
+        let failed = userMessage("a", at: 0, status: .failed, failure: Failure(.reply, code: "daily_message_limit"), responseId: "a")
+        let (vm, _) = makeViewModel(seed: [failed])
+
+        #expect(vm.replyFailureRow?.text == "Mira is taking a break. Try again tomorrow.")
+        #expect(vm.replyFailureRow?.canRetry == false)
     }
 
     @Test func pendingSettledAndFlaggedMessagesHaveNoCaption() {

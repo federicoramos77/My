@@ -92,11 +92,14 @@ final class ChatViewModel: ComposerActivity {
         )
     }
 
-    var replyFailureRow: (afterMessageId: String, text: String)? {
+    /// The daily cap can't be retried away: the next day's send revives the
+    /// failed tail instead.
+    var replyFailureRow: (afterMessageId: String, text: String, canRetry: Bool)? {
         guard let replyFailure = turns.replyFailure else { return nil }
         return (
             replyFailure.afterMessageId,
-            ChatFailureCopy.replyRow(for: replyFailure.failure, personaName: personaName)
+            ChatFailureCopy.replyRow(for: replyFailure.failure, personaName: personaName),
+            replyFailure.failure.code != "daily_message_limit"
         )
     }
 
