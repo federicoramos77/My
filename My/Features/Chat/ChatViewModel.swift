@@ -390,10 +390,15 @@ final class ChatViewModel {
 
     #if DEBUG
     /// Preview hook — seeds the otherwise `private(set)` streaming state so
-    /// previews can render the typing indicator / sending-photo / error rows
-    /// without going through `dispatch(...)` and a real backend.
-    func setForPreview(streamingPhase: ChatStreamingState.Phase) {
+    /// previews can render activity rows and saved-memory disclosures without
+    /// going through `dispatch(...)` and a real backend.
+    func setForPreview(streamingPhase: ChatStreamingState.Phase, savedMemoryTexts: [String] = []) {
         streamingState = ChatStreamingState(phase: streamingPhase)
+        if !savedMemoryTexts.isEmpty, let messageId = messages.last(where: { $0.role == .assistant })?.id {
+            lastTurnPills = TurnPills(messageId: messageId, texts: savedMemoryTexts)
+        } else {
+            lastTurnPills = nil
+        }
     }
     #endif
 }

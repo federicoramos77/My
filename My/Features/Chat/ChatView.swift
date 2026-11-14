@@ -66,8 +66,7 @@ struct ChatView: View {
                         .frame(maxWidth: .infinity)
                     }
                 }
-                .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
+                .appNavigationBarBackground()
                 .toolbarColorScheme(.dark, for: .navigationBar)
                 .sheet(isPresented: $showSettings) {
                     SettingsSheet(onCreatePersona: { createFlow = .fresh })
@@ -137,24 +136,16 @@ struct ChatView: View {
     }
 
     private var chatContent: some View {
-        VStack(spacing: 0) {
-            messageList
-            ComposerView(
-                text: Binding(
-                    get: { vm.composerText },
-                    set: { vm.composerText = $0 }
-                ),
-                isStreaming: vm.streamingState.isStreamInFlight,
-                focused: $composerFocused,
-                onSend: sendMessage,
-                onCameraTap: {
-                    composerFocused = false
-                    consentRequest.perform {
-                        HapticFeedback.tap(.medium)
-                        presentingCamera = true
-                    }
-                }
-            )
+        Group {
+            if #available(iOS 26, *) {
+                // A safe-area bar extends the native scroll edge effect behind
+                // the composer while keeping the latest message above it.
+                messageList
+                    .safeAreaBar(edge: .bottom, spacing: 0) { composer }
+            } else {
+                messageList
+                    .safeAreaInset(edge: .bottom, spacing: 0) { composer }
+            }
         }
         .background(Theme.Ink.surface)
         .fullScreenCover(isPresented: $presentingCamera) {
@@ -169,6 +160,22 @@ struct ChatView: View {
         .onChange(of: presentingCamera, initial: false) { _, isPresented in
             vm.isComposingPhoto = isPresented
         }
+    }
+
+    private var composer: some View {
+        ComposerView(
+            text: Bindable(vm).composerText,
+            isStreaming: vm.streamingState.isStreamInFlight,
+            focused: $composerFocused,
+            onSend: sendMessage,
+            onCameraTap: {
+                composerFocused = false
+                consentRequest.perform {
+                    HapticFeedback.tap(.medium)
+                    presentingCamera = true
+                }
+            }
+        )
     }
 
     private func sendMessage() {
@@ -214,14 +221,18 @@ struct ChatView: View {
         .scrollPosition($scrollPosition, anchor: .bottom)
         .scrollDismissesKeyboard(.interactively)
         .onScrollGeometryChange(for: Bool.self) { geometry in
+            // SwiftUI can report a zero-height viewport during initial layout.
+            // Keep the jump button hidden until there is a viewport to measure.
+            guard geometry.containerSize.height > 0 else { return true }
             // Distance from current scroll position to the very bottom of
             // the content. 120pt threshold hides the jump button as soon
             // as the user is "close enough" — anything tighter feels
             // flickery during bubble pacing.
-            let maxOffset = geometry.contentSize.height
-                - geometry.containerSize.height
-                + geometry.contentInsets.bottom
-            return maxOffset - geometry.contentOffset.y <= 120
+            // The visible rect includes safe-area bars and the extra top
+            // inset used to bottom-align a short conversation. Exclude the
+            // bottom bar to measure against the unobscured message area.
+            let visibleBottom = geometry.visibleRect.maxY - geometry.contentInsets.bottom
+            return geometry.contentSize.height - visibleBottom <= 120
         } action: { _, nearBottom in
             isNearBottom = nearBottom
         }
@@ -436,38 +447,6 @@ private struct PaywallContainer: View {
     }
 }
 
-private struct MemorySavedPill: View {
-    let text: String
-    let onTap: () -> Void
-
-    @Environment(Palette.self) private var palette
-
-    var body: some View {
-        Button(action: onTap) {
-            HStack(spacing: 6) {
-                Image(systemName: "sparkle")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(palette.accent)
-                Text("Memory saved · \(text)")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.Ink.textSecondary)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.vertical, 6)
-            .padding(.horizontal, 10)
-            .background(
-                Capsule(style: .continuous)
-                    .fill(Theme.Ink.card.opacity(0.5))
-            )
-        }
-        .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, 24)
-        .accessibilityLabel("Memory saved: \(text). Tap to manage memories.")
-    }
-}
-
 #if DEBUG
 /// DEBUG-only twin of `MemorySavedPill` — wrench glyph + dashed capsule
 /// make it visually distinct from production memory pills.
@@ -529,6 +508,7 @@ private struct ChatPreviewHost: View {
     let persona: Persona?
     let memories: [Memory]
     var streamingPhase: ChatStreamingState.Phase = .idle
+    var savedMemoryTexts: [String] = []
 
     private let container = PreviewSupport.makeContainer()
     private let auth = AuthService.preview()
@@ -552,7 +532,7 @@ private struct ChatPreviewHost: View {
             personaSelfFacts: selfFactRepo,
             moderation: ModerationService()
         )
-        vm.setForPreview(streamingPhase: streamingPhase)
+        vm.setForPreview(streamingPhase: streamingPhase, savedMemoryTexts: savedMemoryTexts)
         return ChatView(previewViewModel: vm)
             .environment(personaRepo)
             .environment(chatRepo)
@@ -581,6 +561,19 @@ private struct ChatPreviewHost: View {
         persona: .preview,
         memories: []
     )
+}
+
+#Preview("Saved memories · large text") {
+    ChatPreviewHost(
+        messages: ChatMessage.previewConversation,
+        persona: .preview,
+        memories: [],
+        savedMemoryTexts: [
+            "Prefers taking a walk after lunch.",
+            "Enjoys reading at the neighborhood bookshop on quiet weekend mornings, especially when there is time to sit by the window with a coffee and a new novel."
+        ]
+    )
+    .dynamicTypeSize(.accessibility3)
 }
 
 #Preview("Long thread") {
