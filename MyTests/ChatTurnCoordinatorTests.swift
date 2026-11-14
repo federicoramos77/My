@@ -658,6 +658,32 @@ struct ChatTurnCoordinatorTests {
         #expect(status(b.id, in: h.chat).map(handedOff.contains) == true)
     }
 
+    @Test func cancelledFlushLeavesTheNextTurnToTheDebounce() async {
+        var timing = ChatTurnTiming.immediate
+        timing.preReplyDelay = 100...100
+        let h = makeTurnHarness(timing: timing)
+        h.streamer.kickoffScripts = [.hang([.claimed]), .reply(["second"])]
+        let a = ChatMessage.userDraft(text: "A")
+        h.coordinator.send(a)
+        await h.coordinator.flushForBackground()
+        #expect(status(a.id, in: h.chat) == .submitted)
+
+        let b = ChatMessage.userDraft(text: "B")
+        h.coordinator.send(b)
+        #expect(await eventually { status(b.id, in: h.chat) == .queued })
+
+        let flush = Task { await h.coordinator.flushForBackground() }
+        try? await Task.sleep(for: .milliseconds(100))
+        flush.cancel()
+        await flush.value
+        h.streamer.releaseHang(with: [.bubble(id: "b1", text: "first"), .done(responseId: a.id)])
+        try? await Task.sleep(for: .milliseconds(200))
+
+        #expect(h.streamer.kickoffs.count == 1)
+        #expect(status(b.id, in: h.chat) == .queued)
+        h.coordinator.cancelAll()
+    }
+
     @Test func cancelAllThenReconcileResumesCheckingQueuedAndSubmitted() async {
         let h = makeTurnHarness(seed: [
             seeded("S", .submitted, at: 0, responseId: "S"),

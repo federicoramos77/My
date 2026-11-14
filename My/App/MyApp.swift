@@ -26,6 +26,7 @@ struct MyApp: App {
     @State private var proactiveResponses: ProactiveResponseRepository
     @State private var chatRecovery: ChatResponseRecoveryRepository
     @State private var chatTurns: ChatTurnCoordinator
+    @State private var backgroundFlush: ChatTurnBackgroundFlush?
     @State private var pendingJobStore: PendingPersonaJobStore
     @State private var presets: PresetPersonaRepository
     @State private var moderation: ModerationService
@@ -189,6 +190,8 @@ struct MyApp: App {
                     presence.wireToScenePhase(phase)
                     switch phase {
                     case .active:
+                        backgroundFlush?.cancel()
+                        backgroundFlush = nil
                         Task { try? await AIConsentStore.shared.synchronize() }
                         Task { await proactive.syncTimeZoneIfNeeded() }
                         Task { await push.clearDeliveredNotifications() }
@@ -202,7 +205,8 @@ struct MyApp: App {
                         // the latest chat tail + memories to the server so
                         // the proactive cron has something to generate from.
                         Task { await proactive.uploadContextSnapshot() }
-                        ChatTurnBackgroundFlush.start(chatTurns)
+                        backgroundFlush?.cancel()
+                        backgroundFlush = ChatTurnBackgroundFlush.start(chatTurns)
                     case .inactive:
                         break
                     @unknown default:
@@ -265,23 +269,31 @@ struct MyApp: App {
 }
 
 /// Gives a debouncing or in-flight chat turn the background time to reach
-/// the server. Whichever finishes first — the flush or the system's
-/// expiration — ends the background task; the other side finds it ended.
+/// the server. Whichever comes first — the flush finishing, the system's
+/// expiration, or the app returning to the foreground — ends the background
+/// task; the other sides find it ended.
 @MainActor
 private final class ChatTurnBackgroundFlush {
     private var taskId: UIBackgroundTaskIdentifier = .invalid
     private var flush: Task<Void, Never>?
 
-    static func start(_ turns: ChatTurnCoordinator) {
+    static func start(_ turns: ChatTurnCoordinator) -> ChatTurnBackgroundFlush {
         let run = ChatTurnBackgroundFlush()
         run.taskId = UIApplication.shared.beginBackgroundTask(withName: "chat.turn.flush") {
-            run.flush?.cancel()
-            run.end()
+            run.cancel()
         }
         run.flush = Task {
             await turns.flushForBackground()
             run.end()
         }
+        return run
+    }
+
+    /// Back in the foreground the debounce owns the next turn again; a
+    /// flush left running would submit it past the composer gates.
+    func cancel() {
+        flush?.cancel()
+        end()
     }
 
     private func end() {
