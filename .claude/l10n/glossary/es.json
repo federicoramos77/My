@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Generando"
+    "Generating": "Generando",
+    "AI data sharing": "Compartir datos con IA",
+    "AI features are paused": "Las funciones de IA están en pausa",
+    "Permission": "Permiso",
+    "Permission granted": "Permiso concedido",
+    "Withdraw permission": "Retirar permiso",
+    "Privacy Policy": "Política de Privacidad",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters and do not translate or inflect it.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term. Kept in English (doNotTranslate), even though Apple's Spanish UI uses \"pantalla de bloqueo\".",
     "Dynamic Island": "Apple product name. Keep in English (doNotTranslate).",
     "Apple ID": "Apple account name. Keep in English (doNotTranslate).",
-    "Generating": "Participle used as a state label (\"Generando\"). The persona is being created on the server, which takes about 2 minutes and can be cancelled. Not \"producir\"."
+    "Generating": "Participle used as a state label (\"Generando\"). The persona is being created on the server, which takes about 2 minutes and can be cancelled. Not \"producir\".",
+    "AI data sharing": "Feature name for the consent control, used for the Settings row and the first-run screen. Use the same wording in both places. \"IA\" is the Spanish abbreviation for AI and takes no article in labels. Do not write \"datos de IA\", which reads as data belonging to AI.",
+    "AI features are paused": "Status line shown after permission is withdrawn: AI chat and generation stay off until permission is given again. Keep it as a neutral status, not an error. Use \"en pausa\", not \"detenidas\", which sounds like a failure.",
+    "Permission": "Masculine noun: \"el permiso\". Here it means the user's consent to AI data sharing, granted or withdrawn. Apple's Spanish UI also uses \"permiso\" for system permissions, so the word matches the platform.",
+    "Permission granted": "Status label. The participle agrees with masculine \"permiso\". Describes the consent state only.",
+    "Withdraw permission": "Button label, infinitive form. The action revokes AI data sharing consent and can be reversed, so do not use \"eliminar\" (delete).",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Google brand name in Latin letters. Do not translate or inflect it (doNotTranslate).",
+    "OpenAI": "Company name in Latin letters. Do not translate it (doNotTranslate).",
+    "Replicate": "Company name in Latin letters. Do not translate it or add an article in a sentence (doNotTranslate)."
   }
 }

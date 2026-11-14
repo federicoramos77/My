@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Generálás folyamatban"
+    "Generating": "Generálás folyamatban",
+    "AI data sharing": "AI-adatmegosztás",
+    "Permission": "Hozzájárulás",
+    "Permission granted": "Hozzájárulás megadva",
+    "Withdraw permission": "Hozzájárulás visszavonása",
+    "AI features are paused": "Az AI-funkciók szünetelnek",
+    "Privacy Policy": "Adatvédelmi szabályzat",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never transliterate or inflect it. Do not translate. Do not add a suffix to it.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, kept in English per terms.json (doNotTranslate).",
     "Dynamic Island": "Apple product name, kept in English per terms.json (doNotTranslate).",
     "Apple ID": "Apple account, kept in English per terms.json (doNotTranslate). Do not translate the brand name or inflect it strangely.",
-    "Generating": "State label for the server-side creation process, participle form \"folyamatban\" (in progress). Not \"electricity\" or \"producing\"."
+    "Generating": "State label for the server-side creation process, participle form \"folyamatban\" (in progress). Not \"electricity\" or \"producing\".",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). Use the same wording everywhere. The AI acronym stays in Latin letters, joined with a hyphen.",
+    "Permission": "The user's consent to AI data sharing, not an iOS system permission prompt. \"Hozzájárulás\" is the GDPR-style term for consent. Do not use \"Engedély\" for this concept.",
+    "Permission granted": "Status label: the user has given consent. Invariant in a label.",
+    "Withdraw permission": "Button that revokes consent. Noun-phrase form, matching the other button labels in this glossary (\"Saját persona létrehozása\"). Not an imperative.",
+    "AI features are paused": "Status line shown after consent is withdrawn. \"Szünetelnek\" (3rd person plural, agreeing with \"AI-funkciók\") means are paused. No final period, like the English.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Google backend brand. Keep in Latin letters. Hungarian suffixes after a brand name go after a hyphen (\"Firebase-en\"); avoid suffixing where possible.",
+    "OpenAI": "Company name. Keep in Latin letters and do not translate. Hungarian suffixes go after a hyphen (\"OpenAI-nak\") if needed.",
+    "Replicate": "Company name. Keep in Latin letters and do not translate. Hungarian suffixes go after a hyphen (\"Replicate-nek\") if needed."
   }
 }

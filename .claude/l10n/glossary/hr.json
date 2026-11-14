@@ -54,7 +54,16 @@
     "Lock Screen": "Zaključani zaslon",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Generiranje u tijeku"
+    "Generating": "Generiranje u tijeku",
+    "AI data sharing": "Dijeljenje podataka za AI",
+    "Permission": "Dopuštenje",
+    "Permission granted": "Dopuštenje odobreno",
+    "Withdraw permission": "Povucite dopuštenje",
+    "AI features are paused": "AI značajke su pauzirane",
+    "Privacy Policy": "Pravila privatnosti",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name, brand. Keep 'My' in Latin letters. Do not decline it.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple's Croatian term is 'Zaključani zaslon'. Use it on the iOS Lock Screen.",
     "Dynamic Island": "Apple product name. Keep in English.",
     "Apple ID": "Apple account. Brand name, keep as 'Apple ID'.",
-    "Generating": "State label 'u tijeku' (in progress) with the noun 'generiranje'. Not 'proizvodnja' or 'struja'."
+    "Generating": "State label 'u tijeku' (in progress) with the noun 'generiranje'. Not 'proizvodnja' or 'struja'.",
+    "AI data sharing": "Feature name, noun phrase, used as the Settings row and the first-run consent title. Keep the same wording in both places. 'AI' is indeclinable. Do not use 'AI-ju' in a label.",
+    "Permission": "Noun 'dopuštenje' (neuter) for the user's consent to AI data sharing, not the system permission sheet. Apple's Croatian iOS permission copy uses 'dopuštenje' too. Plural 'dopuštenja'.",
+    "Permission granted": "Status label. Neuter participle 'odobreno' agrees with 'dopuštenje'. Not a grant of money or rights.",
+    "Withdraw permission": "Formal Vi imperative 'Povucite' (matches the Vi register). Button label. Revokes consent, which is reversible.",
+    "AI features are paused": "Status line. Plural 'su pauzirane' agrees with the feminine plural 'značajke'. Short form 'AI značajke' is used, not 'značajke umjetne inteligencije'.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Google brand name. Keep 'Firebase' in Latin letters. Do not decline it. Rephrase the sentence rather than inflecting ('servisa Firebase' is avoided; use 'pomoću Firebasea' only if the grammar forces it, with the -a ending).",
+    "OpenAI": "Company brand name. Keep 'OpenAI' in Latin letters and do not decline it. Rephrase the sentence rather than inflecting.",
+    "Replicate": "Company brand name. Keep 'Replicate' in Latin letters and do not decline it. Rephrase the sentence rather than inflecting."
   }
 }

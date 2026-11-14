@@ -61,7 +61,16 @@
     "Photos": "Foto",
     "Done": "Fine",
     "Cancel": "Annulla",
-    "Delete": "Elimina"
+    "Delete": "Elimina",
+    "AI data sharing": "Condivisione dei dati con l'IA",
+    "Permission": "Consenso",
+    "Permission granted": "Consenso concesso",
+    "Withdraw permission": "Revoca il consenso",
+    "AI features are paused": "Funzioni IA in pausa",
+    "Privacy Policy": "Informativa sulla privacy",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "Brand name. Keep 'My' in Latin letters in every string, never translated or transliterated.",
@@ -122,6 +131,15 @@
     "Photos": "Apple system term.",
     "Done": "Apple system term.",
     "Cancel": "Apple system term.",
-    "Delete": "Apple system term. Destructive, so keep it unambiguous."
+    "Delete": "Apple system term. Destructive, so keep it unambiguous.",
+    "AI data sharing": "Feature name, used as the Settings row and the consent screen title. The shipped catalog uses 'IA' for AI and 'dell'IA' in the 'AI' phrases, so keep 'IA' here. Do not switch to 'AI'.",
+    "Permission": "Noun for the user's consent to AI data sharing. Not the system permission sheet, which uses Apple's own iOS wording. Use 'Consenso', not 'Permesso' or 'Autorizzazione'.",
+    "Permission granted": "Status label after the user agrees. Adjective-participle 'concesso' agrees with 'Consenso' (masculine singular).",
+    "Withdraw permission": "Verb phrase, imperative tu form 'Revoca il consenso'. Destructive-but-reversible; not a withdrawal of money.",
+    "AI features are paused": "Status line shown after consent is withdrawn. 'IA' follows the shipped catalog. 'in pausa' reads as a status, not a bug report.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Brand name. Keep in Latin letters.",
+    "OpenAI": "Company name. Keep in Latin letters.",
+    "Replicate": "Company name. Keep in Latin letters."
   }
 }

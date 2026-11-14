@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Luodaan"
+    "Generating": "Luodaan",
+    "AI data sharing": "Tietojen jakaminen tekoälylle",
+    "Permission": "Lupa",
+    "Permission granted": "Lupa annettu",
+    "Withdraw permission": "Peruuta lupa",
+    "AI features are paused": "Tekoälyominaisuudet ovat tauolla",
+    "Privacy Policy": "Tietosuojakäytäntö",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name, brand. Keep 'My' in Latin letters. Do not translate or inflect it.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple term. Kept in English per the do-not-translate list.",
     "Dynamic Island": "Apple product name. Kept in English.",
     "Apple ID": "Apple account, used for subscriptions. Brand name, kept in English.",
-    "Generating": "State label, the persona is being created on the server (about 2 minutes). Participle, 'luodaan'. Not 'generoida' in UI copy."
+    "Generating": "State label, the persona is being created on the server (about 2 minutes). Participle, 'luodaan'. Not 'generoida' in UI copy.",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). Keep it identical in both places. Noun phrase, sentence case.",
+    "Permission": "Noun for the user's consent to AI data sharing, not a system permission prompt. 'Lupa' is the consent sense. Use the platform's own wording for Apple's permission sheets.",
+    "Permission granted": "Status label: consent is given. Use 'Lupa annettu', not a grant of money or access rights.",
+    "Withdraw permission": "Imperative informal button that revokes consent. 'Peruuta' is 'cancel or revoke', reversible, not a cash withdrawal.",
+    "AI features are paused": "Status line shown after consent is withdrawn. AI chat and generation stay off until permission is given again. Not a bug report.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Google brand name. Keep in Latin letters, do not inflect in the UI copy.",
+    "OpenAI": "Company name. Keep in Latin letters. Inflect only with the Finnish case ending where needed, with a colon ('OpenAI:lle'), as in 'Sano hei %@:lle'.",
+    "Replicate": "Company name. Keep in Latin letters. Inflect only with a colon ending where needed ('Replicate:lle')."
   }
 }

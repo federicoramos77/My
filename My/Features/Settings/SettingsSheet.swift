@@ -119,6 +119,13 @@ struct SettingsSheet: View {
                         .listRowBackground(Theme.Ink.card)
                         
                         NavigationLink {
+                            AIConsentView()
+                        } label: {
+                            settingsRow(icon: "hand.raised", label: "AI data sharing")
+                        }
+                        .listRowBackground(Theme.Ink.card)
+
+                        NavigationLink {
                             PrivacyView()
                         } label: {
                             settingsRow(icon: "lock.shield", label: "Privacy")
@@ -163,7 +170,8 @@ struct SettingsSheet: View {
                                 backgroundColor: Theme.Ink.surface,
                                 tileBackgroundColor: Theme.Ink.card,
                                 tileFontColor: Theme.Ink.textPrimary,
-                                subtitleFontColor: Theme.Ink.textSecondary
+                                subtitleFontColor: Theme.Ink.textSecondary,
+                                excludeApp: .myAICompanion
                             )
                             .softScrollEdges()
                         } label: {
@@ -257,7 +265,8 @@ struct SettingsSheet: View {
             backgroundColor: Theme.Ink.surface,
             tileBackgroundColor: Theme.Ink.card,
             tileFontColor: Theme.Ink.textPrimary,
-            subtitleFontColor: Theme.Ink.textSecondary
+            subtitleFontColor: Theme.Ink.textSecondary,
+            excludeApp: .myAICompanion
         )
         .softScrollEdges()
     }

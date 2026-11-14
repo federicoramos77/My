@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "בתהליך יצירה"
+    "Generating": "בתהליך יצירה",
+    "AI data sharing": "שיתוף נתונים עם AI",
+    "Permission": "הסכמה",
+    "Permission granted": "ניתנה הסכמה",
+    "Withdraw permission": "בטל הסכמה",
+    "AI features are paused": "תכונות AI מושהות",
+    "Privacy Policy": "מדיניות הפרטיות",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep 'My' in Latin letters, never transliterate. The store listing and catalog follow this.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term; keep in English per terms.json (doNotTranslate). Apple's Hebrew iOS label is 'מסך הנעילה' if the team later decides to localize it.",
     "Dynamic Island": "Apple product name; keep in English per terms.json (doNotTranslate).",
     "Apple ID": "Apple brand term; keep in English per terms.json (doNotTranslate).",
-    "Generating": "State label 'בתהליך יצירה' (in progress of creating). Not 'מייצר' as a verb label."
+    "Generating": "State label 'בתהליך יצירה' (in progress of creating). Not 'מייצר' as a verb label.",
+    "AI data sharing": "Feature name for the consent feature, shown in the Settings row and the first-run consent screen. Use the same wording in both places. 'AI' stays in Latin letters.",
+    "Permission": "Noun for the user's consent to AI data sharing. Not the iOS system permission prompt, which uses Apple's Hebrew term 'הרשאה'. Keep 'הסכמה' for in-app consent.",
+    "Permission granted": "Status label. 'ניתנה' is the feminine passive agreeing with 'הסכמה'.",
+    "Withdraw permission": "Button label, imperative masculine singular 'בטל', matching other buttons such as 'שלח' and 'מחק'.",
+    "AI features are paused": "Status line shown after consent is withdrawn. 'מושהות' is feminine plural agreeing with 'תכונות'. Not a bug report.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Brand name, Latin letters. Google's backend that receives data for AI features.",
+    "OpenAI": "Company name, Latin letters. Third-party AI provider.",
+    "Replicate": "Company name, Latin letters. Third-party hosting service for image models."
   }
 }

@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "生成中"
+    "Generating": "生成中",
+    "AI data sharing": "AI 数据共享",
+    "Permission": "授权",
+    "Permission granted": "已授权",
+    "Withdraw permission": "撤销授权",
+    "AI features are paused": "AI 功能已暂停",
+    "Privacy Policy": "隐私政策",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name, brand. Keep the Latin letters and never translate or transliterate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, doNotTranslate, so it stays in English. Apple's Simplified Chinese UI shows 锁定屏幕.",
     "Dynamic Island": "Apple product name, doNotTranslate.",
     "Apple ID": "Apple term, doNotTranslate.",
-    "Generating": "State label for the persona being created on the server. Can be cancelled. Not electricity or producing goods."
+    "Generating": "State label for the persona being created on the server. Can be cancelled. Not electricity or producing goods.",
+    "AI data sharing": "Feature name for the consent Settings row and first-run screen. Keep the Latin AI with a space before the Chinese, and use the same wording in both places.",
+    "Permission": "Noun for the user consent to AI data sharing, granted or withdrawn. Not the system permission prompt, which uses Apple wording (允许). Do not use 权限 here.",
+    "Permission granted": "Status label: the user has given consent. Not a grant of money or access rights.",
+    "Withdraw permission": "Button that revokes consent. Verb phrase, reversible.",
+    "AI features are paused": "Status line shown after consent is withdrawn. AI chat and generation stay off until permission is given again. Not a bug report.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Brand name, doNotTranslate. Keep in Latin letters, with no Chinese transliteration.",
+    "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
   }
 }

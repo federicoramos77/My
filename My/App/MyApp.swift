@@ -41,7 +41,7 @@ struct MyApp: App {
         let manager = IdentityManager()
         _authManager = State(initialValue: manager)
         _auth = State(initialValue: AuthService(manager: manager))
-        _moderation = State(initialValue: ModerationService(identity: manager))
+        _moderation = State(initialValue: ModerationService())
         _entitlementMirror = State(initialValue: EntitlementMirror(recorder: CallableEntitlementRecorder(identity: manager)))
 
         let container = ChatStore.makeContainer()
@@ -154,6 +154,7 @@ struct MyApp: App {
                     proactiveResponses.detach()
                     chatRecovery.detach()
                     guard let uid = auth.currentUid else { return }
+                    Task { try? await AIConsentStore.shared.synchronize() }
                     async let p: () = persona.bootstrap(uid: uid)
                     async let c: () = chat.bootstrap(uid: uid)
                     async let m: () = memories.bootstrap()
@@ -170,8 +171,13 @@ struct MyApp: App {
                     presence.wireToScenePhase(phase)
                     switch phase {
                     case .active:
+                        Task { try? await AIConsentStore.shared.synchronize() }
                         Task { await proactive.syncTimeZoneIfNeeded() }
                         Task { await push.clearDeliveredNotifications() }
+                        Task {
+                            guard persona.hasLoaded else { return }
+                            await persona.hydrateImages()
+                        }
                     case .background:
                         // Last reliable hook before iOS may suspend us: snap
                         // the latest chat tail + memories to the server so
@@ -218,7 +224,7 @@ struct MyApp: App {
                 }
                 current.apply(regenerate: payload)
                 persona.save(current)
-                await PersonaImageHydrator(repository: persona).hydrate(persona: current, force: true)
+                await persona.hydrateImages(force: true)
                 try? pendingJobStore.clear()
                 return
             case .failed:

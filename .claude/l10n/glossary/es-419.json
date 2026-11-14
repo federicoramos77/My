@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Generando"
+    "Generating": "Generando",
+    "AI data sharing": "Compartir datos con IA",
+    "Permission": "Permiso",
+    "Permission granted": "Permiso otorgado",
+    "Withdraw permission": "Retirar permiso",
+    "AI features are paused": "Las funciones de IA están en pausa",
+    "Privacy Policy": "Política de Privacidad",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters. Do not translate, transliterate or accent it. doNotTranslate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, kept in English per the terms list (doNotTranslate). Apple's Spanish (Latin America) iOS uses \"Pantalla de bloqueo\" in system UI; keep the English form only where the app copy names the Apple surface.",
     "Dynamic Island": "Apple product name. Keep in English. doNotTranslate.",
     "Apple ID": "Apple account name. Keep in English. doNotTranslate.",
-    "Generating": "Participle used as a state label for the server-side creation (about 2 minutes). Not \"producing\" or electricity. Shipped as \"Generando\" in the catalog's style."
+    "Generating": "Participle used as a state label for the server-side creation (about 2 minutes). Not \"producing\" or electricity. Shipped as \"Generando\" in the catalog's style.",
+    "AI data sharing": "Feature name for the consent screen and the Settings row. Use the same wording in both places. Sentence case, \"Compartir datos con IA\", not a title-case phrase.",
+    "Permission": "Masculine noun for the user's consent to AI data sharing, granted or withdrawn. Not a system permission prompt. Apple's own permission sheets use the platform's Spanish (Latin America) wording.",
+    "Permission granted": "Status label. \"otorgado\" is masculine to agree with \"permiso\". Says the user has consented, not that they were given money or rights.",
+    "Withdraw permission": "Infinitive button label, no period. Revokes the AI data sharing consent (reversible). Do not use \"retirar dinero\" or other financial senses.",
+    "AI features are paused": "Status line shown after consent is withdrawn. \"funciones\" is feminine plural, so \"en pausa\" stays unchanged. \"IA\" is the standard Spanish abbreviation for AI. Not a bug report.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Brand name, kept in Latin letters. Do not translate or inflect. doNotTranslate.",
+    "OpenAI": "Company name, kept in Latin letters. Do not translate or inflect. doNotTranslate.",
+    "Replicate": "Company name, kept in Latin letters. Do not translate or inflect. doNotTranslate."
   }
 }

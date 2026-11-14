@@ -11,6 +11,7 @@ Main features and screens:
 - Settings: Premium row, Vibe (accent palette), persona details, Texting frequency, Notifications status, Memories, Backstory, Persona photos, Privacy, Terms, Delete all data, Version.
 - Premium paywall: messaging, more photos, more custom personas, auto-renewing subscriptions (Weekly and Yearly).
 - Live Activity for persona creation (Lock Screen / Dynamic Island): "You can leave My. Follow progress on your Lock Screen."
+- AI data sharing consent: a first-run screen ("Your choice about AI", "Agree & Continue") and a Settings row ("AI data sharing") that grants or withdraws permission for third-party AI services (Firebase, OpenAI, Replicate). Withdrawing shows "AI features are paused"; the copy names the providers, so keep them as Latin brand names.
 
 ## Voice and tone
 
@@ -74,7 +75,8 @@ Apple system terms the app relies on (use the platform's own translation of thes
 
 - "My" (the app name) is a brand. Keep it as "My" in Latin letters in every language, as the existing catalog does ("My هو تطبيق تجربة مرافق", "My és una aplicació de company experimental").
 - "my." (welcome wordmark) is a logo lockup. The existing catalog localizes it to a short word plus period (de "meine.", fr "moi.", ja "私の。"). Follow the existing value for that locale; if none exists, keep "my." as the wordmark.
-- "Apple ID", "Lock Screen", "Dynamic Island", "Live Activity", "Premium Weekly", "Premium Yearly", "Terms of Service", "Privacy Policy" (legal document titles should match the terms and privacy pages in that locale).
+- "Apple ID", "Lock Screen", "Dynamic Island", "Live Activity", "Premium Weekly", "Premium Yearly".
+- "Terms" and "Privacy Policy" are the exception to keeping names in English: always translate them, with the wording the catalog's consent sentence already uses.
 - "Premium" as a product tier name: keep the English word unless the locale already uses a localized form in the catalog (fr, de, and ja currently keep or localize; check the existing value).
 - "AI" in the store copy and legal text.
 - Persona names are user data, never translated. Format strings with %@ are filled with the user's persona name.

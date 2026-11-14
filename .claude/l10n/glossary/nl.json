@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Bezig met genereren"
+    "Generating": "Bezig met genereren",
+    "AI data sharing": "Gegevens delen met AI",
+    "Permission": "Toestemming",
+    "Permission granted": "Toestemming gegeven",
+    "Withdraw permission": "Trek toestemming in",
+    "AI features are paused": "AI-functies zijn gepauzeerd",
+    "Privacy Policy": "Privacybeleid",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "Brand name, doNotTranslate. Keep 'My' in Latin letters everywhere, including the store text. The app name is never 'Mijn'.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, doNotTranslate in this glossary. Keep 'Lock Screen'. Apple's Dutch UI uses 'Vergrendelingsscherm'; confirm with the owner before switching.",
     "Dynamic Island": "Apple product name, doNotTranslate. Keep it in English.",
     "Apple ID": "Apple term, doNotTranslate. Keep the brand name in English.",
-    "Generating": "Participle used as a state label ('Bezig met genereren'), for a persona being created on the server (about two minutes, can be cancelled). Not 'produceren' or electricity."
+    "Generating": "Participle used as a state label ('Bezig met genereren'), for a persona being created on the server (about two minutes, can be cancelled). Not 'produceren' or electricity.",
+    "AI data sharing": "Feature name for the consent feature (Settings row and first-run screen). Common gender noun phrase, used as a label without an article. Keep it consistent with the Settings row the consent copy refers to. Not a system permission prompt.",
+    "Permission": "Consent noun, common gender ('de toestemming'), plural 'toestemmingen'. Means the user's agreement to AI data sharing, not an Apple system permission sheet. Apple's Dutch UI also uses 'Toestemming'.",
+    "Permission granted": "Status label, past participle used as an adjective ('toestemming gegeven'). Says the user has agreed to AI data sharing. Not a grant of money or rights.",
+    "Withdraw permission": "Button label that revokes AI data sharing consent, in the informal imperative ('Trek toestemming in'), matching the style rule for buttons. Reversible, not a cash withdrawal.",
+    "AI features are paused": "Status line shown after consent is withdrawn. Participle 'gepauzeerd' is the state, so use the passive form 'zijn gepauzeerd'. Not a bug report. 'AI' stays in Latin letters.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Brand name, doNotTranslate. Keep 'Firebase' in Latin letters in every string.",
+    "OpenAI": "Company name, doNotTranslate. Keep 'OpenAI' in Latin letters. Do not inflect it or add Dutch articles to the name itself.",
+    "Replicate": "Company name, doNotTranslate. Keep 'Replicate' in Latin letters. It is a hosting service, so do not translate it as the verb 'repliceren'."
   }
 }

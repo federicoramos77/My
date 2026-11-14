@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "जनरेट हो रहा है"
+    "Generating": "जनरेट हो रहा है",
+    "AI data sharing": "AI डेटा शेयरिंग",
+    "Permission": "अनुमति",
+    "Permission granted": "अनुमति दी गई",
+    "Withdraw permission": "अनुमति वापस लें",
+    "AI features are paused": "AI सुविधाएं रोकी गई हैं",
+    "Privacy Policy": "गोपनीयता नीति",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep Latin letters \"My\" in every Hindi string. doNotTranslate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, doNotTranslate. Keep in English per the flag. Hindi iOS shows लॉक स्क्रीन; review if the team wants the platform form.",
     "Dynamic Island": "Apple product name, doNotTranslate. Keep in English.",
     "Apple ID": "Apple account name, doNotTranslate. Keep in English.",
-    "Generating": "The persona is being created on the server (about 2 minutes) and can be cancelled. जनरेट हो रहा है is the state label; use the progressive form, not production or electricity."
+    "Generating": "The persona is being created on the server (about 2 minutes) and can be cancelled. जनरेट हो रहा है is the state label; use the progressive form, not production or electricity.",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). शेयर is the Hindi iOS term for Share, so शेयरिंग is used. Keep it identical to the Settings row label.",
+    "Permission": "Noun for the user's consent to AI data sharing, not a system permission sheet. अनुमति is the Hindi iOS term for permission.",
+    "Permission granted": "Status label: consent to AI data sharing has been given. दी गई agrees with अनुमति (feminine).",
+    "Withdraw permission": "Button that revokes AI data sharing consent. Imperative आप form (वापस लें). Reversible, so not a destructive wording.",
+    "AI features are paused": "Status line shown after consent is withdrawn. सुविधाएं is feminine plural, so the participle रोकी गई हैं agrees with it. Not a bug report.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Brand name, doNotTranslate. Keep in Latin letters.",
+    "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
   }
 }

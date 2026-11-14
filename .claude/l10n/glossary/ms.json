@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Menjana"
+    "Generating": "Menjana",
+    "AI data sharing": "Perkongsian data AI",
+    "Permission": "Kebenaran",
+    "Permission granted": "Kebenaran diberikan",
+    "Withdraw permission": "Tarik balik kebenaran",
+    "AI features are paused": "Ciri AI dijeda",
+    "Privacy Policy": "Dasar Privasi",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep 'My' in Latin letters, never translate or transliterate. doNotTranslate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, the iOS Lock Screen. doNotTranslate: keep in English as the terms list specifies. Apple's own Malay UI may use a localized name, so check that if the rule changes.",
     "Dynamic Island": "Apple product name for the top-of-screen Live Activity area. doNotTranslate.",
     "Apple ID": "Apple account used for subscriptions. Brand name, doNotTranslate.",
-    "Generating": "State label while the persona is created on the server (about 2 minutes), and can be cancelled. Participle used as a state label. Existing Malay convention for 'generate' is 'jana'."
+    "Generating": "State label while the persona is created on the server (about 2 minutes), and can be cancelled. Participle used as a state label. Existing Malay convention for 'generate' is 'jana'.",
+    "AI data sharing": "Feature name for the consent control in the Settings row and first-run screen. Noun phrase, sentence case. Keep the same wording wherever the feature is named so the Settings row and the consent copy match.",
+    "Permission": "Consent to AI data sharing, granted or withdrawn. This is not Apple’s system permission prompt. Use Apple’s Malay term ‘Kebenaran’ for permissions.",
+    "Permission granted": "Status label: the user has given AI data sharing consent. Noun form, so use ‘diberikan’ (given), not a verb phrase.",
+    "Withdraw permission": "Button that revokes AI data sharing consent. Imperative, no pronoun, as Apple’s iOS Malay does. The action is reversible.",
+    "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation stay off until permission is given again. ‘Dijeda’ is the passive of ‘jeda’ (pause), Apple’s iOS term. Keep ‘AI’ in Latin letters.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Brand name, doNotTranslate. Keep in Latin letters.",
+    "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
   }
 }

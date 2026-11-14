@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "جارٍ التوليد"
+    "Generating": "جارٍ التوليد",
+    "AI data sharing": "مشاركة البيانات مع الذكاء الاصطناعي",
+    "Permission": "الإذن",
+    "Permission granted": "تم منح الإذن",
+    "Withdraw permission": "سحب الإذن",
+    "AI features are paused": "ميزات الذكاء الاصطناعي متوقفة مؤقتاً",
+    "Privacy Policy": "سياسة الخصوصية",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name. Keep as Latin 'My' in every sentence, including Arabic ones; do not transliterate.",
@@ -107,6 +116,15 @@
     "Lock Screen": "Kept in English because it is marked doNotTranslate, though Apple's Arabic iOS UI calls it 'شاشة القفل'. Keep the English form everywhere in this app.",
     "Dynamic Island": "Apple product name, kept in English.",
     "Apple ID": "Apple account name, kept in English.",
-    "Generating": "Progressive participle 'جارٍ التوليد' for the server-side creation state. Use 'إنشاء' for the verb 'create' elsewhere, so the two terms stay distinct."
+    "Generating": "Progressive participle 'جارٍ التوليد' for the server-side creation state. Use 'إنشاء' for the verb 'create' elsewhere, so the two terms stay distinct.",
+    "AI data sharing": "Feature name for the consent setting, shown in the Settings row and on the first-run screen. Use the same words in both places. 'مشاركة البيانات' is the iOS term for data sharing.",
+    "Permission": "Noun for the user's consent to AI data sharing, not an Apple system permission prompt. Use this one word in every consent string.",
+    "Permission granted": "Status label. The participle 'منح' is the masculine dictionary form used with the feminine noun 'الإذن' as a verb object; keep the phrase as a status, not a sentence.",
+    "Withdraw permission": "Verb phrase for the button that revokes consent. 'سحب' here means revoke, not cash withdrawal; keep the object 'الإذن' so the sense is unambiguous.",
+    "AI features are paused": "Status line. 'متوقفة' agrees with the feminine plural 'ميزات' (broken-plural agreement takes the feminine singular adjective). It means off until permission is given again, not a bug.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Brand name, kept in Latin letters. Do not transliterate.",
+    "OpenAI": "Company name, kept in Latin letters.",
+    "Replicate": "Company name, kept in Latin letters. Do not translate the English verb sense 'replicate' when it appears as the provider name."
   }
 }

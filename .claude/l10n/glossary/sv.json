@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Genererar"
+    "Generating": "Genererar",
+    "AI data sharing": "Delning av AI-data",
+    "AI features are paused": "AI-funktionerna är pausade",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Permission": "Tillstånd",
+    "Permission granted": "Tillstånd givet",
+    "Withdraw permission": "Återkalla tillstånd",
+    "Privacy Policy": "Sekretesspolicy",
+    "Replicate": "Replicate"
   },
   "notes": {
     "my.": "Wordmark lockup on the welcome screen. Follows the shipped catalog value \"min.\".",
@@ -107,6 +116,15 @@
     "Lock Screen": "Apple term, kept in English per the app context (doNotTranslate).",
     "Dynamic Island": "Apple product name, kept in English.",
     "Apple ID": "Apple term, kept in English. Do not translate the brand name.",
-    "Generating": "Participle used as a state label, meaning the persona is being created on the server. Can be cancelled. Not the sense of producing electricity."
+    "Generating": "Participle used as a state label, meaning the persona is being created on the server. Can be cancelled. Not the sense of producing electricity.",
+    "AI data sharing": "Feature name, common gender: en delning. Used for the Settings row and the first-run consent screen, which must read the same. The noun is delning, not a datadelning compound.",
+    "AI features are paused": "Status line shown after consent is withdrawn. Plural subject (funktionerna) agrees with \"features\", not the singular AI-funktionen.",
+    "Firebase": "Brand name, kept in Latin letters. Google's backend service.",
+    "OpenAI": "Company name, kept in Latin letters.",
+    "Permission": "Consent for AI data sharing, not the system permission sheet. Neuter noun: ett tillstånd (plural tillstånd).",
+    "Permission granted": "Status label. Neuter past participle \"givet\" agrees with tillstånd. Means consent has been given, not an access right.",
+    "Withdraw permission": "Button verb phrase in imperative form. Revokes consent; the action is reversible.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Replicate": "Company name, kept in Latin letters. Third-party hosting service for image models."
   }
 }

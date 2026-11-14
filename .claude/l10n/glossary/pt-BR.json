@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Gerando"
+    "Generating": "Gerando",
+    "AI data sharing": "Compartilhamento de dados com IA",
+    "AI features are paused": "Recursos de IA pausados",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Permission": "Permissão",
+    "Permission granted": "Permissão concedida",
+    "Withdraw permission": "Retirar permissão",
+    "Privacy Policy": "Política de Privacidade",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never translate or transliterate. doNotTranslate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, kept in English as the glossary's doNotTranslate rule requires. Apple's own pt-BR iOS uses \"Tela de Bloqueio\"; change this entry if the team decides to localize it.",
     "Dynamic Island": "Apple product name, keep in English.",
     "Apple ID": "Apple account name, keep in English as the glossary's doNotTranslate rule requires. Apple's pt-BR interface calls it \"ID Apple\" in running text.",
-    "Generating": "State label for the persona being created on the server, a present participle. \"Gerando\" is the chosen value; not \"Produzindo\" or \"Criando\"."
+    "Generating": "State label for the persona being created on the server, a present participle. \"Gerando\" is the chosen value; not \"Produzindo\" or \"Criando\".",
+    "AI data sharing": "Feature name, shared by the Settings row and the first-run consent screen. Use the same wording in both places. Uncountable noun phrase, capitalized only at the start.",
+    "AI features are paused": "Status line shown after consent is withdrawn. \"Recursos\" is masculine plural, so \"pausados\" takes the masculine plural form. A status, not a bug report.",
+    "Firebase": "Google brand, kept in Latin letters and not translated. doNotTranslate.",
+    "OpenAI": "Company brand, kept in Latin letters and not translated. doNotTranslate.",
+    "Permission": "Noun for the user's consent to AI data sharing. Feminine (\"a permissão\"). Not the iOS system permission sheet, which uses Apple's own pt-BR wording.",
+    "Permission granted": "Status label. \"Concedida\" is feminine to agree with \"permissão\". Not money or access rights.",
+    "Withdraw permission": "Button label in the infinitive, like \"Enviar\" and the other button labels in the catalog. Revokes AI data sharing consent, which is reversible.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Replicate": "Company brand, kept in Latin letters and not translated. doNotTranslate."
   }
 }

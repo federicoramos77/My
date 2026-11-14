@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "กำลังสร้าง"
+    "Generating": "กำลังสร้าง",
+    "AI data sharing": "การแชร์ข้อมูลกับ AI",
+    "Permission": "การอนุญาต",
+    "Permission granted": "ได้รับการอนุญาตแล้ว",
+    "Withdraw permission": "ถอนการอนุญาต",
+    "AI features are paused": "ฟีเจอร์ AI ถูกหยุดชั่วคราว",
+    "Privacy Policy": "นโยบายความเป็นส่วนตัว",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "My": "App name and brand. Keep Latin \"My\", never transliterate. DoNotTranslate.",
@@ -108,6 +117,15 @@
     "Lock Screen": "Apple system term, kept in English per the glossary rule.",
     "Dynamic Island": "Apple product name, kept in English.",
     "Apple ID": "Apple account used for subscriptions. Brand name, kept in English.",
-    "Generating": "The persona is being created on the server (about 2 minutes); can be cancelled. Use กำลังสร้าง. Same process as Creating."
+    "Generating": "The persona is being created on the server (about 2 minutes); can be cancelled. Use กำลังสร้าง. Same process as Creating.",
+    "AI data sharing": "Feature name for the consent setting (Settings row and first-run screen). Use การแชร์ข้อมูลกับ AI consistently so the consent copy matches the Settings row. No existing catalog value.",
+    "Permission": "Consent to AI data sharing, granted or withdrawn. Use การอนุญาต for this consent noun. It is not the system permission prompt, which follows Apple's own Thai wording.",
+    "Permission granted": "Status label: the user has given AI data sharing consent. Adjective phrase ได้รับการอนุญาตแล้ว, not a grant of money or rights.",
+    "Withdraw permission": "Button that revokes AI data sharing consent. Verb phrase ถอนการอนุญาต (revoke the permission), reversible.",
+    "AI features are paused": "Status line shown after consent is withdrawn: AI chat and generation stay off until permission is given again. Use หยุดชั่วคราว (paused), not ยกเลิก (cancelled).",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Google backend brand. Keep Latin letters. Do not transliterate.",
+    "OpenAI": "AI company brand. Keep Latin letters. Do not transliterate.",
+    "Replicate": "Hosting service brand. Keep Latin letters. Do not transliterate."
   }
 }

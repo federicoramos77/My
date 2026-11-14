@@ -54,7 +54,16 @@
     "Lock Screen": "Lock Screen",
     "Dynamic Island": "Dynamic Island",
     "Apple ID": "Apple ID",
-    "Generating": "Δημιουργείται"
+    "Generating": "Δημιουργείται",
+    "AI data sharing": "Κοινοποίηση δεδομένων AI",
+    "Permission": "Συγκατάθεση",
+    "Permission granted": "Συγκατάθεση δόθηκε",
+    "Withdraw permission": "Ανάκληση συγκατάθεσης",
+    "AI features are paused": "Οι λειτουργίες AI είναι σε παύση",
+    "Privacy Policy": "Πολιτική Απορρήτου",
+    "Firebase": "Firebase",
+    "OpenAI": "OpenAI",
+    "Replicate": "Replicate"
   },
   "notes": {
     "persona": "Feminine noun (η περσόνα, της περσόνας). Adjectives and participles agree with it (\"η περσόνα σας\", \"Η περσόνα σας θα ξεχάσει\"). The app UI uses it everywhere, never \"companion\" (συνοδός).",
@@ -106,6 +115,15 @@
     "Lock Screen": "Kept in English (doNotTranslate), per this app's glossary flag. Apple Greek localizes it as \"Κλειδωμένη οθόνη\"; if the flag is removed, use that form.",
     "Dynamic Island": "Apple product name. Kept in English.",
     "Apple ID": "Apple account name. Kept in English.",
-    "Generating": "State label used as a participle: \"Δημιουργείται\". The noun \"Δημιουργία\" is for headings."
+    "Generating": "State label used as a participle: \"Δημιουργείται\". The noun \"Δημιουργία\" is for headings.",
+    "AI data sharing": "Feature name, feminine (η κοινοποίηση). Matches the Settings row and the consent screen title. \"Κοινή χρήση\" is Apple's word for Share, so it is avoided here. No Greek catalog example exists yet.",
+    "Permission": "Consent noun (η συγκατάθεση), as in GDPR usage, not the system permission sheet. Use the same word in \"Permission granted\" and \"Withdraw permission\". No Greek catalog example exists yet.",
+    "Permission granted": "Status label with a feminine subject: \"Συγκατάθεση δόθηκε\". Short, sentence case. No Greek catalog example exists yet.",
+    "Withdraw permission": "Button, imperative as a noun phrase: \"Ανάκληση συγκατάθεσης\". Matches the Greek GDPR phrase \"ανάκληση της συγκατάθεσης\". No Greek catalog example exists yet.",
+    "AI features are paused": "Status line. The subject \"λειτουργίες\" is feminine plural, so \"σε παύση\" stays unchanged. No Greek catalog example exists yet.",
+    "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
+    "Firebase": "Brand name, kept in Latin letters.",
+    "OpenAI": "Company name, kept in Latin letters.",
+    "Replicate": "Company name, kept in Latin letters."
   }
 }

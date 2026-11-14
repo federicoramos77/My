@@ -2780,6 +2780,684 @@
         }
       }
     },
+    "Agree & Continue" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أوافق ومتابعة"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepta i continua"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Souhlasit a pokračovat"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepter og fortsæt"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zustimmen und fortfahren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συμφωνώ και συνέχεια"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agree & Continue"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agree & continue"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agree & Continue"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptar y continuar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptar y continuar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hyväksy ja jatka"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepter et continuer"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepter et continuer"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסכם והמשך"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहमत हैं और जारी रखें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slažem se i nastavljam"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egyetértek és folytatom"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setuju & Lanjutkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accetto e continua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同意して続ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동의하고 계속"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setuju & Teruskan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Godta og fortsett"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akkoord en doorgaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zgadzam się i kontynuuj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concordar e continuar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concordar e continuar"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunt de acord și continuă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согласиться и продолжить"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Godkänn och fortsätt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยอมรับและต่อไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kabul edin ve devam edin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Погодитися і продовжити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đồng ý và tiếp tục"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同意并继续"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同意並繼續"
+          }
+        }
+      }
+    },
+    "AI data sharing" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة البيانات مع الذكاء الاصطناعي"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartició de dades amb IA"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sdílení dat s AI"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI-datadeling"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Datenweitergabe"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κοινοποίηση δεδομένων AI"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI data sharing"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI data sharing"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI data sharing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir datos con IA"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir datos con IA"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tietojen jakaminen tekoälylle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partage de données avec l'IA"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partage des données avec l'IA"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שיתוף נתונים עם AI"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI डेटा शेयरिंग"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijeljenje podataka za AI"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI-adatmegosztás"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berbagi data AI"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condivisione dei dati con l'IA"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIデータ共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 데이터 공유"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkongsian data AI"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-datadeling"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gegevens delen met AI"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępnianie danych AI"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhamento de dados com IA"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partilha de dados com IA"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partajarea datelor cu IA"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передача данных сервисам ИИ"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delning av AI-data"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การแชร์ข้อมูลกับ AI"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zeka veri paylaşımı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обмін даними зі ШІ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chia sẻ dữ liệu với AI"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 数据共享"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 資料分享"
+          }
+        }
+      }
+    },
+    "AI features are paused" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ميزات الذكاء الاصطناعي متوقفة مؤقتاً"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les funcions d'IA estan en pausa"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funkce AI jsou pozastaveny"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI-funktioner er sat på pause"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Funktionen sind pausiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι λειτουργίες AI είναι σε παύση"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI features are paused"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI features are paused"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI features are paused"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las funciones de IA están en pausa"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las funciones de IA están en pausa"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekoälyominaisuudet ovat tauolla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctions IA suspendues"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctions d'IA suspendues"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תכונות AI מושהות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI सुविधाएं रोकी गई हैं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI značajke su pauzirane"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az AI-funkciók szünetelnek"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fitur AI dijeda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funzioni IA in pausa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI機能は一時停止中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 기능 일시 중지됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciri AI dijeda"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-funksjonene er satt på pause"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI-functies zijn gepauzeerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funkcje AI są wstrzymane"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recursos de IA pausados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As funcionalidades de IA estão em pausa"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funcțiile IA sunt suspendate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Функции ИИ приостановлены"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI-funktionerna är pausade"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ฟีเจอร์ AI ถูกหยุดชั่วคราว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zeka özellikleri duraklatıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Функції ШІ призупинені"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tính năng AI đang tạm dừng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 功能已暂停"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 功能已暫停"
+          }
+        }
+      }
+    },
     "Are you absolutely sure?" : {
       "localizations" : {
         "ar" : {
@@ -3240,232 +3918,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自動"
-          }
-        }
-      }
-    },
-    "Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أحيِ شخصيتك المثالية، من الطباع إلى المظهر. يستغرق التوليد عادةً نحو دقيقتين، وقد يطول أكثر. يمكنك الإلغاء أثناء التشغيل."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dona vida a la persona ideal, des de la personalitat fins a l'aspecte. La creació sol trigar uns 2 minuts i pot trigar més. Pots cancel·lar-la mentre es fa."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vdechni život ideální personě od povahy po vzhled. Generování obvykle trvá asi 2 minuty a může trvat i déle. Dokud běží, můžeš to zrušit."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giv din ideelle persona liv, fra personlighed til udseende. Genereringen tager typisk omkring 2 minutter og kan tage længere. Du kan annullere, mens den kører."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erwecken Sie Ihre ideale Persönlichkeit zum Leben, von ihrem Wesen bis zu ihrem Aussehen. Die Erstellung dauert meist etwa 2 Minuten, manchmal länger. Sie können sie während des Vorgangs abbrechen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Δώστε ζωή στην ιδανική σας περσόνα, από την προσωπικότητα μέχρι την εμφάνιση. Η δημιουργία συνήθως διαρκεί περίπου 2 λεπτά και μπορεί να πάρει περισσότερο χρόνο. Μπορείτε να την ακυρώσετε όσο εκτελείται."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bring your ideal companion to life, from personality to appearance. Generation usually takes about 2 minutes and may take longer. You can cancel while it runs."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Da vida a tu persona ideal, desde su personalidad hasta su aspecto. La creación suele tardar unos 2 minutos, pero puede tardar más. Puedes cancelarla mientras se realiza."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Da vida a la persona que imaginas, desde su personalidad hasta su apariencia. Generarla suele tardar unos 2 minutos y puede tardar más. Puedes cancelar mientras se genera."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tuo ihanteellinen persona eloon, persoonallisuudesta ulkonäköön asti. Luominen kestää yleensä noin 2 minuuttia, mutta voi kestää pidempäänkin. Voit perua luomisen sen ollessa käynnissä."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Donnez vie à votre persona idéale, de sa personnalité à son apparence. La création prend généralement environ 2 minutes, parfois davantage. Vous pouvez l'annuler pendant la création."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Donnez vie à votre persona idéale, de sa personnalité à son apparence. La génération prend habituellement environ 2 minutes, parfois plus. Vous pouvez l'annuler pendant qu'elle est en cours."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "תן חיים לדמות האידיאלית שלך, מהאישיות ועד המראה. היצירה לוקחת בדרך כלל כשתי דקות, ועשויה להימשך זמן רב יותר. אפשר לבטל בזמן שהיא פועלת."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपने मनपसंद सहायक को उसके स्वभाव से लेकर रूप-रंग तक, सब कुछ तय करके जीवंत करें। बनने में आमतौर पर लगभग 2 मिनट लगते हैं, और इसमें ज़्यादा समय भी लग सकता है। यह चलते समय आप इसे रद्द कर सकते हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oživite svog idealnog suputnika, od osobnosti do izgleda. Generiranje obično traje oko 2 minute, a može potrajati i dulje. Možete otkazati dok traje."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elevenítsd meg az álmaid társát, a személyiségtől a megjelenésig. A generálás általában körülbelül 2 percet vesz igénybe, de tovább is tarthat. Futás közben megszakíthatod."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wujudkan persona impian Anda, dari kepribadian hingga penampilan. Pembuatannya biasanya memakan waktu sekitar 2 menit dan bisa lebih lama. Anda dapat membatalkannya selama proses berjalan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dai vita al personaggio ideale, dalla personalità all’aspetto. La creazione di solito richiede circa 2 minuti e può richiedere di più. Puoi annullarla mentre è in corso."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "理想のペルソナを、性格から外見まで形にしましょう。生成には通常約2分かかりますが、もっと長くかかることもあります。実行中はキャンセルできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "성격부터 외모까지, 이상적인 퍼소나를 만들 수 있습니다. 생성에는 보통 2분 정도 걸리며, 더 오래 걸릴 수도 있습니다. 생성 중에는 취소할 수 있습니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hidupkan persona ideal anda, daripada personaliti hingga rupa. Penjanaan biasanya mengambil masa kira-kira 2 minit dan mungkin lebih lama. Anda boleh batalkan semasa ia sedang berjalan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gi liv til den perfekte personaen din, fra personlighet til utseende. Generering tar vanligvis rundt 2 minutter, og kan ta lengre tid. Du kan avbryte mens den pågår."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Breng je ideale persona tot leven, van persoonlijkheid tot uiterlijk. Het genereren duurt meestal ongeveer 2 minuten en kan langer duren. Je kunt annuleren terwijl het bezig is."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ożyw wymarzoną personę, od osobowości po wygląd. Generowanie zwykle trwa około 2 minut, a czasem dłużej. Możesz je anulować w trakcie."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dê vida à persona ideal, da personalidade à aparência. A geração costuma levar cerca de 2 minutos e pode demorar mais. Você pode cancelar enquanto ela estiver em andamento."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dê vida à sua persona ideal, da personalidade à aparência. A criação demora normalmente cerca de 2 minutos, mas pode demorar mais. Pode cancelar enquanto decorre."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dă viață personei ideale, de la personalitate până la aspect. Generarea durează de obicei aproximativ 2 minute și poate dura mai mult. Poți anula cât timp rulează."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Создайте идеального персонажа — от характера до внешности. Создание обычно занимает около 2 минут, иногда дольше. Пока оно идёт, его можно отменить."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ge liv åt din drömpersona, från personlighet till utseende. Skapandet tar oftast cirka 2 minuter men kan ta längre tid. Du kan avbryta medan det pågår."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "สร้างบุคคลในฝันของคุณขึ้นมา ตั้งแต่นิสัยไปจนถึงรูปลักษณ์ การสร้างมักใช้เวลาประมาณ 2 นาที และอาจนานกว่านั้น คุณยกเลิกได้ระหว่างที่กำลังสร้าง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İdeal kişiliğinizi, kişilik özelliklerinden görünümüne kadar hayata geçirin. Oluşturma genellikle yaklaşık 2 dakika sürer, daha uzun da sürebilir. Çalışırken iptal edebilirsiniz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Оживіть ідеальну персону, від характеру до зовнішності. Створення зазвичай триває близько 2 хвилин, а іноді й довше. Ви можете скасувати його, поки воно триває."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hãy đưa nhân vật lý tưởng của bạn vào đời, từ tính cách đến ngoại hình. Việc tạo thường mất khoảng 2 phút, đôi khi lâu hơn. Bạn có thể hủy trong lúc đang chạy."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从性格到外貌，打造您理想中的角色。生成通常需要约 2 分钟，也可能更久。生成过程中您可以随时取消。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "從個性到外表，打造您理想中的個性。生成通常需要約 2 分鐘，也可能更久。生成過程中可以取消。"
           }
         }
       }
@@ -5076,228 +5528,228 @@
         }
       }
     },
-    "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead." : {
+    "Choose their personality, interests, and appearance." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختر طباعها واهتماماتها ومظهرها. هل تفضّل بدء المحادثة فوراً؟ اختر شخصية جاهزة بدلاً من ذلك."
+            "value" : "اختر الشخصية والاهتمامات والمظهر."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tria la seva personalitat, els seus interessos i el seu aspecte. Prefereixes començar a xatejar ara mateix? Tria una persona predefinida."
+            "value" : "Tria la seva personalitat, interessos i aspecte."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyber její povahu, zájmy a vzhled. Chceš psát hned? Vyber si raději připravenou personu."
+            "value" : "Vyber osobnost, zájmy a vzhled."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vælg personlighed, interesser og udseende. Vil du hellere begynde at chatte med det samme? Vælg en færdiglavet persona i stedet."
+            "value" : "Vælg deres personlighed, interesser og udseende."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Legen Sie Persönlichkeit, Interessen und Aussehen fest. Möchten Sie sofort chatten? Wählen Sie stattdessen eine fertige Persönlichkeit."
+            "value" : "Wählen Sie Charakter, Interessen und Aussehen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιλέξτε την προσωπικότητα, τα ενδιαφέροντα και την εμφάνισή της. Προτιμάτε να αρχίσετε αμέσως τη συζήτηση; Επιλέξτε αντ' αυτού μια έτοιμη περσόνα."
+            "value" : "Επιλέξτε την προσωπικότητα, τα ενδιαφέροντα και την εμφάνιση της περσόνας."
           }
         },
         "en-AU" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead."
+            "value" : "Choose their personality, interests, and appearance."
           }
         },
         "en-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead."
+            "value" : "Choose their personality, interests, and appearance."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose their personality, interests, and appearance. Prefer to start chatting right away? Choose a ready-made persona instead."
+            "value" : "Choose their personality, interests, and appearance."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige su personalidad, sus intereses y su aspecto. ¿Prefieres empezar a chatear ya? Mejor elige una persona predefinida."
+            "value" : "Elige su personalidad, sus intereses y su apariencia."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige su personalidad, sus intereses y su apariencia. ¿Prefieres empezar a chatear de inmediato? Mejor elige una persona predefinida."
+            "value" : "Elige su personalidad, sus intereses y su apariencia."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valitse persoonallisuus, kiinnostuksen kohteet ja ulkonäkö. Haluatko aloittaa keskustelun heti? Valitse sen sijaan valmis persona."
+            "value" : "Valitse heidän persoonallisuutensa, kiinnostuksensa ja ulkonäkönsä."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez sa personnalité, ses centres d'intérêt et son apparence. Vous préférez discuter tout de suite ? Choisissez plutôt une persona prête à l'emploi."
+            "value" : "Choisissez sa personnalité, ses centres d'intérêt et son apparence."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez sa personnalité, ses intérêts et son apparence. Vous préférez discuter tout de suite ? Choisissez plutôt une persona prête à l'emploi."
+            "value" : "Choisissez sa personnalité, ses intérêts et son apparence."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בחר את האישיות, תחומי העניין והמראה של הדמות. מעדיף להתחיל לשוחח מיד? בחר במקום דמות מוכנה מראש."
+            "value" : "בחר אישיות, תחומי עניין ומראה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "उनका स्वभाव, दिलचस्पियां और रूप-रंग चुनें। तुरंत बातचीत शुरू करना चाहते हैं? तो इसकी बजाय बना-बनाया सहायक चुनें।"
+            "value" : "उनका व्यक्तित्व, रुचियां और रूप-रंग चुनें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odaberite osobnost, interese i izgled. Želite odmah početi razgovor? Odaberite gotovu personu."
+            "value" : "Odaberite njihovu osobnost, interese i izgled."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Válaszd ki a személyiségét, érdeklődési körét és megjelenését. Inkább rögtön csevegnél? Válassz helyette kész personát."
+            "value" : "Válaszd ki a személyiségét, érdeklődési körét és megjelenését."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pilih kepribadian, minat, dan penampilannya. Ingin langsung mengobrol? Pilih persona siap pakai saja."
+            "value" : "Pilih kepribadian, minat, dan penampilan mereka."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Definisci la sua personalità, i suoi interessi e il suo aspetto. Preferisci iniziare subito a chattare? Scegli invece un personaggio pronto."
+            "value" : "Scegli personalità, interessi e aspetto del personaggio."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "性格、興味、外見を選んでください。すぐにチャットを始めたいですか？その場合は既製のペルソナを選んでください。"
+            "value" : "性格、興味、外見を選んでください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "성격, 관심사, 외모를 직접 고를 수 있습니다. 바로 대화를 시작하고 싶으신가요? 대신 기본 제공 퍼소나를 선택할 수 있습니다."
+            "value" : "성격, 관심사, 외모를 선택합니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pilih personaliti, minat dan rupa mereka. Mahu terus berbual? Pilih persona sedia ada sebagai gantinya."
+            "value" : "Pilih personaliti, minat dan penampilan mereka."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Velg personlighet, interesser og utseende. Vil du heller begynne å chatte med en gang? Velg en ferdiglaget persona i stedet."
+            "value" : "Velg personlighet, interesser og utseende."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kies hun persoonlijkheid, interesses en uiterlijk. Wil je meteen beginnen met chatten? Kies dan een kant-en-klare persona."
+            "value" : "Kies hun persoonlijkheid, interesses en uiterlijk."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybierz osobowość, zainteresowania i wygląd. Wolisz od razu zacząć rozmawiać? Wybierz zamiast tego gotową personę."
+            "value" : "Wybierz osobowość, zainteresowania i wygląd persony."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha a personalidade, os interesses e a aparência dela. Prefere começar a conversar logo? Escolha uma persona pronta."
+            "value" : "Escolha a personalidade, os interesses e a aparência da persona."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha a personalidade, os interesses e a aparência da sua persona. Prefere começar a conversar já? Escolha antes uma persona pronta a usar."
+            "value" : "Escolha a personalidade, os interesses e o aspeto da sua persona."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alege personalitatea, interesele și aspectul. Preferi să începi conversația imediat? Alege în schimb o persona gata făcută."
+            "value" : "Alege personalitatea, interesele și aspectul."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Задайте характер, интересы и внешность. Хотите сразу начать общение? Выберите готового персонажа."
+            "value" : "Выберите характер, интересы и внешность."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Välj personlighet, intressen och utseende. Vill du hellre börja chatta direkt? Välj en färdig persona istället."
+            "value" : "Välj personlighet, intressen och utseende."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "กำหนดนิสัย ความสนใจ และรูปลักษณ์ของบุคคลนี้ อยากเริ่มคุยทันทีไหม เลือกบุคคลสำเร็จรูปแทนได้เลย"
+            "value" : "เลือกบุคลิก ความสนใจ และลักษณะภายนอกของบุคคลนี้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kişiliğini, ilgi alanlarını ve görünümünü seçin. Hemen sohbete başlamak mı istiyorsunuz? Bunun yerine hazır bir kişilik seçin."
+            "value" : "Kişiliğinizi, ilgi alanlarını ve görünümünü seçin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Задайте характер, інтереси та зовнішність. Хочете почати спілкування одразу? Оберіть готову персону натомість."
+            "value" : "Оберіть характер, інтереси та зовнішність."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chọn tính cách, sở thích và ngoại hình của nhân vật. Muốn trò chuyện ngay? Hãy chọn một nhân vật có sẵn."
+            "value" : "Hãy chọn tính cách, sở thích và diện mạo cho nhân vật mới."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设定角色的性格、兴趣和外貌。想马上开始聊天？请改选现成角色。"
+            "value" : "选择他们的性格、兴趣和外貌。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "設定其個性、興趣和外表。想馬上開始聊天？改選現成個性即可。"
+            "value" : "選擇他們的性格、興趣和外貌。"
           }
         }
       }
@@ -8515,6 +8967,232 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自訂個性"
+          }
+        }
+      }
+    },
+    "Data is sent through our Firebase backend. AI chat, moderation, image creation and proactive messages require your permission. You can decline or withdraw it at any time in Settings → AI data sharing." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُرسل البيانات عبر خادم Firebase. تتطلب محادثة الذكاء الاصطناعي والإشراف وإنشاء الصور والرسائل الاستباقية إذنك. يمكنك الرفض أو سحب الإذن في أي وقت من الإعدادات ← مشاركة البيانات مع الذكاء الاصطناعي."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les dades s'envien a través del nostre backend de Firebase. El xat amb IA, la moderació, la creació d'imatges i els missatges proactius necessiten el teu permís. Pots denegar-lo o retirar-lo en qualsevol moment a Configuració → Compartició de dades amb IA."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data se odesílají přes náš backend Firebase. Chat s AI, moderace, vytváření obrázků a proaktivní zprávy vyžadují tvůj souhlas. Souhlas můžeš kdykoli odmítnout nebo odvolat v Nastavení → Sdílení dat s AI."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data sendes gennem vores Firebase-backend. AI-chat, moderering, billedoprettelse og proaktive beskeder kræver din tilladelse. Du kan afslå eller trække din tilladelse tilbage når som helst i Indstillinger → AI-datadeling."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten werden über unser Firebase-Backend übermittelt. KI-Chat, Moderation, Bilderstellung und proaktive Nachrichten erfordern Ihre Einwilligung. Sie können sie jederzeit unter Einstellungen → KI-Datenweitergabe ablehnen oder widerrufen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα δεδομένα αποστέλλονται μέσω της υποδομής μας Firebase. Η συνομιλία με AI, ο έλεγχος περιεχομένου, η δημιουργία εικόνων και τα προληπτικά μηνύματα απαιτούν τη συγκατάθεσή σας. Μπορείτε να αρνηθείτε ή να ανακαλέσετε τη συγκατάθεσή σας ανά πάσα στιγμή στις Ρυθμίσεις → Κοινοποίηση δεδομένων AI."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data is sent through our Firebase backend. AI chat, moderation, image creation and proactive messages require your permission. You can decline or withdraw it at any time in Settings → AI data sharing."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data is sent through our Firebase backend. AI chat, moderation, image creation and proactive messages require your permission. You can decline or withdraw it at any time in Settings → AI data sharing."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data is sent through our Firebase backend. AI chat, moderation, image creation and proactive messages require your permission. You can decline or withdraw it at any time in Settings → AI data sharing."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos se envían a través de nuestro backend de Firebase. El chat con IA, la moderación, la creación de imágenes y los mensajes proactivos requieren tu permiso. Puedes rechazarlo o retirarlo en cualquier momento en Ajustes → Compartir datos con IA."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos se envían a través de nuestro backend de Firebase. El chat con IA, la moderación, la creación de imágenes y los mensajes proactivos requieren tu permiso. Puedes rechazarlo o retirarlo en cualquier momento en Ajustes → Compartir datos con IA."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiedot lähetetään Firebase-taustajärjestelmämme kautta. Tekoälykeskustelu, sisällön valvonta, kuvien luonti ja ennakoivat viestit vaativat luvan. Voit kieltäytyä tai peruuttaa luvan milloin tahansa kohdassa Asetukset → Tietojen jakaminen tekoälylle."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données sont transmises via notre backend Firebase. La discussion avec l'IA, la modération, la création d'images et les messages proactifs nécessitent votre autorisation. Vous pouvez refuser ou retirer cette autorisation à tout moment dans Réglages → Partage de données avec l'IA."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données sont envoyées par l'intermédiaire de notre infrastructure Firebase. Le clavardage avec l'IA, la modération, la création d'images et les messages proactifs nécessitent votre autorisation. Vous pouvez refuser ou retirer cette autorisation à tout moment dans Réglages → Partage des données avec l'IA."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המידע נשלח דרך השרת שלנו ב-Firebase. צ'אט AI, בקרת תוכן, יצירת תמונות והודעות יזומות דורשים את הסכמתך. ניתן לסרב או לבטל את ההסכמה בכל עת בהגדרות ← שיתוף נתונים עם AI."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका डेटा हमारे Firebase बैकएंड के ज़रिए भेजा जाता है। AI चैट, मॉडरेशन, इमेज बनाने और अपने-आप आने वाले संदेश के लिए आपकी अनुमति चाहिए। आप सेटिंग्स में जाकर AI डेटा शेयरिंग को कभी भी मना कर सकते हैं या वापस ले सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaci se šalju preko našeg Firebase backenda. AI chat, moderacija, izrada slika i proaktivne poruke zahtijevaju vaše dopuštenje. Možete ga odbiti ili povući u bilo kojem trenutku u Postavkama → Dijeljenje podataka za AI."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az adatokat a Firebase-háttérrendszerünkön keresztül küldjük. Az AI-csevegéshez, a moderáláshoz, a képkészítéshez és a proaktív üzenetekhez a hozzájárulásod szükséges. Bármikor elutasíthatod vagy visszavonhatod a Beállítások → AI-adatmegosztás menüpontban."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data dikirim melalui layanan backend Firebase kami. Chat AI, moderasi, pembuatan gambar, dan pesan proaktif memerlukan izin Anda. Anda dapat menolak atau mencabut izin kapan saja di Pengaturan → Berbagi data AI."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati vengono inviati tramite il nostro backend Firebase. La chat IA, la moderazione, la creazione di immagini e i messaggi proattivi richiedono il tuo consenso. Puoi rifiutare o revocare il consenso in qualsiasi momento in Impostazioni → Condivisione dei dati con l'IA."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "データはFirebaseのバックエンドを経由して送信されます。AIチャット、モデレーション、画像生成、先に届くメッセージには許可が必要です。設定 → AIデータ共有からいつでも拒否または取り消しができます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "데이터는 당사의 Firebase 백엔드를 통해 전송됩니다. AI 채팅, 콘텐츠 검사, 이미지 생성, 먼저 보내는 메시지에는 동의가 필요합니다. 설정 → AI 데이터 공유에서 언제든지 동의를 거부하거나 철회할 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data dihantar melalui perkhidmatan Firebase kami. Sembang AI, semakan kandungan, penjanaan imej dan mesej proaktif memerlukan kebenaran anda. Anda boleh menolak atau menarik balik kebenaran pada bila-bila masa dalam Tetapan → Perkongsian data AI."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data sendes gjennom vår Firebase-backend. KI-chat, moderering, bildegenerering og proaktive meldinger krever tillatelsen din. Du kan avslå eller trekke den tilbake når som helst i Innstillinger → KI-datadeling."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gegevens worden via onze Firebase-backend verstuurd. AI-chat, moderatie, beeldcreatie en proactieve berichten vereisen je toestemming. Je kunt die op elk moment weigeren of intrekken in Instellingen → Gegevens delen met AI."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane są wysyłane przez nasz backend Firebase. Czat z AI, moderacja, tworzenie obrazów oraz wiadomości wysyłane przez personę z własnej inicjatywy wymagają twojej zgody. Możesz odmówić albo cofnąć zgodę w dowolnym momencie w Ustawieniach → Udostępnianie danych AI."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados são enviados pelo nosso backend do Firebase. O chat com IA, a moderação, a criação de imagens e as mensagens proativas exigem sua permissão. Você pode recusar ou retirar a permissão a qualquer momento em Ajustes → Compartilhamento de dados com IA."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados são enviados através do nosso backend Firebase. O chat com IA, a moderação, a criação de imagens e as mensagens proativas requerem a sua permissão. Pode recusar ou retirar a permissão a qualquer momento em Definições → Partilha de dados com IA."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele sunt trimise prin backend-ul nostru Firebase. Conversația cu IA, moderarea, crearea de imagini și mesajele proactive necesită permisiunea ta. O poți refuza sau retrage oricând din Setări → Partajarea datelor cu IA."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные передаются через наш бэкенд на Firebase. Для чата с ИИ, модерации, создания изображений и сообщений, которые персонаж пишет первым, требуется ваше согласие. Вы можете отказаться от него или отозвать его в любой момент в разделе «Настройки» → «Передача данных сервисам ИИ»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data skickas via vår Firebase-backend. AI-chatt, moderering, bildskapande och proaktiva meddelanden kräver ditt tillstånd. Du kan avböja eller återkalla det när som helst under Inställningar → Delning av AI-data."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลจะถูกส่งผ่านระบบหลังบ้าน Firebase ของเรา การแชท AI การกลั่นกรองเนื้อหา การสร้างรูปภาพ และข้อความที่บุคคลทักมาก่อนต้องได้รับการอนุญาตจากคุณ คุณสามารถปฏิเสธหรือถอนการอนุญาตได้ทุกเมื่อในการตั้งค่า → การแชร์ข้อมูลกับ AI"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veriler, Firebase arka ucumuz üzerinden gönderilir. Yapay zeka sohbeti, moderasyon, görsel oluşturma ve proaktif mesajlar için izniniz gerekir. İstediğiniz zaman Ayarlar → Yapay zeka veri paylaşımı bölümünden izni reddedebilir veya geri alabilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані передаються через наш бекенд Firebase. Для чату зі ШІ, модерації, створення зображень і повідомлень, які персона пише першою, потрібен ваш дозвіл. Ви можете відмовитися від нього або відкликати дозвіл у будь-який час у Налаштуваннях → Обмін даними зі ШІ."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu được gửi qua backend Firebase của chúng tôi. Trò chuyện AI, kiểm duyệt, tạo ảnh và tin nhắn chủ động cần sự cho phép của bạn. Bạn có thể từ chối hoặc thu hồi bất cứ lúc nào trong Cài đặt → Chia sẻ dữ liệu với AI."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数据会通过我们的 Firebase 后端发送。AI 聊天、内容审核、图片生成和主动消息都需要您的授权。您可以随时在“设置”→“AI 数据共享”中拒绝或撤销授权。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "資料會透過我們的 Firebase 後端傳送。AI 聊天、內容審核、圖片生成和主動訊息都需要您的授權。您可以隨時在「設定」→「AI 資料分享」中拒絕或撤回授權。"
           }
         }
       }
@@ -12459,6 +13137,232 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "忘記一切？"
+          }
+        }
+      }
+    },
+    "Generation usually takes less than 2 minutes." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستغرق التوليد عادةً أقل من دقيقتين."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La generació sol trigar menys de 2 minuts."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generování obvykle trvá méně než 2 minuty."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oprettelsen tager normalt under 2 minutter."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Erstellung dauert in der Regel weniger als 2 Minuten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η δημιουργία συνήθως διαρκεί λιγότερο από 2 λεπτά."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generation usually takes less than 2 minutes."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generation usually takes less than 2 minutes."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generation usually takes less than 2 minutes."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La generación suele tardar menos de 2 minutos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La generación suele tardar menos de 2 minutos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luominen kestää yleensä alle 2 minuuttia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La création prend généralement moins de 2 minutes."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La génération prend habituellement moins de 2 minutes."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היצירה בדרך כלל נמשכת פחות מ-2 דקות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जनरेट होने में आमतौर पर 2 मिनट से कम समय लगता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generiranje obično traje manje od 2 minute."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A generálás általában 2 percnél kevesebb időt vesz igénybe."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembuatan biasanya memakan waktu kurang dari 2 menit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La generazione di solito richiede meno di 2 minuti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成には通常2分未満かかります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생성에는 보통 2분 미만이 걸립니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penjanaan biasanya mengambil masa kurang daripada 2 minit."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generering tar vanligvis under 2 minutter."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het genereren duurt meestal minder dan 2 minuten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generowanie zwykle trwa krócej niż 2 minuty."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A criação costuma levar menos de 2 minutos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A geração demora normalmente menos de 2 minutos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generarea durează de obicei mai puțin de 2 minute."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создание обычно занимает меньше 2 минут."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genereringen tar oftast mindre än 2 minuter."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การสร้างมักใช้เวลาไม่เกิน 2 นาที"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oluşturma genellikle 2 dakikadan kısa sürer."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Генерація зазвичай триває менше 2 хвилин."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Việc tạo thường mất chưa đến 2 phút."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成通常需要不到 2 分钟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成通常需要不到 2 分鐘。"
           }
         }
       }
@@ -17329,6 +18233,232 @@
         }
       }
     },
+    "My uses third-party AI services to bring your persona to life. Please review what is shared before you continue." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم My خدمات ذكاء اصطناعي من أطراف ثالثة لإحياء شخصيتك. يُرجى مراجعة ما يُشارَك قبل المتابعة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My utilitza serveis d'IA de tercers per donar vida a la teva persona. Revisa què es comparteix abans de continuar."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My používá služby AI třetích stran, aby tvoje persona ožila. Před pokračováním si prohlédni, co se sdílí."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My bruger tredjepartstjenester til AI for at bringe din persona til live. Gennemgå, hvad der deles, før du fortsætter."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My nutzt Dienste von Drittanbietern für KI, um Ihre Persönlichkeit zum Leben zu erwecken. Bitte prüfen Sie, was weitergegeben wird, bevor Sie fortfahren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η εφαρμογή My χρησιμοποιεί υπηρεσίες AI τρίτων για να δώσει ζωή στην περσόνα σας. Ελέγξτε τι κοινοποιείται πριν συνεχίσετε."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My uses third-party AI services to bring your persona to life. Please review what is shared before you continue."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My uses third-party AI services to bring your persona to life. Please review what is shared before you continue."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My uses third-party AI services to bring your persona to life. Please review what is shared before you continue."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My usa servicios de IA de terceros para dar vida a tu persona. Revisa lo que se comparte antes de continuar."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My usa servicios de IA de terceros para dar vida a tu persona. Revisa lo que se comparte antes de continuar."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My käyttää kolmannen osapuolen tekoälypalveluja personasi eloon herättämiseen. Tarkista ennen jatkamista, mitä jaetaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My utilise des services d'IA tiers pour donner vie à votre persona. Consultez ce qui est partagé avant de continuer."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My utilise des services d'IA tiers pour donner vie à votre persona. Veuillez examiner ce qui est partagé avant de continuer."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My משתמש בשירותי AI של צד שלישי כדי להחיות את הדמות שלך. עיין במה שנשלח לפני שתמשיך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My आपके सहायक को जीवंत बनाने के लिए तीसरे पक्ष की AI सेवाओं का उपयोग करता है। आगे बढ़ने से पहले कृपया देख लें कि क्या साझा किया जाएगा।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My koristi AI usluge trećih strana kako bi vaša persona oživjela. Pregledajte što se dijeli prije nego što nastavite."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A My harmadik fél AI-szolgáltatásait használja, hogy a persona életre keljen. Mielőtt folytatod, nézd át, milyen adatok kerülnek megosztásra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My menggunakan layanan AI pihak ketiga untuk menghidupkan persona Anda. Harap tinjau apa yang dibagikan sebelum melanjutkan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My usa servizi IA di terze parti per dare vita al tuo personaggio. Controlla cosa viene condiviso prima di continuare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Myは、ペルソナに命を吹き込むためにサードパーティのAIサービスを使用します。続ける前に、共有される内容をご確認ください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My는 퍼소나에 생명을 불어넣기 위해 제3자 AI 서비스를 사용합니다. 계속하기 전에 공유되는 항목을 검토하시기 바랍니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My menggunakan perkhidmatan AI pihak ketiga untuk menghidupkan persona anda. Sila semak apa yang dikongsi sebelum anda meneruskan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My bruker tredjeparts KI-tjenester for å gi personaen din liv. Les gjennom hva som deles, før du fortsetter."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My gebruikt AI-diensten van derden om je persona tot leven te brengen. Bekijk alsjeblieft wat er wordt gedeeld voordat je verdergaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My korzysta z zewnętrznych usług AI, aby ożywić twoją personę. Przejrzyj, co zostanie udostępnione, zanim przejdziesz dalej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A My usa serviços de IA de terceiros para dar vida à sua persona. Revise o que é compartilhado antes de continuar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A My utiliza serviços de IA de terceiros para dar vida à sua persona. Reveja o que é partilhado antes de continuar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My folosește servicii IA de la terți pentru a-ți da viață persona. Verifică, te rog, ce se trimite înainte să continui."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My использует сторонние сервисы ИИ, чтобы оживить вашего персонажа. Пожалуйста, ознакомьтесь с тем, что передаётся, прежде чем продолжить."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My använder AI-tjänster från tredje part för att ge din persona liv. Gå igenom vad som delas innan du fortsätter."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My ใช้บริการ AI จากผู้ให้บริการภายนอกเพื่อสร้างบุคคลของคุณให้มีชีวิต โปรดตรวจสอบข้อมูลที่จะถูกแชร์ก่อนดำเนินการต่อ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My, kişiliğinize hayat vermek için üçüncü taraf yapay zeka hizmetleri kullanır. Devam etmeden önce paylaşılan bilgileri lütfen gözden geçirin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My використовує сторонні сервіси ШІ, щоб оживити вашу персону. Перегляньте, що саме передається, перш ніж продовжити."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My sử dụng các dịch vụ AI của bên thứ ba để tạo nên nhân vật của bạn. Vui lòng xem lại những gì được chia sẻ trước khi tiếp tục."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My 使用第三方 AI 服务，让您的角色栩栩如生。继续之前，请先查看会分享哪些内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My 會使用第三方 AI 服務，讓您的個性栩栩如生。繼續之前，請先檢視會分享哪些內容。"
+          }
+        }
+      }
+    },
     "my." : {
       "localizations" : {
         "ar" : {
@@ -19882,6 +21012,232 @@
         }
       }
     },
+    "OpenAI" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
+          }
+        }
+      }
+    },
     "Palette" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -20111,6 +21467,232 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "調色盤"
+          }
+        }
+      }
+    },
+    "Permission granted" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم منح الإذن"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permís concedit"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Souhlas udělen"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilladelse givet"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einwilligung erteilt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συγκατάθεση δόθηκε"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permission granted"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permission granted"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permission granted"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permiso concedido"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permiso otorgado"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupa annettu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisation accordée"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisation accordée"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניתנה הסכמה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति दी गई"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopuštenje odobreno"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hozzájárulás megadva"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izin diberikan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenso concesso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동의됨"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kebenaran diberikan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillatelse gitt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toestemming gegeven"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zgoda udzielona"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissão concedida"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissão concedida"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permisiune acordată"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согласие предоставлено"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillstånd givet"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ได้รับการอนุญาตแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzin verildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозвіл надано"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã cho phép"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已授权"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已授權"
           }
         }
       }
@@ -21503,6 +23085,684 @@
         }
       }
     },
+    "Read the Privacy Policy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اقرأ سياسة الخصوصية"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llegeix la Política de Privacitat"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přečíst Zásady ochrany soukromí"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læs privatlivspolitikken"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzrichtlinie lesen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαβάστε την Πολιτική Απορρήτου"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the Privacy Policy"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the Privacy Policy"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the Privacy Policy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer la Política de Privacidad"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee la Política de Privacidad"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lue tietosuojakäytäntö"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la Politique de confidentialité"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la Politique de confidentialité"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קרא את מדיניות הפרטיות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपनीयता नीति पढ़ें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pročitajte pravila privatnosti"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olvasd el az Adatvédelmi szabályzatot"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baca Kebijakan Privasi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi l'Informativa sulla privacy"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライバシーポリシーを読む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인정보처리방침 읽기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baca Dasar Privasi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les personvernerklæringen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lees het Privacybeleid"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przeczytaj Politykę Prywatności"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leia a Política de Privacidade"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leia a Política de Privacidade"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citește Politica de confidențialitate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитать Политику конфиденциальности"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läs sekretesspolicyn"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านนโยบายความเป็นส่วนตัว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizlilik Politikası'nı okuyun"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитайте Політику конфіденційності"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc Chính sách Quyền riêng tư"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "阅读隐私政策"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閱讀隱私政策"
+          }
+        }
+      }
+    },
+    "Receives image prompts based on your conversation and persona details, generated reference images, and a random user ID to create persona and chat images. These requests use OpenAI image models hosted through Replicate." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُرسل مطالبات الصور المستندة إلى محادثتك وتفاصيل الشخصية والصور المرجعية المُنشأة ومعرّفاً عشوائياً للمستخدم، لإنشاء صور الشخصية والمحادثة. تستخدم هذه الطلبات نماذج صور OpenAI المستضافة عبر Replicate."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rep indicacions d'imatge basades en la teva conversa i en els detalls de la persona, les imatges de referència generades i un ID d'usuari aleatori per crear imatges de la persona i del xat. Aquestes sol·licituds fan servir models d'imatge d'OpenAI allotjats a Replicate."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přijímá zadání pro obrázky vycházející z tvé konverzace a detailů persony, vygenerované referenční obrázky a náhodné ID uživatele pro vytváření obrázků persony a chatu. Tyto požadavky používají obrazové modely OpenAI hostované na Replicate."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modtager billedprompts baseret på din samtale og persona-oplysninger, genererede referencebilleder og et tilfældigt bruger-ID for at oprette persona- og chatbilleder. Anmodningerne bruger OpenAI-billedmodeller, der hostes via Replicate."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfängt Bildanfragen auf Basis Ihres Gesprächs und der Angaben zur Persönlichkeit, generierte Referenzbilder sowie eine zufällige Nutzer-ID, um Bilder für die Persönlichkeit und den Chat zu erstellen. Diese Anfragen verwenden OpenAI-Bildmodelle, die über Replicate betrieben werden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Λαμβάνει περιγραφές εικόνων βάσει της συνομιλίας σας και των στοιχείων της περσόνας, δημιουργημένες εικόνες αναφοράς και ένα τυχαίο αναγνωριστικό χρήστη, για τη δημιουργία εικόνων περσόνας και συνομιλίας. Τα αιτήματα αυτά χρησιμοποιούν μοντέλα εικόνων της OpenAI που φιλοξενούνται στο Replicate."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receives image prompts based on your conversation and persona details, generated reference images, and a random user ID to create persona and chat images. These requests use OpenAI image models hosted through Replicate."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receives image prompts based on your conversation and persona details, generated reference images, and a random user ID to create persona and chat images. These requests use OpenAI image models hosted through Replicate."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receives image prompts based on your conversation and persona details, generated reference images, and a random user ID to create persona and chat images. These requests use OpenAI image models hosted through Replicate."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recibe instrucciones de imagen basadas en tu conversación y en los datos de la persona, las imágenes de referencia generadas y un ID de usuario aleatorio para crear imágenes de la persona y del chat. Estas solicitudes usan modelos de imagen de OpenAI alojados en Replicate."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recibe instrucciones de imagen basadas en tu conversación y en los detalles de la persona, imágenes de referencia generadas y un ID de usuario aleatorio para crear imágenes de la persona y del chat. Estas solicitudes usan modelos de imagen de OpenAI alojados en Replicate."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vastaanottaa kuvakehotteet, jotka perustuvat keskusteluusi ja personasi tietoihin, luotuihin viitekuviin sekä satunnaiseen käyttäjätunnukseen personan ja keskustelukuvien luomista varten. Nämä pyynnöt käyttävät Replicate:n kautta isännöityjä OpenAI-kuvamalleja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reçoit des requêtes d'images basées sur votre conversation et les détails de votre persona, les images de référence générées et un identifiant utilisateur aléatoire pour créer les images du persona et les images de discussion. Ces requêtes utilisent des modèles d'images OpenAI hébergés via Replicate."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reçoit des instructions de création d'images fondées sur votre conversation et les détails de la persona, des images de référence générées et un identifiant utilisateur aléatoire pour créer des images de persona et de clavardage. Ces requêtes utilisent des modèles d'images d'OpenAI hébergés par Replicate."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מקבל הנחיות ליצירת תמונות על בסיס השיחה ופרטי הדמות, תמונות ייחוס שנוצרו ומזהה משתמש אקראי, כדי ליצור תמונות לדמות ולשיחה. הבקשות האלה משתמשות במודלים ליצירת תמונות של OpenAI המתארחים דרך Replicate."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी बातचीत और सहायक की जानकारी पर आधारित इमेज प्रॉम्प्ट, बनाए गए संदर्भ चित्र और एक यादृच्छिक उपयोगकर्ता ID प्राप्त करता है, ताकि सहायक और चैट की इमेज बनाई जा सकें। ये अनुरोध Replicate पर होस्ट किए गए OpenAI इमेज मॉडल का उपयोग करते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima upite za slike na temelju vašeg razgovora i podataka o personi, generirane referentne slike te nasumični korisnički ID za izradu slika persone i chata. Ti zahtjevi koriste OpenAI modele za slike koji se pokreću putem usluge Replicate."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megkapja a beszélgetéseden és a persona adatain alapuló képleírásokat, a generált referenciaképeket és egy véletlenszerű felhasználói azonosítót, hogy persona- és csevegőképeket hozzon létre. Ezek a kérések a Replicate-en keresztül futtatott OpenAI-képmodelleket használják."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menerima prompt gambar berdasarkan percakapan Anda dan detail persona, gambar referensi yang dibuat, serta ID pengguna acak untuk membuat gambar persona dan chat. Permintaan ini menggunakan model gambar OpenAI yang dihosting melalui Replicate."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riceve prompt per immagini basati sulla tua conversazione e sui dettagli del personaggio, immagini di riferimento generate e un ID utente casuale per creare immagini del personaggio e della chat. Queste richieste usano i modelli di immagini di OpenAI ospitati su Replicate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会話とペルソナの詳細に基づく画像プロンプト、生成された参照画像、およびペルソナとチャットの画像を作成するためのランダムなユーザーIDを受け取ります。これらのリクエストは、Replicateを経由してホストされているOpenAIの画像モデルを使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대화와 퍼소나 정보를 바탕으로 한 이미지 프롬프트, 생성된 참조 이미지, 그리고 퍼소나 및 채팅 이미지를 만드는 데 쓰이는 임의의 사용자 ID를 받습니다. 이 요청은 Replicate에서 호스팅되는 OpenAI 이미지 모델을 사용합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menerima gesaan imej berdasarkan perbualan dan butiran persona anda, imej rujukan yang dijana, serta ID pengguna rawak untuk mencipta imej persona dan sembang. Permintaan ini menggunakan model imej OpenAI yang dihoskan melalui Replicate."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mottar bildeforespørsler basert på samtalen din og personadetaljene, genererte referansebilder og en tilfeldig bruker-ID for å lage bilder av personaen og bilder i chatten. Forespørslene bruker OpenAI-bildemodeller som kjøres via Replicate."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontvangt beeldprompts op basis van je gesprek en gegevens over de persona, gegenereerde referentiebeelden en een willekeurige gebruikers-ID om persona- en chatafbeeldingen te maken. Deze verzoeken gebruiken OpenAI-beeldmodellen die via Replicate worden gehost."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otrzymuje prompty do obrazów oparte na twojej rozmowie i szczegółach persony, wygenerowane obrazy referencyjne oraz losowy identyfikator użytkownika, aby tworzyć zdjęcia persony i czatu. Te żądania korzystają z modeli obrazów OpenAI hostowanych przez Replicate."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recebe instruções de imagem baseadas na sua conversa e nos detalhes da persona, imagens de referência geradas e um ID de usuário aleatório para criar imagens da persona e do chat. Essas solicitações usam modelos de imagem da OpenAI hospedados no Replicate."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recebe instruções para imagens baseadas na sua conversa e nos detalhes da persona, imagens de referência geradas e um ID de utilizador aleatório, para criar imagens da persona e do chat. Estes pedidos usam modelos de imagem da OpenAI alojados através do serviço Replicate."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primește prompturi pentru imagini bazate pe conversația ta și pe detaliile personei, imagini de referință generate și un ID de utilizator aleatoriu, pentru a crea imagini ale personei și din chat. Aceste cereri folosesc modele de imagini OpenAI găzduite prin Replicate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получает запросы на создание изображений на основе вашей переписки и данных о персонаже, сгенерированные эталонные изображения и случайный идентификатор пользователя для создания изображений персонажа и изображений для чата. Эти запросы используют модели изображений OpenAI, размещённые через Replicate."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tar emot bildprompter baserade på din konversation och personens uppgifter, genererade referensbilder och ett slumpmässigt användar-ID för att skapa bilder av personan och i chatten. Förfrågningarna använder OpenAI:s bildmodeller som körs via Replicate."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รับคำสั่งสร้างภาพที่อิงจากบทสนทนาและรายละเอียดของบุคคล ภาพอ้างอิงที่สร้างขึ้น และรหัสผู้ใช้แบบสุ่มเพื่อสร้างภาพของบุคคลและภาพในแชท คำขอเหล่านี้ใช้โมเดลสร้างภาพของ OpenAI ที่โฮสต์ผ่าน Replicate"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişilik ve sohbet görsellerini oluşturmak için konuşmanıza, kişilik ayrıntılarınıza, oluşturulan referans görsellerine ve rastgele bir kullanıcı kimliğine dayalı görsel istemleri alır. Bu istekler, Replicate üzerinden barındırılan OpenAI görsel modellerini kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отримує запити на зображення на основі вашої розмови та даних персони, згенеровані еталонні зображення та випадковий ідентифікатор користувача для створення зображень персони та зображень для чату. Ці запити використовують моделі зображень OpenAI, розміщені через Replicate."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhận lời nhắc tạo ảnh dựa trên cuộc trò chuyện và thông tin nhân vật của bạn, ảnh tham chiếu đã tạo, và một ID người dùng ngẫu nhiên để tạo ảnh nhân vật và ảnh trong trò chuyện. Các yêu cầu này sử dụng mô hình tạo ảnh OpenAI được lưu trữ qua Replicate."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接收基于您的对话和角色详情生成的图片提示词、生成的参考图片以及随机用户 ID，用于创建角色和聊天图片。这些请求使用通过 Replicate 托管的 OpenAI 图片模型。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "會接收根據您的對話和個性細節產生的圖片提示、已生成的參考圖片，以及隨機使用者 ID，用於建立個性和聊天圖片。這些請求會使用透過 Replicate 託管的 OpenAI 圖片模型。"
+          }
+        }
+      }
+    },
+    "Receives your messages and photos you send in chat, recent conversation, enabled memories, persona details and notes, time zone, and a random user ID. It creates replies, proactive messages and persona details, prepares image prompts, and checks submitted text for safety." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُرسل رسائلك والصور التي ترسلها في المحادثة وأحدث أجزاء المحادثة والذكريات المفعّلة وتفاصيل الشخصية وملاحظاتها والمنطقة الزمنية ومعرّفاً عشوائياً للمستخدم. وتُستخدم لإنشاء الردود والرسائل الاستباقية وتفاصيل الشخصية، وإعداد مطالبات الصور، والتحقق من سلامة النص المرسل."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rep els teus missatges i les fotos que envies al xat, la conversa recent, els records activats, els detalls i les notes de la persona, el fus horari i un ID d'usuari aleatori. Crea respostes, missatges proactius i detalls de la persona, prepara indicacions d'imatge i comprova si el text enviat és segur."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přijímá tvé zprávy a fotky, které v chatu pošleš, nedávnou konverzaci, zapnuté vzpomínky, detaily a poznámky k personě, časové pásmo a náhodné ID uživatele. Vytváří odpovědi, proaktivní zprávy a detaily persony, připravuje zadání pro obrázky a kontroluje odeslaný text z hlediska bezpečnosti."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modtager dine beskeder og fotos, du sender i chatten, den seneste samtale, aktiverede minder, persona-oplysninger og noter, tidszone og et tilfældigt bruger-ID. Tjenesten opretter svar, proaktive beskeder og persona-oplysninger, forbereder billedprompts og kontrollerer indsendt tekst for sikkerhed."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfängt Ihre Nachrichten und Fotos, die Sie im Chat senden, den jüngsten Gesprächsverlauf, aktivierte Erinnerungen, Angaben und Notizen zur Persönlichkeit, die Zeitzone und eine zufällige Nutzer-ID. Damit werden Antworten, proaktive Nachrichten und Angaben zur Persönlichkeit erstellt, Bildanfragen vorbereitet und eingereichter Text auf Sicherheit geprüft."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Λαμβάνει τα μηνύματα και τις φωτογραφίες που στέλνετε στη συνομιλία, την πρόσφατη συνομιλία, τις ενεργοποιημένες αναμνήσεις, τα στοιχεία και τις σημειώσεις της περσόνας, τη ζώνη ώρας και ένα τυχαίο αναγνωριστικό χρήστη. Δημιουργεί απαντήσεις, προληπτικά μηνύματα και στοιχεία περσόνας, προετοιμάζει περιγραφές εικόνων και ελέγχει το υποβαλλόμενο κείμενο για ασφάλεια."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receives your messages and photos you send in chat, recent conversation, enabled memories, persona details and notes, time zone, and a random user ID. It creates replies, proactive messages and persona details, prepares image prompts, and checks submitted text for safety."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receives your messages and photos you send in chat, recent conversation, enabled memories, persona details and notes, time zone, and a random user ID. It creates replies, proactive messages and persona details, prepares image prompts, and checks submitted text for safety."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receives your messages and photos you send in chat, recent conversation, enabled memories, persona details and notes, time zone, and a random user ID. It creates replies, proactive messages and persona details, prepares image prompts, and checks submitted text for safety."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recibe tus mensajes y las fotos que envíes en el chat, la conversación reciente, los recuerdos activados, los datos y notas de la persona, la zona horaria y un ID de usuario aleatorio. Genera respuestas, mensajes proactivos y datos de la persona, prepara instrucciones de imagen y comprueba que el texto enviado sea seguro."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recibe tus mensajes y las fotos que envías en el chat, la conversación reciente, los recuerdos activados, los detalles y notas de la persona, tu zona horaria y un ID de usuario aleatorio. Crea respuestas, mensajes proactivos y detalles de la persona, prepara instrucciones de imagen y revisa el texto enviado para verificar su seguridad."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vastaanottaa chatissa lähettämäsi viestit ja kuvat, viimeaikaisen keskustelun, käytössä olevat muistot, personan tiedot ja muistiinpanot, aikavyöhykkeen sekä satunnaisen käyttäjätunnuksen. Se luo vastaukset, ennakoivat viestit ja personan tiedot, valmistelee kuvakehotteet ja tarkistaa lähetetyn tekstin turvallisuuden varalta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reçoit vos messages et les photos que vous envoyez dans la discussion, la conversation récente, les souvenirs activés, les détails et notes du persona, le fuseau horaire et un identifiant utilisateur aléatoire. Il génère les réponses, les messages proactifs et les détails du persona, prépare les requêtes d'images et vérifie la sécurité du texte envoyé."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reçoit vos messages et les photos que vous envoyez dans le clavardage, la conversation récente, les souvenirs activés, les détails et notes de la persona, le fuseau horaire et un identifiant utilisateur aléatoire. Elle crée les réponses, les messages proactifs et les détails de la persona, prépare les instructions pour les images et vérifie la sécurité du texte soumis."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מקבל את ההודעות והתמונות שנשלחים בצ'אט, את השיחה האחרונה, את הזיכרונות שהופעלו, את פרטי הדמות וההערות עליה, את אזור הזמן ומזהה משתמש אקראי. הוא יוצר תשובות, הודעות יזומות ופרטי דמות, מכין הנחיות לתמונות ובודק את הטקסט שנשלח לבטיחות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके चैट में भेजे गए संदेश और फोटो, हाल की बातचीत, चालू की गई यादें, सहायक की जानकारी और नोट्स, समय क्षेत्र (time zone) और एक यादृच्छिक उपयोगकर्ता ID प्राप्त करता है। यह जवाब, अपने-आप आने वाले संदेश और सहायक की जानकारी बनाता है, इमेज प्रॉम्प्ट तैयार करता है, और भेजे गए टेक्स्ट की सुरक्षा जांचता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima vaše poruke i fotografije koje šaljete u chatu, nedavni razgovor, uključena sjećanja, podatke i bilješke o personi, vremensku zonu i nasumični korisnički ID. Stvara odgovore, proaktivne poruke i podatke o personi, priprema upite za slike te provjerava poslani tekst radi sigurnosti."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megkapja a csevegésben küldött üzeneteidet és fotóidat, a legutóbbi beszélgetést, a bekapcsolt emlékeket, a persona adatait és jegyzeteit, az időzónádat, valamint egy véletlenszerű felhasználói azonosítót. Válaszokat, proaktív üzeneteket és persona-adatokat készít, előkészíti a képleírásokat, és biztonsági szempontból ellenőrzi a beküldött szöveget."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menerima pesan dan foto yang Anda kirim di chat, percakapan terbaru, memori yang diaktifkan, detail dan catatan persona, zona waktu, serta ID pengguna acak. Layanan ini membuat balasan, pesan proaktif, dan detail persona, menyiapkan prompt gambar, dan memeriksa teks yang dikirim untuk keamanan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riceve i messaggi e le foto che invii in chat, la conversazione recente, i ricordi attivati, i dettagli e le note del personaggio, il fuso orario e un ID utente casuale. Crea risposte, messaggi proattivi e dettagli del personaggio, prepara prompt per le immagini e controlla il testo inviato per la sicurezza."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャットで送信したメッセージと写真、最近の会話、有効になっている記憶、ペルソナの詳細とメモ、タイムゾーン、ランダムなユーザーIDを受け取ります。返信、先に届くメッセージ、ペルソナの詳細を作成し、画像プロンプトを準備し、送信されたテキストの安全性を確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "채팅으로 보내는 메시지와 사진, 최근 대화, 사용 설정된 메모리, 퍼소나 세부 정보와 메모, 시간대, 임의의 사용자 ID를 받습니다. 답장, 먼저 보내는 메시지, 퍼소나 세부 정보를 만들고, 이미지 프롬프트를 준비하며, 제출된 텍스트의 안전성을 확인합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menerima mesej dan foto yang anda hantar dalam sembang, perbualan terkini, memori yang diaktifkan, butiran dan nota persona, zon waktu serta ID pengguna rawak. Ia menjana balasan, mesej proaktif dan butiran persona, menyediakan gesaan imej serta menyemak teks yang dihantar untuk keselamatan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mottar meldingene og bildene du sender i chatten, nylige samtaler, aktiverte minner, personadetaljer og notater, tidssone og en tilfeldig bruker-ID. Tjenesten lager svar, proaktive meldinger og personadetaljer, forbereder bildeforespørsler og sjekker innsendt tekst for sikkerhet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontvangt je berichten en foto's die je in de chat stuurt, het recente gesprek, ingeschakelde herinneringen, gegevens over de persona en notities, je tijdzone en een willekeurige gebruikers-ID. Het maakt antwoorden, proactieve berichten en gegevens over de persona, bereidt beeldprompts voor en controleert ingediende tekst op veiligheid."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otrzymuje twoje wiadomości i zdjęcia wysłane na czacie, ostatnią rozmowę, włączone wspomnienia, szczegóły i notatki o personie, strefę czasową oraz losowy identyfikator użytkownika. Tworzy odpowiedzi, wiadomości wysyłane z własnej inicjatywy i szczegóły persony, przygotowuje prompty do obrazów oraz sprawdza przesłany tekst pod kątem bezpieczeństwa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recebe suas mensagens e fotos enviadas no chat, a conversa recente, as memórias ativadas, os detalhes e as notas da persona, o fuso horário e um ID de usuário aleatório. Ele cria respostas, mensagens proativas e detalhes da persona, prepara instruções de imagem e verifica se o texto enviado é seguro."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recebe as suas mensagens e as fotos que envia no chat, a conversa recente, as memórias ativadas, os detalhes e as notas da persona, o fuso horário e um ID de utilizador aleatório. Cria respostas, mensagens proativas e detalhes da persona, prepara instruções para imagens e verifica o texto enviado quanto à segurança."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primește mesajele și pozele pe care le trimiți în chat, conversația recentă, memoriile activate, detaliile și notițele despre persona, fusul orar și un ID de utilizator aleatoriu. Creează răspunsuri, mesaje proactive și detalii despre persona, pregătește prompturi pentru imagini și verifică textul trimis pentru siguranță."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получает ваши сообщения и фото, которые вы отправляете в чате, недавнюю переписку, включённые воспоминания, данные и заметки о персонаже, часовой пояс и случайный идентификатор пользователя. Создаёт ответы, сообщения, которые персонаж пишет первым, и данные о персонаже, готовит запросы на изображения и проверяет отправленный текст на безопасность."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tjänsten tar emot dina meddelanden och foton som du skickar i chatten, den senaste konversationen, aktiverade minnen, uppgifter och anteckningar om personan, tidszon och ett slumpmässigt användar-ID. Den skapar svar, proaktiva meddelanden och uppgifter om personan, förbereder bildprompter och kontrollerar inskickad text för säkerhet."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รับข้อความและรูปภาพที่คุณส่งในแชท บทสนทนาล่าสุด ความทรงจำที่เปิดใช้งาน รายละเอียดและบันทึกของบุคคล เขตเวลา และรหัสผู้ใช้แบบสุ่ม ระบบใช้ข้อมูลนี้สร้างการตอบกลับ ข้อความที่บุคคลทักมาก่อน และรายละเอียดของบุคคล เตรียมคำสั่งสร้างภาพ และตรวจสอบข้อความที่ส่งเพื่อความปลอดภัย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sohbette gönderdiğiniz mesajları ve fotoğrafları, son konuşmayı, etkinleştirilmiş anıları, kişilik ayrıntılarını ve notlarını, saat dilimini ve rastgele bir kullanıcı kimliğini alır. Yanıtlar, proaktif mesajlar ve kişilik ayrıntıları oluşturur, görsel istemleri hazırlar ve gönderilen metni güvenlik açısından denetler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отримує ваші повідомлення та фото, які ви надсилаєте в чаті, останню розмову, увімкнені спогади, дані персони та нотатки, часовий пояс і випадковий ідентифікатор користувача. Він створює відповіді, повідомлення, які персона пише першою, і дані персони, готує запити на зображення та перевіряє надіслані тексти на безпеку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhận tin nhắn và ảnh bạn gửi trong trò chuyện, cuộc trò chuyện gần đây, các ký ức đang bật, thông tin và ghi chú của nhân vật, múi giờ, và một ID người dùng ngẫu nhiên. Dịch vụ này tạo câu trả lời, tin nhắn chủ động và thông tin nhân vật, chuẩn bị lời nhắc tạo ảnh, và kiểm tra nội dung văn bản đã gửi về mức độ an toàn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接收您在聊天中发送的消息和照片、近期对话、已启用的记忆、角色详情和备注、时区以及随机用户 ID。它会生成回复、主动消息和角色详情、准备图片提示词，并检查提交的文本是否安全。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "會接收您在聊天中傳送的訊息和照片、近期對話、已啟用的回憶、個性細節和備註、時區，以及隨機使用者 ID。它會建立回覆、主動訊息和個性細節、準備圖片提示，並檢查提交的文字是否安全。"
+          }
+        }
+      }
+    },
     "Regenerate limit reached." : {
       "localizations" : {
         "ar" : {
@@ -22200,6 +24460,232 @@
         }
       }
     },
+    "Replicate" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replicate"
+          }
+        }
+      }
+    },
     "Retake" : {
       "localizations" : {
         "ar" : {
@@ -22428,6 +24914,232 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新拍攝"
+          }
+        }
+      }
+    },
+    "Retry connection" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة محاولة الاتصال"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torna a provar la connexió"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkusit znovu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung erneut versuchen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δοκιμάστε ξανά τη σύνδεση"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry connection"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry connection"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry connection"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar conexión"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar conexión"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä uudelleen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer la connexion"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer la connexion"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נסה להתחבר שוב"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कनेक्शन फिर से आज़माएं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokušajte ponovo"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapcsolat újrapróbálása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba hubungkan lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova connessione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続を再試行"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결 다시 시도"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuba semula sambungan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igjen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw verbinden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponów połączenie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar novamente"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar novamente"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reîncearcă conexiunea"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить подключение"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Försök igen"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลองเชื่อมต่อใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlantıyı yeniden deneyin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторити підключення"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử kết nối lại"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重試連線"
           }
         }
       }
@@ -29605,6 +32317,232 @@
         }
       }
     },
+    "Updating permission…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحديث الإذن…"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualitzant el permís…"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizace souhlasu…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opdaterer tilladelse…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einwilligung wird aktualisiert…"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ενημέρωση συγκατάθεσης…"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating permission…"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating permission…"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating permission…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizando permiso…"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizando permiso…"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivitetään lupaa…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour de l'autorisation…"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour de l'autorisation…"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מעדכן הסכמה…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति अपडेट हो रही है…"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ažuriranje dopuštenja…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hozzájárulás frissítése…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memperbarui izin…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamento del consenso…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可を更新中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동의 업데이트 중…"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengemas kini kebenaran…"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppdaterer tillatelse…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toestemming bijwerken…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizowanie zgody…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizando permissão…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A atualizar a permissão…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se actualizează permisiunea…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновление согласия…"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppdaterar tillstånd…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังอัปเดตการอนุญาต…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzin güncelleniyor…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновлення дозволу…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang cập nhật sự cho phép…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在更新授权…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在更新授權…"
+          }
+        }
+      }
+    },
     "Version" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -30528,6 +33466,458 @@
         }
       }
     },
+    "Withdraw permission" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سحب الإذن"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retira el permís"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odvolat souhlas"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Træk tilladelse tilbage"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einwilligung widerrufen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανάκληση συγκατάθεσης"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdraw permission"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdraw permission"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdraw permission"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirar permiso"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirar permiso"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peruuta lupa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer l'autorisation"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer l'autorisation"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בטל הסכמה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति वापस लें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povucite dopuštenje"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hozzájárulás visszavonása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cabut izin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoca il consenso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可を取り消す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동의 철회"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarik balik kebenaran"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trekk tilbake tillatelse"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trek toestemming in"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofnij zgodę"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirar permissão"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirar a permissão"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retrage permisiunea"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отозвать согласие"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Återkalla tillstånd"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถอนการอนุญาต"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzni geri al"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкликати дозвіл"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thu hồi sự cho phép"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤销授权"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤回授權"
+          }
+        }
+      }
+    },
+    "Withdrawal stops new AI requests from this device. Work already submitted may still finish. Your choice also clears saved context for future scheduled messages when it reaches the server." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوقف السحب الطلبات الجديدة للذكاء الاصطناعي من هذا الجهاز. وقد تكتمل المهام المُرسلة مسبقاً. كما يمسح اختيارك السياق المحفوظ للرسائل المجدولة المستقبلية عند وصوله إلى الخادم."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La retirada atura les noves sol·licituds d'IA des d'aquest dispositiu. Les que ja s'han enviat poden acabar. La teva decisió també esborra el context desat per als missatges programats futurs quan arribi al servidor."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odvolání zastaví nové požadavky AI z tohoto zařízení. Požadavky, které už byly odeslány, se mohou ještě dokončit. Tvoje volba také smaže uložený kontext pro budoucí naplánované zprávy, jakmile se dostane na server."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbagetrækning stopper nye AI-anmodninger fra denne enhed. Anmodninger, der allerede er sendt, kan stadig blive færdige. Dit valg rydder også den gemte kontekst til kommende planlagte beskeder, når valget når serveren."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Widerruf stoppt neue KI-Anfragen von diesem Gerät. Bereits übermittelte Vorgänge können noch abgeschlossen werden. Ihre Entscheidung löscht außerdem den gespeicherten Kontext für künftige geplante Nachrichten, sobald sie den Server erreicht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η ανάκληση σταματά τα νέα αιτήματα AI από αυτή τη συσκευή. Οι εργασίες που έχουν ήδη υποβληθεί μπορεί να ολοκληρωθούν. Η επιλογή σας διαγράφει επίσης το αποθηκευμένο πλαίσιο για τα μελλοντικά προγραμματισμένα μηνύματα, μόλις φτάσει στον διακομιστή."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdrawal stops new AI requests from this device. Work already submitted may still finish. Your choice also clears saved context for future scheduled messages when it reaches the server."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdrawal stops new AI requests from this device. Work already submitted may still finish. Your choice also clears saved context for future scheduled messages when it reaches the server."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdrawal stops new AI requests from this device. Work already submitted may still finish. Your choice also clears saved context for future scheduled messages when it reaches the server."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al retirarlo, se detienen las nuevas solicitudes de IA desde este dispositivo. Los trabajos ya enviados pueden terminar. Tu decisión también borra el contexto guardado para los mensajes programados futuros cuando llega al servidor."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirar el permiso detiene las nuevas solicitudes de IA desde este dispositivo. Los trabajos ya enviados pueden terminar. Tu decisión también borra el contexto guardado de los mensajes programados futuros cuando llega al servidor."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peruutus pysäyttää uudet tekoälypyynnöt tältä laitteelta. Jo lähetetyt pyynnöt voivat vielä valmistua. Valintasi tyhjentää myös tulevien ajastettujen viestien tallennetut taustatiedot, kun muutos saavuttaa palvelimen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce retrait arrête les nouvelles requêtes IA depuis cet appareil. Les travaux déjà envoyés peuvent encore aboutir. Votre choix efface aussi le contexte enregistré pour les futurs messages programmés lorsqu'il parvient au serveur."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le retrait arrête les nouvelles requêtes d'IA depuis cet appareil. Les demandes déjà soumises peuvent se terminer. Votre choix efface aussi le contexte enregistré pour les futurs messages programmés lorsqu'il parvient au serveur."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ביטול ההסכמה עוצר בקשות AI חדשות מהמכשיר הזה. עבודה שכבר הוגשה עשויה עדיין להסתיים. הבחירה שלך מוחקת גם את ההקשר השמור להודעות מתוזמנות עתידיות כשהיא מגיעה לשרת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वापस लेने से इस डिवाइस से नए AI अनुरोध रुक जाते हैं। जो काम पहले भेजा जा चुका है, वह पूरा हो सकता है। आपका यह चुनाव सर्वर तक पहुंचने पर आगे आने वाले संदेश के लिए सहेजा गया संदर्भ भी मिटा देता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povlačenjem se zaustavljaju novi AI zahtjevi s ovog uređaja. Zahtjevi koji su već poslani mogu i dalje završiti. Vaš izbor također briše spremljeni kontekst za buduće zakazane poruke kada stigne na poslužitelj."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A visszavonás leállítja az új AI-kéréseket erről az eszközről. A már elküldött feladatok befejeződhetnek. A döntésed a szerverre érve a jövőbeli ütemezett üzenetek mentett kontextusát is törli."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencabutan menghentikan permintaan AI baru dari perangkat ini. Permintaan yang sudah dikirim mungkin tetap selesai. Pilihan Anda juga menghapus konteks tersimpan untuk pesan terjadwal mendatang saat pilihan ini sampai ke server."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La revoca interrompe le nuove richieste IA da questo dispositivo. Le richieste già inviate potrebbero comunque completarsi. La tua scelta cancella anche il contesto salvato per i messaggi programmati futuri quando arriva al server."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り消すと、このデバイスからの新しいAIリクエストは停止します。すでに送信された処理は完了する場合があります。また、この選択がサーバーに届くと、今後の先に届くメッセージ用に保存されたコンテキストも削除されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "철회하면 이 기기에서 새로운 AI 요청이 중지됩니다. 이미 제출된 작업은 완료될 수 있습니다. 또한 선택 내용이 서버에 전달되면 앞으로 예약된 메시지를 위해 저장된 맥락도 삭제됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menarik balik kebenaran menghentikan permintaan AI baharu daripada peranti ini. Kerja yang telah dihantar mungkin masih selesai. Pilihan anda juga mengosongkan konteks yang disimpan untuk mesej berjadual akan datang apabila ia mencapai pelayan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbaketrekking stopper nye KI-forespørsler fra denne enheten. Arbeid som allerede er sendt, kan fortsatt bli fullført. Valget ditt sletter også lagret kontekst for fremtidige planlagte meldinger når det når serveren."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intrekken stopt nieuwe AI-verzoeken vanaf dit apparaat. Verzoeken die al zijn verstuurd, kunnen nog worden afgerond. Je keuze wist ook de opgeslagen context voor toekomstige geplande berichten zodra die de server bereikt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofnięcie zgody zatrzymuje nowe żądania AI z tego urządzenia. Już wysłane żądania mogą się jeszcze zakończyć. Twój wybór także usuwa zapisany kontekst dla przyszłych zaplanowanych wiadomości, gdy dotrze na serwer."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A retirada impede novas solicitações de IA deste dispositivo. Pedidos já enviados ainda podem ser concluídos. Sua escolha também apaga o contexto salvo para mensagens agendadas futuras quando ela chegar ao servidor."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A retirada interrompe novos pedidos de IA a partir deste dispositivo. Os pedidos já enviados podem ainda ser concluídos. Quando chegar ao servidor, a sua escolha também apaga o contexto guardado para futuras mensagens programadas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retragerea oprește cererile noi către IA de pe acest dispozitiv. Cererile deja trimise pot să se finalizeze. Alegerea ta șterge și contextul salvat pentru mesajele programate, când ajunge la server."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отзыв согласия останавливает новые запросы к ИИ с этого устройства. Уже отправленные запросы могут завершиться. Ваш выбор также очищает сохранённый контекст для будущих запланированных сообщений, когда он дойдёт до сервера."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Återkallandet stoppar nya AI-förfrågningar från den här enheten. Redan skickat arbete kan fortfarande slutföras. Ditt val rensar även sparat sammanhang för framtida schemalagda meddelanden när det når servern."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การถอนจะหยุดคำขอ AI ใหม่จากอุปกรณ์นี้ งานที่ส่งไปแล้วอาจยังดำเนินการต่อจนเสร็จ การเลือกของคุณยังจะล้างบริบทที่บันทึกไว้สำหรับข้อความที่กำหนดเวลาไว้ในอนาคตเมื่อไปถึงเซิร์ฟเวอร์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzni geri almanız, bu cihazdan yapılan yeni yapay zeka isteklerini durdurur. Daha önce gönderilmiş işlemler yine de tamamlanabilir. Seçiminiz, sunucuya ulaştığında gelecekteki zamanlanmış mesajlar için kaydedilmiş bağlamı da temizler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкликання зупиняє нові запити до ШІ з цього пристрою. Вже надіслані запити можуть ще завершитися. Ваш вибір також очищає збережений контекст для майбутніх запланованих повідомлень, коли він дійде до сервера."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Việc thu hồi sẽ ngừng các yêu cầu AI mới từ thiết bị này. Những tác vụ đã gửi có thể vẫn hoàn tất. Lựa chọn của bạn cũng xóa ngữ cảnh đã lưu cho các tin nhắn hẹn giờ sau này khi yêu cầu này đến máy chủ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤销授权后，此设备将不再发出新的 AI 请求。已提交的任务可能仍会完成。您的选择传到服务器后，还会清除未来定时消息所保存的上下文。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤回授權後，此裝置將停止傳送新的 AI 請求。已送出的工作仍可能完成。您的選擇送達伺服器後，也會清除未來排程訊息的已儲存上下文。"
+          }
+        }
+      }
+    },
     "yeah, just got back. how was your day?" : {
       "localizations" : {
         "ar" : {
@@ -30982,6 +34372,232 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "您可以先離開 My.，在 Lock Screen 上追蹤進度。"
+          }
+        }
+      }
+    },
+    "Your choice about AI" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيارك بشأن الذكاء الاصطناعي"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La teva decisió sobre la IA"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoje volba ohledně AI"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit valg om AI"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Entscheidung zur KI"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η επιλογή σας για το AI"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your choice about AI"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your choice about AI"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your choice about AI"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu decisión sobre la IA"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu elección sobre la IA"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valintasi tekoälystä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre choix concernant l'IA"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre choix concernant l'IA"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הבחירה שלך לגבי AI"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI को लेकर आपका चुनाव"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaš izbor u vezi s AI"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az AI-val kapcsolatos döntésed"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilihan Anda tentang AI"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua scelta sull'IA"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIについての選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI에 대한 선택"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilihan anda tentang AI"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditt valg om KI"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je keuze over AI"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój wybór dotyczący AI"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua escolha sobre IA"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sua escolha sobre a IA"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alegerea ta cu privire la IA"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш выбор в отношении ИИ"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ditt val om AI"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวเลือกของคุณเกี่ยวกับ AI"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zekayla ilgili tercihiniz"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш вибір щодо ШІ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lựa chọn của bạn về AI"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "您对 AI 的选择"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "您對 AI 的選擇"
           }
         }
       }
@@ -31672,6 +35288,232 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "您的個性將忘記您分享的一切。"
+          }
+        }
+      }
+    },
+    "Your saved conversations remain available. Give permission below whenever you want to use AI again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبقى محادثاتك المحفوظة متاحة. امنح الإذن أدناه متى أردت استخدام الذكاء الاصطناعي مجدداً."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les teves converses desades continuen disponibles. Dona el permís més avall quan vulguis tornar a fer servir la IA."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložené konverzace zůstanou dostupné. Až budeš chtít AI znovu používat, dej souhlas níže."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dine gemte samtaler er stadig tilgængelige. Giv tilladelse herunder, når du vil bruge AI igen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre gespeicherten Gespräche bleiben verfügbar. Erteilen Sie unten jederzeit wieder Ihre Einwilligung, um KI erneut zu nutzen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι αποθηκευμένες συνομιλίες σας παραμένουν διαθέσιμες. Δώστε συγκατάθεση παρακάτω όποτε θέλετε να χρησιμοποιήσετε ξανά το AI."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your saved conversations remain available. Give permission below whenever you want to use AI again."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your saved conversations remain available. Give permission below whenever you want to use AI again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your saved conversations remain available. Give permission below whenever you want to use AI again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus conversaciones guardadas siguen disponibles. Concede el permiso más abajo cuando quieras volver a usar la IA."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus conversaciones guardadas siguen disponibles. Da tu permiso abajo cuando quieras volver a usar la IA."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennetut keskustelusi säilyvät käytettävissä. Anna lupa alla aina, kun haluat käyttää tekoälyä uudelleen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos conversations enregistrées restent disponibles. Accordez l'autorisation ci-dessous dès que vous souhaitez à nouveau utiliser l'IA."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos conversations enregistrées restent accessibles. Accordez votre autorisation ci-dessous lorsque vous voudrez à nouveau utiliser l'IA."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השיחות השמורות שלך נשארות זמינות. תן את הסכמתך למטה בכל פעם שתרצה להשתמש ב-AI שוב."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी सहेजी गई बातचीत उपलब्ध रहेगी। जब भी आप AI फिर से इस्तेमाल करना चाहें, नीचे अनुमति दे दें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaši spremljeni razgovori ostaju dostupni. Dajte dopuštenje u nastavku kad god želite ponovno koristiti AI."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mentett beszélgetéseid továbbra is elérhetők. Ha újra AI-t szeretnél használni, lent adj hozzájárulást."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percakapan tersimpan Anda tetap tersedia. Berikan izin di bawah kapan saja Anda ingin menggunakan AI lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le conversazioni salvate restano disponibili. Dai il consenso qui sotto ogni volta che vuoi usare di nuovo l'IA."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存された会話は引き続き利用できます。AIを再び使いたいときは、下で許可してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 대화는 계속 사용할 수 있습니다. AI를 다시 사용하려면 아래에서 동의하시면 됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perbualan tersimpan anda kekal tersedia. Berikan kebenaran di bawah apabila anda mahu menggunakan AI semula."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagrede samtaler er fortsatt tilgjengelige. Gi tillatelse nedenfor når du vil bruke KI igjen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je opgeslagen gesprekken blijven beschikbaar. Geef hieronder toestemming wanneer je AI weer wilt gebruiken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje zapisane rozmowy pozostają dostępne. Udziel zgody poniżej, gdy znów chcesz korzystać z AI."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas conversas salvas continuam disponíveis. Conceda permissão abaixo quando quiser usar IA novamente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As suas conversas guardadas continuam disponíveis. Dê a sua permissão abaixo sempre que quiser voltar a usar a IA."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversațiile salvate rămân disponibile. Acordă permisiunea mai jos oricând vrei să folosești din nou IA."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранённые переписки остаются доступны. Дайте согласие ниже, когда захотите снова использовать ИИ."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina sparade konversationer finns kvar. Ge tillstånd nedan när du vill använda AI igen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บทสนทนาที่บันทึกไว้ยังคงอยู่ คุณให้การอนุญาตด้านล่างได้ทุกเมื่อที่ต้องการใช้ AI อีกครั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedilmiş sohbetleriniz kullanılabilir kalır. Yapay zekayı yeniden kullanmak istediğinizde aşağıda izin verin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваші збережені розмови залишаються доступними. Надайте дозвіл нижче, коли захочете знову використовувати ШІ."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các cuộc trò chuyện đã lưu vẫn còn. Hãy cho phép bên dưới bất cứ khi nào bạn muốn dùng AI lần nữa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "您已保存的对话仍然可用。需要再次使用 AI 时，请在下方授权。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "您已儲存的對話仍可使用。若要再次使用 AI，請在下方授權。"
           }
         }
       }

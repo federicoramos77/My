@@ -45,6 +45,13 @@ struct Persona: Codable, Equatable, Sendable, Identifiable {
     /// local time in the system prompt. `nil` until the server fills it in.
     var timezone: String? = nil
 
+    func imageURL(for kind: PersonaImageKind) -> URL? {
+        switch kind {
+        case .headshot: headshotURL
+        case .fullbody: fullBodyURL
+        }
+    }
+
     /// One-line flavor blurb for the "ready to chat" reveal — the career
     /// sentence from the backstory, rendered as a self-introduction. Returns
     /// `nil` if the persona predates the backstory addition.
