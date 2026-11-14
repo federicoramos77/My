@@ -50,7 +50,7 @@ struct MessageBubbleView: View {
     private func captionView(_ caption: String) -> some View {
         if onRetry != nil {
             Button(action: retry) {
-                (Text("\(caption) · ").foregroundStyle(.red)
+                (Text(verbatim: "\(caption) · ").foregroundStyle(.red)
                     + Text(ChatFailureCopy.retry).foregroundStyle(palette.accent))
                     .font(.caption2)
                     .padding(.horizontal, 4)

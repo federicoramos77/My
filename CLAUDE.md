@@ -10,6 +10,7 @@
 |---|---|---|
 | Chat messages (user + assistant) | SwiftData on-device | Never written to Firestore. |
 | Generated chat-time images | SwiftData on-device (compressed, own model) | Never written to Storage. |
+| Chat reply docs (`users/{uid}/chatResponses/{turnId}`) | Firestore, transient | The reply the `chat` callable writes for the app to collect. The app deletes each doc once collected; a doc left uncollected expires after 7 days (TTL). |
 | Persona descriptor (name, traits, voiceId, etc.) | SwiftData **and** Firestore `users/{uid}/persona/main` | Firestore copy exists only because we need server-side control of derived assets like cloned voice IDs. |
 | Persona reference image + portrait | Firebase Storage `personas/{uid}/…` | The single piece of generated content we keep server-side. Used as a blueprint when generating future persona images. |
 | Persona memory (keyword-indexed) | SwiftData on-device | Design TBD — separate discussion. Will not leave the device in v1. |
@@ -35,6 +36,8 @@ The Swift app talks to Firebase only through:
 
 `ChatRepository` exists (`Repositories/ChatRepository.swift`, `@Observable @MainActor`) but has **no Firestore listener** — it wraps a local `ChatStore` (SwiftData) and a `ChatStreamer` protocol. Chat persistence is local-only.
 
+`ChatTurnCoordinator` (`Repositories/ChatTurnCoordinator.swift`, app-lifetime `@Observable @MainActor`) owns the turn lifecycle: per-message moderation, the pre-reply debounce, kickoff with retries, reattach after listener errors, the stall guard, Retry/Try again, background flush, consent, and launch/foreground `reconcile()`. `ChatViewModel` keeps composer state and forwards to it. A turn is the run of `queued` user messages; its ID is the last message's ID (the `userMessageId` sent to `chat`). Delivery state lives on the messages (`ChatMessage.Status` + `ChatMessage.Failure`), so a relaunch can resume from SwiftData alone. `ChatResponseRecoveryRepository.recover(uid:)` delivers only response docs that a pending turn references.
+
 ## Persona generation flow
 
 Two-stage, all server-side via a Replicate-backed cloud function.
@@ -48,7 +51,7 @@ For chat-time image messages (later), the persona generates a casual, in-context
 
 ## Chat playback (bubble-paced, not token-streamed)
 
-The `chat` callable returns the assistant reply as a sequence of **complete bubbles**; the client paces them locally with realistic delays. `Features/Chat/ChatReducer.swift` defines a single `.thinking` phase used both while waiting on the server and while pacing the next bubble — there is no token-level streaming UI. Don't reintroduce per-token streaming without rethinking the reducer; the typing indicator and reveal timing depend on whole-bubble units.
+The `chat` callable returns the assistant reply as a sequence of **complete bubbles**; the client paces them locally with realistic delays. `Features/Chat/ChatReducer.swift` defines a single `.thinking` phase used both while waiting on the server and while pacing the next bubble — there is no token-level streaming UI. `ChatStreamingState.Phase` is `.idle`/`.thinking`/`.sendingPhoto` only; the old `.error` phase is gone. Failures are stored on the messages (`ChatMessage.Failure`) and shown as a "Not delivered · Retry" caption under the bubble (moderation/handoff) or a `ReplyFailureRow` under the turn (reply), with copy localized client-side from the code — the server's `errorMessage` is never shown. Don't reintroduce per-token streaming without rethinking the reducer; the typing indicator and reveal timing depend on whole-bubble units.
 
 ## Cloud function contract (the iOS app depends on these names/shapes)
 
@@ -56,7 +59,7 @@ Exported from `cloud-functions-my/functions/src/index.ts`:
 
 - `onboardCreatePersona(personaInput) -> { personaId: "main", referenceURL, headshotURL, fullBodyURL, … }` — also bumps `users/{uid}.personasCreated` (lifetime counter, preserved across data-delete).
 - `regeneratePersonaImages() -> { personaId, headshotStoragePath, headshotURL, fullBodyStoragePath, fullBodyURL }` — re-derives portrait + full-body from the existing reference sheet.
-- `chat({ messageId }) -> bubbles` — assistant reply emitted as complete bubbles (not token-streamed).
+- `chat({ userMessageId, … }) -> { ok, responseId, alreadyClaimed? }` — the reply is emitted as complete bubbles through `users/{uid}/chatResponses/{userMessageId}` (not token-streamed). The callable claims that doc in a transaction once per turn: a duplicate kickoff for a live claim (under 11 min old) or a finished doc returns `alreadyClaimed: true` without generating; an `error` doc or one stale past 11 min is re-claimed with `attempt + 1`. History items accept optional `sentAtISO` (invalid values are dropped). The proactive tick holds while a chat reply is generating.
 - `registerFcmToken({ token }) -> { ok }` — pairs an APNs/FCM token with the UID for push.
 - `deleteUserData() -> { ok: true }` — user-initiated wipe of the persona doc, persona-bound subcollections (`lifeClock`, `proactivePings`, `usage`), and the Storage tree at `personas/{uid}/`. Preserves `users/{uid}` itself, `premium/state`, and `fcmTokens/main`. Must be invoked **before** the iOS-side SwiftData wipe — without it, the next onboarding's persona-doc listener fires from the local Firestore cache with the previous persona's fields and surfaces the deleted persona as the "newly generated" one. The 30-day `pruneStaleUsers` cron remains as a backstop for users who uninstall without explicitly deleting.
 

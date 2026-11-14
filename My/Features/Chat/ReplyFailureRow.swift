@@ -13,7 +13,7 @@ struct ReplyFailureRow: View {
                     HapticFeedback.tap()
                     onTryAgain()
                 } label: {
-                    (Text("\(text) · ").foregroundStyle(.red)
+                    (Text(verbatim: "\(text) · ").foregroundStyle(.red)
                         + Text(ChatFailureCopy.tryAgain).foregroundStyle(palette.accent))
                         .font(.footnote)
                         .multilineTextAlignment(.leading)
