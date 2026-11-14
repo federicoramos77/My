@@ -69,6 +69,7 @@ final class ChatModerationRunner {
                     return
                 }
                 try? await Task.sleep(for: .seconds(delay))
+                guard !Task.isCancelled else { return }
             }
         }
     }

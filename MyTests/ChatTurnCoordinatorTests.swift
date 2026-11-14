@@ -164,6 +164,20 @@ struct ChatTurnCoordinatorTests {
         #expect(h.chat.messages.isEmpty)
     }
 
+    @Test func cancelledModerationRetryNeverChecksAgain() async {
+        var timing = ChatTurnTiming.immediate
+        timing.moderationRetryDelays = [0.3, 0.3]
+        let h = makeTurnHarness(timing: timing)
+        h.moderation.results = [.failure(ModerationError.network)]
+
+        h.coordinator.send(.userDraft(text: "A"))
+        #expect(await eventually { h.moderation.checkCount == 1 })
+        h.coordinator.cancelAll()
+        try? await Task.sleep(for: .milliseconds(500))
+
+        #expect(h.moderation.checkCount == 1)
+    }
+
     // MARK: - Kickoff and delivery
 
     @Test func transientKickoffRetriesSameTurnThenFailsHandoff() async {
