@@ -6,6 +6,7 @@ extension AppStorePreviewHost {
     static var interests: some View {
         let vm = OnboardingViewModel.preview()
         vm.input.displayName = "Mira"
+        vm.input.gender = .woman
         vm.input.interests = ["photography", "reading", "hiking", "cooking", "sports"]
         return NavigationStack {
             PersonaInterestsView(onNext: {})

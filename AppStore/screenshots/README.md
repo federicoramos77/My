@@ -1,6 +1,6 @@
 # App Store screenshots
 
-The English iPhone set uses the seven captures in `iphone/`. The storefront opens with Mira’s chat, then shows personality, interests, the companion reveal, selfies, memories, and a second companion. Exported PNGs are opaque sRGB at 1320 × 2868, an [accepted large iPhone size](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications).
+The workflow covers seven English iPhone scenes. Use fresh simulator captures for an up-to-date listing. The PNGs in `iphone/` are the original reference set. The storefront opens with Mira’s chat, then shows personality, interests, the companion reveal, selfies, memories, and a second companion. Exported PNGs are opaque sRGB at 1320 × 2868, an [accepted large iPhone size](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications).
 
 ## Export
 
@@ -12,7 +12,7 @@ python3 -m venv /tmp/my-screenshots-venv
 /tmp/my-screenshots-venv/bin/python AppStore/screenshots/export.py --output ~/Desktop/my-iphone-en-US
 ```
 
-Choose a new output directory each time. Filenames follow the order in `store.json`. The same file controls the two-line headlines and palette. The exporter uses macOS Georgia by default. Pass `--font /path/to/Georgia.ttf` if the font is installed elsewhere.
+The command above uses the reference captures. Pass `--source /path/to/new/captures` to export freshly captured UI. Choose a new output directory each time. Filenames follow the order in `store.json`. The same file controls the two-line headlines and palette. The exporter uses macOS Georgia by default. Pass `--font /path/to/Georgia.ttf` if the font is installed elsewhere.
 
 ## Refresh app UI
 
