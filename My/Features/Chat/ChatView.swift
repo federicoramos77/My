@@ -189,6 +189,17 @@ struct ChatView: View {
     }
 
     private var messageList: some View {
+        ZStack(alignment: .bottomTrailing) {
+            messageScrollView
+            // Keep the fixed control outside the scroll view's gestures so
+            // its first tap can interrupt an ongoing scroll.
+            jumpToBottomButton
+                .padding(.trailing, 12)
+                .padding(.bottom, 12)
+        }
+    }
+
+    private var messageScrollView: some View {
         ScrollView {
             LazyVStack(spacing: 4) {
                 if vm.hasLoaded && vm.messages.isEmpty {
@@ -235,11 +246,6 @@ struct ChatView: View {
             return geometry.contentSize.height - visibleBottom <= 120
         } action: { _, nearBottom in
             isNearBottom = nearBottom
-        }
-        .overlay(alignment: .bottomTrailing) {
-            jumpToBottomButton
-                .padding(.trailing, 12)
-                .padding(.bottom, 12)
         }
         .onChange(of: vm.hasLoaded) { _, loaded in
             // `defaultScrollAnchor(.bottom)` resolves before bootstrap
@@ -294,10 +300,7 @@ struct ChatView: View {
 
     @ViewBuilder
     private var jumpToBottomButton: some View {
-        Button {
-            HapticFeedback.tap()
-            scrollToBottom()
-        } label: {
+        Button(action: jumpToLatestMessage) {
             Image(systemName: "chevron.down")
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Theme.Ink.textPrimary)
@@ -386,6 +389,15 @@ struct ChatView: View {
         return messages[idx - 1].role
     }
 
+    private func jumpToLatestMessage() {
+        HapticFeedback.tap()
+        scrollTask?.cancel()
+        guard !vm.messages.isEmpty else { return }
+        // Existing messages are already laid out. An explicit tap should
+        // take over immediately rather than wait for the automatic passes.
+        scrollToBottomNow(animated: true)
+    }
+
     private func scrollToBottom(animated: Bool = true) {
         // Bubble pacing fires .onChange in rapid succession; cancel any
         // in-flight scroll Task so animations don't compound. Also reused
@@ -398,24 +410,24 @@ struct ChatView: View {
             // .onChange fires; one frame of slack lets layout catch up.
             try? await Task.sleep(for: .milliseconds(16))
             guard !Task.isCancelled else { return }
-            scrollNow()
+            scrollToBottomNow(animated: animated)
             // Photo bubbles decode their image inside `.task(id:)` and grow
             // ~240pt after first render. A second pass catches that growth
             // (and is a visual no-op for plain text bubbles already at the
             // bottom).
             try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
-            scrollNow()
+            scrollToBottomNow(animated: animated)
         }
+    }
 
-        func scrollNow() {
-            if animated {
-                withAnimation(.smooth(duration: 0.22)) {
-                    scrollPosition.scrollTo(edge: .bottom)
-                }
-            } else {
+    private func scrollToBottomNow(animated: Bool) {
+        if animated {
+            withAnimation(.smooth(duration: 0.22)) {
                 scrollPosition.scrollTo(edge: .bottom)
             }
+        } else {
+            scrollPosition.scrollTo(edge: .bottom)
         }
     }
 }
