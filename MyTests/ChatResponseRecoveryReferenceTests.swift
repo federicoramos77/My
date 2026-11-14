@@ -24,7 +24,12 @@ struct ChatResponseRecoveryReferenceTests {
         )
     }
 
-    private func parsed(responseId: String, bubbles: [String]) -> ChatResponseRecoveryRepository.ParsedResponse {
+    private func parsed(
+        responseId: String,
+        bubbles: [String],
+        errorCode: String? = nil,
+        isError: Bool = false
+    ) -> ChatResponseRecoveryRepository.ParsedResponse {
         .init(
             responseId: responseId,
             bubbles: bubbles.map { ProactiveBubble(id: UUID().uuidString, text: $0, displayDelayMs: 0) },
@@ -32,7 +37,9 @@ struct ChatResponseRecoveryReferenceTests {
             imageIntentId: nil,
             imageScene: nil,
             imageFraming: nil,
-            isComplete: true
+            isComplete: true,
+            isError: isError,
+            errorCode: errorCode
         )
     }
 
@@ -50,6 +57,49 @@ struct ChatResponseRecoveryReferenceTests {
 
         #expect(h.streamer.kickoffs.isEmpty)
         #expect(h.streamer.attaches.isEmpty)
+    }
+
+    @Test func referencedErrorDocWithoutBubblesFailsReply() async {
+        let a = userMessage("A", .submitted, responseId: "A")
+        let h = makeTurnHarness(seed: [a])
+        let recovery = ChatResponseRecoveryRepository(chat: h.chat)
+
+        recovery.deliver(
+            parsed(responseId: a.id, bubbles: [], errorCode: "daily_message_limit", isError: true),
+            responseId: a.id
+        )
+
+        let message = h.chat.messages.first { $0.id == a.id }
+        #expect(message?.status == .failed)
+        #expect(message?.failure == ChatMessage.Failure(.reply, code: "daily_message_limit"))
+        #expect(h.coordinator.replyFailure?.afterMessageId == a.id)
+
+        await h.coordinator.reconcile()
+
+        #expect(h.streamer.kickoffs.isEmpty)
+        #expect(h.streamer.attaches.isEmpty)
+    }
+
+    @Test func referencedErrorDocWithBubblesStaysSent() {
+        let a = userMessage("A", .submitted, responseId: "A")
+        let h = makeTurnHarness(seed: [a])
+        let recovery = ChatResponseRecoveryRepository(chat: h.chat)
+
+        recovery.deliver(
+            parsed(responseId: a.id, bubbles: ["partial"], errorCode: "boom", isError: true),
+            responseId: a.id
+        )
+
+        #expect(h.chat.messages.first { $0.id == a.id }?.status == .sent)
+        #expect(h.chat.messages.contains { $0.role == .assistant && $0.text == "partial" })
+    }
+
+    @Test func parseReadsErrorCode() {
+        let doc: [String: Any] = ["responseId": "A", "status": "error", "errorCode": "daily_message_limit"]
+        let parsed = ChatResponseRecoveryRepository.parse(data: doc)
+        #expect(parsed?.isError == true)
+        #expect(parsed?.errorCode == "daily_message_limit")
+        #expect(parsed?.isComplete == true)
     }
 
     @Test func deliveryMarksEveryReferencingMessageSent() {

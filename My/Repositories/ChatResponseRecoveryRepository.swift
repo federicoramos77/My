@@ -40,6 +40,19 @@ final class ChatResponseRecoveryRepository {
     }
 
     func deliver(_ parsed: ParsedResponse, responseId: String) {
+        let referencingIds = chat.messages
+            .filter { Self.referencesTurn($0, responseId: responseId) }
+            .map(\.id)
+
+        if parsed.isError, parsed.bubbles.isEmpty, parsed.image == nil {
+            chat.setDelivery(
+                ids: referencingIds,
+                status: .failed,
+                failure: ChatMessage.Failure(.reply, code: parsed.errorCode ?? "lost")
+            )
+            return
+        }
+
         chat.receiveChatRecovery(
             responseId: parsed.responseId,
             bubbles: parsed.bubbles,
@@ -48,9 +61,6 @@ final class ChatResponseRecoveryRepository {
             imageScene: parsed.imageScene,
             imageFraming: parsed.imageFraming
         )
-        let referencingIds = chat.messages
-            .filter { Self.referencesTurn($0, responseId: responseId) }
-            .map(\.id)
         chat.setDelivery(ids: referencingIds, status: .sent)
     }
 
@@ -103,6 +113,8 @@ final class ChatResponseRecoveryRepository {
         /// - Otherwise `status == "done"` AND either no photo was expected,
         ///   the image landed, or generation gave up.
         let isComplete: Bool
+        let isError: Bool
+        let errorCode: String?
     }
 
     nonisolated static func parse(data: [String: Any]) -> ParsedResponse? {
@@ -154,7 +166,9 @@ final class ChatResponseRecoveryRepository {
             imageIntentId: imageIntentId,
             imageScene: imageScene,
             imageFraming: imageFraming,
-            isComplete: isComplete
+            isComplete: isComplete,
+            isError: status == "error",
+            errorCode: data["errorCode"] as? String
         )
     }
 }
