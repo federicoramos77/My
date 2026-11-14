@@ -67,6 +67,24 @@ struct ChatMessageDeliveryStateTests {
         #expect(decoded.failure == ChatMessage.Failure(.moderationUnavailable))
     }
 
+    @Test(arguments: [
+        ChatMessage.Failure(.moderationUnavailable),
+        ChatMessage.Failure(.handoff, code: "offline"),
+        ChatMessage.Failure(.reply, code: "model_error"),
+        ChatMessage.Failure(.flagged),
+    ])
+    func failureRoundTripsThroughUpsertAndReload(failure: ChatMessage.Failure) throws {
+        let store = ChatStore(container: ChatStore.makeInMemoryContainer())
+        var failed = message("a", at: 0, status: .failed)
+        failed.failure = failure
+
+        try store.upsert(failed)
+
+        let loaded = try #require(try ChatStore(container: store.container).loadAll().first)
+        #expect(loaded.status == .failed)
+        #expect(loaded.failure == failure)
+    }
+
     @Test func setDeliveryPersistsStatusFailureAndTurnId() throws {
         let h = Harness()
         h.chatRepo.append(message("a", at: 0))
