@@ -43,6 +43,7 @@ final class ChatTurnCoordinator {
     @ObservationIgnored private var debounceTask: Task<Void, Never>?
     @ObservationIgnored private var turnTask: Task<Void, Never>?
     @ObservationIgnored private var isReconciling = false
+    @ObservationIgnored private var isLaunchRecovered = false
     @ObservationIgnored private var epoch = 0
 
     private static let handoffPoll: Duration = .milliseconds(50)
@@ -114,8 +115,14 @@ final class ChatTurnCoordinator {
         return alert.originalText
     }
 
+    /// Launch recovery delivers what a dead session left in reply docs; a
+    /// reconcile before it would attach to those same docs and race it.
+    func markLaunchRecovered() {
+        isLaunchRecovered = true
+    }
+
     func reconcile() async {
-        guard isConsentGranted(), chat.hasLoaded, turnTask == nil, !isReconciling else { return }
+        guard isLaunchRecovered, isConsentGranted(), chat.hasLoaded, turnTask == nil, !isReconciling else { return }
         isReconciling = true
         defer { isReconciling = false }
         let startEpoch = epoch

@@ -175,6 +175,7 @@ struct MyApp: App {
                     // pre-load array, and before reconcile so a turn whose
                     // reply recovery delivers is never submitted again.
                     await chatRecovery.recover(uid: uid)
+                    chatTurns.markLaunchRecovered()
                     await chatTurns.reconcile()
                     await self.runBackgroundRegenerateRecoveryIfNeeded(uid: uid)
                 }

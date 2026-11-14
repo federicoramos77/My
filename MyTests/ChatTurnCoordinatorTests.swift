@@ -381,6 +381,27 @@ struct ChatTurnCoordinatorTests {
 
     // MARK: - Reconcile
 
+    @Test func reconcileIsNoOpUntilLaunchRecoveryRan() async {
+        let h = makeTurnHarness(
+            seed: [seeded("S", .submitted, at: 0, responseId: "S"), seeded("A", .queued, at: 10)],
+            launchRecovered: false
+        )
+        h.streamer.states["S"] = .done
+
+        await h.coordinator.reconcile()
+        try? await Task.sleep(for: .milliseconds(200))
+        #expect(h.streamer.attaches.isEmpty)
+        #expect(h.streamer.kickoffs.isEmpty)
+        #expect(status("S", in: h.chat) == .submitted)
+
+        h.coordinator.markLaunchRecovered()
+        await h.coordinator.reconcile()
+
+        #expect(await eventually { status("S", in: h.chat) == .sent && status("A", in: h.chat) == .sent })
+        #expect(h.streamer.attaches == ["S"])
+        #expect(h.streamer.kickoffs.map(\.turnId) == ["A"])
+    }
+
     @Test func reconcileSubmitsQueuedTurnOnce() async {
         let h = makeTurnHarness(seed: [seeded("A", .queued, at: 0)])
 

@@ -167,7 +167,8 @@ typealias TurnHarness = (
 func makeTurnHarness(
     timing: ChatTurnTiming = .immediate,
     seed: [ChatMessage] = [],
-    consent: Bool = true
+    consent: Bool = true,
+    launchRecovered: Bool = true
 ) -> TurnHarness {
     let container = ChatStore.makeInMemoryContainer()
     let store = ChatStore(container: container)
@@ -200,6 +201,9 @@ func makeTurnHarness(
         isConsentGranted: { consent }
     )
     coordinator.composer = composer
+    if launchRecovered {
+        coordinator.markLaunchRecovered()
+    }
     return (coordinator, chat, persona, streamer, moderation, composer)
 }
 
