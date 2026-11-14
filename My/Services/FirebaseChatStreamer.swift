@@ -61,7 +61,7 @@ struct FirebaseChatStreamer: ChatStreamer {
     }
 
     func attachToReply(turnId: String) -> AsyncThrowingStream<StreamEvent, Error> {
-        Self.observeResponseDoc(turnId: turnId)
+        Self.observeResponseDoc(turnId: turnId, endsWhenMissing: true)
     }
 
     func replyState(turnId: String) async throws -> ReplyDocState {
@@ -127,14 +127,23 @@ struct FirebaseChatStreamer: ChatStreamer {
     }
 
     /// Finishes once `status == "done"` (with any photo settled) or
-    /// `"error"` is observed, or when the consumer goes away.
-    private static func observeResponseDoc(turnId: String) -> AsyncThrowingStream<StreamEvent, Error> {
+    /// `"error"` is observed, or when the consumer goes away. A kickoff
+    /// listens before the server creates the doc, so only an attach treats a
+    /// missing doc as the end: launch recovery or a wipe deleted it.
+    private static func observeResponseDoc(
+        turnId: String,
+        endsWhenMissing: Bool = false
+    ) -> AsyncThrowingStream<StreamEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 continuation.yield(.status(.thinking))
                 do {
                     let docRef = try await responseDoc(turnId: turnId)
-                    try await translate(snapshots(of: docRef), turnId: turnId, into: continuation)
+                    try await translate(
+                        snapshots(of: docRef, endsWhenMissing: endsWhenMissing),
+                        turnId: turnId,
+                        into: continuation
+                    )
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: error)
@@ -146,18 +155,24 @@ struct FirebaseChatStreamer: ChatStreamer {
         }
     }
 
-    private static func snapshots(of docRef: DocumentReference) -> AsyncThrowingStream<ResponseDocSnapshot, Error> {
+    private static func snapshots(
+        of docRef: DocumentReference,
+        endsWhenMissing: Bool
+    ) -> AsyncThrowingStream<ResponseDocSnapshot, Error> {
         AsyncThrowingStream { inner in
             nonisolated(unsafe) let registration = docRef.addSnapshotListener { snap, err in
                 if let err {
                     inner.finish(throwing: err)
                     return
                 }
-                guard let snap, snap.exists else { return }
                 // Cached snapshots can replay an older state right after the
                 // doc is created — let the server confirmation win so we
                 // don't yield ghost bubbles.
-                if snap.metadata.isFromCache { return }
+                guard let snap, !snap.metadata.isFromCache else { return }
+                guard snap.exists else {
+                    if endsWhenMissing { inner.finish() }
+                    return
+                }
                 guard let data = snap.data() else { return }
                 guard let parsed = ResponseDocSnapshot(data: data) else {
                     Log.chat.warning("Skipping unparseable chatResponse snapshot.")

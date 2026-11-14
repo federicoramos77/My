@@ -474,6 +474,42 @@ struct ChatTurnCoordinatorTests {
         #expect(h.streamer.kickoffs.isEmpty)
     }
 
+    @Test func recoveryDeliveredTurnIsNotFailedByAttach() async {
+        let h = makeTurnHarness(seed: [seeded("A", .submitted, at: 0, responseId: "A")])
+        h.streamer.states["A"] = .done
+        h.streamer.attachScripts = [.hang([]), .events([])]
+
+        await h.coordinator.reconcile()
+        #expect(await eventually { h.streamer.attaches == ["A"] })
+
+        ChatResponseRecoveryRepository(chat: h.chat).deliver(
+            .init(
+                responseId: "A",
+                bubbles: [ProactiveBubble(id: "r1", text: "hi", displayDelayMs: 0)],
+                image: nil,
+                imageIntentId: nil,
+                imageScene: nil,
+                imageFraming: nil,
+                isComplete: true,
+                isError: false,
+                errorCode: nil
+            ),
+            responseId: "A"
+        )
+        h.streamer.releaseHang(with: [])
+
+        #expect(await eventually {
+            h.streamer.attaches.count == 4 && h.coordinator.streamingState.phase == .idle
+        })
+        #expect(status("A", in: h.chat) == .sent)
+        #expect(failure("A", in: h.chat) == nil)
+        #expect(h.coordinator.replyFailure == nil)
+
+        h.coordinator.retryReply()
+        try? await Task.sleep(for: .milliseconds(200))
+        #expect(h.streamer.kickoffs.isEmpty)
+    }
+
     @Test func offlineAtRelaunchFailsHandoffNotForever() async {
         let h = makeTurnHarness(seed: [seeded("A", .queued, at: 0, responseId: "X")])
         h.streamer.replyStateError = URLError(.notConnectedToInternet)

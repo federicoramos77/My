@@ -270,7 +270,7 @@ final class ChatTurnCoordinator {
             guard !Task.isCancelled else { return }
             if docState == .live || docState == .done {
                 let ids = turn.messageIds.filter { message($0)?.meta?.responseId == prior }
-                chat.setDelivery(ids: ids, status: .submitted)
+                markSubmitted(ids)
                 await follow(TurnProgress(turnId: prior, messageIds: ids, claimed: true), kickoff: nil)
                 return
             }
@@ -365,7 +365,7 @@ final class ChatTurnCoordinator {
         case .claimed:
             guard !progress.claimed else { break }
             progress.claimed = true
-            chat.setDelivery(ids: progress.messageIds, status: .submitted)
+            markSubmitted(progress.messageIds)
 
         case .bubble(let id, let text):
             saveReply(
@@ -444,9 +444,8 @@ final class ChatTurnCoordinator {
 
         case .error(let code, _):
             chat.deleteReply(turnId: progress.turnId)
-            if !progress.hasReply {
+            if !progress.hasReply, fail(progress.messageIds, turnId: progress.turnId, ChatMessage.Failure(.reply, code: code)) {
                 HapticFeedback.error()
-                fail(progress.messageIds, turnId: progress.turnId, ChatMessage.Failure(.reply, code: code))
             }
             streamingState = ChatStreamingState()
             return true
@@ -494,22 +493,36 @@ final class ChatTurnCoordinator {
         }
         if progress.hasReply {
             Log.chat.notice("chat turn=\(progress.turnId, privacy: .public) left partial code=\(code, privacy: .public)")
-        } else {
+        } else if fail(progress.messageIds, turnId: progress.turnId, ChatMessage.Failure(.reply, code: code)) {
             HapticFeedback.error()
-            fail(progress.messageIds, turnId: progress.turnId, ChatMessage.Failure(.reply, code: code))
         }
         streamingState = ChatStreamingState()
     }
 
     private func failHandoff(_ ids: [String], turnId: String, code: String) {
-        HapticFeedback.error()
-        fail(ids, turnId: turnId, ChatMessage.Failure(.handoff, code: code))
+        if fail(ids, turnId: turnId, ChatMessage.Failure(.handoff, code: code)) {
+            HapticFeedback.error()
+        }
         streamingState = ChatStreamingState()
     }
 
-    private func fail(_ ids: [String], turnId: String, _ failure: ChatMessage.Failure) {
-        chat.setDelivery(ids: ids, status: .failed, failure: failure)
+    /// Launch recovery can deliver a turn while this coordinator still
+    /// follows it; a reply already in the chat is never undone.
+    @discardableResult
+    private func fail(_ ids: [String], turnId: String, _ failure: ChatMessage.Failure) -> Bool {
+        let undelivered = unsent(ids)
+        guard !undelivered.isEmpty else { return false }
+        chat.setDelivery(ids: undelivered, status: .failed, failure: failure)
         Log.chat.notice("chat turn=\(turnId, privacy: .public) failed \(failure.rawValue, privacy: .public)")
+        return true
+    }
+
+    private func markSubmitted(_ ids: [String]) {
+        chat.setDelivery(ids: unsent(ids), status: .submitted)
+    }
+
+    private func unsent(_ ids: [String]) -> [String] {
+        ids.filter { message($0)?.status != .sent }
     }
 
     // MARK: - Message state
