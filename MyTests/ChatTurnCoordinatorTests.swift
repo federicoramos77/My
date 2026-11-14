@@ -630,6 +630,35 @@ struct ChatTurnCoordinatorTests {
         #expect(status(b.id, in: h.chat).map(handedOff.contains) == true)
     }
 
+    @Test func cancelAllThenReconcileResumesCheckingQueuedAndSubmitted() async {
+        let h = makeTurnHarness(seed: [
+            seeded("S", .submitted, at: 0, responseId: "S"),
+            seeded("C", .checking, at: 10),
+            seeded("Q", .queued, at: 20),
+        ])
+        h.streamer.states["S"] = .live
+        h.streamer.attachScripts = [.hang([]), .reply(["hi"])]
+        h.moderation.delay = 5
+        await h.coordinator.reconcile()
+        #expect(await eventually { h.streamer.attaches == ["S"] && h.moderation.checkCount == 1 })
+
+        h.coordinator.cancelAll()
+        #expect(status("C", in: h.chat) == .checking)
+        #expect(status("S", in: h.chat) == .submitted)
+
+        // Lets the re-attach start before C clears moderation, as it does
+        // against a real server.
+        h.moderation.delay = 0.2
+        await h.coordinator.reconcile()
+
+        #expect(await eventually { status("C", in: h.chat) == .sent && status("Q", in: h.chat) == .sent })
+        #expect(status("S", in: h.chat) == .sent)
+        #expect(h.streamer.attaches == ["S", "S"])
+        #expect(h.streamer.kickoffs.count == 1)
+        #expect(h.streamer.kickoffs.first?.turnId == "Q")
+        #expect(h.moderation.checkCount == 2)
+    }
+
     @Test func consentWithdrawalFailsPendingAndNothingAutoSends() async {
         let h = makeTurnHarness()
         let a = ChatMessage.userDraft(text: "A")

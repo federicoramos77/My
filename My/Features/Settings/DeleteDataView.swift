@@ -93,6 +93,9 @@ struct DeleteDataView: View {
         }
         isDeleting = true
         HapticFeedback.warning()
+        // A debounce or kickoff retry firing during the wipe would recreate
+        // server state for the turn it sends.
+        chatTurns.cancelAll()
         Task { @MainActor in
             // Server-side wipe must complete before the local SwiftData reset:
             // otherwise the next onboarding's persona-doc listener fires from
@@ -104,6 +107,7 @@ struct DeleteDataView: View {
             } catch {
                 deleteError = error.localizedDescription
                 isDeleting = false
+                await chatTurns.reconcile()
                 return
             }
             personaRepo.resetForDelete()
