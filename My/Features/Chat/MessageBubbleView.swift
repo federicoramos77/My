@@ -4,6 +4,8 @@ struct MessageBubbleView: View {
     let message: ChatMessage
     /// Kept for API stability — no tail in Dark/Ink palette.
     let isLastInRun: Bool
+    var deliveryCaption: String? = nil
+    var onRetry: (() -> Void)? = nil
 
     @Environment(Palette.self) private var palette
     @State private var decodedImage: UIImage?
@@ -16,11 +18,8 @@ struct MessageBubbleView: View {
             if isOutgoing { Spacer(minLength: 60) }
             VStack(alignment: isOutgoing ? .trailing : .leading, spacing: 2) {
                 bubble
-                if message.status == .failed {
-                    Text("Not delivered")
-                        .font(.caption2)
-                        .foregroundStyle(.red)
-                        .padding(.horizontal, 4)
+                if let deliveryCaption {
+                    captionView(deliveryCaption)
                 }
             }
             if !isOutgoing { Spacer(minLength: 60) }
@@ -28,6 +27,11 @@ struct MessageBubbleView: View {
         .padding(.horizontal, 16)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityLabel)
+        .accessibilityActions {
+            if deliveryCaption != nil, onRetry != nil {
+                Button(ChatFailureCopy.retry, action: retry)
+            }
+        }
         .task(id: message.id) {
             decodedImage = message.imageData.flatMap(UIImage.init(data:))
         }
@@ -42,13 +46,34 @@ struct MessageBubbleView: View {
         }
     }
 
+    @ViewBuilder
+    private func captionView(_ caption: String) -> some View {
+        if onRetry != nil {
+            Button(action: retry) {
+                (Text("\(caption) · ").foregroundStyle(.red)
+                    + Text(ChatFailureCopy.retry).foregroundStyle(palette.accent))
+                    .font(.caption2)
+                    .padding(.horizontal, 4)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        } else {
+            Text(caption)
+                .font(.caption2)
+                .foregroundStyle(.red)
+                .padding(.horizontal, 4)
+        }
+    }
+
+    private func retry() {
+        HapticFeedback.tap()
+        onRetry?()
+    }
+
     private var accessibilityLabel: String {
         let prefix = isOutgoing ? "You said" : "They said"
-        if message.hasImage {
-            return "\(prefix): photo"
-        }
-        let suffix = message.status == .failed ? ", not delivered" : ""
-        return "\(prefix): \(message.text)\(suffix)"
+        let suffix = deliveryCaption != nil ? ", not delivered" : ""
+        return "\(prefix): \(message.hasImage ? "photo" : message.text)\(suffix)"
     }
 
     @ViewBuilder
@@ -110,7 +135,12 @@ struct MessageBubbleView: View {
 #Preview("Sending & failed") {
     VStack(spacing: 6) {
         ForEach(ChatMessage.previewSendingFailedPair) { msg in
-            MessageBubbleView(message: msg, isLastInRun: true)
+            MessageBubbleView(
+                message: msg,
+                isLastInRun: true,
+                deliveryCaption: msg.status == .failed ? "Not delivered" : nil,
+                onRetry: {}
+            )
         }
     }
     .padding(.vertical, 24)

@@ -275,6 +275,32 @@ extension ChatMessage {
         ]
     }()
 
+    static let previewDeliveryFailures: [ChatMessage] = {
+        let now = Date()
+        func failed(
+            _ id: String, _ text: String, secondsAgo: TimeInterval,
+            _ failure: ChatMessage.Failure, responseId: String? = nil
+        ) -> ChatMessage {
+            let date = now.addingTimeInterval(-secondsAgo)
+            return ChatMessage(
+                id: id, role: .user, text: text,
+                createdAt: date, clientCreatedAt: date,
+                status: .failed, meta: responseId.map { ChatMessage.Meta(kind: nil, responseId: $0) },
+                failure: failure
+            )
+        }
+        return [
+            failed("d1", "can you recommend a book for the walk?", secondsAgo: 90,
+                   ChatMessage.Failure(.reply, code: "model_error"), responseId: "d1"),
+            failed("d2", "also, what's a good podcast", secondsAgo: 60,
+                   ChatMessage.Failure(.handoff, code: "offline")),
+            failed("d3", "sorry, are you there?", secondsAgo: 40,
+                   ChatMessage.Failure(.handoff, code: "offline")),
+            failed("d4", "this one never got checked", secondsAgo: 20,
+                   ChatMessage.Failure(.moderationUnavailable)),
+        ]
+    }()
+
     static let previewSendingFailedPair: [ChatMessage] = {
         let now = Date()
         return [

@@ -189,9 +189,16 @@ struct ChatView: View {
                             .padding(.vertical, 8)
                             .id(row.id)
                     case .message(let message, let isLastInRun):
-                        messageRow(message: message, isLastInRun: isLastInRun)
-                            .padding(.top, message.role == previousRole(beforeId: message.id) ? 2 : 8)
-                            .id(row.id)
+                        VStack(spacing: 0) {
+                            messageRow(message: message, isLastInRun: isLastInRun)
+                            if let failure = vm.replyFailureRow, failure.afterMessageId == message.id {
+                                ReplyFailureRow(text: failure.text) {
+                                    consentRequest.perform { vm.retryReply() }
+                                }
+                            }
+                        }
+                        .padding(.top, message.role == previousRole(beforeId: message.id) ? 2 : 8)
+                        .id(row.id)
                     }
                 }
                 streamingCell
@@ -252,10 +259,10 @@ struct ChatView: View {
         let selfFactPills: [String] = []
         #endif
         if pills.isEmpty && selfFactPills.isEmpty {
-            MessageBubbleView(message: message, isLastInRun: isLastInRun)
+            bubble(message: message, isLastInRun: isLastInRun)
         } else {
             VStack(spacing: 6) {
-                MessageBubbleView(message: message, isLastInRun: isLastInRun)
+                bubble(message: message, isLastInRun: isLastInRun)
                 ForEach(pills, id: \.self) { text in
                     MemorySavedPill(text: text) {
                         HapticFeedback.tap()
@@ -272,6 +279,18 @@ struct ChatView: View {
             }
             .animation(.easeOut(duration: 0.25), value: pills + selfFactPills)
         }
+    }
+
+    private func bubble(message: ChatMessage, isLastInRun: Bool) -> some View {
+        let caption = vm.deliveryCaption(for: message)
+        return MessageBubbleView(
+            message: message,
+            isLastInRun: isLastInRun,
+            deliveryCaption: caption,
+            onRetry: caption == nil ? nil : {
+                consentRequest.perform { vm.retry(messageId: message.id) }
+            }
+        )
     }
 
     @ViewBuilder
@@ -608,6 +627,14 @@ private struct ChatPreviewHost: View {
 #Preview("Sending & failed") {
     ChatPreviewHost(
         messages: ChatMessage.previewConversation + ChatMessage.previewSendingFailedPair,
+        persona: .preview,
+        memories: []
+    )
+}
+
+#Preview("Delivery failures") {
+    ChatPreviewHost(
+        messages: ChatMessage.previewConversation + ChatMessage.previewDeliveryFailures,
         persona: .preview,
         memories: []
     )
