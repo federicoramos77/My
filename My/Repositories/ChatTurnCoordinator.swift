@@ -105,7 +105,9 @@ final class ChatTurnCoordinator {
         let ids = replyFailureTurn().map(\.id)
         guard isConsentGranted(), !ids.isEmpty else { return }
         chat.setDelivery(ids: ids, status: .queued)
-        restartDebounce()
+        debounceTask?.cancel()
+        debounceTask = nil
+        submitPending()
     }
 
     func acknowledgeModerationAlert() -> String? {

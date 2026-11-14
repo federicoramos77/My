@@ -379,6 +379,34 @@ struct ChatTurnCoordinatorTests {
         #expect(h.coordinator.replyFailure == nil)
     }
 
+    @Test func retryReplyKicksOffWithoutDebounce() async {
+        var timing = ChatTurnTiming.immediate
+        timing.preReplyDelay = 100...100
+        let a = seeded("A", .failed, at: 0, failure: .init(.reply, code: "stall"), responseId: "A")
+        let h = makeTurnHarness(timing: timing, seed: [a])
+
+        h.coordinator.retryReply()
+
+        #expect(await eventually { h.streamer.kickoffs.count == 1 })
+        #expect(h.streamer.kickoffs.first?.turnId == "A")
+        #expect(await eventually { status("A", in: h.chat) == .sent })
+        h.coordinator.cancelAll()
+    }
+
+    @Test func retryOfUndeliveredMessageKeepsDebounce() async {
+        var timing = ChatTurnTiming.immediate
+        timing.preReplyDelay = 100...100
+        let a = seeded("A", .failed, at: 0, failure: .init(.handoff, code: "offline"), responseId: "A")
+        let h = makeTurnHarness(timing: timing, seed: [a])
+
+        h.coordinator.retry(messageId: "A")
+        try? await Task.sleep(for: .milliseconds(200))
+
+        #expect(status("A", in: h.chat) == .queued)
+        #expect(h.streamer.kickoffs.isEmpty)
+        h.coordinator.cancelAll()
+    }
+
     // MARK: - Reconcile
 
     @Test func reconcileIsNoOpUntilLaunchRecoveryRan() async {
