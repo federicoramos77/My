@@ -47,6 +47,9 @@ final class ChatTurnCoordinator {
     @ObservationIgnored private var epoch = 0
 
     private static let handoffPoll: Duration = .milliseconds(50)
+    /// An unreadable doc counts as answerable, so an offline device would
+    /// otherwise re-attach forever.
+    private static let maxStallRechecks = 2
 
     init(
         chat: ChatRepository,
@@ -294,6 +297,7 @@ final class ChatTurnCoordinator {
     private func follow(_ progress: TurnProgress, kickoff turn: ChatTurn?) async {
         var kickoffDelays = timing.kickoffRetryDelays[...]
         var listenerDelays = timing.listenerRetryDelays[...]
+        var stallRechecks = Self.maxStallRechecks
         streamingState = ChatStreamingState(phase: .thinking)
         while true {
             let stream: AsyncThrowingStream<StreamEvent, Error>
@@ -306,8 +310,16 @@ final class ChatTurnCoordinator {
             case .settled, .cancelled:
                 return
             case .stalled:
-                settleUnanswered(progress, code: "stall")
-                return
+                let docState = stallRechecks > 0 ? await answerableState(progress) : nil
+                guard !Task.isCancelled else { return }
+                guard let docState else {
+                    settleUnanswered(progress, code: "stall")
+                    return
+                }
+                // A finished reply a fresh attach can't deliver (a photo the
+                // server died generating) never will.
+                stallRechecks = docState == .done ? 0 : stallRechecks - 1
+                Log.chat.notice("chat turn=\(progress.turnId, privacy: .public) stalled with its reply still there, reattaching")
             case .interrupted(let code, let isTransient):
                 let delay = progress.claimed
                     ? listenerDelays.popFirst()
@@ -362,6 +374,25 @@ final class ChatTurnCoordinator {
             group.cancelAll()
             return outcome
         }
+    }
+
+    /// The stall clock keeps running while iOS suspends the app, so a resume
+    /// after a long background reads as a stall before Firestore reconnects.
+    /// A claimed turn whose doc can't be read yet is given the benefit of
+    /// the doubt, as in `reconcile()`. `nil` means the turn is unanswered.
+    private func answerableState(_ progress: TurnProgress) async -> ReplyDocState? {
+        let docState: ReplyDocState
+        do {
+            docState = try await chat.replyState(turnId: progress.turnId)
+        } catch {
+            return progress.claimed ? .live : nil
+        }
+        guard !Task.isCancelled, docState == .live || docState == .done else { return nil }
+        if !progress.claimed {
+            progress.claimed = true
+            markSubmitted(progress.messageIds)
+        }
+        return docState
     }
 
     /// Returns `true` on the turn's terminal event; the stream is dropped

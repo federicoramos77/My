@@ -226,6 +226,90 @@ struct ChatTurnCoordinatorTests {
         #expect(h.coordinator.streamingState.phase == .idle)
     }
 
+    @Test func stallWithFinishedReplyReattachesAndDelivers() async {
+        var timing = ChatTurnTiming.immediate
+        timing.stallTimeout = 0.1
+        let h = makeTurnHarness(timing: timing)
+        h.streamer.kickoffScripts = [.hang([.claimed])]
+        h.streamer.attachScripts = [.reply(["hi"])]
+        let a = ChatMessage.userDraft(text: "A")
+        h.streamer.states[a.id] = .done
+
+        h.coordinator.send(a)
+
+        #expect(await eventually { h.streamer.deletes == [a.id] })
+        #expect(status(a.id, in: h.chat) == .sent)
+        #expect(failure(a.id, in: h.chat) == nil)
+        #expect(h.streamer.kickoffs.count == 1)
+        #expect(h.streamer.attaches == [a.id])
+    }
+
+    @Test func stallBeforeClaimWithLiveReplyReattaches() async {
+        var timing = ChatTurnTiming.immediate
+        timing.stallTimeout = 0.1
+        let h = makeTurnHarness(timing: timing)
+        h.streamer.kickoffScripts = [.hang([])]
+        h.streamer.attachScripts = [.reply(["hi"])]
+        let a = ChatMessage.userDraft(text: "A")
+        h.streamer.states[a.id] = .live
+
+        h.coordinator.send(a)
+
+        #expect(await eventually { status(a.id, in: h.chat) == .sent })
+        #expect(h.streamer.kickoffs.count == 1)
+        #expect(h.streamer.attaches == [a.id])
+    }
+
+    @Test func stallWhileOfflineReattachesClaimedTurn() async {
+        var timing = ChatTurnTiming.immediate
+        timing.stallTimeout = 0.1
+        let h = makeTurnHarness(timing: timing)
+        h.streamer.kickoffScripts = [.hang([.claimed])]
+        h.streamer.attachScripts = [.reply(["hi"])]
+        h.streamer.replyStateError = NSError(domain: FirestoreErrorDomain, code: 14)
+        let a = ChatMessage.userDraft(text: "A")
+
+        h.coordinator.send(a)
+
+        #expect(await eventually { status(a.id, in: h.chat) == .sent })
+        #expect(h.streamer.attaches == [a.id])
+    }
+
+    @Test func stallRechecksAreBounded() async {
+        var timing = ChatTurnTiming.immediate
+        timing.stallTimeout = 0.1
+        let h = makeTurnHarness(timing: timing)
+        h.streamer.kickoffScripts = [.hang([.claimed])]
+        h.streamer.attachScripts = [.hang([])]
+        let a = ChatMessage.userDraft(text: "A")
+        h.streamer.states[a.id] = .live
+
+        h.coordinator.send(a)
+
+        #expect(await eventually(timeout: .seconds(3)) { status(a.id, in: h.chat) == .failed })
+        #expect(failure(a.id, in: h.chat) == ChatMessage.Failure(.reply, code: "stall"))
+        #expect(h.streamer.attaches == [a.id, a.id])
+        #expect(h.coordinator.streamingState.phase == .idle)
+    }
+
+    @Test func finishedReplyStuckOnItsPhotoReattachesOnlyOnce() async {
+        var timing = ChatTurnTiming.immediate
+        timing.stallTimeout = 0.1
+        let h = makeTurnHarness(timing: timing)
+        let waitingOnPhoto = TurnScriptStreamer.Script.hang([.claimed, .photoIntent(id: "p", framing: .selfie)])
+        h.streamer.kickoffScripts = [waitingOnPhoto]
+        h.streamer.attachScripts = [waitingOnPhoto]
+        let a = ChatMessage.userDraft(text: "A")
+        h.streamer.states[a.id] = .done
+
+        h.coordinator.send(a)
+
+        #expect(await eventually(timeout: .seconds(3)) { status(a.id, in: h.chat) == .failed })
+        #expect(failure(a.id, in: h.chat) == ChatMessage.Failure(.reply, code: "stall"))
+        #expect(h.streamer.attaches == [a.id])
+        #expect(h.coordinator.streamingState.phase == .idle)
+    }
+
     @Test func partialReplyThenFailureStaysSent() async {
         let h = makeTurnHarness()
         h.streamer.kickoffScripts = [
