@@ -275,14 +275,23 @@ final class ChatRepository {
         guard !bubbles.isEmpty || image != nil else { return [] }
         var inserted: [ChatMessage] = []
         let now = Date()
+        // Rows the live stream already saved keep their place in the chat.
+        func dates(_ id: String, offset: Int) -> (createdAt: Date, clientCreatedAt: Date) {
+            if let existing = messages.first(where: { $0.id == id }) {
+                return (existing.createdAt, existing.clientCreatedAt)
+            }
+            let date = now.addingTimeInterval(Double(offset) * 0.001)
+            return (date, date)
+        }
         for (offset, bubble) in bubbles.enumerated() {
             let id = FirebaseChatStreamer.canonicalBubbleId(bubble.id)
+            let date = dates(id, offset: offset)
             let message = ChatMessage(
                 id: id,
                 role: .assistant,
                 text: bubble.text.chatSafe,
-                createdAt: now.addingTimeInterval(Double(offset) * 0.001),
-                clientCreatedAt: now.addingTimeInterval(Double(offset) * 0.001),
+                createdAt: date.createdAt,
+                clientCreatedAt: date.clientCreatedAt,
                 status: .sent,
                 meta: .init(kind: "chat-recovery", responseId: responseId)
             )
@@ -293,12 +302,13 @@ final class ChatRepository {
             let imageId = imageIntentId
                 .map(FirebaseChatStreamer.canonicalBubbleId)
                 ?? "chat-recovery-photo-\(responseId)"
+            let date = dates(imageId, offset: bubbles.count)
             let photoMessage = ChatMessage(
                 id: imageId,
                 role: .assistant,
                 text: "",
-                createdAt: now.addingTimeInterval(Double(bubbles.count) * 0.001),
-                clientCreatedAt: now.addingTimeInterval(Double(bubbles.count) * 0.001),
+                createdAt: date.createdAt,
+                clientCreatedAt: date.clientCreatedAt,
                 status: .sent,
                 meta: .init(kind: "chat-recovery", responseId: responseId),
                 imageData: image.data,

@@ -48,13 +48,59 @@ struct ChatMessageDeliveryStateTests {
         #expect(ChatMessage.Failure(rawValue: "bogus") == nil)
     }
 
-    @Test func legacySendingDecodesAsChecking() {
+    @Test func legacySendingUserRowDecodesAsUndelivered() {
         let entity = ChatMessageEntity(
             id: "x", roleRaw: "user", text: "hi",
             createdAt: .now, clientCreatedAt: .now, statusRaw: "sending"
         )
-        #expect(entity.toMessage().status == .checking)
-        #expect(entity.toMessage().failure == nil)
+        let decoded = entity.toMessage()
+        #expect(decoded.status == .failed)
+        #expect(decoded.failure == ChatMessage.Failure(.moderationUnavailable))
+    }
+
+    @Test func legacySendingAssistantRowDecodesAsSent() {
+        let entity = ChatMessageEntity(
+            id: "x", roleRaw: "assistant", text: "hi",
+            createdAt: .now, clientCreatedAt: .now, statusRaw: "sending"
+        )
+        let decoded = entity.toMessage()
+        #expect(decoded.status == .sent)
+        #expect(decoded.failure == nil)
+    }
+
+    @Test func checkingRoundTripsThroughUpsertAndReload() throws {
+        let store = ChatStore(container: ChatStore.makeInMemoryContainer())
+        try store.upsert(message("a", at: 0, status: .checking))
+
+        let loaded = try #require(try ChatStore(container: store.container).loadAll().first)
+        #expect(loaded.status == .checking)
+    }
+
+    @Test func recoveryKeepsTheDatesOfBubblesAlreadyShown() throws {
+        let h = Harness()
+        let seen = message("B1", at: 10, role: .assistant, status: .sent)
+        h.chatRepo.append(message("A", at: 0, status: .submitted))
+        h.chatRepo.append(seen)
+        h.chatRepo.append(message("C", at: 20))
+
+        h.chatRepo.receiveChatRecovery(
+            responseId: "A",
+            bubbles: [
+                ProactiveBubble(id: "B1", text: "B1", displayDelayMs: 0),
+                ProactiveBubble(id: "B2", text: "B2", displayDelayMs: 0),
+            ],
+            image: nil,
+            imageIntentId: nil,
+            imageScene: nil,
+            imageFraming: nil
+        )
+
+        let b1 = try #require(h.chatRepo.messages.first { $0.id == "B1" })
+        let b2 = try #require(h.chatRepo.messages.first { $0.id == "B2" })
+        #expect(b1.createdAt == seen.createdAt)
+        #expect(b1.clientCreatedAt == seen.clientCreatedAt)
+        #expect(b2.createdAt > seen.createdAt.addingTimeInterval(10))
+        #expect(try h.store.loadAll().map(\.id) == ["A", "B1", "C", "B2"])
     }
 
     @Test func legacyFailedWithoutReasonDecodesAsModerationUnavailable() {

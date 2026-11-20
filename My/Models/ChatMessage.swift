@@ -9,7 +9,7 @@ struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
     }
 
     enum Status: String, Codable, Sendable {
-        case checking = "sending"
+        case checking
         case queued
         case submitted
         case sent

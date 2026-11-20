@@ -69,9 +69,16 @@ extension ChatMessageEntity {
         )
     }
 
+    /// 1.1.1 stored an in-flight send as `"sending"`; whatever it was doing
+    /// died with that session, so it shows as undelivered instead of being
+    /// sent days late.
+    private static let legacySendingRaw = "sending"
+
     func toMessage() -> ChatMessage {
         let role = ChatMessage.Role(rawValue: roleRaw) ?? .assistant
-        let status = ChatMessage.Status(rawValue: statusRaw) ?? .sent
+        let status: ChatMessage.Status = statusRaw == Self.legacySendingRaw
+            ? (role == .user ? .failed : .sent)
+            : ChatMessage.Status(rawValue: statusRaw) ?? .sent
         let meta: ChatMessage.Meta? = (metaKind != nil || metaResponseId != nil)
             ? ChatMessage.Meta(kind: metaKind, responseId: metaResponseId)
             : nil
