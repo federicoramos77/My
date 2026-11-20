@@ -160,7 +160,10 @@ struct FirebaseChatStreamer: ChatStreamer {
         endsWhenMissing: Bool
     ) -> AsyncThrowingStream<ResponseDocSnapshot, Error> {
         AsyncThrowingStream { inner in
-            nonisolated(unsafe) let registration = docRef.addSnapshotListener { snap, err in
+            // A cached doc the server confirms unchanged arrives only as a
+            // metadata change; without them, attaching to a finished reply
+            // already in the cache never yields.
+            nonisolated(unsafe) let registration = docRef.addSnapshotListener(includeMetadataChanges: true) { snap, err in
                 if let err {
                     inner.finish(throwing: err)
                     return
