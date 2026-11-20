@@ -4606,6 +4606,9 @@
         }
       }
     },
+    "Camera" : {
+
+    },
     "Cancel" : {
       "localizations" : {
         "ar" : {
@@ -6439,6 +6442,9 @@
           }
         }
       }
+    },
+    "Collapsed" : {
+
     },
     "Continue" : {
       "localizations" : {
@@ -12433,6 +12439,9 @@
         }
       }
     },
+    "Expanded" : {
+
+    },
     "Fan of Real Madrid… loves true crime podcasts… terrible at cooking…" : {
       "localizations" : {
         "ar" : {
@@ -14052,6 +14061,9 @@
         }
       }
     },
+    "Hide saved memory details" : {
+
+    },
     "How often %@ texts first" : {
       "localizations" : {
         "ar" : {
@@ -15666,6 +15678,9 @@
         }
       }
     },
+    "Manage memories" : {
+
+    },
     "Meet %@" : {
       "localizations" : {
         "ar" : {
@@ -16594,7 +16609,11 @@
         }
       }
     },
+    "Memory saved" : {
+
+    },
     "Memory saved · %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -16827,6 +16846,7 @@
       }
     },
     "Memory saved: %@. Tap to manage memories." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -26953,6 +26973,9 @@
         }
       }
     },
+    "Send message" : {
+
+    },
     "Send messages, share photos, and let your persona remember what matters to you." : {
       "localizations" : {
         "ar" : {
@@ -27648,6 +27671,9 @@
           }
         }
       }
+    },
+    "Show saved memory details" : {
+
     },
     "Someone you can talk to." : {
       "localizations" : {

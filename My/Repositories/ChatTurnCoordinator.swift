@@ -192,8 +192,13 @@ final class ChatTurnCoordinator {
     }
 
     #if DEBUG
-    func setForPreview(streamingPhase: ChatStreamingState.Phase) {
+    func setForPreview(streamingPhase: ChatStreamingState.Phase, savedMemoryTexts: [String] = []) {
         streamingState = ChatStreamingState(phase: streamingPhase)
+        if !savedMemoryTexts.isEmpty, let messageId = chat.messages.last(where: { $0.role == .assistant })?.id {
+            lastTurnPills = TurnPills(messageId: messageId, texts: savedMemoryTexts)
+        } else {
+            lastTurnPills = nil
+        }
     }
     #endif
 

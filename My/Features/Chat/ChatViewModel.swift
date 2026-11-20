@@ -153,8 +153,8 @@ final class ChatViewModel: ComposerActivity {
     private var personaName: String { persona.persona?.displayName ?? "" }
 
     #if DEBUG
-    func setForPreview(streamingPhase: ChatStreamingState.Phase) {
-        turns.setForPreview(streamingPhase: streamingPhase)
+    func setForPreview(streamingPhase: ChatStreamingState.Phase, savedMemoryTexts: [String] = []) {
+        turns.setForPreview(streamingPhase: streamingPhase, savedMemoryTexts: savedMemoryTexts)
     }
     #endif
 }
