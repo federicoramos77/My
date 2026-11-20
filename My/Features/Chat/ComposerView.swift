@@ -36,7 +36,7 @@ struct ComposerView: View {
             )
                 .focused($focused)
                 .lineLimit(1...5)
-                .font(.system(size: 16))
+                .font(.callout)
                 .foregroundStyle(Theme.Ink.textPrimary)
                 .padding(.vertical, 12)
                 .padding(.trailing, canSend ? 4 : 16)

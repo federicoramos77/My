@@ -502,7 +502,7 @@ private struct TimestampLabel: View {
     let date: Date
     var body: some View {
         Text(formatted)
-            .font(.system(size: 11, weight: .medium))
+            .font(.caption2.weight(.medium))
             .foregroundStyle(Theme.Ink.textTertiary)
             .frame(maxWidth: .infinity)
     }
@@ -578,6 +578,18 @@ private struct ChatPreviewHost: View {
         messages: [],
         persona: .preview,
         memories: []
+    )
+}
+
+#Preview("Saved memories") {
+    ChatPreviewHost(
+        messages: ChatMessage.previewConversation,
+        persona: .preview,
+        memories: [],
+        savedMemoryTexts: [
+            "Prefers taking a walk after lunch.",
+            "Enjoys reading at the neighborhood bookshop on quiet weekend mornings, especially when there is time to sit by the window with a coffee and a new novel."
+        ]
     )
 }
 

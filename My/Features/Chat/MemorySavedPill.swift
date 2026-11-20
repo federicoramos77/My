@@ -10,18 +10,21 @@ struct MemorySavedPill: View {
     var body: some View {
         VStack(spacing: 6) {
             Button(action: toggleDetails) {
-                HStack(spacing: 6) {
+                HStack(spacing: 4) {
                     Label("Memory saved", systemImage: "sparkle")
                         .labelStyle(.titleAndIcon)
-                    Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                    Image(systemName: "chevron.down")
+                        .imageScale(.small)
+                        .rotationEffect(.degrees(isExpanded ? 180 : 0))
                         .accessibilityHidden(true)
                 }
-                .font(.footnote)
+                .font(.caption)
                 .foregroundStyle(Theme.Ink.textSecondary)
-                .padding(.horizontal, 12)
-                .frame(minHeight: 44)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
                 .background(Theme.Ink.card.opacity(0.5), in: Capsule())
-                .contentShape(Capsule())
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Memory saved")
@@ -31,18 +34,20 @@ struct MemorySavedPill: View {
             if isExpanded {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(text)
-                        .font(.footnote)
+                        .font(.caption)
                         .foregroundStyle(Theme.Ink.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
 
                     Button("Manage memories", action: onManageMemories)
-                        .font(.footnote)
+                        .font(.caption)
                         .foregroundStyle(palette.accent)
                         .frame(minHeight: 44)
                 }
-                .padding(12)
+                .padding(.horizontal, 10)
+                .padding(.top, 8)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Theme.Ink.card.opacity(0.5), in: .rect(cornerRadius: 12))
+                .transition(.opacity.combined(with: .scale(scale: 0.95, anchor: .top)))
             }
         }
         .frame(maxWidth: .infinity)
@@ -51,7 +56,9 @@ struct MemorySavedPill: View {
 
     private func toggleDetails() {
         HapticFeedback.tap()
-        isExpanded.toggle()
+        withAnimation(.snappy) {
+            isExpanded.toggle()
+        }
     }
 }
 

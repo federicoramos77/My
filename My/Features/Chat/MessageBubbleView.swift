@@ -87,7 +87,7 @@ struct MessageBubbleView: View {
 
     private var textBubble: some View {
         Text(message.text)
-            .font(.system(size: 16))
+            .font(.callout)
             .foregroundStyle(isOutgoing ? palette.onAccent : Theme.Ink.textPrimary)
             .padding(.vertical, Theme.Bubble.verticalPadding)
             .padding(.horizontal, Theme.Bubble.horizontalPadding)
