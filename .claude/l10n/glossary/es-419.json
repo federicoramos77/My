@@ -63,7 +63,12 @@
     "Privacy Policy": "Política de Privacidad",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Reintentar",
+    "Couldn't reply": "No pudo responder",
+    "Taking a break": "Tomarse un descanso",
+    "Daily cap": "Límite diario",
+    "Content policy": "Política de contenido"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters. Do not translate, transliterate or accent it. doNotTranslate.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, kept in Latin letters. Do not translate or inflect. doNotTranslate.",
     "OpenAI": "Company name, kept in Latin letters. Do not translate or inflect. doNotTranslate.",
-    "Replicate": "Company name, kept in Latin letters. Do not translate or inflect. doNotTranslate."
+    "Replicate": "Company name, kept in Latin letters. Do not translate or inflect. doNotTranslate.",
+    "Retry": "Verb button label, infinitive, no period, for a message that did not deliver or a failed reply. Matches the shipped \"Reintentar conexión\". Buttons use the infinitive, not the tú imperative.",
+    "Couldn't reply": "Status on the persona's reply row. %@ is the persona's name and the subject, so the third-person form \"no pudo responder\" works for any name: \"%@ no pudo responder\". Contrast with \"No entregado\", which is about the user's own message.",
+    "Taking a break": "Used as \"%@ se está tomando un descanso. Vuelve a intentarlo mañana.\" The persona's name is the subject, so the reflexive form works for any name. Gentle, not an error: do not use \"error\" or \"fallo\".",
+    "Daily cap": "Internal concept for the daily message limit. Users see \"Tomarse un descanso\" instead, so avoid this term in user copy. Use it only in code comments or team discussion.",
+    "Content policy": "Used in the blocked-message error, which quotes the reason in parentheses. Keep the parenthesized %@ as a placeholder with the same count and type."
   }
 }

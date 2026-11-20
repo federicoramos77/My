@@ -93,6 +93,26 @@ enum PreviewSupport {
         repo.setForPreview(seed)
         return repo
     }
+
+    static func chatTurns(
+        chat: ChatRepository,
+        persona: PersonaRepository,
+        memories: MemoryRepository,
+        personaSelfFacts: PersonaSelfFactRepository
+    ) -> ChatTurnCoordinator {
+        ChatTurnCoordinator(
+            chat: chat,
+            persona: persona,
+            memories: memories,
+            personaSelfFacts: personaSelfFacts,
+            moderation: PreviewModeration()
+        )
+    }
+}
+
+/// Passes every message so previews never reach the `moderate` callable.
+final class PreviewModeration: ModerationChecking {
+    func check(_ text: String) async throws {}
 }
 
 // MARK: - Preview seed factories
@@ -255,6 +275,32 @@ extension ChatMessage {
         ]
     }()
 
+    static let previewDeliveryFailures: [ChatMessage] = {
+        let now = Date()
+        func failed(
+            _ id: String, _ text: String, secondsAgo: TimeInterval,
+            _ failure: ChatMessage.Failure, responseId: String? = nil
+        ) -> ChatMessage {
+            let date = now.addingTimeInterval(-secondsAgo)
+            return ChatMessage(
+                id: id, role: .user, text: text,
+                createdAt: date, clientCreatedAt: date,
+                status: .failed, meta: responseId.map { ChatMessage.Meta(kind: nil, responseId: $0) },
+                failure: failure
+            )
+        }
+        return [
+            failed("d1", "can you recommend a book for the walk?", secondsAgo: 90,
+                   ChatMessage.Failure(.reply, code: "model_error"), responseId: "d1"),
+            failed("d2", "also, what's a good podcast", secondsAgo: 60,
+                   ChatMessage.Failure(.handoff, code: "offline")),
+            failed("d3", "sorry, are you there?", secondsAgo: 40,
+                   ChatMessage.Failure(.handoff, code: "offline")),
+            failed("d4", "this one never got checked", secondsAgo: 20,
+                   ChatMessage.Failure(.moderationUnavailable)),
+        ]
+    }()
+
     static let previewSendingFailedPair: [ChatMessage] = {
         let now = Date()
         return [
@@ -263,14 +309,15 @@ extension ChatMessage {
                 text: "trying to send this",
                 createdAt: now.addingTimeInterval(-30),
                 clientCreatedAt: now.addingTimeInterval(-30),
-                status: .sending, meta: nil
+                status: .checking, meta: nil
             ),
             ChatMessage(
                 id: "f2", role: .user,
                 text: "this one didn't go through",
                 createdAt: now.addingTimeInterval(-10),
                 clientCreatedAt: now.addingTimeInterval(-10),
-                status: .failed, meta: nil
+                status: .failed, meta: nil,
+                failure: ChatMessage.Failure(.moderationUnavailable)
             ),
         ]
     }()

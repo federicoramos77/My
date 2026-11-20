@@ -8,9 +8,7 @@ struct RootHost: View {
     @Environment(AuthService.self) private var auth
     @Environment(PersonaRepository.self) private var persona
     @Environment(ChatRepository.self) private var chat
-    @Environment(MemoryRepository.self) private var memories
-    @Environment(PersonaSelfFactRepository.self) private var personaSelfFacts
-    @Environment(ModerationService.self) private var moderation
+    @Environment(ChatTurnCoordinator.self) private var chatTurns
 
     @State private var pendingCreateSeed: PersonaInput.Snapshot?
     @State private var didCheckPending = false
@@ -37,14 +35,7 @@ struct RootHost: View {
                     )
                 }
             case .chat:
-                ChatView(
-                    chat: chat,
-                    persona: persona,
-                    auth: auth,
-                    memories: memories,
-                    personaSelfFacts: personaSelfFacts,
-                    moderation: moderation
-                )
+                ChatView(chat: chat, persona: persona, auth: auth, turns: chatTurns)
             }
         }
         .animation(.smooth(duration: 0.35), value: route)
@@ -84,11 +75,13 @@ private struct LoadingView: View {
     let memories = PreviewSupport.memoryRepo(container: container)
     let selfFacts = PreviewSupport.personaSelfFactRepo(container: container)
     let chat = PreviewSupport.chatRepo(container: container, memories: memories, personaSelfFacts: selfFacts)
+    let chatTurns = PreviewSupport.chatTurns(chat: chat, persona: persona, memories: memories, personaSelfFacts: selfFacts)
     let pending = PendingPersonaJobStore(container: container)
     return RootHost(personaService: PersonaService(backend: MockPersonaBackend()), pendingJobStore: pending)
         .environment(AuthService.preview())
         .environment(persona)
         .environment(chat)
+        .environment(chatTurns)
         .environment(memories)
         .environment(selfFacts)
         .environment(ModerationService())

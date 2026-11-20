@@ -2,51 +2,26 @@ import Foundation
 import OSLog
 import PersonalFirebase
 
-/// One-shot recovery for orphan `users/{uid}/chatResponses/{responseId}`
-/// docs left behind when the previous session was force-killed (or its
-/// URLSession was suspended past iOS's window) before the in-flight
-/// `FirebaseChatStreamer` could land bubbles + image into SwiftData.
+/// One awaited pass over the orphan `users/{uid}/chatResponses/{responseId}`
+/// docs left behind when the previous session died before the in-flight
+/// `FirebaseChatStreamer` landed its bubbles.
 ///
-/// The cloud function keeps running past the client disconnect, so by the
-/// time the user relaunches the doc is usually complete: all bubbles
-/// written, `status: "done"`, and (when applicable) the inline image
-/// attached. `attach(uid:)` fetches every doc under the user once and
-/// routes the complete ones through `ChatRepository.receiveChatRecovery`,
-/// then deletes them. Anything still mid-delivery (`status: "delivering"`,
-/// or `done` but image neither present nor failed) is left in place — the
-/// TTL backstop reaps it, or the next launch picks it up after the
-/// function has finished writing.
-///
-/// Not a live listener: a fresh chat turn opens its own per-doc snapshot
-/// via `FirebaseChatStreamer`, and racing two writers on the same response
-/// would risk double-writing bubbles or deleting the doc while the
-/// streamer is still consuming it. The relaunch window is the only time
-/// orphan recovery is needed.
+/// A doc is delivered only while a user message still references it as its
+/// turn (see `isReferenced`); delivering marks those messages `.sent` so the
+/// coordinator's reconcile never resubmits an answered turn. A doc nobody
+/// references (its messages were folded into a newer turn) is deleted
+/// undelivered, so the persona never answers the same messages twice. A
+/// referenced doc that is still generating is left for reconcile to attach to.
 @Observable
 @MainActor
 final class ChatResponseRecoveryRepository {
     private let chat: ChatRepository
-    private var currentTask: Task<Void, Never>?
 
     init(chat: ChatRepository) {
         self.chat = chat
     }
 
-    /// Run recovery for the given uid. Safe to call repeatedly; in-flight
-    /// work for a prior uid is cancelled when a new uid arrives.
-    func attach(uid: String) {
-        currentTask?.cancel()
-        currentTask = Task { @MainActor [weak self] in
-            await self?.recover(uid: uid)
-        }
-    }
-
-    func detach() {
-        currentTask?.cancel()
-        currentTask = nil
-    }
-
-    private func recover(uid: String) async {
+    func recover(uid: String) async {
         let collection = Firestore.firestore()
             .collection("users/\(uid)/chatResponses")
         do {
@@ -60,17 +35,23 @@ final class ChatResponseRecoveryRepository {
         }
     }
 
-    private func consume(_ doc: QueryDocumentSnapshot) {
-        guard let parsed = Self.parse(data: doc.data()) else {
-            Log.chat.warning("Skipping malformed chatResponse doc \(doc.documentID, privacy: .public).")
-            doc.reference.delete { _ in }
+    nonisolated static func isReferenced(responseId: String, in messages: [ChatMessage]) -> Bool {
+        messages.contains { referencesTurn($0, responseId: responseId) }
+    }
+
+    func deliver(_ parsed: ParsedResponse, responseId: String) {
+        let referencingIds = chat.messages
+            .filter { Self.referencesTurn($0, responseId: responseId) }
+            .map(\.id)
+
+        if parsed.isError, parsed.bubbles.isEmpty, parsed.image == nil {
+            chat.setDelivery(
+                ids: referencingIds,
+                status: .failed,
+                failure: ChatMessage.Failure(.reply, code: parsed.errorCode ?? "lost")
+            )
             return
         }
-
-        // Skip docs still mid-delivery (bubbles streaming, image generating).
-        // Leave them for the TTL or a future launch — the in-flight cloud
-        // function will finish writing them out.
-        guard parsed.isComplete else { return }
 
         chat.receiveChatRecovery(
             responseId: parsed.responseId,
@@ -80,6 +61,31 @@ final class ChatResponseRecoveryRepository {
             imageScene: parsed.imageScene,
             imageFraming: parsed.imageFraming
         )
+        chat.setDelivery(ids: referencingIds, status: .sent)
+    }
+
+    private nonisolated static func referencesTurn(_ message: ChatMessage, responseId: String) -> Bool {
+        guard message.role == .user else { return false }
+        if let referenced = message.meta?.responseId { return referenced == responseId }
+        return message.id == responseId
+    }
+
+    private func consume(_ doc: QueryDocumentSnapshot) {
+        guard let parsed = Self.parse(data: doc.data()) else {
+            Log.chat.warning("Skipping malformed chatResponse doc \(doc.documentID, privacy: .public).")
+            doc.reference.delete { _ in }
+            return
+        }
+
+        guard Self.isReferenced(responseId: parsed.responseId, in: chat.messages) else {
+            Log.chat.info("Dropping unreferenced chatResponse \(parsed.responseId, privacy: .public).")
+            doc.reference.delete { _ in }
+            return
+        }
+
+        guard parsed.isComplete else { return }
+
+        deliver(parsed, responseId: parsed.responseId)
 
         doc.reference.delete { error in
             if let error {
@@ -107,6 +113,8 @@ final class ChatResponseRecoveryRepository {
         /// - Otherwise `status == "done"` AND either no photo was expected,
         ///   the image landed, or generation gave up.
         let isComplete: Bool
+        let isError: Bool
+        let errorCode: String?
     }
 
     nonisolated static func parse(data: [String: Any]) -> ParsedResponse? {
@@ -158,7 +166,9 @@ final class ChatResponseRecoveryRepository {
             imageIntentId: imageIntentId,
             imageScene: imageScene,
             imageFraming: imageFraming,
-            isComplete: isComplete
+            isComplete: isComplete,
+            isError: status == "error",
+            errorCode: data["errorCode"] as? String
         )
     }
 }

@@ -63,7 +63,12 @@
     "Privacy Policy": "Gizlilik Politikası",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Yeniden deneyin",
+    "Couldn't reply": "%@ yanıt veremedi",
+    "Taking a break": "Ara veriyor",
+    "Daily cap": "Günlük sınır",
+    "Content policy": "İçerik politikası"
   },
   "notes": {
     "My": "Brand name. Keep \"My\" in Latin letters. Do not inflect it or add Turkish suffixes.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name. Keep in Latin letters, no Turkish suffix attached in the same word; add a separate word or apostrophe form only if the grammar needs it (\"Firebase'e\").",
     "OpenAI": "Company name. Keep in Latin letters. Turkish suffix after it uses an apostrophe (\"OpenAI'a\").",
-    "Replicate": "Company name. Keep in Latin letters. Turkish suffix after it uses an apostrophe (\"Replicate'e\")."
+    "Replicate": "Company name. Keep in Latin letters. Turkish suffix after it uses an apostrophe (\"Replicate'e\").",
+    "Retry": "Verb button label. The formal plural imperative \"deneyin\" matches the shipped \"Bağlantıyı yeniden deneyin\". Other button labels in this glossary use the singular imperative (\"Gönder\"), but keep the plural here to match the shipped Retry string.",
+    "Couldn't reply": "Status line on the persona's side of the chat, shown as \"%@ yanıt veremedi\". %@ is the persona name, placed before the verb, so no suffix is needed. Contrast with \"Teslim edilmedi\", which is about the user's own message.",
+    "Taking a break": "Status shown as \"%@ ara veriyor. Yarın tekrar deneyin.\" Present progressive \"veriyor\" with the persona name before it. Gentle, not an error.",
+    "Daily cap": "Internal concept name. Users see \"Ara veriyor\" instead, so avoid this term in user-facing copy.",
+    "Content policy": "Used in the blocked-message error, with the reason in parentheses. Keep the parenthesized %@ as a placeholder."
   }
 }

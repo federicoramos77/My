@@ -63,7 +63,12 @@
     "Privacy Policy": "Politica de confidențialitate",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Reîncearcă",
+    "Couldn't reply": "%@ nu a putut răspunde",
+    "Taking a break": "Face o pauză",
+    "Daily cap": "Limita zilnică",
+    "Content policy": "Politica de conținut"
   },
   "notes": {
     "My": "Brand name. Keep \"My\" in Latin letters, do not translate or inflect it.",
@@ -125,6 +130,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name. Keep it in Latin letters, do not inflect it.",
     "OpenAI": "Company name. Keep it in Latin letters, do not inflect it.",
-    "Replicate": "Company name. Keep it in Latin letters, do not inflect it."
+    "Replicate": "Company name. Keep it in Latin letters, do not inflect it.",
+    "Retry": "Imperative, informal, matching the catalog value \"Reîncearcă conexiunea\" (Retry connection). Not a count of attempts.",
+    "Couldn't reply": "Status on the persona reply row; %@ is the persona name. \"A nu putea\" is used in the third person singular, which works for any name. Follows the \"Nu am putut ...\" pattern of the catalog.",
+    "Taking a break": "Used as \"%@ face o pauză. Încearcă din nou mâine.\" The phrase is gentle, not an error. Third person singular, works for any name.",
+    "Daily cap": "Internal concept name. Users see \"Taking a break\" instead, so avoid the term in user copy.",
+    "Content policy": "Feminine noun phrase (\"politica\"). Used in the blocked-message error, where the reason in parentheses stays as a placeholder."
   }
 }

@@ -63,7 +63,12 @@
     "Privacy Policy": "Polityka Prywatności",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Ponów",
+    "Couldn't reply": "%@ nie może odpowiedzieć",
+    "Taking a break": "Przerwa",
+    "Daily cap": "Dzienny limit",
+    "Content policy": "zasady dotyczące treści"
   },
   "notes": {
     "My": "App name. Brand, keep Latin letters. Do not inflect. doNotTranslate per terms.json. Do not use the wordmark value 'moja.' here.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name, kept in Latin letters. Do not decline or translate.",
     "OpenAI": "Company name, kept in Latin letters. Do not decline or translate.",
-    "Replicate": "Company name, kept in Latin letters. Do not decline or translate."
+    "Replicate": "Company name, kept in Latin letters. Do not decline or translate.",
+    "Retry": "Imperative, informal (ty), button. Matches the existing 'Ponów połączenie'. Resends an undelivered message or asks for a failed reply again. Not a count of attempts.",
+    "Couldn't reply": "Status on a persona reply row. %@ is the persona name as the subject (nominative), so no case change is needed. Contrast with 'Nie dostarczono', which is about the user's own message.",
+    "Taking a break": "Status when the persona hits its daily limit. Full line: '%@ robi sobie przerwę. Spróbuj ponownie jutro.' Gentle, not an error. Use the 3rd-person verb, so no gender agreement.",
+    "Daily cap": "Internal concept name. Users see 'Przerwa' instead; avoid the term in user copy.",
+    "Content policy": "Lowercase in running text: 'narusza nasze zasady dotyczące treści (%@)'. Keep the parenthesised %@ as a placeholder for the reason."
   }
 }

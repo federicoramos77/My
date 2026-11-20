@@ -18,17 +18,16 @@ struct ChatReducerTests {
     }
 
     @Test func doneCapturesResponseIdWithoutLeavingThinking() {
-        // The view model handles transition to idle after playback; the
-        // reducer just records the responseId.
         var state = ChatReducer.reduce(.init(), .status(.thinking))
         state = ChatReducer.reduce(state, .done(responseId: "r1"))
         #expect(state.responseId == "r1")
         #expect(state.phase == .thinking)
     }
 
-    @Test func errorEntersErrorPhase() {
-        let state = ChatReducer.reduce(.init(), .error(code: "x", message: "boom"))
-        #expect(state.phase == .error(message: "boom"))
+    @Test func errorReturnsToIdle() {
+        let thinking = ChatReducer.reduce(.init(), .status(.thinking))
+        let state = ChatReducer.reduce(thinking, .error(code: "x", message: "boom"))
+        #expect(state.phase == .idle)
         #expect(!state.isStreamInFlight)
     }
 }
@@ -168,7 +167,7 @@ struct ChatStoreTests {
         let draft = ChatMessage.userDraft(text: "hi")
         try store.upsert(draft)
         try store.updateText(id: draft.id, text: "hello!")
-        try store.updateStatus(id: draft.id, status: .sent)
+        try store.updateDelivery(ids: [draft.id], status: .sent, failure: nil, responseId: nil)
         let loaded = try store.loadAll()
         #expect(loaded.count == 1)
         let m = try #require(loaded.first)

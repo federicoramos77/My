@@ -70,7 +70,12 @@
     "Privacy Policy": "Informativa sulla privacy",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Riprova",
+    "Couldn't reply": "Impossibile rispondere",
+    "Taking a break": "In pausa",
+    "Daily cap": "Limite giornaliero",
+    "Content policy": "Norme sui contenuti"
   },
   "notes": {
     "My": "Brand name. Keep 'My' in Latin letters in every string, never translated or transliterated.",
@@ -140,6 +145,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name. Keep in Latin letters.",
     "OpenAI": "Company name. Keep in Latin letters.",
-    "Replicate": "Company name. Keep in Latin letters."
+    "Replicate": "Company name. Keep in Latin letters.",
+    "Retry": "Verb button label, imperative tu form. Matches the shipped 'Riprova connessione' (Retry connection). Same word as 'Retake' ('Riprova'), which is the camera action; the two never share a screen, so the homonym is acceptable. Not a count of attempts.",
+    "Couldn't reply": "Status on the persona's reply row. Use the gender-neutral 'Impossibile rispondere' (as in the shipped 'Impossibile salvare'), so the grammar works for any %@ name. Form: '%@: impossibile rispondere' or the same phrase with the name in the row header. Contrast with 'Not delivered', which concerns the user's own message.",
+    "Taking a break": "Status for the daily limit, used as '%@ è in pausa. Riprova domani.' The 'è in pausa' form avoids gender agreement with the persona name. Gentle, not an error; do not use 'bloccato' or 'errore'.",
+    "Daily cap": "Internal concept name for the per-day reply limit. Users see 'In pausa' instead; keep this term out of user-facing copy. If it must appear, 'Limite giornaliero'.",
+    "Content policy": "Used in the blocked-message error. Keep the parenthesized reason as the %@ placeholder. 'Norme sui contenuti' is the standard Italian term for content rules in platform copy."
   }
 }

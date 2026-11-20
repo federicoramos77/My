@@ -63,7 +63,12 @@
     "Privacy Policy": "隱私政策",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "重試",
+    "Couldn't reply": "無法回覆",
+    "Taking a break": "正在休息",
+    "Daily cap": "每日上限",
+    "Content policy": "內容政策"
   },
   "notes": {
     "my.": "Lowercase wordmark on the welcome screen. Follows the existing catalog value 我的。; do not change it per screen.",
@@ -109,6 +114,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name (Google). Keep in Latin letters.",
     "OpenAI": "Company name. Keep in Latin letters.",
-    "Replicate": "Company name. Keep in Latin letters."
+    "Replicate": "Company name. Keep in Latin letters.",
+    "Retry": "Verb button label that sends an undelivered message again or asks for a failed reply again. Apple's Taiwan UI uses 重試, and it matches the existing catalog value 重試連線 (Retry connection). Use 再試一次 for the separate phrase 'Try again', which is untranslated in the catalog today.",
+    "Couldn't reply": "Status on the persona's reply row when a reply could not be generated; %@ is the persona name, so write '%@ 無法回覆'. Contrast with 未送達 (Not delivered), which describes the user's own message.",
+    "Taking a break": "Gentle status for the daily message limit, not an error. Use 正在休息 as a status label, and in the sentence write '%@ 正在休息。明天再試一次。' so the persona name stays in the first position.",
+    "Daily cap": "Internal concept name for the per-day reply limit. Users see 正在休息 instead; avoid 每日上限 in user-facing copy.",
+    "Content policy": "Used in the blocked-message error, which quotes the reason in parentheses. Write 違反我們的內容政策 for 'violate our content policy' and keep the parenthesized %@ as a placeholder."
   }
 }

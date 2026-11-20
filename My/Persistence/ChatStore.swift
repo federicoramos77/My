@@ -61,6 +61,7 @@ final class ChatStore {
         if let existing = try fetch(id: message.id) {
             existing.text = message.text
             existing.statusRaw = message.status.rawValue
+            existing.failureRaw = message.failure?.rawValue
             existing.createdAt = message.createdAt
             existing.metaKind = message.meta?.kind
             existing.metaResponseId = message.meta?.responseId
@@ -84,9 +85,25 @@ final class ChatStore {
         try context.save()
     }
 
-    func updateStatus(id: String, status: ChatMessage.Status) throws {
+    func updateDelivery(
+        ids: [String],
+        status: ChatMessage.Status,
+        failure: ChatMessage.Failure?,
+        responseId: String?
+    ) throws {
+        for id in ids {
+            guard let row = try fetch(id: id) else { continue }
+            row.statusRaw = status.rawValue
+            row.failureRaw = failure?.rawValue
+            if let responseId { row.metaResponseId = responseId }
+        }
+        try context.save()
+    }
+
+    func updateCreatedAt(id: String, date: Date) throws {
         guard let row = try fetch(id: id) else { return }
-        row.statusRaw = status.rawValue
+        row.createdAt = date
+        row.clientCreatedAt = date
         try context.save()
     }
 

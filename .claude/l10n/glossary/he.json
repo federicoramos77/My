@@ -63,7 +63,12 @@
     "Privacy Policy": "מדיניות הפרטיות",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "נסה שוב",
+    "Couldn't reply": "לא הצליח/ה לענות",
+    "Taking a break": "בהפסקה",
+    "Daily cap": "מכסה יומית",
+    "Content policy": "מדיניות תוכן"
   },
   "notes": {
     "My": "App name and brand. Keep 'My' in Latin letters, never transliterate. The store listing and catalog follow this.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, Latin letters. Google's backend that receives data for AI features.",
     "OpenAI": "Company name, Latin letters. Third-party AI provider.",
-    "Replicate": "Company name, Latin letters. Third-party hosting service for image models."
+    "Replicate": "Company name, Latin letters. Third-party hosting service for image models.",
+    "Retry": "Verb button label, masculine imperative. Same wording the catalog uses for \"Please try again.\" (\"נסה שוב\"). Resends an undelivered message or asks for a failed reply again. Not a count of attempts.",
+    "Couldn't reply": "Status on the persona's reply row, shown as \"%@ couldn't reply\". The slash form \"הצליח/ה\" keeps it gender-neutral because the string does not carry the persona's gender. Contrast with \"לא נמסר\" (Not delivered), which is about the user's own message.",
+    "Taking a break": "Status used as \"%@ בהפסקה. נסה שוב מחר.\" (\"%@ is taking a break. Try again tomorrow.\"). \"בהפסקה\" is gender-neutral, so no agreement with the persona name is needed. Gentle status, not an error.",
+    "Daily cap": "Internal concept for the per-day reply limit. Users see \"בהפסקה\" (Taking a break) instead; do not use \"מכסה יומית\" in user copy.",
+    "Content policy": "Used in the blocked-message error, which quotes the reason in parentheses. Keep the parenthesized %@ placeholder. \"מדיניות תוכן\" is the standard Hebrew term for content rules."
   }
 }

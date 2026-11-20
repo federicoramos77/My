@@ -63,7 +63,12 @@
     "Privacy Policy": "سياسة الخصوصية",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "إعادة المحاولة",
+    "Couldn't reply": "تعذّر على %@ الرد",
+    "Taking a break": "في استراحة",
+    "Daily cap": "الحد اليومي",
+    "Content policy": "سياسة المحتوى"
   },
   "notes": {
     "My": "App name. Keep as Latin 'My' in every sentence, including Arabic ones; do not transliterate.",
@@ -125,6 +130,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, kept in Latin letters. Do not transliterate.",
     "OpenAI": "Company name, kept in Latin letters.",
-    "Replicate": "Company name, kept in Latin letters. Do not translate the English verb sense 'replicate' when it appears as the provider name."
+    "Replicate": "Company name, kept in Latin letters. Do not translate the English verb sense 'replicate' when it appears as the provider name.",
+    "Retry": "Verb button label, the iOS Arabic term for Retry. Used on an undelivered message and on a failed persona reply. The catalog's 'إعادة محاولة الاتصال' (retry connection) is a different, network-specific string; do not reuse it here.",
+    "Couldn't reply": "Status line on the persona's reply row: '%@ couldn't reply'. 'تعذّر على %@ الرد' keeps the persona name as an object, so the grammar holds for any name. Contrast with 'غير مرسل' (Not delivered), which is about the user's own message.",
+    "Taking a break": "Status for the daily limit. Used as '%@ في استراحة. حاول مرة أخرى غداً.' Gentle and not an error: do not use 'خطأ' or 'فشل'.",
+    "Daily cap": "Internal concept name for the per-day reply limit. Users see 'في استراحة' instead, so avoid this term in user copy.",
+    "Content policy": "Feminine noun 'سياسة'; agree adjectives feminine. The blocked-message error quotes the reason in parentheses, so keep the %@ placeholder inside the parentheses."
   }
 }

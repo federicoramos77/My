@@ -25,6 +25,8 @@ struct MyApp: App {
     @State private var proactive: ProactiveOrchestrator
     @State private var proactiveResponses: ProactiveResponseRepository
     @State private var chatRecovery: ChatResponseRecoveryRepository
+    @State private var chatTurns: ChatTurnCoordinator
+    @State private var backgroundFlush: ChatTurnBackgroundFlush?
     @State private var pendingJobStore: PendingPersonaJobStore
     @State private var presets: PresetPersonaRepository
     @State private var moderation: ModerationService
@@ -41,7 +43,8 @@ struct MyApp: App {
         let manager = IdentityManager()
         _authManager = State(initialValue: manager)
         _auth = State(initialValue: AuthService(manager: manager))
-        _moderation = State(initialValue: ModerationService())
+        let moderationService = ModerationService()
+        _moderation = State(initialValue: moderationService)
         _entitlementMirror = State(initialValue: EntitlementMirror(recorder: CallableEntitlementRecorder(identity: manager)))
 
         let container = ChatStore.makeContainer()
@@ -88,6 +91,13 @@ struct MyApp: App {
         _chatRecovery = State(
             initialValue: ChatResponseRecoveryRepository(chat: repo)
         )
+        _chatTurns = State(initialValue: ChatTurnCoordinator(
+            chat: repo,
+            persona: personaRepo,
+            memories: memoryRepo,
+            personaSelfFacts: selfFactRepo,
+            moderation: moderationService
+        ))
 
         // All stored properties initialized — `self.appDelegate` is now safe.
         appDelegate.pushService = pushService
@@ -125,6 +135,7 @@ struct MyApp: App {
                 .environment(personaService)
                 .environment(router)
                 .environment(chat)
+                .environment(chatTurns)
                 .environment(memories)
                 .environment(personaSelfFacts)
                 .environment(pendingJobStore)
@@ -152,7 +163,6 @@ struct MyApp: App {
                 }
                 .task(id: auth.currentUid) {
                     proactiveResponses.detach()
-                    chatRecovery.detach()
                     guard let uid = auth.currentUid else { return }
                     Task { try? await AIConsentStore.shared.synchronize() }
                     async let p: () = persona.bootstrap(uid: uid)
@@ -161,16 +171,27 @@ struct MyApp: App {
                     async let s: () = personaSelfFacts.bootstrap()
                     _ = await (p, c, m, s)
                     proactiveResponses.attach(uid: uid)
+                    // Consent can be off without the change handler ever
+                    // firing (withdrawn mid-send, or a new consent version);
+                    // rows left pending would send by themselves on grant.
+                    if !AIConsentStore.shared.isGranted {
+                        chatTurns.consentChanged(granted: false)
+                    }
                     // Run after chat.bootstrap so recovered bubbles upsert
                     // into a populated in-memory list rather than a hollow
-                    // pre-load array.
-                    chatRecovery.attach(uid: uid)
+                    // pre-load array, and before reconcile so a turn whose
+                    // reply recovery delivers is never submitted again.
+                    await chatRecovery.recover(uid: uid)
+                    chatTurns.markLaunchRecovered()
+                    await chatTurns.reconcile()
                     await self.runBackgroundRegenerateRecoveryIfNeeded(uid: uid)
                 }
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     presence.wireToScenePhase(phase)
                     switch phase {
                     case .active:
+                        backgroundFlush?.cancel()
+                        backgroundFlush = nil
                         Task { try? await AIConsentStore.shared.synchronize() }
                         Task { await proactive.syncTimeZoneIfNeeded() }
                         Task { await push.clearDeliveredNotifications() }
@@ -178,11 +199,14 @@ struct MyApp: App {
                             guard persona.hasLoaded else { return }
                             await persona.hydrateImages()
                         }
+                        Task { await chatTurns.reconcile() }
                     case .background:
                         // Last reliable hook before iOS may suspend us: snap
                         // the latest chat tail + memories to the server so
                         // the proactive cron has something to generate from.
                         Task { await proactive.uploadContextSnapshot() }
+                        backgroundFlush?.cancel()
+                        backgroundFlush = ChatTurnBackgroundFlush.start(chatTurns)
                     case .inactive:
                         break
                     @unknown default:
@@ -192,6 +216,13 @@ struct MyApp: App {
                 .onChange(of: persona.persona?.textingFrequency) { oldValue, newValue in
                     guard oldValue != nil, newValue != nil else { return }
                     Task { await proactive.uploadContextSnapshot() }
+                }
+                .onChange(of: AIConsentStore.shared.isGranted) { _, granted in
+                    chatTurns.consentChanged(granted: granted)
+                    // Launch and foreground reconcile skip while consent is
+                    // off; an unmoderated row left from then would hold
+                    // every new turn back.
+                    if granted { Task { await chatTurns.reconcile() } }
                 }
                 .task(id: storeKit.isSubscribed) {
                     let active = storeKit.isSubscribed
@@ -234,6 +265,41 @@ struct MyApp: App {
                 continue
             }
         }
+    }
+}
+
+/// Gives a debouncing or in-flight chat turn the background time to reach
+/// the server. Whichever comes first — the flush finishing, the system's
+/// expiration, or the app returning to the foreground — ends the background
+/// task; the other sides find it ended.
+@MainActor
+private final class ChatTurnBackgroundFlush {
+    private var taskId: UIBackgroundTaskIdentifier = .invalid
+    private var flush: Task<Void, Never>?
+
+    static func start(_ turns: ChatTurnCoordinator) -> ChatTurnBackgroundFlush {
+        let run = ChatTurnBackgroundFlush()
+        run.taskId = UIApplication.shared.beginBackgroundTask(withName: "chat.turn.flush") {
+            run.cancel()
+        }
+        run.flush = Task {
+            await turns.flushForBackground()
+            run.end()
+        }
+        return run
+    }
+
+    /// Back in the foreground the debounce owns the next turn again; a
+    /// flush left running would submit it past the composer gates.
+    func cancel() {
+        flush?.cancel()
+        end()
+    }
+
+    private func end() {
+        guard taskId != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(taskId)
+        taskId = .invalid
     }
 }
 

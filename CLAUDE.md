@@ -8,8 +8,9 @@
 
 | Data | Lives in | Notes |
 |---|---|---|
-| Chat messages (user + assistant) | SwiftData on-device | Never written to Firestore. |
+| Chat messages (user + assistant) | SwiftData on-device | Persisted only on-device. Assistant reply bubbles also sit transiently in the turn's reply doc (next row) until collected — up to 7 days if never collected. |
 | Generated chat-time images | SwiftData on-device (compressed, own model) | Never written to Storage. |
+| Chat reply docs (`users/{uid}/chatResponses/{turnId}`) | Firestore, transient | The reply the `chat` callable writes for the app to collect. The app deletes each doc once collected; a doc left uncollected expires after 7 days (TTL). |
 | Persona descriptor (name, traits, voiceId, etc.) | SwiftData **and** Firestore `users/{uid}/persona/main` | Firestore copy exists only because we need server-side control of derived assets like cloned voice IDs. |
 | Persona reference image + portrait | Firebase Storage `personas/{uid}/…` | The single piece of generated content we keep server-side. Used as a blueprint when generating future persona images. |
 | Persona memory (keyword-indexed) | SwiftData on-device | Design TBD — separate discussion. Will not leave the device in v1. |
@@ -22,7 +23,7 @@ The user authenticates with **Firebase Anonymous Auth**. Every server-side path 
 ```
 iOS app (Swift)
 ├── SwiftData store          ← messages, cached images, memory keywords (primary)
-├── Firestore listener       ← only the persona doc at users/{uid}/persona/main
+├── Firestore listener       ← the persona doc at users/{uid}/persona/main + per-turn users/{uid}/chatResponses/{turnId}
 ├── Storage download         ← persona reference + portrait images
 └── Functions callable       ← onboardCreatePersona, regeneratePersonaImages, chat, registerFcmToken, deleteUserData
 ```
@@ -32,8 +33,11 @@ The Swift app talks to Firebase only through:
 - `PersonaRepository` — listens to `users/{uid}/persona/main`, mirrors changes into SwiftData.
 - `FunctionsClient` — invokes the callables below.
 - `StorageService` — fetches signed URLs for persona images.
+- `FirebaseChatStreamer` — kicks off `chat`, listens to the turn's `users/{uid}/chatResponses/{turnId}` reply doc, and deletes it once the turn is delivered.
 
-`ChatRepository` exists (`Repositories/ChatRepository.swift`, `@Observable @MainActor`) but has **no Firestore listener** — it wraps a local `ChatStore` (SwiftData) and a `ChatStreamer` protocol. Chat persistence is local-only.
+`ChatRepository` (`Repositories/ChatRepository.swift`, `@Observable @MainActor`) wraps a local `ChatStore` (SwiftData) and owns the `ChatStreamer` that reads the reply docs. Message persistence stays local-only.
+
+`ChatTurnCoordinator` (`Repositories/ChatTurnCoordinator.swift`, app-lifetime `@Observable @MainActor`) owns the turn lifecycle: per-message moderation, the pre-reply debounce, kickoff with retries, reattach after listener errors, the stall guard, Retry/Try again, background flush, consent, and launch/foreground `reconcile()`. `ChatViewModel` keeps composer state and forwards to it. A turn is the run of `queued` user messages; its ID is the last message's ID (the `userMessageId` sent to `chat`). Delivery state lives on the messages (`ChatMessage.Status` + `ChatMessage.Failure`), so a relaunch can resume from SwiftData alone. `ChatResponseRecoveryRepository.recover(uid:)` delivers only response docs that a pending turn references.
 
 ## Persona generation flow
 
@@ -48,7 +52,7 @@ For chat-time image messages (later), the persona generates a casual, in-context
 
 ## Chat playback (bubble-paced, not token-streamed)
 
-The `chat` callable returns the assistant reply as a sequence of **complete bubbles**; the client paces them locally with realistic delays. `Features/Chat/ChatReducer.swift` defines a single `.thinking` phase used both while waiting on the server and while pacing the next bubble — there is no token-level streaming UI. Don't reintroduce per-token streaming without rethinking the reducer; the typing indicator and reveal timing depend on whole-bubble units.
+The `chat` callable returns the assistant reply as a sequence of **complete bubbles**; the client paces them locally with realistic delays. `Features/Chat/ChatReducer.swift` defines a single `.thinking` phase used both while waiting on the server and while pacing the next bubble — there is no token-level streaming UI. `ChatStreamingState.Phase` is `.idle`/`.thinking`/`.sendingPhoto` only; the old `.error` phase is gone. Failures are stored on the messages (`ChatMessage.Failure`) and shown as a "Not delivered[: reason] · Retry" caption under the bubble (moderation/handoff) or a `ReplyFailureRow` under the turn (reply), with copy localized client-side from the code — the server's `errorMessage` is never shown. Don't reintroduce per-token streaming without rethinking the reducer; the typing indicator and reveal timing depend on whole-bubble units.
 
 ## Cloud function contract (the iOS app depends on these names/shapes)
 
@@ -56,9 +60,9 @@ Exported from `cloud-functions-my/functions/src/index.ts`:
 
 - `onboardCreatePersona(personaInput) -> { personaId: "main", referenceURL, headshotURL, fullBodyURL, … }` — also bumps `users/{uid}.personasCreated` (lifetime counter, preserved across data-delete).
 - `regeneratePersonaImages() -> { personaId, headshotStoragePath, headshotURL, fullBodyStoragePath, fullBodyURL }` — re-derives portrait + full-body from the existing reference sheet.
-- `chat({ messageId }) -> bubbles` — assistant reply emitted as complete bubbles (not token-streamed).
+- `chat({ userMessageId, … }) -> { ok, responseId, alreadyClaimed? }` — the reply is emitted as complete bubbles through `users/{uid}/chatResponses/{userMessageId}` (not token-streamed). The callable claims that doc in a transaction once per turn: a duplicate kickoff for a live claim (under 11 min old) or a finished doc returns `alreadyClaimed: true` without generating; an `error` doc or one stale past 11 min is re-claimed with `attempt + 1`. History items accept optional `sentAtISO` (invalid values are dropped). The proactive tick holds while a chat reply is generating.
 - `registerFcmToken({ token }) -> { ok }` — pairs an APNs/FCM token with the UID for push.
-- `deleteUserData() -> { ok: true }` — user-initiated wipe of the persona doc, persona-bound subcollections (`lifeClock`, `proactivePings`, `usage`), and the Storage tree at `personas/{uid}/`. Preserves `users/{uid}` itself, `premium/state`, and `fcmTokens/main`. Must be invoked **before** the iOS-side SwiftData wipe — without it, the next onboarding's persona-doc listener fires from the local Firestore cache with the previous persona's fields and surfaces the deleted persona as the "newly generated" one. The 30-day `pruneStaleUsers` cron remains as a backstop for users who uninstall without explicitly deleting.
+- `deleteUserData() -> { ok: true }` — user-initiated wipe of every `users/{uid}` subcollection except `premium` and `fcmTokens` (persona, `chatResponses`, `lifeClock`, `proactivePings`, `usage`, …), plus the Storage tree at `personas/{uid}/`. Preserves the `users/{uid}` doc itself. Must be invoked **before** the iOS-side SwiftData wipe — without it, the next onboarding's persona-doc listener fires from the local Firestore cache with the previous persona's fields and surfaces the deleted persona as the "newly generated" one. The 30-day `pruneStaleUsers` cron remains as a backstop for users who uninstall without explicitly deleting.
 
 Not yet implemented (referenced in older designs): `generatePersonaImage` (chat-time image). Add as a new callable when chat-time image messages land.
 
@@ -142,4 +146,4 @@ SourceKit's in-Xcode index frequently shows stale "Cannot find X in scope" error
 - No Combine; async via `async/await` + `AsyncSequence`.
 - Theme tokens are constants (`Theme.Ink.*`); user-selectable hue lives on the `Palette` `@Observable` injected via environment.
 - Force `.preferredColorScheme(.dark)` app-wide. There is no light mode.
-- Firestore writes from the client are forbidden except the persona doc (server-only writes everywhere else go through callables).
+- Firestore writes from the client are forbidden except the persona doc and deleting the app's own `chatResponses` docs once collected (or errored, before a retry) (server-only writes everywhere else go through callables).

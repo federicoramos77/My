@@ -70,7 +70,12 @@
     "Permission granted": "Permís concedit",
     "Withdraw permission": "Retira el permís",
     "Privacy Policy": "Política de Privacitat",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Torna a provar",
+    "Couldn't reply": "No ha pogut respondre",
+    "Taking a break": "Fa una pausa",
+    "Daily cap": "Límit diari",
+    "Content policy": "Política de contingut"
   },
   "notes": {
     "my.": "Welcome wordmark. The shipped Catalan value is 'meu.'; keep it for consistency.",
@@ -135,6 +140,11 @@
     "Permission granted": "Status label: the user has given AI data sharing consent. Masculine past participle 'concedit' agrees with 'permís'.",
     "Withdraw permission": "Button that revokes AI data sharing consent. Imperative tu form, matching the rest of the catalog. Reversible, so not a destructive delete.",
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
-    "Replicate": "Company name. Keep in Latin letters (doNotTranslate)."
+    "Replicate": "Company name. Keep in Latin letters (doNotTranslate).",
+    "Retry": "Verb button label in the informal tu imperative, matching the shipped 'Torna a provar la connexió'. Not a noun for attempts. 'Torna-ho a provar' is the shipped form for 'Please try again.', so keep both forms distinct.",
+    "Couldn't reply": "Status on the persona's reply row when the reply could not be generated. 'No ha pogut respondre' works for any persona name, so the %@ name needs no agreement. Contrast with 'No lliurat', which is about the user's own message.",
+    "Taking a break": "Status when the persona has reached its daily message limit. Used as '%@ fa una pausa. Torna-ho a provar demà.' Gentle, not an error tone. The name needs no agreement.",
+    "Daily cap": "Internal concept name. Users see 'Fa una pausa' instead, so avoid 'límit diari' in user copy. Use it only in code comments or developer-facing text.",
+    "Content policy": "Used in the blocked-message error: 'Aquest missatge no es pot enviar perquè sembla que infringeix la nostra política de contingut.' Keep the parenthesized %@ placeholder exactly as in the source."
   }
 }

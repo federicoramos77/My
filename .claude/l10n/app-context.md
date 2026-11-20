@@ -7,6 +7,7 @@ My is an iOS app (SwiftUI, dark-only) where the user creates one AI persona (fri
 Main features and screens:
 - Welcome and onboarding: "my." welcome, age gate, relationship, personality, style, interests, notes, appearance, palette, review, generating screen (with a Live Activity), "Meet <name>" reveal, notification permission.
 - Chat: message list, composer ("Message" placeholder), typing indicator, welcome banner ("Say hi to <name>"), camera for photos, "Jump to latest message".
+- Chat delivery: a message that fails shows "Not delivered: ..." with a "Retry" button; a persona reply that fails shows "%@ couldn't reply" with "Try again"; a daily limit shows "%@ is taking a break. Try again tomorrow." (no error tone). Blocked messages show a content-policy error.
 - Create persona (from Settings or Chat): warning screen, then the same creation flow as onboarding.
 - Settings: Premium row, Vibe (accent palette), persona details, Texting frequency, Notifications status, Memories, Backstory, Persona photos, Privacy, Terms, Delete all data, Version.
 - Premium paywall: messaging, more photos, more custom personas, auto-renewing subscriptions (Weekly and Yearly).

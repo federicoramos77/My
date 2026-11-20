@@ -15,6 +15,7 @@ struct MockChatStreamer: ChatStreamer {
             let task = Task {
                 try? await Task.sleep(for: .milliseconds(420))
                 continuation.yield(.status(.thinking))
+                continuation.yield(.claimed)
                 // Mock the server's "model is thinking" delay; the view model
                 // does the per-bubble pacing on top of this.
                 try? await Task.sleep(for: .milliseconds(620))
@@ -38,6 +39,18 @@ struct MockChatStreamer: ChatStreamer {
             }
         }
     }
+
+    func attachToReply(turnId: String) -> AsyncThrowingStream<StreamEvent, Error> {
+        AsyncThrowingStream { $0.finish() }
+    }
+
+    func replyState(turnId: String) async throws -> ReplyDocState {
+        .missing
+    }
+
+    func clearReply(turnId: String) async throws {}
+
+    func deleteReply(turnId: String) {}
 }
 
 private func mockTypingDelay(forCharacters count: Int) -> Double {

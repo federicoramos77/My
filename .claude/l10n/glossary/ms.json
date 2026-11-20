@@ -63,7 +63,12 @@
     "Privacy Policy": "Dasar Privasi",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Cuba semula",
+    "Couldn't reply": "Tidak dapat membalas",
+    "Taking a break": "Sedang berehat",
+    "Daily cap": "Had harian",
+    "Content policy": "Dasar kandungan"
   },
   "notes": {
     "My": "App name and brand. Keep 'My' in Latin letters, never translate or transliterate. doNotTranslate.",
@@ -126,6 +131,11 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, doNotTranslate. Keep in Latin letters.",
     "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
-    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Retry": "Verb button label that sends an undelivered message again or asks for a failed reply again. Imperative without a pronoun, as Apple's iOS Malay does. Existing app value 'Cuba semula sambungan' (Retry connection) confirms the verb. Sentence case.",
+    "Couldn't reply": "Status on a persona reply row when the reply could not be generated. %@ is the persona name, placed before the phrase: '%@ tidak dapat membalas'. Contrast with 'Tidak dihantar' (Not delivered), which is about the user's own message.",
+    "Taking a break": "Status when the persona has reached its daily message limit and replies again tomorrow. Used as '%@ sedang berehat. Cuba lagi esok.' Gentle, not an error, so do not add error wording.",
+    "Daily cap": "Internal concept name for the per-day reply limit. Users see 'Sedang berehat' instead, so avoid 'had harian' in user copy.",
+    "Content policy": "Rules that block a message the app judges unsafe. The error quotes the reason in parentheses. 'Dasar' is Apple's Malay term for policy. Keep the parenthesised %@ as a placeholder."
   }
 }
