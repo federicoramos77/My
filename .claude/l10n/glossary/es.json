@@ -80,7 +80,9 @@
     "Save": "Guardar",
     "Delete": "Eliminar",
     "Camera": "Cámara",
-    "Photos": "Fotos"
+    "Photos": "Fotos",
+    "Memory": "Memoria",
+    "Memory saved": "Memoria guardada"
   },
   "notes": {
     "My": "Brand name, do not translate or accent it. Keep it in Latin letters. The catalog has one string with \"Mi es una aplicación\" (translated as the Spanish word for 'my'), which conflicts with this rule; follow the brand rule and keep \"My\" in all new copy.",
@@ -160,6 +162,8 @@
     "Save": "Apple's iOS Spanish (Spain) term \"Guardar\".",
     "Delete": "Destructive button. Apple's iOS Spanish (Spain) term \"Eliminar\". The confirmation dialog states the consequence.",
     "Camera": "Apple's iOS Spanish (Spain) term \"Cámara\", for the camera action.",
-    "Photos": "Apple's iOS Spanish (Spain) term \"Fotos\", for the device photo library."
+    "Photos": "Apple's iOS Spanish (Spain) term \"Fotos\", for the device photo library.",
+    "Memory": "Singular of \"Memorias\" and the noun for one saved fact (feminine: \"la memoria\"). The catalog uses \"Memoria\" in \"Memory full\" and \"Delete memory?\". The catalog also uses \"Agregar\" for add (\"Agregar memoria\"), which is Latin American; Spain prefers \"Añadir\", so new copy should use \"Añadir memoria\" when the strings are next translated.",
+    "Memory saved": "Confirmation after a new memory is stored. Past participle, feminine to agree with \"memoria\". No shipped example exists yet; \"Memoria guardada\" follows the \"Guardar\" glossary term."
   }
 }

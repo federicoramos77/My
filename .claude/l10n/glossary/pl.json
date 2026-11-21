@@ -68,7 +68,9 @@
     "Couldn't reply": "%@ nie może odpowiedzieć",
     "Taking a break": "Przerwa",
     "Daily cap": "Dzienny limit",
-    "Content policy": "zasady dotyczące treści"
+    "Content policy": "zasady dotyczące treści",
+    "Memory": "Wspomnienie",
+    "Memory saved": "Zapisano wspomnienie"
   },
   "notes": {
     "My": "App name. Brand, keep Latin letters. Do not inflect. doNotTranslate per terms.json. Do not use the wordmark value 'moja.' here.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status on a persona reply row. %@ is the persona name as the subject (nominative), so no case change is needed. Contrast with 'Nie dostarczono', which is about the user's own message.",
     "Taking a break": "Status when the persona hits its daily limit. Full line: '%@ robi sobie przerwę. Spróbuj ponownie jutro.' Gentle, not an error. Use the 3rd-person verb, so no gender agreement.",
     "Daily cap": "Internal concept name. Users see 'Przerwa' instead; avoid the term in user copy.",
-    "Content policy": "Lowercase in running text: 'narusza nasze zasady dotyczące treści (%@)'. Keep the parenthesised %@ as a placeholder for the reason."
+    "Content policy": "Lowercase in running text: 'narusza nasze zasady dotyczące treści (%@)'. Keep the parenthesised %@ as a placeholder for the reason.",
+    "Memory": "Singular of 'Wspomnienia' (Memories), feminine noun, as an item in the list: 'Dodaj wspomnienie', 'Usunąć wspomnienie?'. Two of three shipped examples use this form. The shipped nav title 'Memory' = 'Pamięć' conflicts with the glossary's list title 'Wspomnienia'; align it to 'Wspomnienia' when that string is next revised. 'Pamięć pełna' in the cap message should also become 'Wspomnienia pełne' or similar on revision. No change made to existing strings here.",
+    "Memory saved": "Confirmation after a memory is stored. Impersonal past tense 'Zapisano' plus the singular accusative 'wspomnienie'. Not an imperative. No shipped examples exist, so this is the glossary's choice."
   }
 }

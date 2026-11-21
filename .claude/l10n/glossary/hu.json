@@ -68,7 +68,9 @@
     "Couldn't reply": "nem tudott válaszolni",
     "Taking a break": "szünetet tart",
     "Daily cap": "napi limit",
-    "Content policy": "tartalmi szabályzat"
+    "Content policy": "tartalmi szabályzat",
+    "Memory": "Emlék",
+    "Memory saved": "Emlék mentve"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never transliterate or inflect it. Do not translate. Do not add a suffix to it.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Predicate only. The status line is \"%@ nem tudott válaszolni\", with the persona name before it. Contrast with \"Nem kézbesítve\" (Not delivered), which is about the user's own message. Not a shipped string yet, so this follows the English structure.",
     "Taking a break": "Predicate only, 3rd person, with the persona name before it. Full line: \"%@ szünetet tart. Próbáld újra holnap.\" (\"%@ is taking a break. Try again tomorrow.\"). Gentle wording, not an error. The informal \"Próbáld újra\" follows the formality rule.",
     "Daily cap": "Internal concept for the per-day reply limit. Users see \"Taking a break\" instead, so avoid this term in user copy. If it ever has to surface, use \"napi limit\" (daily limit) in a neutral noun phrase.",
-    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses as a %@ placeholder. Keep that placeholder and its parentheses. Lowercase in running text. Capitalize only when it stands alone as a label (\"Tartalmi szabályzat\")."
+    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses as a %@ placeholder. Keep that placeholder and its parentheses. Lowercase in running text. Capitalize only when it stands alone as a label (\"Tartalmi szabályzat\").",
+    "Memory": "Singular noun for one saved fact (\"Memories\" is the plural list, \"Emlékek\"). Shipped usage is \"Emlék\" (\"Emlék hozzáadása\", \"Emlék törlése?\", \"Tele van az emlék\"), so use it everywhere. The one shipped \"Memória\" under the Memory title is inconsistent with the other three uses and should be aligned to \"Emlék\".",
+    "Memory saved": "Short status line after a new memory is stored. Past participle \"mentve\" (saved), not an instruction to save. Keep it short, no final period, matching other status labels."
   }
 }

@@ -68,7 +68,9 @@
     "Couldn't reply": "%@ не може відповісти",
     "Taking a break": "Відпочиває",
     "Daily cap": "Денний ліміт",
-    "Content policy": "Політика контенту"
+    "Content policy": "Політика контенту",
+    "Memory": "Спогад",
+    "Memory saved": "Спогад збережено"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never transliterate. doNotTranslate.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status on the persona's reply row when a reply could not be generated; %@ is the persona name (user data, never translated). Не може is gender-neutral, so it works for any name. Contrast with \"Not delivered\", which is about the user's own message.",
     "Taking a break": "Status when the persona has reached its daily message limit. Used as \"%@ відпочиває. Спробуйте знову завтра.\"; the verb is third-person present and gender-neutral. Gentle, not an error tone.",
     "Daily cap": "Internal concept name for the per-day reply limit. Users see \"Taking a break\" instead, so avoid this term in user copy.",
-    "Content policy": "Rules that block a message the app judges unsafe. Used in the blocked-message error, which quotes the reason in parentheses; keep the %@ placeholder in the parentheses as is."
+    "Content policy": "Rules that block a message the app judges unsafe. Used in the blocked-message error, which quotes the reason in parentheses; keep the %@ placeholder in the parentheses as is.",
+    "Memory": "Singular of Memories (Спогади). Used for one saved fact, as in Додати спогад and Видалити спогад?. The catalog also has Пам’ять for this string (\"Memory\" title and \"Memory full — delete one to add\"); switch those to Спогад when the entries are next synced, so one term is used across the app. Masculine noun.",
+    "Memory saved": "Status line after a new memory is stored. Спогад is masculine, so the past participle is збережено. Not an instruction to save."
   }
 }

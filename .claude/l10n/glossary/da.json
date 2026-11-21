@@ -77,10 +77,14 @@
     "Couldn't reply": "Kunne ikke svare",
     "Taking a break": "Holder pause",
     "Daily cap": "Daglig grænse",
-    "Content policy": "Indholdspolitik"
+    "Content policy": "Indholdspolitik",
+    "Memory": "Hukommelse",
+    "Memory saved": "Hukommelse gemt"
   },
   "notes": {
-    "My": "App name and brand. Keep \"My\" in Latin letters, never translate. doNotTranslate.",
+    "Memory": "Singular noun, common gender \"en hukommelse\". The existing catalog uses \"Hukommelse\" for this concept (\"Tilføj hukommelse\", \"Slet hukommelse?\", \"Hukommelse fuld — slet én for at tilføje\"). Note the plural \"Memories\" is \"Minder\" in this glossary, so singular and plural use different words; keep each term as listed.",
+    "Memory saved": "Short confirmation line after a new memory is stored. Past participle used as a label, \"Hukommelse gemt\", matching \"Memory\" → \"Hukommelse\". No catalog example exists yet.",
+    "My":"App name and brand. Keep \"My\" in Latin letters, never translate. doNotTranslate.",
     "my.": "Lowercase wordmark on the welcome screen. \"min.\" is the existing catalog value (de \"meine.\", fr \"moi.\" pattern). Keep the period.",
     "persona": "Common gender in Danish: \"en persona\", definite \"personaen\", plural \"personaer\". Existing strings use \"din persona\" and \"deres\" for the persona. Keep the lowercase form in running text. Do not replace with \"AI-ven\" or \"karakter\".",
     "Create your own persona": "Starts building a custom persona. Replaces the current persona when confirmed.",

@@ -68,7 +68,9 @@
     "Couldn't reply": "ตอบกลับไม่ได้",
     "Taking a break": "กำลังพักอยู่",
     "Daily cap": "โควตาข้อความรายวัน",
-    "Content policy": "นโยบายเนื้อหา"
+    "Content policy": "นโยบายเนื้อหา",
+    "Memory": "หน่วยความจำ",
+    "Memory saved": "บันทึกหน่วยความจำแล้ว"
   },
   "notes": {
     "My": "App name and brand. Keep Latin \"My\", never transliterate. DoNotTranslate.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status on the persona reply row when the reply could not be generated. Used as \"%@ ตอบกลับไม่ได้\" with the persona name first. Contrast with Not delivered, which is about the user's own message.",
     "Taking a break": "Status when the persona has reached its daily message limit. Used as \"%@ กำลังพักอยู่ ลองใหม่พรุ่งนี้\". Gentle wording, not an error tone. The verb อยู่ marks the ongoing state.",
     "Daily cap": "Internal concept name for the per-day reply limit. Users see Taking a break instead, so avoid this term in user copy. If it must appear, use โควตาข้อความรายวัน.",
-    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses. Keep the parenthesized %@ placeholder exactly as in the source."
+    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses. Keep the parenthesized %@ placeholder exactly as in the source.",
+    "Memory": "Singular noun for one saved fact. Use หน่วยความจำ, as the four shipped strings (\"Add memory\", \"Delete memory?\", \"Memory full — delete one to add\") already do. This differs from the plural Memories, which is ความทรงจำ; the shipped หน่วยความจำ wording for the singular should be aligned with the plural in the catalog, or the plural changed to match.",
+    "Memory saved": "Confirmation that a new memory was stored. Past-tense status line. Use บันทึกหน่วยความจำแล้ว to match the singular Memory term. No shipped string yet."
   }
 }

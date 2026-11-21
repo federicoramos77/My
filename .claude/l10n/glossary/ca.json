@@ -75,7 +75,9 @@
     "Couldn't reply": "No ha pogut respondre",
     "Taking a break": "Fa una pausa",
     "Daily cap": "Límit diari",
-    "Content policy": "Política de contingut"
+    "Content policy": "Política de contingut",
+    "Memory": "Record",
+    "Memory saved": "Record desat"
   },
   "notes": {
     "my.": "Welcome wordmark. The shipped Catalan value is 'meu.'; keep it for consistency.",
@@ -145,6 +147,8 @@
     "Couldn't reply": "Status on the persona's reply row when the reply could not be generated. 'No ha pogut respondre' works for any persona name, so the %@ name needs no agreement. Contrast with 'No lliurat', which is about the user's own message.",
     "Taking a break": "Status when the persona has reached its daily message limit. Used as '%@ fa una pausa. Torna-ho a provar demà.' Gentle, not an error tone. The name needs no agreement.",
     "Daily cap": "Internal concept name. Users see 'Fa una pausa' instead, so avoid 'límit diari' in user copy. Use it only in code comments or developer-facing text.",
-    "Content policy": "Used in the blocked-message error: 'Aquest missatge no es pot enviar perquè sembla que infringeix la nostra política de contingut.' Keep the parenthesized %@ placeholder exactly as in the source."
+    "Content policy": "Used in the blocked-message error: 'Aquest missatge no es pot enviar perquè sembla que infringeix la nostra política de contingut.' Keep the parenthesized %@ placeholder exactly as in the source.",
+    "Memory": "Singular of 'Memories', which is shipped as 'Records'. Use 'record' for one item, as the shipped 'Afegeix un record' and 'Esborrar record?' do (masculine: 'el record'). The shipped 'Memory full' line uses 'Memòria plena' for the capacity sense. Inconsistency noted: the shipped catalog uses both 'Memòria' (bare label, capacity message) and 'record' (item actions); this glossary picks 'record' for the item.",
+    "Memory saved": "Short confirmation after a memory is stored. Masculine past participle 'desat' agrees with 'record'. No shipped example exists yet, so this is new wording."
   }
 }

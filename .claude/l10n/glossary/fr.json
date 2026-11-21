@@ -68,7 +68,9 @@
     "Couldn't reply": "n'a pas pu répondre",
     "Taking a break": "fait une pause",
     "Daily cap": "limite quotidienne",
-    "Content policy": "politique de contenu"
+    "Content policy": "politique de contenu",
+    "Memory": "Mémoire",
+    "Memory saved": "Mémoire enregistrée"
   },
   "notes": {
     "My": "Brand name. Keep as Latin 'My' in every sentence. Do not translate or transliterate. doNotTranslate.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status fragment on the persona's reply row: '%@ n'a pas pu répondre'. %@ is the persona name (user data, unchanged). 'pu' is invariant with 'avoir', so no gender agreement is needed. Contrast with 'Non livré', which is about the user's own message.",
     "Taking a break": "Status for a persona that reached its daily limit: '%@ fait une pause. Réessayez demain.' Gentle, not an error tone. Use vous imperative 'Réessayez' for 'Try again tomorrow.'",
     "Daily cap": "Internal concept name. Users see 'fait une pause' instead, so keep 'limite quotidienne' out of user copy.",
-    "Content policy": "Lower case in running text: 'enfreindre notre politique de contenu'. Mirrors 'Politique de confidentialité' in form. The parenthesised %@ reason stays as a placeholder."
+    "Content policy": "Lower case in running text: 'enfreindre notre politique de contenu'. Mirrors 'Politique de confidentialité' in form. The parenthesised %@ reason stays as a placeholder.",
+    "Memory": "Singular noun for one saved fact (feminine: une mémoire). Shipped strings use 'Mémoire' consistently ('Ajouter une mémoire', 'Mémoire pleine'), so use it for the singular. The plural screen title is 'Souvenirs' (see 'Memories'); the singular and the plural are different words in French, so keep both as listed and do not mix them in one sentence. Do not use 'Souvenir' for the singular.",
+    "Memory saved": "Status line after a memory is stored. Past participle with feminine agreement to 'Mémoire' (enregistrée). Short, no imperative; not 'Enregistrer' as an instruction."
   }
 }

@@ -68,7 +68,9 @@
     "Couldn't reply": "%@ nu a putut răspunde",
     "Taking a break": "Face o pauză",
     "Daily cap": "Limita zilnică",
-    "Content policy": "Politica de conținut"
+    "Content policy": "Politica de conținut",
+    "Memory": "Memorie",
+    "Memory saved": "Memorie salvată"
   },
   "notes": {
     "My": "Brand name. Keep \"My\" in Latin letters, do not translate or inflect it.",
@@ -135,6 +137,8 @@
     "Couldn't reply": "Status on the persona reply row; %@ is the persona name. \"A nu putea\" is used in the third person singular, which works for any name. Follows the \"Nu am putut ...\" pattern of the catalog.",
     "Taking a break": "Used as \"%@ face o pauză. Încearcă din nou mâine.\" The phrase is gentle, not an error. Third person singular, works for any name.",
     "Daily cap": "Internal concept name. Users see \"Taking a break\" instead, so avoid the term in user copy.",
-    "Content policy": "Feminine noun phrase (\"politica\"). Used in the blocked-message error, where the reason in parentheses stays as a placeholder."
+    "Content policy": "Feminine noun phrase (\"politica\"). Used in the blocked-message error, where the reason in parentheses stays as a placeholder.",
+    "Memory": "Singular noun, feminine (\"memorie\"). Matches the catalog (\"Memorie\", \"Adaugă memorie\"). Use \"Memorii\" only for the plural list title. Not \"amintire\" (a recollection).",
+    "Memory saved": "Feminine past participle agreeing with \"memorie\" (\"salvată\"). Short status line after a memory is stored. Not an instruction to save."
   }
 }

@@ -65,6 +65,8 @@
     {"term": "Couldn't reply", "meaning": "Status on a persona reply row when the reply could not be generated; %@ is the persona name.", "note": "Status line for the persona's side of the chat. Contrast with 'Not delivered', which is about the user's message.", "doNotTranslate": false},
     {"term": "Taking a break", "meaning": "Status when the persona has reached its daily message limit and will reply again tomorrow.", "note": "Used as '%@ is taking a break. Try again tomorrow.' Gentle, not an error.", "doNotTranslate": false},
     {"term": "Daily cap", "meaning": "The per-day limit on how many messages the persona will reply to.", "note": "Internal concept name. Users see 'Taking a break' instead; avoid the term in user copy.", "doNotTranslate": false},
-    {"term": "Content policy", "meaning": "The rules that block a message the app judges unsafe; the error quotes the reason in parentheses.", "note": "Used in the blocked-message error. Keep the sentence's parenthesized %@ as a placeholder.", "doNotTranslate": false}
+    {"term": "Content policy", "meaning": "The rules that block a message the app judges unsafe; the error quotes the reason in parentheses.", "note": "Used in the blocked-message error. Keep the sentence's parenthesized %@ as a placeholder.", "doNotTranslate": false},
+    {"term": "Memory", "meaning": "One saved fact the persona keeps about the user (singular of 'Memories').", "note": "Noun for a single item. 'Manage memories' and 'Show saved memory details' refer to the Memories list and its disclosure.", "doNotTranslate": false},
+    {"term": "Memory saved", "meaning": "Confirmation that a new memory was stored.", "note": "Short status line after a memory is added. Past participle, not 'to save' as an instruction.", "doNotTranslate": false}
   ]
 }

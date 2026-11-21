@@ -68,7 +68,9 @@
     "Couldn't reply": "לא הצליח/ה לענות",
     "Taking a break": "בהפסקה",
     "Daily cap": "מכסה יומית",
-    "Content policy": "מדיניות תוכן"
+    "Content policy": "מדיניות תוכן",
+    "Memory": "זיכרון",
+    "Memory saved": "זיכרון נשמר"
   },
   "notes": {
     "My": "App name and brand. Keep 'My' in Latin letters, never transliterate. The store listing and catalog follow this.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status on the persona's reply row, shown as \"%@ couldn't reply\". The slash form \"הצליח/ה\" keeps it gender-neutral because the string does not carry the persona's gender. Contrast with \"לא נמסר\" (Not delivered), which is about the user's own message.",
     "Taking a break": "Status used as \"%@ בהפסקה. נסה שוב מחר.\" (\"%@ is taking a break. Try again tomorrow.\"). \"בהפסקה\" is gender-neutral, so no agreement with the persona name is needed. Gentle status, not an error.",
     "Daily cap": "Internal concept for the per-day reply limit. Users see \"בהפסקה\" (Taking a break) instead; do not use \"מכסה יומית\" in user copy.",
-    "Content policy": "Used in the blocked-message error, which quotes the reason in parentheses. Keep the parenthesized %@ placeholder. \"מדיניות תוכן\" is the standard Hebrew term for content rules."
+    "Content policy": "Used in the blocked-message error, which quotes the reason in parentheses. Keep the parenthesized %@ placeholder. \"מדיניות תוכן\" is the standard Hebrew term for content rules.",
+    "Memory": "Singular noun, masculine ('זיכרון'), matching the catalog's 'הוסף זיכרון' and 'למחוק זיכרון?'. The plural is 'זיכרונות' (Memories). Use the singular only for one saved fact.",
+    "Memory saved": "Short status line after a memory is added. Past-tense passive, masculine to agree with 'זיכרון': 'זיכרון נשמר'. Not an instruction to save."
   }
 }

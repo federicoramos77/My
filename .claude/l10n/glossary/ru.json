@@ -70,7 +70,9 @@
     "Couldn't reply": "Не удалось ответить",
     "Taking a break": "Перерыв",
     "Daily cap": "Дневной лимит",
-    "Content policy": "Правила контента"
+    "Content policy": "Правила контента",
+    "Memory": "Память",
+    "Memory saved": "Память сохранена"
   },
   "notes": {
     "My": "Brand name, always Latin letters, never transliterated or declined. Doubles as the app name in alerts and legal text. Do not inflect it.",
@@ -140,6 +142,8 @@
     "Couldn't reply": "Status on the persona's reply row (\"%@ couldn't reply\"). Keep «Не удалось ответить» as the status label. In a sentence with the persona name, write «%@ не может ответить» instead of a past-tense verb, because the persona's gender is user-chosen and the past tense would need a gender. Contrast with «Не доставлено», which is about the user's own message.",
     "Taking a break": "Noun status used for the daily limit. In the sentence \"%@ is taking a break. Try again tomorrow.\", write «%@ сейчас на перерыве. Попробуйте снова завтра.» so the name needs no declension and the verb has no gender. Gentle wording, not an error, so do not use «Ошибка» or «Превышен лимит».",
     "Daily cap": "Internal concept name for the per-day reply limit. Users see «Перерыв» instead, so avoid «Дневной лимит» in user copy. Use it only in code comments or developer-facing text.",
-    "Content policy": "Name of the rules that block a message as unsafe. The blocked-message error quotes the reason in parentheses, so keep the parenthesized %@ as a placeholder, as in «(%@)». Do not use «Политика», which is reserved for «Политика конфиденциальности» (Privacy Policy)."
+    "Content policy": "Name of the rules that block a message as unsafe. The blocked-message error quotes the reason in parentheses, so keep the parenthesized %@ as a placeholder, as in «(%@)». Do not use «Политика», which is reserved for «Политика конфиденциальности» (Privacy Policy).",
+    "Memory": "Singular noun for one saved fact, feminine «Память» as in the shipped strings («Добавить память», «Удалить память?»). The list screen is «Воспоминания» (Memories), so use «Память» only for the single item and actions on it.",
+    "Memory saved": "Short confirmation after a memory is stored. Past participle agrees with feminine «Память», so it is «сохранена», not «сохранено». Not an instruction to save."
   }
 }

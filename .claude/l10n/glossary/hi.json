@@ -68,7 +68,9 @@
     "Couldn't reply": "जवाब नहीं आ सका",
     "Taking a break": "आराम पर है",
     "Daily cap": "दैनिक सीमा",
-    "Content policy": "कंटेंट नीति"
+    "Content policy": "कंटेंट नीति",
+    "Memory": "याद",
+    "Memory saved": "याद सहेजी गई"
   },
   "notes": {
     "My": "App name and brand. Keep Latin letters \"My\" in every Hindi string. doNotTranslate.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status on the persona reply row when the reply could not be generated. Written as \"%@ का जवाब नहीं आ सका\": का agrees with जवाब (masculine), and आ सका agrees with जवाब, so the sentence works for any persona name or gender. Not a message delivery status; contrast with Not delivered.",
     "Taking a break": "Used in \"%@ आराम पर है। कल फिर से आज़माएं।\" (taking a break, try again tomorrow). है does not change with the persona gender, so avoid gendered forms like थोड़ा आराम कर रहा. Gentle, not an error.",
     "Daily cap": "Internal concept for the per-day reply limit. दैनिक सीमा is the neutral term; users see Taking a break instead, so avoid this word in user copy.",
-    "Content policy": "Used in the blocked-message error, with the reason in parentheses kept as %@. कंटेंट is the everyday Hindi loanword in app UI; नीति is policy. Keep the parenthesized %@ placeholder."
+    "Content policy": "Used in the blocked-message error, with the reason in parentheses kept as %@. कंटेंट is the everyday Hindi loanword in app UI; नीति is policy. Keep the parenthesized %@ placeholder.",
+    "Memory": "One saved fact the persona keeps about the user; singular of Memories (यादें). याद is used because the shipped strings Add memory (याद जोड़ें), Delete memory? (याद हटाएं?) and Memory full (याद पूरी हो गई) already use it. The catalog title value मेमोरी is the inconsistent one; change it to याद when that entry is next synced. Feminine noun, so agreeing participles take the feminine form.",
+    "Memory saved": "Confirmation after a memory is stored. सहेजी गई is the feminine participle agreeing with याद; use the same verb in other save confirmations for memories. No shipped string yet, so this is the proposed value."
   }
 }

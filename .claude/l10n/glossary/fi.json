@@ -68,7 +68,9 @@
     "Couldn't reply": "ei voinut vastata",
     "Taking a break": "pitää taukoa",
     "Daily cap": "päivittäisraja",
-    "Content policy": "sisältökäytäntö"
+    "Content policy": "sisältökäytäntö",
+    "Memory": "Muisti",
+    "Memory saved": "Muisti tallennettu"
   },
   "notes": {
     "My": "App name, brand. Keep 'My' in Latin letters. Do not translate or inflect it.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status on the persona reply row, always after the persona name: \"%@ ei voinut vastata\" (lowercase, since the name leads). Contrast with \"Ei toimitettu\" (Not delivered), which is about the user message.",
     "Taking a break": "Verb phrase used after the persona name: \"%@ pitää taukoa. Yritä uudelleen huomenna.\" (persona is taking a break, try again tomorrow). Gentle, not an error tone. Do not use \"keskeytys\" or \"virhe\".",
     "Daily cap": "Internal concept name for the daily message limit. Users see \"Taking a break\" instead, so avoid this term in user copy. Use \"päivittäisraja\" only if it has to appear.",
-    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses as a %@ placeholder. Keep the parentheses and placeholder unchanged. \"Sisältökäytäntö\" is the Finnish term for the rules, as in the shipped \"tietosuojakäytäntö\"."
+    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses as a %@ placeholder. Keep the parentheses and placeholder unchanged. \"Sisältökäytäntö\" is the Finnish term for the rules, as in the shipped \"tietosuojakäytäntö\".",
+    "Memory": "One saved fact the persona keeps about the user, singular of 'Muistot'. Shipped catalog uses 'Muisti' ('Add memory' is 'Lisää muisto', 'Delete memory?' is 'Poistetaanko muisto?'). Not the computer-memory sense.",
+    "Memory saved": "Short confirmation after a memory is stored. Past participle 'tallennettu', not an imperative. Shipped 'Muisti' for the noun."
   }
 }

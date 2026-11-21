@@ -68,7 +68,9 @@
     "Couldn't reply": "Kunne ikke svare",
     "Taking a break": "Tar en pause",
     "Daily cap": "Daglig grense",
-    "Content policy": "Retningslinjer for innhold"
+    "Content policy": "Retningslinjer for innhold",
+    "Memory": "Minne",
+    "Memory saved": "Minne lagret"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters. Do not translate or inflect it.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status on the persona reply row, with %@ as the persona name as subject: \"%@ kunne ikke svare\" (lowercase after the name). Standalone label uses \"Kunne ikke svare\". Past tense, common form for all genders.",
     "Taking a break": "Used as \"%@ tar en pause. Prøv igjen i morgen.\" The verb agrees with the persona name as subject (singular, present). Gentle wording, not an error. Do not use \"stengt\" (closed) or \"nedetid\" (downtime).",
     "Daily cap": "Internal concept, the per-day reply limit. Users see \"Tar en pause\" instead, so avoid this term in user copy. If it must appear, use \"Daglig grense\" (a daily limit, not \"døgngrense\").",
-    "Content policy": "Used in the blocked-message error, with the reason in parentheses as a %@ placeholder. \"Retningslinjer for innhold\" is the standard Norwegian term for content rules (Apple uses \"retningslinjer\" for guidelines). Do not use the English \"policy\" or \"innholdspolicy\"."
+    "Content policy": "Used in the blocked-message error, with the reason in parentheses as a %@ placeholder. \"Retningslinjer for innhold\" is the standard Norwegian term for content rules (Apple uses \"retningslinjer\" for guidelines). Do not use the English \"policy\" or \"innholdspolicy\".",
+    "Memory": "Singular noun (et minne), the one saved fact. Plural is \"Minner\" (see Memories). Neuter gender, so use \"lagret\", \"fullt\" and \"slett ett\" agreement. Matches the existing catalog (\"Legg til minne\", \"Minne fullt\").",
+    "Memory saved": "Past participle status line after a memory is stored. Neuter agreement with \"minne\" (\"Minne lagret\"). Not an instruction to save."
   }
 }

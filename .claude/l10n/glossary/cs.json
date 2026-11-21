@@ -68,7 +68,9 @@
     "Couldn't reply": "Nepodařilo se odpovědět",
     "Taking a break": "Pauza",
     "Daily cap": "Denní limit",
-    "Content policy": "Zásady obsahu"
+    "Content policy": "Zásady obsahu",
+    "Memory": "Paměť",
+    "Memory saved": "Paměť uložena"
   },
   "notes": {
     "My": "Brand name, keep \"My\" in Latin letters. Do not decline it or translate it. Catalog and store copy use it as-is.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status on the persona's reply row. Use the impersonal \"Nepodařilo se odpovědět\" so no gender agreement is needed with the persona name in \"%@ couldn't reply\"; if the name must lead, put it before a colon. Contrast with \"Nedoručeno\" (Not delivered), which is about the user's message.",
     "Taking a break": "Status label as a noun, \"Pauza\". In the sentence \"%@ is taking a break. Try again tomorrow.\" use \"%@ si dělá pauzu. Zkus to zítra znovu.\": the reflexive \"si dělá\" works for any persona name without gender agreement, and \"Zkus to\" keeps the informal ty register. Gentle, not an error.",
     "Daily cap": "Masculine noun \"denní limit\". Internal concept name; users see \"Taking a break\" instead, so avoid this term in user copy.",
-    "Content policy": "Feminine plural noun phrase \"Zásady obsahu\" (the content rules). Used in the blocked-message error, where the reason is quoted in parentheses; keep the parenthesized %@ as the placeholder and do not decline it."
+    "Content policy": "Feminine plural noun phrase \"Zásady obsahu\" (the content rules). Used in the blocked-message error, where the reason is quoted in parentheses; keep the parenthesized %@ as the placeholder and do not decline it.",
+    "Memory": "Singular feminine noun. The catalog already uses \"Paměť\" consistently (\"Paměť\" screen title, \"Přidat paměť\", \"Smazat paměť?\", \"Paměť je plná\"), so keep it. Plural forms: paměti (2-4), pamětí (5+). Mismatch to reconcile: the plural \"Memories\" is \"Vzpomínky\" in this glossary, so the singular and plural use different nouns. Align them with the team.",
+    "Memory saved": "Confirmation status, past participle \"uložena\" agreeing with feminine \"paměť\". Not an instruction. No final period, as with other short status labels."
   }
 }

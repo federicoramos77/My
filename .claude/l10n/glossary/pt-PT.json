@@ -68,7 +68,9 @@
     "Couldn't reply": "Não foi possível responder",
     "Taking a break": "Em pausa",
     "Daily cap": "Limite diário",
-    "Content policy": "Política de conteúdo"
+    "Content policy": "Política de conteúdo",
+    "Memory": "Memória",
+    "Memory saved": "Memória guardada"
   },
   "notes": {
     "My": "Brand name. Keep 'My' in Latin letters, unchanged.",
@@ -136,6 +138,8 @@
     "Couldn't reply": "Status on the persona's reply row, following the catalog pattern 'Não foi possível …' (as in \"Couldn't save your preference\"). With the persona name as subject, the natural sentence is '%@ não conseguiu responder', so use that form when the string has %@ as the subject. Contrast with 'Não entregue', which is about the user's own message.",
     "Taking a break": "Gentle status, not an error. Used as the label 'Em pausa' and in the sentence '%@ está em pausa. Tente novamente amanhã.' Matches 'Em pausa' in 'AI features are paused'. Do not use 'Erro' or 'Falhou'.",
     "Daily cap": "Internal concept name. Users see 'Taking a break' instead, so avoid this term in user copy. 'Limite diário' is the form to use if it must appear in developer-facing or DEBUG text.",
-    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses. Keep the parenthesized %@ as a placeholder. 'Política de conteúdo' follows the pt-PT naming style used in 'Política de Privacidade'."
+    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses. Keep the parenthesized %@ as a placeholder. 'Política de conteúdo' follows the pt-PT naming style used in 'Política de Privacidade'.",
+    "Memory": "Singular of 'Memórias'; feminine noun, so adjectives agree ('Memória cheia — apague uma para adicionar'). Used for a single saved fact, as in 'Adicionar memória' and 'Apagar memória?'.",
+    "Memory saved": "Past participle used as a short confirmation status, 'Memória guardada' (feminine agreement with 'memória'). Pt-PT 'guardar' is used, not 'salvar' (pt-BR)."
   }
 }

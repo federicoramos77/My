@@ -68,7 +68,9 @@
     "Couldn't reply": "%@ kunde inte svara",
     "Taking a break": "%@ tar en paus",
     "Daily cap": "Dagsgräns",
-    "Content policy": "Innehållspolicy"
+    "Content policy": "Innehållspolicy",
+    "Memory": "Minne",
+    "Memory saved": "Minne sparat"
   },
   "notes": {
     "my.": "Wordmark lockup on the welcome screen. Follows the shipped catalog value \"min.\".",
@@ -135,6 +137,8 @@
     "Couldn't reply": "Status on the persona's reply row, with the persona name as subject: \"%@ kunde inte svara\" works for any name. Contrast with Not delivered, which is about the user's own message.",
     "Taking a break": "Used as \"%@ tar en paus. Försök igen imorgon.\" Gentle, not an error. The verb form works for any persona name.",
     "Daily cap": "Common gender: en dagsgräns. Internal concept name. Users see Taking a break instead, so avoid this term in user copy.",
-    "Content policy": "Common gender: en innehållspolicy. Used in the blocked-message error. Keep the parenthesized %@ reason as a placeholder."
+    "Content policy": "Common gender: en innehållspolicy. Used in the blocked-message error. Keep the parenthesized %@ reason as a placeholder.",
+    "Memory": "Common gender: ett minne (plural minnen). One saved fact the persona keeps about the user. Shipped usage: \"Lägg till minne\", \"Radera minne?\". Use Radera for delete actions, as elsewhere in the catalog.",
+    "Memory saved": "Confirmation status after a memory is stored. Neuter past participle \"sparat\" agrees with minne. Short line, not an instruction to save."
   }
 }

@@ -75,7 +75,9 @@
     "Couldn't reply": "Impossibile rispondere",
     "Taking a break": "In pausa",
     "Daily cap": "Limite giornaliero",
-    "Content policy": "Norme sui contenuti"
+    "Content policy": "Norme sui contenuti",
+    "Memory": "Ricordo",
+    "Memory saved": "Ricordo salvato"
   },
   "notes": {
     "My": "Brand name. Keep 'My' in Latin letters in every string, never translated or transliterated.",
@@ -150,6 +152,8 @@
     "Couldn't reply": "Status on the persona's reply row. Use the gender-neutral 'Impossibile rispondere' (as in the shipped 'Impossibile salvare'), so the grammar works for any %@ name. Form: '%@: impossibile rispondere' or the same phrase with the name in the row header. Contrast with 'Not delivered', which concerns the user's own message.",
     "Taking a break": "Status for the daily limit, used as '%@ è in pausa. Riprova domani.' The 'è in pausa' form avoids gender agreement with the persona name. Gentle, not an error; do not use 'bloccato' or 'errore'.",
     "Daily cap": "Internal concept name for the per-day reply limit. Users see 'In pausa' instead; keep this term out of user-facing copy. If it must appear, 'Limite giornaliero'.",
-    "Content policy": "Used in the blocked-message error. Keep the parenthesized reason as the %@ placeholder. 'Norme sui contenuti' is the standard Italian term for content rules in platform copy."
+    "Content policy": "Used in the blocked-message error. Keep the parenthesized reason as the %@ placeholder. 'Norme sui contenuti' is the standard Italian term for content rules in platform copy.",
+    "Memory": "Singular of \"Ricordi\" (Memories). Shipped catalog is inconsistent: \"Aggiungi ricordo\" and \"Eliminare il ricordo?\" use Ricordo, while \"Memoria piena\" uses Memoria. Use \"Ricordo\" everywhere; \"Memoria piena\" should be revised to match when the catalog is next translated. Masculine noun, plural \"ricordi\".",
+    "Memory saved": "Short status line after a memory is stored. Past participle agreeing with \"Ricordo\" (masculine singular): \"salvato\". Not \"Salva\" (imperative)."
   }
 }
