@@ -100,11 +100,11 @@
       "package-product-members": [
         {
           "package": "PersonalPackage",
-          "product-name": "PersonalDiagnostics",
+          "product-name": "PersonalCamera",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "PersonalPackage",
-          "product-name": "PersonalCamera",
+          "product-name": "PersonalDiagnostics",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "PersonalPackage",
