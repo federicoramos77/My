@@ -16,7 +16,7 @@ struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
         case failed
     }
 
-    struct Failure: Hashable, Codable, Sendable {
+    nonisolated struct Failure: Hashable, Codable, Sendable {
         enum Category: String, Codable, Sendable {
             case moderationUnavailable
             case handoff
