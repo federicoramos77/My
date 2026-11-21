@@ -8,7 +8,7 @@ struct ChatView: View {
     @State private var scrollTask: Task<Void, Never>?
     @State private var isNearBottom: Bool = true
     @State private var scrollPosition: ScrollPosition = .init(edge: .bottom)
-    @FocusState private var composerFocused: Bool
+    @State private var composerFocused = false
 
     @Environment(ChatRepository.self) private var chatRepository
     @Environment(ChatTurnCoordinator.self) private var chatTurns
@@ -176,7 +176,7 @@ struct ChatView: View {
         if !storeKit.isSubscribed && vm.isOverFreeQuota {
             vm.showPaywall = true
         } else {
-            composerFocused = false
+            if !consentRequest.consent.isGranted { composerFocused = false }
             consentRequest.perform { vm.send() }
         }
     }
@@ -229,7 +229,8 @@ struct ChatView: View {
             .padding(.bottom, 12)
         }
         .softScrollEdges()
-        .scrollBounceBehavior(.basedOnSize)
+        // A list that cannot drag cannot swipe the keyboard away.
+        .scrollBounceBehavior(composerFocused ? .always : .basedOnSize)
         .defaultScrollAnchor(.bottom)
         .defaultScrollAnchor(vm.messages.isEmpty ? .top : .bottom, for: .alignment)
         .scrollPosition($scrollPosition, anchor: .bottom)

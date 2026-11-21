@@ -3,7 +3,7 @@ import SwiftUI
 struct ComposerView: View {
     @Binding var text: String
     let isStreaming: Bool
-    @FocusState.Binding var focused: Bool
+    @Binding var focused: Bool
     let onSend: () -> Void
     let onCameraTap: () -> Void
 
@@ -28,19 +28,18 @@ struct ComposerView: View {
             .buttonStyle(.plain)
             .disabled(isStreaming)
 
-            TextField(
-                "",
-                text: $text,
-                prompt: Text("Message").foregroundStyle(Theme.Ink.placeholder),
-                axis: .vertical
-            )
-                .focused($focused)
-                .lineLimit(1...5)
-                .font(.callout)
-                .foregroundStyle(Theme.Ink.textPrimary)
+            ComposerTextView(text: $text, isFocused: $focused, tint: palette.accent)
+                .overlay(alignment: .topLeading) {
+                    if text.isEmpty {
+                        Text("Message")
+                            .font(.callout)
+                            .foregroundStyle(Theme.Ink.placeholder)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .padding(.vertical, 12)
                 .padding(.trailing, canSend ? 4 : 16)
-                .submitLabel(.send)
 
             if canSend {
                 Button(action: onSend) {
@@ -73,7 +72,7 @@ struct ComposerView: View {
 #if DEBUG
 #Preview("Empty") {
     @Previewable @State var text = ""
-    @Previewable @FocusState var focused: Bool
+    @Previewable @State var focused = false
     VStack {
         Spacer()
         ComposerView(text: $text, isStreaming: false, focused: $focused, onSend: {}, onCameraTap: {})
@@ -85,7 +84,7 @@ struct ComposerView: View {
 
 #Preview("Typed") {
     @Previewable @State var text = "okay but really, are penguins ok?"
-    @Previewable @FocusState var focused: Bool
+    @Previewable @State var focused = false
     VStack {
         Spacer()
         ComposerView(text: $text, isStreaming: false, focused: $focused, onSend: {}, onCameraTap: {})
@@ -100,7 +99,7 @@ struct ComposerView: View {
     just thinking about how the past few days have felt slower than the rest of the year
     not in a bad way — kind of nice actually
     """
-    @Previewable @FocusState var focused: Bool
+    @Previewable @State var focused = false
     VStack {
         Spacer()
         ComposerView(text: $text, isStreaming: false, focused: $focused, onSend: {}, onCameraTap: {})
@@ -112,7 +111,7 @@ struct ComposerView: View {
 
 #Preview("Streaming (disabled)") {
     @Previewable @State var text = "this should be locked while streaming"
-    @Previewable @FocusState var focused: Bool
+    @Previewable @State var focused = false
     VStack {
         Spacer()
         ComposerView(text: $text, isStreaming: true, focused: $focused, onSend: {}, onCameraTap: {})
