@@ -1,0 +1,32 @@
+Generated with the built-in image_gen tool.
+
+Brand references:
+My/Resources/Assets.xcassets/AppIcon.appiconset/my-rose.png
+AppStore/screenshots/iphone/04-chat.png
+
+Deliverables:
+my-header-rose.png: 3840 x 1646, opaque PNG; generated source 1915 x 821, resized for delivery with sips.
+my-search-results-rose.png: 1920 x 1280, opaque PNG; generated source 1536 x 1024, resized for delivery with sips.
+
+Apple specifications:
+https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/
+
+Artwork is based on My's default rose-on-black identity. No upload or App Store Connect preview performed.
+
+HEADER PROMPT
+Use case: ads-marketing. Create the finished product-page HEADER for My, a personal AI chat app, in exact 3840 x 1646 pixels.
+REFERENCE 1: the official app icon. Faithfully reproduce the distinctive lowercase italic serif 'my.' wordmark, including round period and curved y descender. Its rose pink on black is the brand identity.
+REFERENCE 2: real app screenshot, for the design language only: near-black canvas, charcoal chat surfaces, rose pink accent, intimate minimal editorial mood. Do not reproduce this screenshot's phone, words, sunset or UI.
+Art direction: confident, restrained, contemporary typography-led brand artwork. Near-black #0A0A0A full-bleed canvas with an almost imperceptible charcoal-to-black tonal gradient. A single beautiful large flat rose-pink #EB96D4 'my.' wordmark centered, with immaculate silhouette and plenty of space. Wordmark spans approximately 28% of canvas width. Build a subtle playful surrounding pattern from six much larger cropped 'my.' letterform silhouettes, barely visible in charcoal #181418 and dark dusty rose #30212B, arranged on a disciplined loose diagonal rhythm at the outer edges. A few small rose dots naturally echo the period. The eye must land on the central pink mark, peripheral graphic details are discovered afterward. Visually quiet yet characterful, like high-end editorial identity work. At least half the image reads as calm black negative space. Beautiful crisp 2D graphic design, smooth clean background.
+Only text: the exact official 'my.' mark. No additional text, slogan, UI, icons, animals or photographic elements. No purple, violet, lavender, bright gradient, glowing nebula, 3D extrusion, paper texture, drop shadows, clutter, confetti, watermarks or panels. No icon square. Opaque full-bleed final artwork, not a mockup. Keep the complete central mark comfortably inside the central safe area.
+
+HEADER CLEANUP PROMPT
+Edit the supplied header with ONE precise cleanup: remove the tiny stray pink speck between the central logo's y and its circular period (around 61.6% from left, 53.7% from top). Fill that tiny speck with the immediately surrounding black background. Preserve everything else exactly: main rose my. wordmark, legitimate circular period, all peripheral dark logo fragments, black background, composition, aspect ratio. Do not redesign. Opaque output. Target final 3840 x 1646.
+
+SEARCH RESULTS PROMPT
+Use case: ads-marketing. Create the finished SEARCH RESULTS creative for My, a personal AI chat app, exact 1920 x 1280 pixels, 3:2 landscape.
+REFERENCE 1 is the official My icon: preserve the lowercase italic serif 'my.' mark with its curved y descender and round full stop. This rose pink on black is the actual brand.
+REFERENCE 2 is the actual app screenshot, reference only for visual mood: near-black background, charcoal rounded chat surfaces, rose pink accent and confident serif typography.
+Create a companion to a minimal typographic My header. A calm near-black #0A0A0A canvas with subtle black-to-charcoal tonal gradient. A large impeccably readable flat rose-pink #EB96D4 'my.' logo is centered, fully visible, approximately 45% image width. Behind it and at the outer margins, four oversized faint cropped 'my.' letterform shapes in near-black charcoal #181418 and very dark muted rose #30212B, giving an intimate, quietly playful typographic rhythm. Outer marks must be much lower contrast than hero. The lower and upper corners may feature a cropped curve from the y or an m arch; never generic decoration. A couple of small rose dots echo the period. At least half the image reads as calm negative space. Elegant contemporary editorial graphic design, crisp flat typography, no embossed effects. Readable as a small thumbnail.
+Only text is official 'my.' logo. No slogans, additional copy, UI, phones, animals, maps, people, icons, photographs, watermarks, borders or panels. No violet, lavender, purple, luminous colorful gradients, grain, paper texture, drop shadows, 3D, shiny inflated letters or confetti. No black app-icon tile, just full bleed composition. Preserve central logo safe margins. Deliver a single opaque final artwork.
+
