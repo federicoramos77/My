@@ -63,7 +63,14 @@
     "Privacy Policy": "隐私政策",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "重试",
+    "Couldn't reply": "无法回复",
+    "Taking a break": "暂时休息",
+    "Daily cap": "每日上限",
+    "Content policy": "内容政策",
+    "Memory": "记忆",
+    "Memory saved": "已保存记忆"
   },
   "notes": {
     "My": "App name, brand. Keep the Latin letters and never translate or transliterate.",
@@ -126,6 +133,13 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, doNotTranslate. Keep in Latin letters, with no Chinese transliteration.",
     "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
-    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Retry": "Verb button label. Shipped value 重试连接 (Retry connection) uses the same verb, so use 重试 alone for the button. Do not use 再试一次, which is wordier than the narrow button needs.",
+    "Couldn't reply": "Status on the persona reply row when the reply could not be generated. Used as %@无法回复 with the persona name in front, with no space and no particle. Contrast with 未发送 (Not delivered), which is about the user message.",
+    "Taking a break": "Gentle status, not an error. Used in %@暂时休息了。请明天再试。 for the daily limit. Do not use 停止服务 or 不可用, which read as a failure.",
+    "Daily cap": "Internal concept. Users see 暂时休息 instead, so avoid 每日上限 in user copy.",
+    "Content policy": "Used in the blocked-message error, which quotes the reason in parentheses. Use 内容政策 with 可能违反我们的内容政策 as the phrase. Keep the parenthesized %@ as a placeholder.",
+    "Memory": "Singular of Memories, the saved facts the persona keeps about the user. Use 记忆, as the shipped Add memory (添加记忆) and Delete memory? (删除记忆？) strings do. The shipped Memory value 内存 means computer RAM and must be changed to 记忆. No plural form in Chinese.",
+    "Memory saved": "Short status line after a memory is stored. Use 已保存记忆 (past tense, with 记忆 as the noun)."
   }
 }

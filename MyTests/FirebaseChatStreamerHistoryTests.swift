@@ -124,6 +124,35 @@ struct FirebaseChatStreamerHistoryTests {
         #expect(entries[0]["imageBase64"] == nil)
     }
 
+    @Test func entriesCarrySentAtISO() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let messages = [
+            userPhoto(id: "p0", now: now.addingTimeInterval(-600)),
+            assistantText(id: "a1", text: "nice", now: now.addingTimeInterval(-300)),
+            userText(id: "t1", text: "still there?", now: now.addingTimeInterval(-60)),
+            userPhoto(id: "p1", now: now),
+        ]
+
+        let entries = FirebaseChatStreamer.buildHistoryEntries(messages)
+
+        #expect(entries.count == messages.count)
+        for (entry, message) in zip(entries, messages) {
+            #expect(entry["sentAtISO"] as? String == ISO8601DateFormatter.chatRequestFormatter.string(from: message.createdAt))
+        }
+    }
+
+    @Test func historyWindowIs60() {
+        let now = Date()
+        let seventyFive = (0..<75).map { userText(id: "m\($0)", text: "m\($0)", now: now) }
+
+        let trimmed = FirebaseChatStreamer.trimmedHistory(seventyFive)
+
+        #expect(ChatHistoryWindow.maxTurns == 60)
+        #expect(trimmed.count == 60)
+        #expect(trimmed.first?.id == "m15")
+        #expect(trimmed.last?.id == "m74")
+    }
+
     // MARK: - Helpers
 
     private func userPhoto(id: String, now: Date) -> ChatMessage {

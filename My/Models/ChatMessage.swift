@@ -9,9 +9,39 @@ struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
     }
 
     enum Status: String, Codable, Sendable {
-        case sending
+        case checking
+        case queued
+        case submitted
         case sent
         case failed
+    }
+
+    nonisolated struct Failure: Hashable, Codable, Sendable {
+        enum Category: String, Codable, Sendable {
+            case moderationUnavailable
+            case handoff
+            case reply
+            case flagged
+        }
+
+        let category: Category
+        let code: String?
+
+        init(_ category: Category, code: String? = nil) {
+            self.category = category
+            self.code = code
+        }
+
+        init?(rawValue: String) {
+            let parts = rawValue.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
+            guard let head = parts.first, let category = Category(rawValue: String(head)) else { return nil }
+            self.category = category
+            self.code = parts.count > 1 ? String(parts[1]) : nil
+        }
+
+        var rawValue: String {
+            code.map { "\(category.rawValue):\($0)" } ?? category.rawValue
+        }
     }
 
     struct Meta: Codable, Hashable, Sendable {
@@ -43,6 +73,7 @@ struct ChatMessage: Identifiable, Hashable, Codable, Sendable {
     /// pov → no reference). Defaults to .selfie for back-compat with
     /// messages stored before this field landed.
     var imageFraming: PhotoFraming?
+    var failure: Failure? = nil
 
     var hasImage: Bool { imageData != nil }
 
@@ -75,7 +106,7 @@ extension ChatMessage {
             text: text,
             createdAt: now,
             clientCreatedAt: now,
-            status: .sending,
+            status: .checking,
             meta: nil
         )
     }
@@ -91,7 +122,7 @@ extension ChatMessage {
             text: "",
             createdAt: now,
             clientCreatedAt: now,
-            status: .sending,
+            status: .checking,
             meta: nil,
             imageData: jpegData,
             imageMimeType: mimeType
@@ -105,7 +136,7 @@ extension ChatMessage {
             text: "",
             createdAt: now,
             clientCreatedAt: now,
-            status: .sending,
+            status: .checking,
             meta: nil
         )
     }

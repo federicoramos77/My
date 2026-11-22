@@ -63,7 +63,14 @@
     "Permission granted": "Permissão concedida",
     "Withdraw permission": "Retirar permissão",
     "Privacy Policy": "Política de Privacidade",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Tentar novamente",
+    "Couldn't reply": "Não conseguiu responder",
+    "Taking a break": "Fazendo uma pausa",
+    "Daily cap": "Limite diário",
+    "Content policy": "Política de conteúdo",
+    "Memory": "Memória",
+    "Memory saved": "Memória salva"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never translate or transliterate. doNotTranslate.",
@@ -126,6 +133,13 @@
     "Permission granted": "Status label. \"Concedida\" is feminine to agree with \"permissão\". Not money or access rights.",
     "Withdraw permission": "Button label in the infinitive, like \"Enviar\" and the other button labels in the catalog. Revokes AI data sharing consent, which is reversible.",
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
-    "Replicate": "Company brand, kept in Latin letters and not translated. doNotTranslate."
+    "Replicate": "Company brand, kept in Latin letters and not translated. doNotTranslate.",
+    "Retry": "Verb button label in the \"você\" register, used as \"Tentar novamente\" in the catalog (\"Retry connection\" -> \"Tentar novamente\"). Resends an undelivered message or asks for a failed reply again. Not a count or a setting.",
+    "Couldn't reply": "Status on the persona's reply row when a reply could not be generated; %@ is the persona name, so the sentence reads \"%@ não conseguiu responder\". Third-person form is invariant, so it works for any persona gender. Contrast with \"Não entregue\", which is about the user's own message.",
+    "Taking a break": "Status when the persona has reached its daily message limit. Used in \"%@ está fazendo uma pausa. Tente novamente amanhã.\" Gentle, not an error tone. The verb agrees with the third person and does not change with persona gender.",
+    "Daily cap": "Internal concept name for the per-day reply limit. Users see \"Fazendo uma pausa\" instead, so avoid \"Limite diário\" in user copy unless a string needs it.",
+    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses. Keep the parenthesized %@ placeholder unchanged. \"Política de conteúdo\" is the standard pt-BR term for platform content rules.",
+    "Memory": "Singular noun, feminine (\"a memória\"). Matches the catalog (\"Adicionar memória\", \"Excluir memória?\"). Plural is \"Memories\" (\"Memórias\"). Not the computer memory sense.",
+    "Memory saved": "Short status line after a memory is stored. Past participle agreeing with feminine \"memória\" (\"salva\"), not the masculine \"salvo\". No shipped example yet, so this follows the feminine agreement rule."
   }
 }

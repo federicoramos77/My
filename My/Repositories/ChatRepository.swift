@@ -10,6 +10,13 @@ import OSLog
 /// inverted: `memories` is what the persona knows about the *user*,
 /// `personaSelfFacts` is what the persona has committed to about *itself*.
 /// Both ride on the call as wire-only payload — never persisted server-side.
+///
+/// The response doc is authoritative and the streamer never deletes it:
+/// `deleteReply` runs only once the turn is settled, so a turn whose reply
+/// is still unread can always be re-attached instead of resubmitted.
+/// `clearReply` is the awaited exception: it removes an errored doc before
+/// the same turn is kicked off again, so the new listener can't read the
+/// old error before the server re-claims.
 protocol ChatStreamer: Sendable {
     func streamAssistantReply(
         userMessageId: String,
@@ -19,6 +26,11 @@ protocol ChatStreamer: Sendable {
         personaSelfFacts: [String],
         lastMessageISO: String?
     ) -> AsyncThrowingStream<StreamEvent, Error>
+
+    func attachToReply(turnId: String) -> AsyncThrowingStream<StreamEvent, Error>
+    func replyState(turnId: String) async throws -> ReplyDocState
+    func clearReply(turnId: String) async throws
+    func deleteReply(turnId: String)
 }
 
 @Observable
@@ -79,38 +91,68 @@ final class ChatRepository {
         }
     }
 
-    func updateStatus(id: String, status: ChatMessage.Status) {
-        guard let idx = messages.firstIndex(where: { $0.id == id }) else { return }
-        messages[idx].status = status
+    func setDelivery(
+        ids: [String],
+        status: ChatMessage.Status,
+        failure: ChatMessage.Failure? = nil,
+        responseId: String? = nil
+    ) {
+        let failure = status == .failed ? failure : nil
+        for id in ids {
+            guard let idx = messages.firstIndex(where: { $0.id == id }) else { continue }
+            messages[idx].status = status
+            messages[idx].failure = failure
+            if let responseId {
+                var meta = messages[idx].meta ?? ChatMessage.Meta()
+                meta.responseId = responseId
+                messages[idx].meta = meta
+            }
+        }
         do {
-            try store.updateStatus(id: id, status: status)
+            try store.updateDelivery(ids: ids, status: status, failure: failure, responseId: responseId)
         } catch {
-            Log.chat.error("updateStatus failed: \(error.localizedDescription, privacy: .public)")
+            Log.chat.error("setDelivery failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
-    /// Persist a user message locally. Privacy-first: nothing leaves the device.
-    /// `uid` is retained on the API for symmetry with future server-bound flows.
-    func sendUserMessage(_ message: ChatMessage, uid: String) async throws {
-        persist(message)
+    func moveToBottom(id: String, now: Date = .init()) {
+        guard let idx = messages.firstIndex(where: { $0.id == id }) else { return }
+        messages[idx].createdAt = now
+        messages[idx].clientCreatedAt = now
+        messages.sort { $0.createdAt < $1.createdAt }
+        do {
+            try store.updateCreatedAt(id: id, date: now)
+        } catch {
+            Log.chat.error("moveToBottom failed: \(error.localizedDescription, privacy: .public)")
+        }
     }
 
-    func streamAssistantReply(
-        userMessageId: String,
-        persona: Persona?
-    ) -> AsyncThrowingStream<StreamEvent, Error> {
+    func streamReply(for turn: ChatTurn, persona: Persona?) -> AsyncThrowingStream<StreamEvent, Error> {
         let personaId = persona?.id ?? "main"
-        let enabled = memories.enabledTexts(for: personaId)
-        let selfFacts = personaSelfFacts.enabledTexts(for: personaId)
-        let lastMessageISO = Self.lastMessageISO(in: messages, excludingId: userMessageId)
         return streamer.streamAssistantReply(
-            userMessageId: userMessageId,
+            userMessageId: turn.id,
             personaSnapshot: persona,
-            history: messages,
-            memories: enabled,
-            personaSelfFacts: selfFacts,
-            lastMessageISO: lastMessageISO
+            history: ChatTurn.history(for: turn, in: messages),
+            memories: memories.enabledTexts(for: personaId),
+            personaSelfFacts: personaSelfFacts.enabledTexts(for: personaId),
+            lastMessageISO: ChatTurn.lastReplyISO(before: turn, in: messages)
         )
+    }
+
+    func attachReply(turnId: String) -> AsyncThrowingStream<StreamEvent, Error> {
+        streamer.attachToReply(turnId: turnId)
+    }
+
+    func replyState(turnId: String) async throws -> ReplyDocState {
+        try await streamer.replyState(turnId: turnId)
+    }
+
+    func clearReply(turnId: String) async throws {
+        try await streamer.clearReply(turnId: turnId)
+    }
+
+    func deleteReply(turnId: String) {
+        streamer.deleteReply(turnId: turnId)
     }
 
     #if DEBUG
@@ -233,14 +275,23 @@ final class ChatRepository {
         guard !bubbles.isEmpty || image != nil else { return [] }
         var inserted: [ChatMessage] = []
         let now = Date()
+        // Rows the live stream already saved keep their place in the chat.
+        func dates(_ id: String, offset: Int) -> (createdAt: Date, clientCreatedAt: Date) {
+            if let existing = messages.first(where: { $0.id == id }) {
+                return (existing.createdAt, existing.clientCreatedAt)
+            }
+            let date = now.addingTimeInterval(Double(offset) * 0.001)
+            return (date, date)
+        }
         for (offset, bubble) in bubbles.enumerated() {
             let id = FirebaseChatStreamer.canonicalBubbleId(bubble.id)
+            let date = dates(id, offset: offset)
             let message = ChatMessage(
                 id: id,
                 role: .assistant,
                 text: bubble.text.chatSafe,
-                createdAt: now.addingTimeInterval(Double(offset) * 0.001),
-                clientCreatedAt: now.addingTimeInterval(Double(offset) * 0.001),
+                createdAt: date.createdAt,
+                clientCreatedAt: date.clientCreatedAt,
                 status: .sent,
                 meta: .init(kind: "chat-recovery", responseId: responseId)
             )
@@ -251,12 +302,13 @@ final class ChatRepository {
             let imageId = imageIntentId
                 .map(FirebaseChatStreamer.canonicalBubbleId)
                 ?? "chat-recovery-photo-\(responseId)"
+            let date = dates(imageId, offset: bubbles.count)
             let photoMessage = ChatMessage(
                 id: imageId,
                 role: .assistant,
                 text: "",
-                createdAt: now.addingTimeInterval(Double(bubbles.count) * 0.001),
-                clientCreatedAt: now.addingTimeInterval(Double(bubbles.count) * 0.001),
+                createdAt: date.createdAt,
+                clientCreatedAt: date.clientCreatedAt,
                 status: .sent,
                 meta: .init(kind: "chat-recovery", responseId: responseId),
                 imageData: image.data,
@@ -277,20 +329,5 @@ final class ChatRepository {
         } catch {
             Log.chat.error("persist failed: \(error.localizedDescription, privacy: .public)")
         }
-    }
-
-    /// Newest non-draft message timestamp formatted for the chat callable's
-    /// `lastMessageISO` field. Excludes the user's just-sent draft so the
-    /// server can compute "time since the last reply" rather than zero.
-    nonisolated static func lastMessageISO(in messages: [ChatMessage], excludingId: String) -> String? {
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        formatter.timeZone = TimeZone(secondsFromGMT: 0)
-        return messages
-            .lazy
-            .filter { $0.id != excludingId }
-            .map(\.createdAt)
-            .max()
-            .map { formatter.string(from: $0) }
     }
 }

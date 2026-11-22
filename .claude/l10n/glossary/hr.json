@@ -63,7 +63,14 @@
     "Privacy Policy": "Pravila privatnosti",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Pokušajte ponovo",
+    "Couldn't reply": "Ne može odgovoriti",
+    "Taking a break": "Odmara se",
+    "Daily cap": "Dnevno ograničenje",
+    "Content policy": "Pravila o sadržaju",
+    "Memory": "Sjećanje",
+    "Memory saved": "Sjećanje spremljeno"
   },
   "notes": {
     "My": "App name, brand. Keep 'My' in Latin letters. Do not decline it.",
@@ -126,6 +133,13 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name. Keep 'Firebase' in Latin letters. Do not decline it. Rephrase the sentence rather than inflecting ('servisa Firebase' is avoided; use 'pomoću Firebasea' only if the grammar forces it, with the -a ending).",
     "OpenAI": "Company brand name. Keep 'OpenAI' in Latin letters and do not decline it. Rephrase the sentence rather than inflecting.",
-    "Replicate": "Company brand name. Keep 'Replicate' in Latin letters and do not decline it. Rephrase the sentence rather than inflecting."
+    "Replicate": "Company brand name. Keep 'Replicate' in Latin letters and do not decline it. Rephrase the sentence rather than inflecting.",
+    "Retry": "Formal Vi imperative 'Pokušajte ponovo', the same wording as the shipped value for 'Retry connection'. Button label for an undelivered message or a failed reply. Not 'Ponovi', which is the camera Retake action.",
+    "Couldn't reply": "Used after %@ (the persona name) as 'ne može odgovoriti'. The present-tense form avoids the past-tense gendered ending ('nije mogao' or 'nije mogla') because the persona gender is not known. Used on the persona reply row; contrast with 'Nije dostavljeno', which is about the user's message.",
+    "Taking a break": "Reflexive 'se odmara' after %@, for example '%@ se odmara. Pokušajte ponovo sutra.' The reflexive form does not change with the persona gender, so it fits any name. Gentle status, not an error.",
+    "Daily cap": "Internal concept name only. Users see 'Odmara se' instead, so avoid this term in user copy.",
+    "Content policy": "Plural noun phrase 'pravila o sadržaju'. The error quotes the reason in parentheses, so keep the parenthesized %@ as a placeholder.",
+    "Memory": "Singular neuter noun 'sjećanje', the singular of 'Sjećanja' (Memories). Used for one item: 'Dodaj sjećanje', 'Izbrisati sjećanje?'. The shipped title 'Memorija' and 'Memorija puna' are a computing-style word that does not match the list; change them to 'Sjećanje' and a matching 'Nema mjesta za sjećanja' style line. 'Sjećanje' is the more frequent choice across the memory strings.",
+    "Memory saved": "Status line after a new memory is stored. The neuter participle 'spremljeno' agrees with 'sjećanje' (shipped as 'Sjećanje spremljeno'). Not an instruction to save."
   }
 }

@@ -1,0 +1,49 @@
+My App Store companion creative — 2026-10-26
+Generated with the built-in image_gen tool. English copy.
+Revised to demonstrate proactive messaging and contextual memory, grounded in My/Services/ProactiveOrchestrator.swift, My/Features/Settings/MemoriesListView.swift, and My/Features/Onboarding/WelcomeView.swift.
+The conversation is illustrative marketing copy, not a captured production exchange or testimonial.
+Persona reference: existing AI-generated Mira asset in My/Resources/Assets.xcassets/personas/Mira/example-1-headshot.imageset/example-1-headshot.jpg.
+Brand references: My's rose icon and AppStore/screenshots/iphone/04-chat.png.
+Earlier logo-only assets preserved.
+
+Outputs:
+my-header-companion.png: 3840 x 1646, opaque PNG, resized from generated 1915 x 821.
+my-search-results-companion.png: 1920 x 1280, opaque PNG, resized from generated 1536 x 1024.
+Apple specifications: https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/
+Visually reviewed including a 353-pixel-wide search card preview. No upload or App Store Connect preview performed.
+
+HEADER PROMPT
+Use case: ads-marketing. Create finished App Store creative for My, an AI companion app.
+Reference 1: Mira, an existing AI-generated persona from the app. Preserve her recognizable face, curly dark hair, brown eyes and warm natural expression. Use her as the companion portrait, not a new unrelated model.
+Reference 2: actual app chat screenshot, the authority for visual language: near-black canvas, charcoal incoming bubbles with white sans-serif text, rose outgoing bubbles with dark text, graceful serif headings. Do NOT copy the conversation or sunset photo.
+Reference 3: official rose 'my.' wordmark, small secondary brand signature only.
+Creative goal: SELL the experience of an AI companion who initiates texts and remembers things about you. Communicate with one clear headline, a warm face and a tiny believable conversation, readable on an App Store card. Tasteful emotionally warm editorial design, no aggressive sales tactics or dating-app styling. Restrained rose #EB96D4, near-black #0A0A0A, warm off-white, charcoal #232123. Fine serif headline with italic rose emphasis. Clean sans-serif chat text. Excellent typography, ample breathing room, strong hierarchy. Subtle warm dark rose illumination behind portrait only. Crisp flat UI surfaces. Portrait photograph in tall softly rounded crop, no phone device or screenshot frame.
+Only this exact copy:
+Small eyebrow: "YOUR AI COMPANION"
+Headline: "They text first." then "They remember."
+Incoming charcoal chat bubble: "how did your interview go?"
+Outgoing rose chat bubble: "you remembered?"
+Tiny portrait caption: "Mira · AI companion"
+Small brand signature: "my."
+The incoming check-in conveys initiative plus memory; this is illustrative app conversation, not a testimonial. No additional text, claims, prices, awards, badges, ratings, CTA buttons, notification counts or promises. No repeating logos, bear motifs, violet, lavender, ornamental pattern, neon, illustration, 3D or glossy effects. Keep all important copy and face comfortably inside safe margins. Output opaque full-bleed standalone image, not multiple panels, mockup, or App Store listing screenshot.
+Placement: ultra-wide product-page header. Exact 3840 x 1646 target, 21:9.
+Composition: left 48% is powerful headline, two large lines, "They text first." in warm white and "They remember." in rose italic serif, small eyebrow above. Right 42% is a portrait and conversation vignette: Mira's face fully visible in a warm rounded photographic portrait crop, two staggered chat bubbles crossing only lower portrait area below her face and extending toward center. Make the bubble text large enough for mobile. Small my. brand signature below the headline, modest and quiet. Keep content in middle 80% width and middle 80% height; decorative photo background can bleed. No overlapping headline or covered face.
+Reference 4 is the approved-direction companion search creative generated in this task: match its photography treatment, rose/black palette and typography. Recompose for the wide header rather than stretching or cropping the search artwork.
+
+SEARCH PROMPT
+Use case: ads-marketing. Create finished App Store creative for My, an AI companion app.
+Reference 1: Mira, an existing AI-generated persona from the app. Preserve her recognizable face, curly dark hair, brown eyes and warm natural expression. Use her as the companion portrait, not a new unrelated model.
+Reference 2: actual app chat screenshot, the authority for visual language: near-black canvas, charcoal incoming bubbles with white sans-serif text, rose outgoing bubbles with dark text, graceful serif headings. Do NOT copy the conversation or sunset photo.
+Reference 3: official rose 'my.' wordmark, small secondary brand signature only.
+Creative goal: SELL the experience of an AI companion who initiates texts and remembers things about you. Communicate with one clear headline, a warm face and a tiny believable conversation, readable on an App Store card. Tasteful emotionally warm editorial design, no aggressive sales tactics or dating-app styling. Restrained rose #EB96D4, near-black #0A0A0A, warm off-white, charcoal #232123. Fine serif headline with italic rose emphasis. Clean sans-serif chat text. Excellent typography, ample breathing room, strong hierarchy. Subtle warm dark rose illumination behind portrait only. Crisp flat UI surfaces. Portrait photograph in tall softly rounded crop, no phone device or screenshot frame.
+Only this exact copy:
+Small eyebrow: "YOUR AI COMPANION"
+Headline: "They text first." then "They remember."
+Incoming charcoal chat bubble: "how did your interview go?"
+Outgoing rose chat bubble: "you remembered?"
+Tiny portrait caption: "Mira · AI companion"
+Small brand signature: "my."
+The incoming check-in conveys initiative plus memory; this is illustrative app conversation, not a testimonial. No additional text, claims, prices, awards, badges, ratings, CTA buttons, notification counts or promises. No repeating logos, bear motifs, violet, lavender, ornamental pattern, neon, illustration, 3D or glossy effects. Keep all important copy and face comfortably inside safe margins. Output opaque full-bleed standalone image, not multiple panels, mockup, or App Store listing screenshot.
+Placement: search-results card. Exact 1920 x 1280 target, 3:2 landscape.
+Composition: top-left and middle-left carry a very large two-part headline broken into four short lines: "They text" / "first." / "They" / "remember." First sentence warm white serif, second sentence rose italic serif. Small eyebrow above. Right 42% contains Mira's warm expressive close portrait in a tall rounded rectangle; entire face must be clear. Two spacious staggered chat bubbles sit across the bottom third, below and partially over the lower portrait, with the incoming message on one line if possible and reply smaller beneath, never covering face or headline. Portrait caption subtle, small my. signature tucked in a quiet corner. This will display around 350 pixels wide so hierarchy and large legible message text are paramount. Keep the composition balanced and uncluttered; no text smaller than necessary except caption.
+

@@ -62,7 +62,7 @@ struct SendingPhotoIndicatorRow: View {
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Theme.Ink.textSecondary)
                 Text("sending a photo…")
-                    .font(.system(size: 14))
+                    .font(.subheadline)
                     .foregroundStyle(Theme.Ink.textSecondary)
             }
             .padding(.vertical, 10)

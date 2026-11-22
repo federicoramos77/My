@@ -3,71 +3,68 @@ import SwiftUI
 struct ComposerView: View {
     @Binding var text: String
     let isStreaming: Bool
-    @FocusState.Binding var focused: Bool
+    @Binding var focused: Bool
     let onSend: () -> Void
     let onCameraTap: () -> Void
 
     @Environment(Palette.self) private var palette
-
-    private var trimmedIsEmpty: Bool {
-        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    private var canSend: Bool { !trimmedIsEmpty && !isStreaming }
 
     private var fieldShape: RoundedRectangle {
         RoundedRectangle(cornerRadius: Theme.Composer.cornerRadius, style: .continuous)
     }
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 8) {
+        let canSend = !isStreaming && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+
+        HStack(alignment: .bottom, spacing: 0) {
             Button(action: onCameraTap) {
-                Image(systemName: "camera.fill")
-                    .font(.system(size: 15, weight: .medium))
+                Label("Camera", systemImage: "camera")
+                    .labelStyle(.iconOnly)
+                    .font(.system(size: 17, weight: .medium))
                     .foregroundStyle(Theme.Ink.textSecondary)
-                    .frame(width: Theme.Composer.buttonSize, height: Theme.Composer.buttonSize)
+                    .frame(width: Theme.Composer.buttonHitSize, height: Theme.Composer.buttonHitSize)
+                    .contentShape(Rectangle())
             }
-            .padding(.leading, 4)
-            .padding(.vertical, 4)
+            .buttonStyle(.plain)
             .disabled(isStreaming)
 
-            HStack(alignment: .bottom, spacing: 0) {
-                TextField(
-                    "",
-                    text: $text,
-                    prompt: Text("Message").foregroundColor(Theme.Ink.placeholder),
-                    axis: .vertical
-                )
-                    .focused($focused)
-                    .lineLimit(1...5)
-                    .font(.system(size: 16))
-                    .foregroundStyle(Theme.Ink.textPrimary)
-                    .padding(.vertical, 8)
-                    .padding(.leading, 6)
-                    .padding(.trailing, 8)
-                    .submitLabel(.send)
-                if canSend {
-                    Button(action: onSend) {
-                        Image(systemName: "arrow.up")
-                            .font(.system(size: 14, weight: .heavy))
-                            .foregroundStyle(palette.onAccent)
-                            .frame(width: Theme.Composer.buttonSize, height: Theme.Composer.buttonSize)
-                            .background(Circle().fill(palette.accent))
+            ComposerTextView(text: $text, isFocused: $focused, tint: palette.accent)
+                .overlay(alignment: .topLeading) {
+                    if text.isEmpty {
+                        Text("Message")
+                            .font(.callout)
+                            .foregroundStyle(Theme.Ink.placeholder)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
                     }
-                    .padding(4)
-                    .transition(.scale(scale: 0.7).combined(with: .opacity))
                 }
+                .padding(.vertical, 12)
+                .padding(.trailing, canSend ? 4 : 16)
+
+            if canSend {
+                Button(action: onSend) {
+                    Label("Send message", systemImage: "arrow.up")
+                        .labelStyle(.iconOnly)
+                        .font(.system(size: 14, weight: .heavy))
+                        .foregroundStyle(palette.onAccent)
+                        .frame(width: Theme.Composer.sendButtonSize, height: Theme.Composer.sendButtonSize)
+                        .background(Circle().fill(palette.accent))
+                        .frame(width: Theme.Composer.buttonHitSize, height: Theme.Composer.buttonHitSize)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .transition(.scale(scale: 0.7).combined(with: .opacity))
             }
-            .background(
-                fieldShape.fill(Theme.Ink.card)
-            )
-            .overlay(
-                fieldShape.stroke(Theme.Ink.separator, lineWidth: 0.6)
-            )
         }
+        .background(fieldShape.fill(Theme.Ink.card))
+        .overlay(fieldShape.stroke(Theme.Ink.separator, lineWidth: 0.6))
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(Theme.Ink.surface)
+        .background {
+            if #unavailable(iOS 26) {
+                Theme.Ink.surface
+            }
+        }
         .animation(.smooth(duration: 0.18), value: canSend)
     }
 }
@@ -75,7 +72,7 @@ struct ComposerView: View {
 #if DEBUG
 #Preview("Empty") {
     @Previewable @State var text = ""
-    @Previewable @FocusState var focused: Bool
+    @Previewable @State var focused = false
     VStack {
         Spacer()
         ComposerView(text: $text, isStreaming: false, focused: $focused, onSend: {}, onCameraTap: {})
@@ -87,7 +84,7 @@ struct ComposerView: View {
 
 #Preview("Typed") {
     @Previewable @State var text = "okay but really, are penguins ok?"
-    @Previewable @FocusState var focused: Bool
+    @Previewable @State var focused = false
     VStack {
         Spacer()
         ComposerView(text: $text, isStreaming: false, focused: $focused, onSend: {}, onCameraTap: {})
@@ -102,7 +99,7 @@ struct ComposerView: View {
     just thinking about how the past few days have felt slower than the rest of the year
     not in a bad way — kind of nice actually
     """
-    @Previewable @FocusState var focused: Bool
+    @Previewable @State var focused = false
     VStack {
         Spacer()
         ComposerView(text: $text, isStreaming: false, focused: $focused, onSend: {}, onCameraTap: {})
@@ -114,7 +111,7 @@ struct ComposerView: View {
 
 #Preview("Streaming (disabled)") {
     @Previewable @State var text = "this should be locked while streaming"
-    @Previewable @FocusState var focused: Bool
+    @Previewable @State var focused = false
     VStack {
         Spacer()
         ComposerView(text: $text, isStreaming: true, focused: $focused, onSend: {}, onCameraTap: {})

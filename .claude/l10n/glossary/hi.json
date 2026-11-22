@@ -63,7 +63,14 @@
     "Privacy Policy": "गोपनीयता नीति",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "फिर से आज़माएं",
+    "Couldn't reply": "जवाब नहीं आ सका",
+    "Taking a break": "आराम पर है",
+    "Daily cap": "दैनिक सीमा",
+    "Content policy": "कंटेंट नीति",
+    "Memory": "याद",
+    "Memory saved": "याद सहेजी गई"
   },
   "notes": {
     "My": "App name and brand. Keep Latin letters \"My\" in every Hindi string. doNotTranslate.",
@@ -126,6 +133,13 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, doNotTranslate. Keep in Latin letters.",
     "OpenAI": "Company name, doNotTranslate. Keep in Latin letters.",
-    "Replicate": "Company name, doNotTranslate. Keep in Latin letters."
+    "Replicate": "Company name, doNotTranslate. Keep in Latin letters.",
+    "Retry": "Verb button label that sends an undelivered message again or asks for a failed reply again. फिर से आज़माएं matches the catalog value \"कनेक्शन फिर से आज़माएं\" and the \"Try again\" wording. Imperative आप form.",
+    "Couldn't reply": "Status on the persona reply row when the reply could not be generated. Written as \"%@ का जवाब नहीं आ सका\": का agrees with जवाब (masculine), and आ सका agrees with जवाब, so the sentence works for any persona name or gender. Not a message delivery status; contrast with Not delivered.",
+    "Taking a break": "Used in \"%@ आराम पर है। कल फिर से आज़माएं।\" (taking a break, try again tomorrow). है does not change with the persona gender, so avoid gendered forms like थोड़ा आराम कर रहा. Gentle, not an error.",
+    "Daily cap": "Internal concept for the per-day reply limit. दैनिक सीमा is the neutral term; users see Taking a break instead, so avoid this word in user copy.",
+    "Content policy": "Used in the blocked-message error, with the reason in parentheses kept as %@. कंटेंट is the everyday Hindi loanword in app UI; नीति is policy. Keep the parenthesized %@ placeholder.",
+    "Memory": "One saved fact the persona keeps about the user; singular of Memories (यादें). याद is used because the shipped strings Add memory (याद जोड़ें), Delete memory? (याद हटाएं?) and Memory full (याद पूरी हो गई) already use it. The catalog title value मेमोरी is the inconsistent one; change it to याद when that entry is next synced. Feminine noun, so agreeing participles take the feminine form.",
+    "Memory saved": "Confirmation after a memory is stored. सहेजी गई is the feminine participle agreeing with याद; use the same verb in other save confirmations for memories. No shipped string yet, so this is the proposed value."
   }
 }

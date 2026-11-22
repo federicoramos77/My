@@ -63,7 +63,14 @@
     "Privacy Policy": "Adatvédelmi szabályzat",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Újrapróbálás",
+    "Couldn't reply": "nem tudott válaszolni",
+    "Taking a break": "szünetet tart",
+    "Daily cap": "napi limit",
+    "Content policy": "tartalmi szabályzat",
+    "Memory": "Emlék",
+    "Memory saved": "Emlék mentve"
   },
   "notes": {
     "My": "App name and brand. Keep \"My\" in Latin letters, never transliterate or inflect it. Do not translate. Do not add a suffix to it.",
@@ -126,6 +133,13 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google backend brand. Keep in Latin letters. Hungarian suffixes after a brand name go after a hyphen (\"Firebase-en\"); avoid suffixing where possible.",
     "OpenAI": "Company name. Keep in Latin letters and do not translate. Hungarian suffixes go after a hyphen (\"OpenAI-nak\") if needed.",
-    "Replicate": "Company name. Keep in Latin letters and do not translate. Hungarian suffixes go after a hyphen (\"Replicate-nek\") if needed."
+    "Replicate": "Company name. Keep in Latin letters and do not translate. Hungarian suffixes go after a hyphen (\"Replicate-nek\") if needed.",
+    "Retry": "Button label, noun form like the other button labels (\"Minden adat törlése\"). Shipped examples use \"Kapcsolat újrapróbálása\" (\"Retry connection\"), so keep the \"újrapróbálás\" stem. Used to send an undelivered message again or to ask for a failed reply again. Not a count or a setting.",
+    "Couldn't reply": "Predicate only. The status line is \"%@ nem tudott válaszolni\", with the persona name before it. Contrast with \"Nem kézbesítve\" (Not delivered), which is about the user's own message. Not a shipped string yet, so this follows the English structure.",
+    "Taking a break": "Predicate only, 3rd person, with the persona name before it. Full line: \"%@ szünetet tart. Próbáld újra holnap.\" (\"%@ is taking a break. Try again tomorrow.\"). Gentle wording, not an error. The informal \"Próbáld újra\" follows the formality rule.",
+    "Daily cap": "Internal concept for the per-day reply limit. Users see \"Taking a break\" instead, so avoid this term in user copy. If it ever has to surface, use \"napi limit\" (daily limit) in a neutral noun phrase.",
+    "Content policy": "Used in the blocked-message error, where the reason is quoted in parentheses as a %@ placeholder. Keep that placeholder and its parentheses. Lowercase in running text. Capitalize only when it stands alone as a label (\"Tartalmi szabályzat\").",
+    "Memory": "Singular noun for one saved fact (\"Memories\" is the plural list, \"Emlékek\"). Shipped usage is \"Emlék\" (\"Emlék hozzáadása\", \"Emlék törlése?\", \"Tele van az emlék\"), so use it everywhere. The one shipped \"Memória\" under the Memory title is inconsistent with the other three uses and should be aligned to \"Emlék\".",
+    "Memory saved": "Short status line after a new memory is stored. Past participle \"mentve\" (saved), not an instruction to save. Keep it short, no final period, matching other status labels."
   }
 }

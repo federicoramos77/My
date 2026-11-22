@@ -63,7 +63,14 @@
     "Privacy Policy": "개인정보처리방침",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "다시 시도",
+    "Couldn't reply": "응답 실패",
+    "Taking a break": "잠시 쉬는 중",
+    "Daily cap": "일일 한도",
+    "Content policy": "콘텐츠 정책",
+    "Memory": "메모리",
+    "Memory saved": "메모리 저장됨"
   },
   "notes": {
     "My": "App name, a brand. Keep Latin letters in every string. Do not transliterate.",
@@ -126,6 +133,13 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google backend brand name. Keep it in Latin letters.",
     "OpenAI": "Third-party AI provider name. Keep it in Latin letters.",
-    "Replicate": "Third-party hosting service name. Keep it in Latin letters."
+    "Replicate": "Third-party hosting service name. Keep it in Latin letters.",
+    "Retry": "Button label, bare form like \"보내기\". Matches the shipped \"연결 다시 시도\" (Retry connection), so keep 다시 시도 and do not use 재시도 here. Used on an undelivered message and on a failed persona reply.",
+    "Couldn't reply": "Status label on the persona's reply row, so it is a bare noun phrase: \"%@ 응답 실패\". Works for any name because no particle follows %@. In a full sentence use \"응답하지 못했습니다\" (합니다체). Not \"전송되지 않음\", which is for the user's own message.",
+    "Taking a break": "Used as \"%@ 잠시 쉬는 중입니다. 내일 다시 시도하세요.\" The name is followed by a noun phrase, not a particle, so it works for any persona name. Gentle wording, not an error. 쉬는 중 is the state; keep 잠시 for \"a break\".",
+    "Daily cap": "Internal name for the daily message limit. Users see \"잠시 쉬는 중\" instead, so use 일일 한도 only in code comments or DEBUG copy, never in user-facing text.",
+    "Content policy": "Used in the blocked-message error: \"이 메시지는 콘텐츠 정책을 위반하는 것으로 보여 보낼 수 없습니다.\" Keep the parenthesized %@ reason as written. 콘텐츠 정책 is the standard Korean term for content policy; do not shorten it to 정책 alone.",
+    "Memory": "Singular noun for one saved fact about the user, matching the Memories screen title. Shipped catalog uses 메모리 (\"메모리 추가\", \"메모리를 삭제하시겠습니까?\"), so keep 메모리 and do not use 기억, which reads as human recall.",
+    "Memory saved": "Status confirmation after a memory is stored. 저장됨 is the adjective form, like 동의됨 and 전송되지 않음, not an imperative. No period, since it is a short status line. No shipped example exists yet."
   }
 }

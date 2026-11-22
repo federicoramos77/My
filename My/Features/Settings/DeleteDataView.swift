@@ -4,6 +4,7 @@ import PersonalDiagnostics
 struct DeleteDataView: View {
     @Environment(PersonaRepository.self) private var personaRepo
     @Environment(ChatRepository.self) private var chatRepo
+    @Environment(ChatTurnCoordinator.self) private var chatTurns
     @Environment(MemoryRepository.self) private var memoryRepo
     @Environment(PersonaSelfFactRepository.self) private var personaSelfFactRepo
     @Environment(PendingPersonaJobStore.self) private var pendingJobStore
@@ -92,6 +93,9 @@ struct DeleteDataView: View {
         }
         isDeleting = true
         HapticFeedback.warning()
+        // A debounce or kickoff retry firing during the wipe would recreate
+        // server state for the turn it sends.
+        chatTurns.cancelAll()
         Task { @MainActor in
             // Server-side wipe must complete before the local SwiftData reset:
             // otherwise the next onboarding's persona-doc listener fires from
@@ -103,9 +107,11 @@ struct DeleteDataView: View {
             } catch {
                 deleteError = error.localizedDescription
                 isDeleting = false
+                await chatTurns.reconcile()
                 return
             }
             personaRepo.resetForDelete()
+            chatTurns.cancelAll()
             chatRepo.deleteAllLocalMessages()
             memoryRepo.resetForDelete()
             personaSelfFactRepo.resetForDelete()
@@ -128,12 +134,19 @@ struct DeleteDataView: View {
         personaSelfFacts: personaSelfFactRepo,
         seed: ChatMessage.previewConversation
     )
+    let chatTurns = PreviewSupport.chatTurns(
+        chat: chatRepo,
+        persona: personaRepo,
+        memories: memoryRepo,
+        personaSelfFacts: personaSelfFactRepo
+    )
     let pendingJobStore = PendingPersonaJobStore(container: container)
     return NavigationStack {
         DeleteDataView()
     }
     .environment(personaRepo)
     .environment(chatRepo)
+    .environment(chatTurns)
     .environment(memoryRepo)
     .environment(personaSelfFactRepo)
     .environment(pendingJobStore)

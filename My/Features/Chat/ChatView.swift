@@ -8,9 +8,10 @@ struct ChatView: View {
     @State private var scrollTask: Task<Void, Never>?
     @State private var isNearBottom: Bool = true
     @State private var scrollPosition: ScrollPosition = .init(edge: .bottom)
-    @FocusState private var composerFocused: Bool
+    @State private var composerFocused = false
 
     @Environment(ChatRepository.self) private var chatRepository
+    @Environment(ChatTurnCoordinator.self) private var chatTurns
     @Environment(MemoryRepository.self) private var memories
     @Environment(PersonaSelfFactRepository.self) private var personaSelfFacts
     @Environment(PersonaRepository.self) private var personaRepo
@@ -20,24 +21,19 @@ struct ChatView: View {
     @Environment(PendingPersonaJobStore.self) private var pendingJobStore
 
     @State private var createFlow: CreatePersonaFlow.Mode?
-    @State private var consent = AIConsentStore.shared
     @State private var consentRequest = AIConsentRequest()
 
     init(
         chat: ChatRepository,
         persona: PersonaRepository,
         auth: AuthService,
-        memories: MemoryRepository,
-        personaSelfFacts: PersonaSelfFactRepository,
-        moderation: ModerationService
+        turns: ChatTurnCoordinator
     ) {
         _vm = State(initialValue: ChatViewModel(
             chat: chat,
             persona: persona,
             auth: auth,
-            memories: memories,
-            personaSelfFacts: personaSelfFacts,
-            moderation: moderation
+            turns: turns
         ))
     }
 
@@ -49,7 +45,6 @@ struct ChatView: View {
             sync: { _ in }
         )
         previewConsent.choose(.granted)
-        _consent = State(initialValue: previewConsent)
         _consentRequest = State(initialValue: AIConsentRequest(consent: previewConsent))
     }
     #endif
@@ -66,8 +61,7 @@ struct ChatView: View {
                         .frame(maxWidth: .infinity)
                     }
                 }
-                .toolbarBackground(Theme.Ink.surface, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
+                .appNavigationBarBackground()
                 .toolbarColorScheme(.dark, for: .navigationBar)
                 .sheet(isPresented: $showSettings) {
                     SettingsSheet(onCreatePersona: { createFlow = .fresh })
@@ -123,38 +117,28 @@ struct ChatView: View {
             )
         }
         .aiConsentPrompt(consentRequest)
-        .onChange(of: consent.isGranted) { _, granted in
-            if !granted { vm.cancelForConsentWithdrawal() }
-        }
     }
 
     private func prepareForPersonaReplacement() {
         let userCount = chatRepository.messages.lazy.filter { $0.role == .user }.count
         UserDefaultsChatQuotaLedger().carry(userCount)
+        chatTurns.cancelAll()
         chatRepository.deleteAllLocalMessages()
         memories.resetForDelete()
         personaSelfFacts.resetForDelete()
     }
 
     private var chatContent: some View {
-        VStack(spacing: 0) {
-            messageList
-            ComposerView(
-                text: Binding(
-                    get: { vm.composerText },
-                    set: { vm.composerText = $0 }
-                ),
-                isStreaming: vm.streamingState.isStreamInFlight,
-                focused: $composerFocused,
-                onSend: sendMessage,
-                onCameraTap: {
-                    composerFocused = false
-                    consentRequest.perform {
-                        HapticFeedback.tap(.medium)
-                        presentingCamera = true
-                    }
-                }
-            )
+        Group {
+            if #available(iOS 26, *) {
+                // A safe-area bar extends the native scroll edge effect behind
+                // the composer while keeping the latest message above it.
+                messageList
+                    .safeAreaBar(edge: .bottom, spacing: 0) { composer }
+            } else {
+                messageList
+                    .safeAreaInset(edge: .bottom, spacing: 0) { composer }
+            }
         }
         .background(Theme.Ink.surface)
         .fullScreenCover(isPresented: $presentingCamera) {
@@ -171,17 +155,44 @@ struct ChatView: View {
         }
     }
 
+    private var composer: some View {
+        ComposerView(
+            text: Bindable(vm).composerText,
+            isStreaming: vm.streamingState.isStreamInFlight,
+            focused: $composerFocused,
+            onSend: sendMessage,
+            onCameraTap: {
+                composerFocused = false
+                consentRequest.perform {
+                    HapticFeedback.tap(.medium)
+                    presentingCamera = true
+                }
+            }
+        )
+    }
+
     private func sendMessage() {
         guard vm.canSend else { return }
         if !storeKit.isSubscribed && vm.isOverFreeQuota {
             vm.showPaywall = true
         } else {
-            composerFocused = false
+            if !consentRequest.consent.isGranted { composerFocused = false }
             consentRequest.perform { vm.send() }
         }
     }
 
     private var messageList: some View {
+        ZStack(alignment: .bottomTrailing) {
+            messageScrollView
+            // Keep the fixed control outside the scroll view's gestures so
+            // its first tap can interrupt an ongoing scroll.
+            jumpToBottomButton
+                .padding(.trailing, 12)
+                .padding(.bottom, 12)
+        }
+    }
+
+    private var messageScrollView: some View {
         ScrollView {
             LazyVStack(spacing: 4) {
                 if vm.hasLoaded && vm.messages.isEmpty {
@@ -196,9 +207,19 @@ struct ChatView: View {
                             .padding(.vertical, 8)
                             .id(row.id)
                     case .message(let message, let isLastInRun):
-                        messageRow(message: message, isLastInRun: isLastInRun)
-                            .padding(.top, message.role == previousRole(beforeId: message.id) ? 2 : 8)
-                            .id(row.id)
+                        VStack(spacing: 0) {
+                            messageRow(message: message, isLastInRun: isLastInRun)
+                            if let failure = vm.replyFailureRow, failure.afterMessageId == message.id {
+                                ReplyFailureRow(
+                                    text: failure.text,
+                                    onTryAgain: failure.canRetry ? {
+                                        consentRequest.perform { vm.retryReply() }
+                                    } : nil
+                                )
+                            }
+                        }
+                        .padding(.top, message.role == previousRole(beforeId: message.id) ? 2 : 8)
+                        .id(row.id)
                     }
                 }
                 streamingCell
@@ -208,27 +229,27 @@ struct ChatView: View {
             .padding(.bottom, 12)
         }
         .softScrollEdges()
-        .scrollBounceBehavior(.basedOnSize)
+        // A list that cannot drag cannot swipe the keyboard away.
+        .scrollBounceBehavior(composerFocused ? .always : .basedOnSize)
         .defaultScrollAnchor(.bottom)
         .defaultScrollAnchor(vm.messages.isEmpty ? .top : .bottom, for: .alignment)
         .scrollPosition($scrollPosition, anchor: .bottom)
         .scrollDismissesKeyboard(.interactively)
         .onScrollGeometryChange(for: Bool.self) { geometry in
+            // SwiftUI can report a zero-height viewport during initial layout.
+            // Keep the jump button hidden until there is a viewport to measure.
+            guard geometry.containerSize.height > 0 else { return true }
             // Distance from current scroll position to the very bottom of
             // the content. 120pt threshold hides the jump button as soon
             // as the user is "close enough" — anything tighter feels
             // flickery during bubble pacing.
-            let maxOffset = geometry.contentSize.height
-                - geometry.containerSize.height
-                + geometry.contentInsets.bottom
-            return maxOffset - geometry.contentOffset.y <= 120
+            // The visible rect includes safe-area bars and the extra top
+            // inset used to bottom-align a short conversation. Exclude the
+            // bottom bar to measure against the unobscured message area.
+            let visibleBottom = geometry.visibleRect.maxY - geometry.contentInsets.bottom
+            return geometry.contentSize.height - visibleBottom <= 120
         } action: { _, nearBottom in
             isNearBottom = nearBottom
-        }
-        .overlay(alignment: .bottomTrailing) {
-            jumpToBottomButton
-                .padding(.trailing, 12)
-                .padding(.bottom, 12)
         }
         .onChange(of: vm.hasLoaded) { _, loaded in
             // `defaultScrollAnchor(.bottom)` resolves before bootstrap
@@ -259,10 +280,10 @@ struct ChatView: View {
         let selfFactPills: [String] = []
         #endif
         if pills.isEmpty && selfFactPills.isEmpty {
-            MessageBubbleView(message: message, isLastInRun: isLastInRun)
+            bubble(message: message, isLastInRun: isLastInRun)
         } else {
             VStack(spacing: 6) {
-                MessageBubbleView(message: message, isLastInRun: isLastInRun)
+                bubble(message: message, isLastInRun: isLastInRun)
                 ForEach(pills, id: \.self) { text in
                     MemorySavedPill(text: text) {
                         HapticFeedback.tap()
@@ -281,12 +302,21 @@ struct ChatView: View {
         }
     }
 
+    private func bubble(message: ChatMessage, isLastInRun: Bool) -> some View {
+        let caption = vm.deliveryCaption(for: message)
+        return MessageBubbleView(
+            message: message,
+            isLastInRun: isLastInRun,
+            deliveryCaption: caption,
+            onRetry: caption == nil ? nil : {
+                consentRequest.perform { vm.retry(messageId: message.id) }
+            }
+        )
+    }
+
     @ViewBuilder
     private var jumpToBottomButton: some View {
-        Button {
-            HapticFeedback.tap()
-            scrollToBottom()
-        } label: {
+        Button(action: jumpToLatestMessage) {
             Image(systemName: "chevron.down")
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Theme.Ink.textPrimary)
@@ -321,15 +351,6 @@ struct ChatView: View {
             SendingPhotoIndicatorRow()
                 .padding(.top, 6)
                 .transition(.opacity)
-        case .error(let message):
-            HStack {
-                Text(message)
-                    .font(.footnote)
-                    .foregroundStyle(.red)
-                Spacer()
-            }
-            .padding(.horizontal, 16)
-            .padding(.top, 6)
         }
     }
 
@@ -375,6 +396,15 @@ struct ChatView: View {
         return messages[idx - 1].role
     }
 
+    private func jumpToLatestMessage() {
+        HapticFeedback.tap()
+        scrollTask?.cancel()
+        guard !vm.messages.isEmpty else { return }
+        // Existing messages are already laid out. An explicit tap should
+        // take over immediately rather than wait for the automatic passes.
+        scrollToBottomNow(animated: true)
+    }
+
     private func scrollToBottom(animated: Bool = true) {
         // Bubble pacing fires .onChange in rapid succession; cancel any
         // in-flight scroll Task so animations don't compound. Also reused
@@ -387,24 +417,24 @@ struct ChatView: View {
             // .onChange fires; one frame of slack lets layout catch up.
             try? await Task.sleep(for: .milliseconds(16))
             guard !Task.isCancelled else { return }
-            scrollNow()
+            scrollToBottomNow(animated: animated)
             // Photo bubbles decode their image inside `.task(id:)` and grow
             // ~240pt after first render. A second pass catches that growth
             // (and is a visual no-op for plain text bubbles already at the
             // bottom).
             try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
-            scrollNow()
+            scrollToBottomNow(animated: animated)
         }
+    }
 
-        func scrollNow() {
-            if animated {
-                withAnimation(.smooth(duration: 0.22)) {
-                    scrollPosition.scrollTo(edge: .bottom)
-                }
-            } else {
+    private func scrollToBottomNow(animated: Bool) {
+        if animated {
+            withAnimation(.smooth(duration: 0.22)) {
                 scrollPosition.scrollTo(edge: .bottom)
             }
+        } else {
+            scrollPosition.scrollTo(edge: .bottom)
         }
     }
 }
@@ -433,38 +463,6 @@ private struct PaywallContainer: View {
             .onChange(of: storeKit.isSubscribed) { _, subscribed in
                 if subscribed { dismiss() }
             }
-    }
-}
-
-private struct MemorySavedPill: View {
-    let text: String
-    let onTap: () -> Void
-
-    @Environment(Palette.self) private var palette
-
-    var body: some View {
-        Button(action: onTap) {
-            HStack(spacing: 6) {
-                Image(systemName: "sparkle")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(palette.accent)
-                Text("Memory saved · \(text)")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.Ink.textSecondary)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.vertical, 6)
-            .padding(.horizontal, 10)
-            .background(
-                Capsule(style: .continuous)
-                    .fill(Theme.Ink.card.opacity(0.5))
-            )
-        }
-        .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, 24)
-        .accessibilityLabel("Memory saved: \(text). Tap to manage memories.")
     }
 }
 
@@ -505,7 +503,7 @@ private struct TimestampLabel: View {
     let date: Date
     var body: some View {
         Text(formatted)
-            .font(.system(size: 11, weight: .medium))
+            .font(.caption2.weight(.medium))
             .foregroundStyle(Theme.Ink.textTertiary)
             .frame(maxWidth: .infinity)
     }
@@ -529,6 +527,7 @@ private struct ChatPreviewHost: View {
     let persona: Persona?
     let memories: [Memory]
     var streamingPhase: ChatStreamingState.Phase = .idle
+    var savedMemoryTexts: [String] = []
 
     private let container = PreviewSupport.makeContainer()
     private let auth = AuthService.preview()
@@ -544,18 +543,18 @@ private struct ChatPreviewHost: View {
             personaSelfFacts: selfFactRepo,
             seed: messages
         )
-        let vm = ChatViewModel(
+        let chatTurns = PreviewSupport.chatTurns(
             chat: chatRepo,
             persona: personaRepo,
-            auth: auth,
             memories: memoryRepo,
-            personaSelfFacts: selfFactRepo,
-            moderation: ModerationService()
+            personaSelfFacts: selfFactRepo
         )
-        vm.setForPreview(streamingPhase: streamingPhase)
+        let vm = ChatViewModel(chat: chatRepo, persona: personaRepo, auth: auth, turns: chatTurns)
+        vm.setForPreview(streamingPhase: streamingPhase, savedMemoryTexts: savedMemoryTexts)
         return ChatView(previewViewModel: vm)
             .environment(personaRepo)
             .environment(chatRepo)
+            .environment(chatTurns)
             .environment(memoryRepo)
             .environment(selfFactRepo)
             .environment(auth)
@@ -581,6 +580,31 @@ private struct ChatPreviewHost: View {
         persona: .preview,
         memories: []
     )
+}
+
+#Preview("Saved memories") {
+    ChatPreviewHost(
+        messages: ChatMessage.previewConversation,
+        persona: .preview,
+        memories: [],
+        savedMemoryTexts: [
+            "Prefers taking a walk after lunch.",
+            "Enjoys reading at the neighborhood bookshop on quiet weekend mornings, especially when there is time to sit by the window with a coffee and a new novel."
+        ]
+    )
+}
+
+#Preview("Saved memories · large text") {
+    ChatPreviewHost(
+        messages: ChatMessage.previewConversation,
+        persona: .preview,
+        memories: [],
+        savedMemoryTexts: [
+            "Prefers taking a walk after lunch.",
+            "Enjoys reading at the neighborhood bookshop on quiet weekend mornings, especially when there is time to sit by the window with a coffee and a new novel."
+        ]
+    )
+    .dynamicTypeSize(.accessibility3)
 }
 
 #Preview("Long thread") {
@@ -624,6 +648,29 @@ private struct ChatPreviewHost: View {
 #Preview("Sending & failed") {
     ChatPreviewHost(
         messages: ChatMessage.previewConversation + ChatMessage.previewSendingFailedPair,
+        persona: .preview,
+        memories: []
+    )
+}
+
+#Preview("Delivery failures") {
+    ChatPreviewHost(
+        messages: ChatMessage.previewConversation + ChatMessage.previewDeliveryFailures,
+        persona: .preview,
+        memories: []
+    )
+}
+
+#Preview("Daily cap") {
+    let date = Date().addingTimeInterval(-20)
+    let capped = ChatMessage(
+        id: "cap1", role: .user, text: "good morning!",
+        createdAt: date, clientCreatedAt: date,
+        status: .failed, meta: ChatMessage.Meta(kind: nil, responseId: "cap1"),
+        failure: ChatMessage.Failure(.reply, code: "daily_message_limit")
+    )
+    return ChatPreviewHost(
+        messages: ChatMessage.previewConversation + [capped],
         persona: .preview,
         memories: []
     )

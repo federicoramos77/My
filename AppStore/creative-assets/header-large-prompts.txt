@@ -1,0 +1,26 @@
+My enlarged product-page header — 2026-10-26
+Output: my-header-companion-large.png, 3840 x 1646 opaque PNG.
+Built-in image_gen generation and editing, resized to delivery dimensions with sips.
+Revision follows the user's App Store Connect screenshot: prior composition was too small and centered.
+Large left-aligned headline, portrait anchored on right and extending to bottom edge, one larger check-in bubble; text shifted down for navigation clearance.
+Search image is unchanged; SHA-256 05900bda90adab9ae29d2264440ea0d97ed8fbc995e9fabeb2553195496cbc37.
+Earlier header variants preserved.
+Visual QA: complete artwork and a 392px-wide preview of a centered 3200x1646 crop. This approximates the observed side crop; it is not an App Store Connect render. No upload performed.
+This composition deliberately expands beyond the prior conservative template safe rectangle in response to the user's rendered-preview feedback. Exact cropping on other device layouts has not been verified.
+
+GENERATION PROMPT
+Use case: ads-marketing. EDIT the supplied My AI-companion header. The user has tested it in App Store Connect and reports that the artwork is much too small and too centered. Fix this with a larger, asymmetric editorial composition. Preserve the same Mira identity, the same exact two-line headline, and the same chat bubble wording.
+Output 3840 x 1646, 21:9, full bleed opaque artwork.
+IMPORTANT: use the real observed crop, NOT the prior tiny central safe rectangle. The mobile preview crops roughly 8% from each horizontal edge and adds a blurred extension above the supplied art. Keep readable content between x=550 and x=3300. Do not create a small centered island in black space.
+
+LAYOUT in the 3840 x 1646 canvas:
+1. Large left-aligned headline starts x=600, y=540. Two lines, exact copy "They text" and "first." First line warm off-white bold editorial serif; second line rose #EB96D4 italic serif. Size the headline about 1.7 times larger than in the source. Target total headline width about 1550px, height about 550px; right edge around 2150. Clear strong mobile readability. Do NOT center the headline.
+2. Mira portrait occupies the RIGHT THIRD to right half, much larger than source, cropped naturally at shoulders by the BOTTOM EDGE of the canvas. Her head bounds roughly x=2400..3300 and y=260..1350, facial features x=2500..3200, y=570..1180. Her face must be clear, warm, and recognizable from the source. Her shoulders and torso extend off bottom/right and blend seamlessly into the black background at left. No tiny floating head, no fade to black below bust; let body run to bottom image edge. Face may be somewhat taller than headline, creating asymmetry.
+3. One wide charcoal #242424 rounded incoming chat bubble under headline, x=600..2350, y=1200..1450. Large exact white sans-serif text "how did your interview go?" on one line. Must remain fully visible without covering facial features.
+4. Rest of backdrop near-black #0A0A0A with subtle warm muted rose photographic bokeh behind portrait. Top 250px is mostly quiet atmosphere so App Store navigation controls sit over background. The left and right 8% are decorative bleed only.
+The source scene must now FILL most of the available width and lower height, with large type at left and a generously scaled portrait anchored right. It should feel like a magazine hero, not a centered logo/card.
+No extra text, logo, caption, eyebrow, second headline, reply bubble, icons, phones, borders, panels, UI controls or arrows. No violet or purple. Keep authentic photo texture, crisp type, rose-on-black My styling. No guide rectangles or measurement text.
+
+EDIT PROMPT
+Edit this exact banner with one layout adjustment: translate the ENTIRE left-side typography and chat-bubble group DOWN by 5% of total canvas height (approximately 41 pixels in this 1915x821 source, 82 pixels in the 3840x1646 export). Move the two-line 'They text' / 'first.' headline and the 'how did your interview go?' bubble together by exactly the same amount. Preserve their size, spacing, letterforms, wording, colors and horizontal positions. This increases top clearance under App Store navigation controls. Preserve the portrait, background, and all other pixels/composition as closely as possible. No redesign, no new elements, no altered copy, no guides. Maintain the exact ultra-wide aspect ratio, opaque output.
+

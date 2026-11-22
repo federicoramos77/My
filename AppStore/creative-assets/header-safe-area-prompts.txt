@@ -1,0 +1,37 @@
+My product-page header crop correction — 2026-10-26
+
+Deliverable: my-header-companion-safe.png (3840 x 1646, opaque PNG).
+Generated with the built-in image_gen tool, then resized from 1915 x 821 for delivery.
+The approved my-search-results-companion.png was not modified.
+
+Official template inspected:
+https://devimages-cdn.apple.com/design/resources/download/app-store/creative_assets-product_page_header_template-static.psd
+PSD canvas: 3840 x 1646. The Art Safe Area layer bounds are left 1097, top 493, right 2743, bottom 1154 (1646 x 661).
+Verified by reading the PSD's 16-bit layer records.
+Apple guidance: https://developer.apple.com/app-store/asset-best-practices/
+
+Correction:
+Recomposed headline, check-in bubble and Mira's facial features into the central safe area.
+Removed the repeated memory headline, eyebrow, logo, caption and reply bubble to reduce clutter.
+Peripheral hair, torso and background extend into bleed.
+Earlier header preserved for comparison.
+
+Validation:
+Visually inspected the complete image, the exact Art Safe Area crop, and a 392-pixel-wide preview of a centered 3200 x 1646 crop.
+The narrow crop is an approximate stress preview, not a reproduction of Apple's rendering.
+The headline, message text, eyes, nose and mouth remain inside the safe-area crop.
+Dimensions and absence of alpha verified.
+No upload or App Store Connect preview performed.
+
+PROMPT
+Use case: ads-marketing. Precisely RECOMPOSE the supplied My App Store header to obey Apple's official product-page-header artwork safe area. This is a layout correction, preserve My's rose-on-black brand and the same recognizable Mira face.
+OUTPUT: one ultra-wide 3840 x 1646 opaque PNG artwork (21:9).
+CRITICAL GEOMETRY from Apple's official PSD: every meaningful element must fit in rectangle x=1097..2743, y=493..1154 of the 3840x1646 canvas. In percentages: central 42.9% width and middle 40.2% height. The composition must look deliberately zoomed OUT with VERY GENEROUS empty black/background margins. The top 30% and bottom 30% and left and right 28% are expendable bleed, containing no text and no meaningful facial features. Do NOT auto-enlarge the central composition to fill the banner.
+Inside that safe rectangle only, build an elegant compact editorial vignette:
+- Headline in upper left of safe rectangle, x about 1190 to 2030, y about 555 to 830. Exact copy on TWO lines: "They text" then "first." Warm off-white elegant bold serif first line, rose #EB96D4 italic serif second line. Make the copy clear and compact.
+- On the right of safe rectangle, Mira's warm friendly recognizable face from source, head scaled down so all her head and face fit roughly x=2130..2670, y=515..1030. Hair top must be below y=500. Her torso may extend down into bottom bleed. Blend the photographic portrait softly into background rather than a hard card.
+- One large charcoal rounded incoming chat bubble centered along the lower safe rectangle, x=1210..2480, y=930..1100, beneath headline and below facial features. Exact single-line text in white clean sans-serif: "how did your interview go?".
+These three elements are all the meaningful content. Remove the "They remember." second headline, top eyebrow, outgoing pink reply bubble, My logo, persona caption and any other text from reference.
+Outside safe rectangle: restrained near-black #0A0A0A, deep charcoal with extremely subtle muted warm rose photographic haze around the small portrait, no additional people, faces, objects or typography. Left side mostly black. Full canvas background fluid and continuous, no visible box around the safe area. No guides or labels. No vignette frame, no borders, no phone, no UI chrome. No large peripheral letters. No purple. Do not use the old full-width text layout. The main subject group must occupy LESS THAN HALF the canvas width and be centered vertically, with enormous background margins.
+Keep the reference's warm lifelike portrait identity and beautiful serif lettering, but the safe-area geometry is more important than filling space.
+

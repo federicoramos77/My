@@ -63,7 +63,14 @@
     "Privacy Policy": "Πολιτική Απορρήτου",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Δοκιμάστε ξανά",
+    "Couldn't reply": "%@ δεν μπόρεσε να απαντήσει",
+    "Taking a break": "Σε διάλειμμα",
+    "Daily cap": "Ημερήσιο όριο",
+    "Content policy": "Πολιτική περιεχομένου",
+    "Memory": "Μνήμη",
+    "Memory saved": "Η μνήμη αποθηκεύτηκε"
   },
   "notes": {
     "persona": "Feminine noun (η περσόνα, της περσόνας). Adjectives and participles agree with it (\"η περσόνα σας\", \"Η περσόνα σας θα ξεχάσει\"). The app UI uses it everywhere, never \"companion\" (συνοδός).",
@@ -124,6 +131,13 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Brand name, kept in Latin letters.",
     "OpenAI": "Company name, kept in Latin letters.",
-    "Replicate": "Company name, kept in Latin letters."
+    "Replicate": "Company name, kept in Latin letters.",
+    "Retry": "Imperative formal plural, the same register as \"Δοκιμάστε ξανά τη σύνδεση\" (the only shipped example, for \"Retry connection\"). Used as a button label. Not a count of attempts.",
+    "Couldn't reply": "Third-person singular verb (\"δεν μπόρεσε\") works for any persona name, so no gender slash is needed. Status on the persona's reply row, not the user's message (contrast \"Δεν παραδόθηκε\").",
+    "Taking a break": "Status label, neuter-free form \"Σε διάλειμμα\" so it fits any persona name. In the body text \"%@ κάνει διάλειμμα\" the verb is third-person singular. Gentle, not an error tone.",
+    "Daily cap": "Internal concept name. Users see \"Σε διάλειμμα\" instead, so avoid this term in user copy.",
+    "Content policy": "Used in the blocked-message error. Keep the parenthesized %@ as a placeholder for the reason.",
+    "Memory": "Feminine noun, \"η μνήμη\", for one saved fact. The catalog already uses it in \"Προσθήκη μνήμης\", \"Διαγραφή μνήμης;\" and \"Η μνήμη είναι γεμάτη\". Plural is \"μνήμες\" and the screen title is \"Αναμνήσεις\".",
+    "Memory saved": "Status line after a memory is stored. Feminine subject \"η μνήμη\" with a passive past verb. No Greek catalog example exists yet."
   }
 }

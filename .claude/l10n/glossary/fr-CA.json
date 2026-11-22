@@ -63,7 +63,14 @@
     "Privacy Policy": "Politique de confidentialité",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Réessayer",
+    "Couldn't reply": "n'a pas pu répondre",
+    "Taking a break": "Pause",
+    "Daily cap": "Limite quotidienne",
+    "Content policy": "Politique de contenu",
+    "Memory": "Souvenir",
+    "Memory saved": "Souvenir enregistré"
   },
   "notes": {
     "My": "Marque. Garder « My » en lettres latines, ne pas traduire ni translittérer. Doit rester tel quel (doNotTranslate).",
@@ -126,6 +133,13 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Nom de marque Google; garder en lettres latines.",
     "OpenAI": "Nom d'entreprise; garder en lettres latines.",
-    "Replicate": "Nom d'entreprise; garder en lettres latines. Le service héberge les modèles d'images d'OpenAI."
+    "Replicate": "Nom d'entreprise; garder en lettres latines. Le service héberge les modèles d'images d'OpenAI.",
+    "Retry": "Verbe à l'infinitif, libellé de bouton (« Réessayer », comme dans le catalogue existant « Réessayer la connexion »). Dans une phrase adressée à l'utilisateur, utiliser « Réessayez ». Ne pas employer comme un nombre de tentatives.",
+    "Couldn't reply": "Statut sur la ligne de réponse de la persona, précédé du prénom: « %@ n'a pas pu répondre ». Le verbe reste à la troisième personne du singulier, sans accord, pour fonctionner avec n'importe quel prénom. Contraste avec « Non livré », qui concerne le message de l'utilisateur. Le bouton associé est « Réessayer ».",
+    "Taking a break": "Statut quand la persona a atteint sa limite quotidienne de messages. Tournure: « %@ fait une pause. Réessayez demain. » Ton doux, pas une erreur, donc éviter « Échec » ou « Erreur ».",
+    "Daily cap": "Concept interne. Les utilisateurs voient « Pause » à la place; éviter ce terme dans le texte destiné à l'utilisateur.",
+    "Content policy": "Règles qui bloquent un message jugé non sécuritaire. Dans l'erreur, la raison suit entre parenthèses: garder le %@ entre parenthèses comme placeholder, sans le traduire ni le retirer.",
+    "Memory": "Singulier de « Souvenirs » (un fait que la persona retient sur l'utilisateur): « un souvenir », masculin. Le catalogue existant utilise « Mémoire » dans « Memory », « Delete memory? » et « Memory full »; harmoniser vers « souvenir » à la prochaine passe pour suivre le titre « Souvenirs ». Ne pas confondre avec la mémoire de l'appareil.",
+    "Memory saved": "Confirmation après l'ajout d'un souvenir. Participe passé masculin, accordé avec « souvenir »: « Souvenir enregistré »."
   }
 }

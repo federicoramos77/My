@@ -63,7 +63,14 @@
     "Privacy Policy": "Chính sách Quyền riêng tư",
     "Firebase": "Firebase",
     "OpenAI": "OpenAI",
-    "Replicate": "Replicate"
+    "Replicate": "Replicate",
+    "Retry": "Thử lại",
+    "Couldn't reply": "Không thể trả lời",
+    "Taking a break": "Đang nghỉ ngơi",
+    "Daily cap": "Giới hạn hằng ngày",
+    "Content policy": "Chính sách nội dung",
+    "Memory": "Ký ức",
+    "Memory saved": "Đã lưu ký ức"
   },
   "notes": {
     "My": "App name, brand. Keep \"My\" in Latin letters. Do not translate or transliterate.",
@@ -126,6 +133,13 @@
     "Privacy Policy": "Legal document title. Always translate it, with the same wording as the consent sentence \"By continuing you agree to the Terms and Privacy Policy.\" and the \"Read the Privacy Policy\" link.",
     "Firebase": "Google brand name. Keep in Latin letters, do not translate.",
     "OpenAI": "Company name. Keep in Latin letters, do not translate.",
-    "Replicate": "Company name. Keep in Latin letters, do not translate."
+    "Replicate": "Company name. Keep in Latin letters, do not translate.",
+    "Retry": "Verb button label. Sends an undelivered message again or asks for a failed reply again. Use \"Thử lại\" (try again), the same wording as the shipped \"Vui lòng thử lại.\" Not a count of attempts.",
+    "Couldn't reply": "Status on the persona reply row when the reply could not be generated; used as \"%@ không thể trả lời\" with the persona name. Contrast with \"Không gửi được\", which is about the user's own message.",
+    "Taking a break": "Gentle status when the persona has reached its daily message limit: \"%@ đang nghỉ ngơi. Thử lại vào ngày mai.\" Not an error tone, so do not use \"lỗi\" or \"thất bại\".",
+    "Daily cap": "Internal concept for the per-day reply limit. Users see \"Đang nghỉ ngơi\" instead, so avoid this term in user copy.",
+    "Content policy": "Used in the blocked-message error. Keep the parenthesized %@ as a placeholder for the reason. Shipped \"Không thể gửi tin nhắn\" is the send-failure title.",
+    "Memory": "Singular of \"Memories\" (Ký ức): one fact the persona keeps about the user. Used as \"Thêm ký ức\" and \"Xóa ký ức?\" in the shipped catalog. The shipped \"Bộ nhớ\" (memory storage) appears in the \"Memory\" title and \"Memory full\" strings and is a storage sense; it is a tie in the shipped catalog, so align those strings to \"Ký ức\" when reviewed.",
+    "Memory saved": "Short status line after a memory is stored. Past participle \"Đã lưu\" (saved) plus the term \"ký ức\", following the \"Đã cho phép\" pattern. No shipped examples yet."
   }
 }

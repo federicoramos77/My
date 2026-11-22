@@ -6,9 +6,13 @@ enum ModerationError: Error {
     case network
 }
 
+protocol ModerationChecking: AnyObject {
+    @MainActor func check(_ text: String) async throws
+}
+
 @Observable
 @MainActor
-final class ModerationService {
+final class ModerationService: ModerationChecking {
     func check(_ text: String) async throws {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
