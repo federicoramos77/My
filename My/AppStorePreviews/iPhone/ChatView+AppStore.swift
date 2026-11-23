@@ -44,6 +44,8 @@ private struct AppStoreChatHost: View {
             .environment(PersonaService(backend: MockPersonaBackend()))
             .environment(PendingPersonaJobStore(container: container))
             .environment(palette)
+            .environment(PersonaService(backend: MockPersonaBackend()))
+            .environment(PendingPersonaJobStore(container: container))
             .environment(StoreKitService())
             .preferredColorScheme(.dark)
     }
@@ -278,7 +280,7 @@ private let appStoreSolPersona = Persona(
 )
 
 /// Full-screen marketing host driven by the `-AppStoreShot <name>` launch arg
-/// (see `DebugFlags.appStoreShot`). Renders one of the chat fixtures with the
+/// (see `DebugFlags.appStoreShot`). Renders the selected fixture with the
 /// system status bar + home indicator hidden so a simulator capture matches the
 /// clean RenderPreview canvas the other hero screenshots were rendered at.
 struct AppStoreShotScene: View {
@@ -287,6 +289,14 @@ struct AppStoreShotScene: View {
     var body: some View {
         Group {
             switch name {
+            case "personality":
+                AppStorePreviewHost.personality
+            case "interests":
+                AppStorePreviewHost.interests
+            case "persona-ready":
+                AppStorePreviewHost.personaReady
+            case "memories":
+                AppStorePreviewHost.memories
             case "chat-sol":
                 AppStoreChatHost(
                     messages: AppStoreChatFixture.solRooftop,
@@ -309,11 +319,17 @@ struct AppStoreShotScene: View {
                     assets: .mira
                 )
             default:
-                Color.black.ignoresSafeArea()
+                Text("Unknown App Store scene: \(name)")
             }
         }
         .statusBarHidden(true)
         .persistentSystemOverlays(.hidden)
+        .preferredColorScheme(.dark)
+        .task {
+            guard let token = ProcessInfo.processInfo.environment["MY_SCREENSHOT_RUN"] else { return }
+            let receipt = URL.cachesDirectory.appending(path: "my-screenshot-ready")
+            try? Data("\(token):\(name)".utf8).write(to: receipt, options: .atomic)
+        }
     }
 }
 

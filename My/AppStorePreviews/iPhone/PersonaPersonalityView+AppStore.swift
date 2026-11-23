@@ -1,15 +1,23 @@
 #if DEBUG
 import SwiftUI
 
-#Preview("AppStore – Personality") {
-    let vm = OnboardingViewModel.preview()
-    vm.input.displayName = "Mira"
-    vm.input.personalityTraits = Set(PersonaCatalog.personalityTraits.shuffled().prefix(4))
-    return NavigationStack {
-        PersonaPersonalityView(onNext: {})
-            .environment(vm)
-            .environment(Palette())
+extension AppStorePreviewHost {
+    @MainActor
+    static var personality: some View {
+        let vm = OnboardingViewModel.preview()
+        vm.input.displayName = "Mira"
+        vm.input.gender = .woman
+        vm.input.personalityTraits = ["ambitious", "sarcastic", "supportive", "mysterious"]
+        return NavigationStack {
+            PersonaPersonalityView(onNext: {})
+                .environment(vm)
+                .environment(Palette())
+        }
+        .preferredColorScheme(.dark)
     }
-    .preferredColorScheme(.dark)
+}
+
+#Preview("AppStore – Personality") {
+    AppStorePreviewHost.personality
 }
 #endif

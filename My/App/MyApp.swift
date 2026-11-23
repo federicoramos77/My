@@ -47,7 +47,13 @@ struct MyApp: App {
         _moderation = State(initialValue: moderationService)
         _entitlementMirror = State(initialValue: EntitlementMirror(recorder: CallableEntitlementRecorder(identity: manager)))
 
+        #if DEBUG
+        let container = DebugFlags.appStoreShot == nil
+            ? ChatStore.makeContainer()
+            : ChatStore.makeInMemoryContainer()
+        #else
         let container = ChatStore.makeContainer()
+        #endif
         self.chatContainer = container
         let chatStore = ChatStore(container: container)
         let memoryStore = MemoryStore(container: container)
