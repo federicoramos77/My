@@ -4,6 +4,14 @@
 - Do not create commits unless the user explicitly asks for a commit in the current request. Earlier commit permission does not carry forward.
 - Review the complete diff before reporting work complete. Builds, tests, and preview checks support the review; they do not replace it.
 
+## Code navigation
+
+When Ix is available and this checkout is indexed, use it first for code navigation.
+Use `ix_context` to explore unfamiliar code, `ix_search` to find symbols, and
+`ix_neighbors` or `ix_impact` to trace dependencies. Use the equivalent `ix`
+CLI commands when only the CLI is available. Use `rg` for literal text and
+as a fallback when Ix is unavailable or its results are stale or incomplete.
+
 # Live Activity conventions
 
 - Use Avanti’s `Avanti/Views/Generate/GenerationActivityArtwork.swift` in the sibling Avanti project as the reference for Live Activity artwork.

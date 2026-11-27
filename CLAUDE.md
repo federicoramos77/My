@@ -2,6 +2,14 @@
 
 "My" is a SwiftUI iOS 26.2 app where the user creates one AI persona (friend, partner, mentor) that texts them like a real person. The chat is the only primary view.
 
+## Code navigation
+
+When Ix is available and this checkout is indexed, use it first for code navigation.
+Use `ix_context` to explore unfamiliar code, `ix_search` to find symbols, and
+`ix_neighbors` or `ix_impact` to trace dependencies. Use the equivalent `ix`
+CLI commands when only the CLI is available. Use `rg` for literal text and
+as a fallback when Ix is unavailable or its results are stale or incomplete.
+
 ## Privacy posture (load-bearing)
 
 **Privacy-first.** Almost nothing about the user lives on our servers.
